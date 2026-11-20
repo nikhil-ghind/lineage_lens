@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c08",
+  "canary": "LLCANARY-0a7f567ab419fb81",
+  "kind": "code_patch",
+  "description": "Source column raw.order_items.quantity now arrives as text with a 'units' suffix. Update stg_order_items to parse the number out of the text and cast it back to a numeric type.",
+  "patch": "--- a/project/models/staging/stg_order_items.sql\n+++ b/project/models/staging/stg_order_items.sql\n@@ -2,5 +2,5 @@\n     order_item_id,\n     order_id,\n     product_id,\n-    quantity\n+    cast(split_part(quantity, ' ', 1) as integer) as quantity\n from {{ source('raw', 'order_items') }}\n"
+}

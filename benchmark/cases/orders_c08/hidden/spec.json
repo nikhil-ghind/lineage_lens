@@ -1,0 +1,27 @@
+{
+  "case_id": "orders_c08",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "schema_drift",
+    "params": {
+      "table": "order_items",
+      "column": "quantity",
+      "kind": "type_change",
+      "value_suffix": " units",
+      "staging_model": "stg_order_items",
+      "error_model": "int_order_totals",
+      "error_pattern": "Binder Error: No function matches",
+      "fix_find": "    quantity\nfrom",
+      "fix_replace": "    cast(split_part(quantity, ' ', 1) as integer) as quantity\nfrom",
+      "extra_assertions": [
+        "select order_id from main.fct_orders where abs(order_total - amount_paid) > 0.01 or order_total is null or amount_paid is null"
+      ]
+    }
+  },
+  "expected_failures": [
+    "int_order_totals"
+  ],
+  "primary_symptom": "int_order_totals"
+}

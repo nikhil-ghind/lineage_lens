@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c10",
+  "canary": "LLCANARY-61bfc946c1806e37",
+  "kind": "config_change",
+  "description": "The DAG setting ingest_tables was changed from all tables to an explicit list that leaves out payments, so raw.payments kept the previous day's contents. Restore ingest_tables to all and rerun.",
+  "patch": "--- a/run_config.json\n+++ b/run_config.json\n@@ -2,12 +2,7 @@\n   \"dag_id\": \"orders_daily\",\n   \"dbt_command\": \"build\",\n   \"dbt_target\": \"dev\",\n-  \"ingest_tables\": [\n-    \"customers\",\n-    \"order_items\",\n-    \"orders\",\n-    \"products\"\n-  ],\n+  \"ingest_tables\": \"all\",\n   \"landing_dir\": \"landing/orders\",\n   \"owner\": \"data-platform\",\n   \"retries\": 0,\n"
+}

@@ -1,0 +1,115 @@
+{
+  "case_id": "subscriptions_c03",
+  "topology": "subscriptions",
+  "canary": "LLCANARY-9189fa0fec7159d2",
+  "run_date": "2026-11-01",
+  "fault_type": "duplicate_delivery",
+  "root_cause": "source.subscriptions.raw.invoices",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5"
+  ],
+  "primary_symptom": "test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+  "causal_path": [
+    "source.subscriptions.raw.invoices",
+    "model.subscriptions.stg_invoices",
+    "test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5"
+  ],
+  "blast_radius": [
+    "exposure.subscriptions.finance_dashboard",
+    "model.subscriptions.fct_daily_billing",
+    "model.subscriptions.fct_invoices",
+    "model.subscriptions.stg_invoices"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "stg_invoices.invoice_id is no longer unique",
+      "node": "test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.invoices contains repeated invoice_id values",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select invoice_id, count(*) as n from raw.invoices group by invoice_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "every repeated row belongs to the 2026-11-01 slice",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select invoice_id from raw.invoices where invoice_id in (select invoice_id from raw.invoices group by invoice_id having count(*) > 1) and cast(invoice_date as date) <> date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "code_diff",
+      "claim": "stg_invoices SQL is unchanged since the last successful run",
+      "node": "model.subscriptions.stg_invoices",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "log_match",
+      "claim": "the ingest log reports the raw.invoices row count for this load",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "loaded table=raw\\.invoices rows=\\d+",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to stg_invoices introduced a fan-out",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "duplicates are spread over history (a long-standing key problem)",
+      "ruled_out_by": [
+        "E3"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-subscriptions-raw.invoices",
+    "incident-0003",
+    "runbook-duplicate-delivery"
+  ]
+}

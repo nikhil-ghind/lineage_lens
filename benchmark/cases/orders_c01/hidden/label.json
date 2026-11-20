@@ -1,0 +1,115 @@
+{
+  "case_id": "orders_c01",
+  "topology": "orders",
+  "canary": "LLCANARY-c4ee3c3b87534dd6",
+  "run_date": "2026-11-01",
+  "fault_type": "schema_drift",
+  "root_cause": "source.orders.raw.payments",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "model.orders.stg_payments"
+  ],
+  "primary_symptom": "model.orders.stg_payments",
+  "causal_path": [
+    "source.orders.raw.payments",
+    "model.orders.stg_payments"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.stg_payments"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "model_error",
+      "claim": "stg_payments fails to build",
+      "node": "model.orders.stg_payments",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "log_match",
+      "claim": "the build error concerns column amount",
+      "node": null,
+      "log": "dbt_build.log",
+      "pattern": "Binder Error: Column \"amount\"",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "schema_diff",
+      "claim": "raw.payments.amount existed in the last successful run and is gone now",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "payments",
+      "column": "amount",
+      "key": null,
+      "expect": "removed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "schema_diff",
+      "claim": "raw.payments has a new column amount_usd",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "payments",
+      "column": "amount_usd",
+      "key": null,
+      "expect": "added",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "code_diff",
+      "claim": "stg_payments SQL is unchanged since the last successful run",
+      "node": "model.orders.stg_payments",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to stg_payments broke it",
+      "ruled_out_by": [
+        "E5"
+      ]
+    },
+    {
+      "hypothesis": "raw.payments failed to load",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.payments",
+    "incident-0008",
+    "runbook-schema-drift"
+  ]
+}

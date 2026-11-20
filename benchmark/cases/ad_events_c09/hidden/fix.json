@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c09",
+  "canary": "LLCANARY-bed94d6a0e4c785c",
+  "kind": "data_redelivery",
+  "description": "The raw.clicks extract arrived with impression_id null for about 10 percent of rows. Re-request the extract from the source and reload it.",
+  "patch": null
+}

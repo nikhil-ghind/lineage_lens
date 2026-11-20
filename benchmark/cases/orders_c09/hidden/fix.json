@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c09",
+  "canary": "LLCANARY-f0a08c7aa9ec9a54",
+  "kind": "data_redelivery",
+  "description": "The raw.orders extract arrived with customer_id null for about 5 percent of rows. Re-request the extract from the source and reload it.",
+  "patch": null
+}

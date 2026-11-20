@@ -1,0 +1,20 @@
+{
+  "case_id": "orders_c04",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "late_partition",
+    "params": {
+      "table": "orders",
+      "date_column": "order_date",
+      "date": "2026-11-01",
+      "symptom_test": "assert_run_date_partition_present",
+      "orphan_query": "select distinct i.order_id from raw.order_items i left join raw.orders o on i.order_id = o.order_id where o.order_id is null"
+    }
+  },
+  "expected_failures": [
+    "assert_run_date_partition_present"
+  ],
+  "primary_symptom": "assert_run_date_partition_present"
+}

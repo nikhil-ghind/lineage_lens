@@ -1,0 +1,138 @@
+{
+  "case_id": "orders_c07",
+  "topology": "orders",
+  "canary": "LLCANARY-ad37faa05cab52ad",
+  "run_date": "2026-11-01",
+  "fault_type": "late_partition",
+  "root_cause": "source.orders.raw.payments",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.orders.assert_payments_match_order_totals"
+  ],
+  "primary_symptom": "test.orders.assert_payments_match_order_totals",
+  "causal_path": [
+    "source.orders.raw.payments",
+    "model.orders.stg_payments",
+    "model.orders.fct_orders",
+    "test.orders.assert_payments_match_order_totals"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.stg_payments"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "orders for the run date have no matching payment",
+      "node": "test.orders.assert_payments_match_order_totals",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.payments has no rows for 2026-11-01",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select max(paid_at) as latest from raw.payments having max(cast(paid_at as date)) < date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "other extracts for 2026-11-01 landed and reference keys missing from raw.payments",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select o.order_id from raw.orders o left join raw.payments p on o.order_id = p.order_id where p.order_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "config_diff",
+      "claim": "the run date configuration is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "run_date_offset_days",
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "config_diff",
+      "claim": "the set of ingested tables is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "ingest_tables",
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E6",
+      "kind": "log_match",
+      "claim": "raw.payments was reloaded in this run",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "loaded table=raw\\.payments rows=\\d+",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the orchestrator passed the wrong run date",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the ingest job skipped raw.payments",
+      "ruled_out_by": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "hypothesis": "there was genuinely no activity on 2026-11-01",
+      "ruled_out_by": [
+        "E3"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.payments",
+    "incident-0004",
+    "runbook-late-partition"
+  ]
+}

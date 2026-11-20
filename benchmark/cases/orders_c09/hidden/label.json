@@ -1,0 +1,117 @@
+{
+  "case_id": "orders_c09",
+  "topology": "orders",
+  "canary": "LLCANARY-f0a08c7aa9ec9a54",
+  "run_date": "2026-11-01",
+  "fault_type": "null_rate_spike",
+  "root_cause": "source.orders.raw.orders",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.orders.not_null_fct_orders_customer_id.16fe324f7b"
+  ],
+  "primary_symptom": "test.orders.not_null_fct_orders_customer_id.16fe324f7b",
+  "causal_path": [
+    "source.orders.raw.orders",
+    "model.orders.stg_orders",
+    "model.orders.fct_orders",
+    "test.orders.not_null_fct_orders_customer_id.16fe324f7b"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.stg_orders"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "some orders have no customer",
+      "node": "test.orders.not_null_fct_orders_customer_id.16fe324f7b",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.orders.customer_id has nulls",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select * from raw.orders where customer_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "the orders mart carries the missing customer ids",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select order_id from main.fct_orders where customer_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "every non-null customer id in orders exists in customers",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select o.order_id from raw.orders o left join raw.customers c on o.customer_id = c.customer_id where o.customer_id is not null and c.customer_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E5",
+      "kind": "schema_diff",
+      "claim": "raw.orders schema is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "orders",
+      "column": "customer_id",
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the customers extract is missing customers",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the raw.orders schema changed",
+      "ruled_out_by": [
+        "E5"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.orders",
+    "incident-0002",
+    "runbook-null-rate-spike"
+  ]
+}

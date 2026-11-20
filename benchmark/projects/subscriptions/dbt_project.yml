@@ -1,0 +1,19 @@
+name: subscriptions
+version: "1.0.0"
+config-version: 2
+profile: subscriptions
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  run_date: "2026-11-01"
+
+models:
+  subscriptions:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

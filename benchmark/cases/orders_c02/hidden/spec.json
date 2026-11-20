@@ -1,0 +1,32 @@
+{
+  "case_id": "orders_c02",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "null_rate_spike",
+    "params": {
+      "table": "products",
+      "column": "unit_price",
+      "fraction": 0.2,
+      "seed": 7,
+      "symptom_test": "assert_payments_match_order_totals",
+      "symptom_claim": "order totals no longer reconcile with payments",
+      "impact_query": "select distinct i.order_id from raw.order_items i join raw.products p on i.product_id = p.product_id where p.unit_price is null",
+      "impact_claim": "the mismatched orders contain items whose price is null",
+      "alt_check": {
+        "query": "select payment_id from raw.payments group by payment_id having count(*) > 1",
+        "claim": "payments have no duplicates, so the payment side is not inflated",
+        "hypothesis": "payments were duplicated or wrong"
+      },
+      "extra_assertions": [
+        "select order_id from main.fct_orders where abs(order_total - amount_paid) > 0.01 or order_total is null or amount_paid is null"
+      ]
+    }
+  },
+  "expected_failures": [
+    "assert_payments_match_order_totals",
+    "not_null_fct_orders_order_total"
+  ],
+  "primary_symptom": "assert_payments_match_order_totals"
+}

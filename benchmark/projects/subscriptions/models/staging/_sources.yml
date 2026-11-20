@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw extracts from the billing system and the product usage tracker.
+    tables:
+      - name: accounts
+      - name: plans
+      - name: subscriptions
+      - name: invoices
+      - name: usage_events

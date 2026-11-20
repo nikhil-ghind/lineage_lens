@@ -1,0 +1,7 @@
+{
+  "case_id": "subscriptions_c09",
+  "canary": "LLCANARY-e8a27a2e62bfc81a",
+  "kind": "code_patch",
+  "description": "Source column raw.plans.monthly_price was renamed to price_monthly upstream. Update stg_plans to select price_monthly and alias it back to monthly_price.",
+  "patch": "--- a/project/models/staging/stg_plans.sql\n+++ b/project/models/staging/stg_plans.sql\n@@ -1,2 +1,2 @@\n-select *\n+select * rename (price_monthly as monthly_price)\n from {{ source('raw', 'plans') }}\n"
+}

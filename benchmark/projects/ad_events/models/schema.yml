@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_advertisers
+    description: One row per advertiser from the CRM.
+    columns:
+      - name: advertiser_id
+        data_tests: [unique, not_null]
+  - name: stg_campaigns
+    description: One row per campaign with channel and daily budget.
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["search", "social", "display", "video"]
+  - name: stg_impressions
+    description: Ad impressions served, with cost.
+    columns:
+      - name: impression_id
+        data_tests: [unique, not_null]
+  - name: stg_clicks
+    description: Clicks on served impressions.
+    columns:
+      - name: click_id
+        data_tests: [not_null]
+      - name: impression_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_impressions')
+                field: impression_id
+  - name: stg_conversions
+    description: Conversions attributed to a click.
+    columns:
+      - name: conversion_id
+        data_tests: [unique, not_null]
+  - name: int_click_attribution
+    description: Each click with the campaign of the impression it came from.
+    columns:
+      - name: click_id
+        data_tests: [unique, not_null]
+      - name: campaign_id
+        data_tests: [not_null]
+  - name: int_conversion_attribution
+    description: Each conversion with its campaign.
+  - name: fct_campaign_daily
+    description: One row per campaign per day with impressions, spend, clicks, conversions and revenue.
+  - name: dim_campaigns
+    description: One row per campaign with advertiser and lifetime spend.
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+  - name: fct_channel_daily
+    description: Spend, revenue and ROAS per channel per day.
+    columns:
+      - name: channel
+        data_tests: [not_null]
+
+exposures:
+  - name: marketing_dashboard
+    type: dashboard
+    owner:
+      name: growth
+    depends_on:
+      - ref('fct_channel_daily')
+      - ref('dim_campaigns')

@@ -1,0 +1,26 @@
+{
+  "case_id": "ad_events_c08",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "join_fanout",
+    "params": {
+      "model": "dim_campaigns",
+      "layer": "marts",
+      "key": "campaign_id",
+      "edits": [
+        [
+          "    group by campaign_id\n",
+          "    group by campaign_id, day\n"
+        ]
+      ],
+      "fix_description": "A change to dim_campaigns grouped the spend subquery by day as well as campaign, so each campaign now joins to one row per active day. Revert the grouping change.",
+      "inputs_unique_query": "select campaign_id from raw.campaigns group by campaign_id having count(*) > 1 union all select advertiser_id from raw.advertisers group by advertiser_id having count(*) > 1"
+    }
+  },
+  "expected_failures": [
+    "unique_dim_campaigns_campaign_id"
+  ],
+  "primary_symptom": "unique_dim_campaigns_campaign_id"
+}

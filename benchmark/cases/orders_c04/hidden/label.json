@@ -1,0 +1,137 @@
+{
+  "case_id": "orders_c04",
+  "topology": "orders",
+  "canary": "LLCANARY-d5d7b3efa112b24c",
+  "run_date": "2026-11-01",
+  "fault_type": "late_partition",
+  "root_cause": "source.orders.raw.orders",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.orders.assert_run_date_partition_present"
+  ],
+  "primary_symptom": "test.orders.assert_run_date_partition_present",
+  "causal_path": [
+    "source.orders.raw.orders",
+    "model.orders.stg_orders",
+    "test.orders.assert_run_date_partition_present"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.stg_orders"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "the run date partition check fails",
+      "node": "test.orders.assert_run_date_partition_present",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.orders has no rows for 2026-11-01",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select max(order_date) as latest from raw.orders having max(cast(order_date as date)) < date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "other extracts for 2026-11-01 landed and reference keys missing from raw.orders",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select distinct i.order_id from raw.order_items i left join raw.orders o on i.order_id = o.order_id where o.order_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "config_diff",
+      "claim": "the run date configuration is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "run_date_offset_days",
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "config_diff",
+      "claim": "the set of ingested tables is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "ingest_tables",
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E6",
+      "kind": "log_match",
+      "claim": "raw.orders was reloaded in this run",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "loaded table=raw\\.orders rows=\\d+",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the orchestrator passed the wrong run date",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the ingest job skipped raw.orders",
+      "ruled_out_by": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "hypothesis": "there was genuinely no activity on 2026-11-01",
+      "ruled_out_by": [
+        "E3"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.orders",
+    "incident-0007",
+    "runbook-late-partition"
+  ]
+}

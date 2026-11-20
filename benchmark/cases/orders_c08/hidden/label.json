@@ -1,0 +1,133 @@
+{
+  "case_id": "orders_c08",
+  "topology": "orders",
+  "canary": "LLCANARY-0a7f567ab419fb81",
+  "run_date": "2026-11-01",
+  "fault_type": "schema_drift",
+  "root_cause": "source.orders.raw.order_items",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "model.orders.int_order_totals"
+  ],
+  "primary_symptom": "model.orders.int_order_totals",
+  "causal_path": [
+    "source.orders.raw.order_items",
+    "model.orders.stg_order_items",
+    "model.orders.int_order_totals"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.int_order_totals",
+    "model.orders.stg_order_items"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "model_error",
+      "claim": "int_order_totals fails to build",
+      "node": "model.orders.int_order_totals",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "log_match",
+      "claim": "the build error concerns column quantity",
+      "node": null,
+      "log": "dbt_build.log",
+      "pattern": "Binder Error: No function matches",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "schema_diff",
+      "claim": "raw.order_items.quantity changed type since the last successful run",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "order_items",
+      "column": "quantity",
+      "key": null,
+      "expect": "type_changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "raw.order_items.quantity holds non-numeric text",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select quantity from raw.order_items where try_cast(quantity as double) is null and quantity is not null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "code_diff",
+      "claim": "int_order_totals SQL is unchanged since the last successful run",
+      "node": "model.orders.int_order_totals",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E6",
+      "kind": "code_diff",
+      "claim": "stg_order_items SQL is unchanged since the last successful run",
+      "node": "model.orders.stg_order_items",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to int_order_totals broke it",
+      "ruled_out_by": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "hypothesis": "bad values were introduced by a model, not by the extract",
+      "ruled_out_by": [
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.order_items",
+    "incident-0001",
+    "runbook-schema-drift"
+  ]
+}

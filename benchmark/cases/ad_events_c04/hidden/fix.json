@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c04",
+  "canary": "LLCANARY-6e23741ccb62322d",
+  "kind": "data_redelivery",
+  "description": "The 2026-11-01 partition of raw.impressions had not landed when the run started. Backfill the partition once it arrives and rerun.",
+  "patch": null
+}

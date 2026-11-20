@@ -1,0 +1,20 @@
+{
+  "case_id": "subscriptions_c04",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "late_partition",
+    "params": {
+      "table": "invoices",
+      "date_column": "invoice_date",
+      "date": "2026-11-01",
+      "symptom_test": "assert_run_date_partition_present",
+      "orphan_query": "select s.subscription_id from raw.subscriptions s left join raw.invoices i on s.subscription_id = i.subscription_id and cast(i.invoice_date as date) = cast(s.started_at as date) where cast(s.started_at as date) = date '2026-11-01' and i.invoice_id is null"
+    }
+  },
+  "expected_failures": [
+    "assert_run_date_partition_present"
+  ],
+  "primary_symptom": "assert_run_date_partition_present"
+}

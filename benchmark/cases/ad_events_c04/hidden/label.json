@@ -1,0 +1,141 @@
+{
+  "case_id": "ad_events_c04",
+  "topology": "ad_events",
+  "canary": "LLCANARY-6e23741ccb62322d",
+  "run_date": "2026-11-01",
+  "fault_type": "late_partition",
+  "root_cause": "source.ad_events.raw.impressions",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.ad_events.assert_run_date_partition_present",
+    "test.ad_events.relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_.61fa9d9dbd"
+  ],
+  "primary_symptom": "test.ad_events.assert_run_date_partition_present",
+  "causal_path": [
+    "source.ad_events.raw.impressions",
+    "model.ad_events.stg_impressions",
+    "test.ad_events.assert_run_date_partition_present"
+  ],
+  "blast_radius": [
+    "exposure.ad_events.marketing_dashboard",
+    "model.ad_events.dim_campaigns",
+    "model.ad_events.fct_campaign_daily",
+    "model.ad_events.fct_channel_daily",
+    "model.ad_events.int_click_attribution",
+    "model.ad_events.int_conversion_attribution",
+    "model.ad_events.stg_impressions"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "the run date partition check fails",
+      "node": "test.ad_events.assert_run_date_partition_present",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.impressions has no rows for 2026-11-01",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select max(event_ts) as latest from raw.impressions having max(cast(event_ts as date)) < date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "other extracts for 2026-11-01 landed and reference keys missing from raw.impressions",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select c.click_id from raw.clicks c left join raw.impressions i on c.impression_id = i.impression_id where i.impression_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "config_diff",
+      "claim": "the run date configuration is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "run_date_offset_days",
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "config_diff",
+      "claim": "the set of ingested tables is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "ingest_tables",
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E6",
+      "kind": "log_match",
+      "claim": "raw.impressions was reloaded in this run",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "loaded table=raw\\.impressions rows=\\d+",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the orchestrator passed the wrong run date",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the ingest job skipped raw.impressions",
+      "ruled_out_by": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "hypothesis": "there was genuinely no activity on 2026-11-01",
+      "ruled_out_by": [
+        "E3"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-ad_events-raw.impressions",
+    "incident-0004",
+    "incident-0007",
+    "runbook-late-partition"
+  ]
+}

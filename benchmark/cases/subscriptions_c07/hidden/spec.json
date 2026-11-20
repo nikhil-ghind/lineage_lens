@@ -1,0 +1,25 @@
+{
+  "case_id": "subscriptions_c07",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "duplicate_delivery",
+    "params": {
+      "table": "subscriptions",
+      "key": "subscription_id",
+      "date_column": "started_at",
+      "date": "2026-11-01",
+      "staging_model": "stg_subscriptions",
+      "symptom_test": "unique_int_subscription_plans_subscription_id",
+      "symptom_claim": "int_subscription_plans has repeated subscription ids",
+      "extra_assertions": [
+        "select invoice_id from main.fct_invoices where expected_amount is null or abs(amount - expected_amount) > 0.01"
+      ]
+    }
+  },
+  "expected_failures": [
+    "unique_int_subscription_plans_subscription_id"
+  ],
+  "primary_symptom": "unique_int_subscription_plans_subscription_id"
+}

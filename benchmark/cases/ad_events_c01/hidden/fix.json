@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c01",
+  "canary": "LLCANARY-5dc64b19eb01f250",
+  "kind": "code_patch",
+  "description": "Source column raw.impressions.cost was renamed to cost_usd upstream. Update stg_impressions to select cost_usd and alias it back to cost.",
+  "patch": "--- a/project/models/staging/stg_impressions.sql\n+++ b/project/models/staging/stg_impressions.sql\n@@ -2,5 +2,5 @@\n     impression_id,\n     campaign_id,\n     cast(event_ts as timestamp) as impression_ts,\n-    cast(cost as decimal(12, 4)) as cost\n+    cast(cost_usd as decimal(12, 4)) as cost\n from {{ source('raw', 'impressions') }}\n"
+}

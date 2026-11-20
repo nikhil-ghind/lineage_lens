@@ -1,0 +1,9 @@
+ad_events:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Each run or case points this at its own warehouse file.
+      path: "{{ env_var('LL_DUCKDB_PATH') }}"
+      schema: main
+      threads: 1

@@ -1,0 +1,133 @@
+{
+  "case_id": "subscriptions_c09",
+  "topology": "subscriptions",
+  "canary": "LLCANARY-e8a27a2e62bfc81a",
+  "run_date": "2026-11-01",
+  "fault_type": "schema_drift",
+  "root_cause": "source.subscriptions.raw.plans",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "model.subscriptions.int_subscription_plans"
+  ],
+  "primary_symptom": "model.subscriptions.int_subscription_plans",
+  "causal_path": [
+    "source.subscriptions.raw.plans",
+    "model.subscriptions.stg_plans",
+    "model.subscriptions.int_subscription_plans"
+  ],
+  "blast_radius": [
+    "exposure.subscriptions.finance_dashboard",
+    "model.subscriptions.dim_accounts",
+    "model.subscriptions.fct_daily_billing",
+    "model.subscriptions.fct_invoices",
+    "model.subscriptions.int_subscription_plans",
+    "model.subscriptions.stg_plans"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "model_error",
+      "claim": "int_subscription_plans fails to build",
+      "node": "model.subscriptions.int_subscription_plans",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "log_match",
+      "claim": "the build error concerns column monthly_price",
+      "node": null,
+      "log": "dbt_build.log",
+      "pattern": "monthly_price",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "schema_diff",
+      "claim": "raw.plans.monthly_price existed in the last successful run and is gone now",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "plans",
+      "column": "monthly_price",
+      "key": null,
+      "expect": "removed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "schema_diff",
+      "claim": "raw.plans has a new column price_monthly",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "plans",
+      "column": "price_monthly",
+      "key": null,
+      "expect": "added",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "code_diff",
+      "claim": "int_subscription_plans SQL is unchanged since the last successful run",
+      "node": "model.subscriptions.int_subscription_plans",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E6",
+      "kind": "code_diff",
+      "claim": "stg_plans SQL is unchanged since the last successful run",
+      "node": "model.subscriptions.stg_plans",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to int_subscription_plans broke it",
+      "ruled_out_by": [
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "hypothesis": "raw.plans failed to load",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-subscriptions-raw.plans",
+    "incident-0001",
+    "incident-0008",
+    "runbook-schema-drift"
+  ]
+}

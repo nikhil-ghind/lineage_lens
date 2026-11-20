@@ -1,0 +1,115 @@
+{
+  "case_id": "orders_c03",
+  "topology": "orders",
+  "canary": "LLCANARY-999a3021063b9620",
+  "run_date": "2026-11-01",
+  "fault_type": "duplicate_delivery",
+  "root_cause": "source.orders.raw.payments",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.orders.unique_stg_payments_payment_id.3744510712"
+  ],
+  "primary_symptom": "test.orders.unique_stg_payments_payment_id.3744510712",
+  "causal_path": [
+    "source.orders.raw.payments",
+    "model.orders.stg_payments",
+    "test.orders.unique_stg_payments_payment_id.3744510712"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.stg_payments"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "stg_payments.payment_id is no longer unique",
+      "node": "test.orders.unique_stg_payments_payment_id.3744510712",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.payments contains repeated payment_id values",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select payment_id, count(*) as n from raw.payments group by payment_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "every repeated row belongs to the 2026-11-01 slice",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select payment_id from raw.payments where payment_id in (select payment_id from raw.payments group by payment_id having count(*) > 1) and cast(paid_at as date) <> date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "code_diff",
+      "claim": "stg_payments SQL is unchanged since the last successful run",
+      "node": "model.orders.stg_payments",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "log_match",
+      "claim": "the ingest log reports the raw.payments row count for this load",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "loaded table=raw\\.payments rows=\\d+",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to stg_payments introduced a fan-out",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "duplicates are spread over history (a long-standing key problem)",
+      "ruled_out_by": [
+        "E3"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.payments",
+    "runbook-duplicate-delivery"
+  ]
+}

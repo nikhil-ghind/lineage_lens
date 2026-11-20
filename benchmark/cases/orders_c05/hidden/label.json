@@ -1,0 +1,93 @@
+{
+  "case_id": "orders_c05",
+  "topology": "orders",
+  "canary": "LLCANARY-c7ed9f15134de36b",
+  "run_date": "2026-11-01",
+  "fault_type": "join_fanout",
+  "root_cause": "model.orders.int_order_totals",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.orders.unique_int_order_totals_order_id.7f60069b45"
+  ],
+  "primary_symptom": "test.orders.unique_int_order_totals_order_id.7f60069b45",
+  "causal_path": [
+    "model.orders.int_order_totals",
+    "test.orders.unique_int_order_totals_order_id.7f60069b45"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "int_order_totals no longer has one row per order_id",
+      "node": "test.orders.unique_int_order_totals_order_id.7f60069b45",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "code_diff",
+      "claim": "int_order_totals SQL changed since the last successful run",
+      "node": "model.orders.int_order_totals",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "int_order_totals has several rows per order_id",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select order_id, count(*) as n from main.int_order_totals group by order_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "the inputs of int_order_totals have unique keys, so the duplication is created inside int_order_totals",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select product_id from raw.products group by product_id having count(*) > 1 union all select order_item_id from raw.order_items group by order_item_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "an upstream extract delivered duplicate keys",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-int_order_totals",
+    "runbook-join-fanout"
+  ]
+}

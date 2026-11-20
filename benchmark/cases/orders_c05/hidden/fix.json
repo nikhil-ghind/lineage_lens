@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c05",
+  "canary": "LLCANARY-c7ed9f15134de36b",
+  "kind": "code_patch",
+  "description": "A change to int_order_totals added product category to its group by, so it now has one row per order and category instead of one per order. Revert the change, or build the category breakdown in a separate model.",
+  "patch": "--- a/project/models/intermediate/int_order_totals.sql\n+++ b/project/models/intermediate/int_order_totals.sql\n@@ -1,9 +1,8 @@\n select\n     i.order_id,\n-    p.category,\n     count(*) as n_items,\n     cast(sum(i.quantity * p.unit_price) as decimal(12, 2)) as order_total\n from {{ ref('stg_order_items') }} as i\n left join {{ ref('stg_products') }} as p\n     on i.product_id = p.product_id\n-group by i.order_id, p.category\n+group by i.order_id\n"
+}

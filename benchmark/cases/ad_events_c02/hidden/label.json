@@ -1,0 +1,117 @@
+{
+  "case_id": "ad_events_c02",
+  "topology": "ad_events",
+  "canary": "LLCANARY-cdb709b0da92c2c9",
+  "run_date": "2026-11-01",
+  "fault_type": "null_rate_spike",
+  "root_cause": "source.ad_events.raw.campaigns",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.ad_events.not_null_fct_channel_daily_channel.8b59afa821"
+  ],
+  "primary_symptom": "test.ad_events.not_null_fct_channel_daily_channel.8b59afa821",
+  "causal_path": [
+    "source.ad_events.raw.campaigns",
+    "model.ad_events.stg_campaigns",
+    "model.ad_events.fct_channel_daily",
+    "test.ad_events.not_null_fct_channel_daily_channel.8b59afa821"
+  ],
+  "blast_radius": [
+    "exposure.ad_events.marketing_dashboard",
+    "model.ad_events.dim_campaigns",
+    "model.ad_events.fct_channel_daily",
+    "model.ad_events.stg_campaigns"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "some channel rows have no channel",
+      "node": "test.ad_events.not_null_fct_channel_daily_channel.8b59afa821",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.campaigns.channel has nulls",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select * from raw.campaigns where channel is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "the affected campaigns have a null channel in the campaigns extract",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select distinct f.campaign_id from main.fct_campaign_daily f join raw.campaigns c on f.campaign_id = c.campaign_id where c.channel is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "every campaign in the impressions exists in the campaigns extract",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select distinct i.campaign_id from raw.impressions i left join raw.campaigns c on i.campaign_id = c.campaign_id where c.campaign_id is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E5",
+      "kind": "schema_diff",
+      "claim": "raw.campaigns schema is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "campaigns",
+      "column": "channel",
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "impressions reference campaigns missing from the campaigns extract",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the raw.campaigns schema changed",
+      "ruled_out_by": [
+        "E5"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-ad_events-raw.campaigns",
+    "incident-0002",
+    "incident-0009",
+    "runbook-null-rate-spike"
+  ]
+}

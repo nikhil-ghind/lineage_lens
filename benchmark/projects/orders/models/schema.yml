@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: stg_products
+    description: One row per product with its unit price.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: stg_orders
+    description: One row per order with order date and status.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["placed", "shipped", "completed", "returned"]
+  - name: stg_order_items
+    description: "Line items: product and quantity per order."
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+  - name: stg_payments
+    description: One payment per order.
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+  - name: int_order_totals
+    description: Order total computed from line items and product prices.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: fct_orders
+    description: One row per order with computed total and amount paid.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_total
+        data_tests: [not_null]
+  - name: dim_customers
+    description: One row per customer with order count and lifetime value.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: fct_daily_revenue
+    description: Revenue per day, excluding returned orders.
+    columns:
+      - name: order_date
+        data_tests: [unique, not_null]
+
+exposures:
+  - name: revenue_dashboard
+    type: dashboard
+    owner:
+      name: analytics
+    depends_on:
+      - ref('fct_daily_revenue')
+      - ref('dim_customers')

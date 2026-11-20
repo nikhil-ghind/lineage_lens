@@ -1,0 +1,22 @@
+{
+  "case_id": "subscriptions_c10",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "late_partition",
+    "params": {
+      "table": "subscriptions",
+      "date_column": "started_at",
+      "date": "2026-11-01",
+      "symptom_test": "assert_invoice_amount_matches_plan",
+      "symptom_claim": "new invoices have no plan price to match",
+      "orphan_query": "select i.invoice_id from raw.invoices i left join raw.subscriptions s on i.subscription_id = s.subscription_id where s.subscription_id is null"
+    }
+  },
+  "expected_failures": [
+    "assert_invoice_amount_matches_plan",
+    "not_null_fct_invoices_expected_amount"
+  ],
+  "primary_symptom": "assert_invoice_amount_matches_plan"
+}

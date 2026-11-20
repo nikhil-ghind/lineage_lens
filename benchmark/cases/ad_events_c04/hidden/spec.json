@@ -1,0 +1,21 @@
+{
+  "case_id": "ad_events_c04",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "late_partition",
+    "params": {
+      "table": "impressions",
+      "date_column": "event_ts",
+      "date": "2026-11-01",
+      "symptom_test": "assert_run_date_partition_present",
+      "orphan_query": "select c.click_id from raw.clicks c left join raw.impressions i on c.impression_id = i.impression_id where i.impression_id is null"
+    }
+  },
+  "expected_failures": [
+    "assert_run_date_partition_present",
+    "relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_"
+  ],
+  "primary_symptom": "assert_run_date_partition_present"
+}

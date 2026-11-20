@@ -1,0 +1,93 @@
+{
+  "case_id": "ad_events_c05",
+  "topology": "ad_events",
+  "canary": "LLCANARY-a5fd6aa3cc6ea284",
+  "run_date": "2026-11-01",
+  "fault_type": "join_fanout",
+  "root_cause": "model.ad_events.fct_campaign_daily",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.ad_events.assert_campaign_daily_grain"
+  ],
+  "primary_symptom": "test.ad_events.assert_campaign_daily_grain",
+  "causal_path": [
+    "model.ad_events.fct_campaign_daily",
+    "test.ad_events.assert_campaign_daily_grain"
+  ],
+  "blast_radius": [
+    "exposure.ad_events.marketing_dashboard",
+    "model.ad_events.dim_campaigns",
+    "model.ad_events.fct_channel_daily"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "fct_campaign_daily no longer has one row per campaign_id, day",
+      "node": "test.ad_events.assert_campaign_daily_grain",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "code_diff",
+      "claim": "fct_campaign_daily SQL changed since the last successful run",
+      "node": "model.ad_events.fct_campaign_daily",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "fct_campaign_daily has several rows per campaign_id, day",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select campaign_id, day, count(*) as n from main.fct_campaign_daily group by campaign_id, day having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "the inputs of fct_campaign_daily have unique keys, so the duplication is created inside fct_campaign_daily",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select impression_id from raw.impressions group by impression_id having count(*) > 1 union all select click_id from raw.clicks group by click_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "an upstream extract delivered duplicate keys",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-ad_events-fct_campaign_daily",
+    "incident-0005",
+    "runbook-join-fanout"
+  ]
+}

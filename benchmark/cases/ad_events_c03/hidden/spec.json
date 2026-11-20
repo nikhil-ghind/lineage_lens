@@ -1,0 +1,20 @@
+{
+  "case_id": "ad_events_c03",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "duplicate_delivery",
+    "params": {
+      "table": "impressions",
+      "key": "impression_id",
+      "date_column": "event_ts",
+      "date": "2026-11-01",
+      "staging_model": "stg_impressions"
+    }
+  },
+  "expected_failures": [
+    "unique_stg_impressions_impression_id"
+  ],
+  "primary_symptom": "unique_stg_impressions_impression_id"
+}

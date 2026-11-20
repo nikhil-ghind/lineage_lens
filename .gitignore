@@ -50,3 +50,16 @@ Thumbs.db
 data/
 artifacts/
 outputs/
+
+# dbt and DuckDB artifacts
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+
+# Experiment outputs
+runs/
+
+# Benchmark case artifacts (rebuilt by benchmark.build_case; hidden/ is committed)
+benchmark/cases/*/visible/

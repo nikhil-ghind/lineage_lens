@@ -1,0 +1,118 @@
+{
+  "case_id": "ad_events_c01",
+  "topology": "ad_events",
+  "canary": "LLCANARY-5dc64b19eb01f250",
+  "run_date": "2026-11-01",
+  "fault_type": "schema_drift",
+  "root_cause": "source.ad_events.raw.impressions",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "model.ad_events.stg_impressions"
+  ],
+  "primary_symptom": "model.ad_events.stg_impressions",
+  "causal_path": [
+    "source.ad_events.raw.impressions",
+    "model.ad_events.stg_impressions"
+  ],
+  "blast_radius": [
+    "exposure.ad_events.marketing_dashboard",
+    "model.ad_events.dim_campaigns",
+    "model.ad_events.fct_campaign_daily",
+    "model.ad_events.fct_channel_daily",
+    "model.ad_events.int_click_attribution",
+    "model.ad_events.int_conversion_attribution",
+    "model.ad_events.stg_impressions"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "model_error",
+      "claim": "stg_impressions fails to build",
+      "node": "model.ad_events.stg_impressions",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "log_match",
+      "claim": "the build error concerns column cost",
+      "node": null,
+      "log": "dbt_build.log",
+      "pattern": "Binder Error: Column \"cost\"",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "schema_diff",
+      "claim": "raw.impressions.cost existed in the last successful run and is gone now",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "impressions",
+      "column": "cost",
+      "key": null,
+      "expect": "removed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "schema_diff",
+      "claim": "raw.impressions has a new column cost_usd",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "impressions",
+      "column": "cost_usd",
+      "key": null,
+      "expect": "added",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "code_diff",
+      "claim": "stg_impressions SQL is unchanged since the last successful run",
+      "node": "model.ad_events.stg_impressions",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to stg_impressions broke it",
+      "ruled_out_by": [
+        "E5"
+      ]
+    },
+    {
+      "hypothesis": "raw.impressions failed to load",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-ad_events-raw.impressions",
+    "incident-0001",
+    "incident-0008",
+    "runbook-schema-drift"
+  ]
+}

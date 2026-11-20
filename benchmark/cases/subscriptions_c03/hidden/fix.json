@@ -1,0 +1,7 @@
+{
+  "case_id": "subscriptions_c03",
+  "canary": "LLCANARY-9189fa0fec7159d2",
+  "kind": "code_patch",
+  "description": "The 2026-11-01 slice of raw.invoices was delivered twice. Deduplicate in stg_invoices on invoice_id so reloads are idempotent, and ask the source team why the slice was resent.",
+  "patch": "--- a/project/models/staging/stg_invoices.sql\n+++ b/project/models/staging/stg_invoices.sql\n@@ -5,3 +5,4 @@\n     cast(amount as decimal(12, 2)) as amount,\n     status as invoice_status\n from {{ source('raw', 'invoices') }}\n+qualify row_number() over (partition by invoice_id order by invoice_date) = 1\n"
+}

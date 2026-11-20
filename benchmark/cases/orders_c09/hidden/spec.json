@@ -1,0 +1,28 @@
+{
+  "case_id": "orders_c09",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "null_rate_spike",
+    "params": {
+      "table": "orders",
+      "column": "customer_id",
+      "fraction": 0.05,
+      "seed": 3,
+      "symptom_test": "not_null_fct_orders_customer_id",
+      "symptom_claim": "some orders have no customer",
+      "impact_query": "select order_id from main.fct_orders where customer_id is null",
+      "impact_claim": "the orders mart carries the missing customer ids",
+      "alt_check": {
+        "query": "select o.order_id from raw.orders o left join raw.customers c on o.customer_id = c.customer_id where o.customer_id is not null and c.customer_id is null",
+        "claim": "every non-null customer id in orders exists in customers",
+        "hypothesis": "the customers extract is missing customers"
+      }
+    }
+  },
+  "expected_failures": [
+    "not_null_fct_orders_customer_id"
+  ],
+  "primary_symptom": "not_null_fct_orders_customer_id"
+}

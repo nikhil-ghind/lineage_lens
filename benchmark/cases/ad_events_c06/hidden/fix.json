@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c06",
+  "canary": "LLCANARY-70bd88920f97fd7e",
+  "kind": "config_change",
+  "description": "The DAG setting run_date_offset_days was changed from -1 to 0, so the run processed a logical date whose data cannot have landed yet. Restore -1 and rerun.",
+  "patch": "--- a/run_config.json\n+++ b/run_config.json\n@@ -6,6 +6,6 @@\n   \"landing_dir\": \"landing/ad_events\",\n   \"owner\": \"data-platform\",\n   \"retries\": 0,\n-  \"run_date_offset_days\": 0,\n+  \"run_date_offset_days\": -1,\n   \"schedule\": \"0 2 * * *\"\n }\n"
+}

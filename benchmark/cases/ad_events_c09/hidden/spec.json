@@ -1,0 +1,28 @@
+{
+  "case_id": "ad_events_c09",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "null_rate_spike",
+    "params": {
+      "table": "clicks",
+      "column": "impression_id",
+      "fraction": 0.1,
+      "seed": 5,
+      "symptom_test": "not_null_int_click_attribution_campaign_id",
+      "symptom_claim": "some clicks cannot be attributed to a campaign",
+      "impact_query": "select click_id from main.int_click_attribution where campaign_id is null",
+      "impact_claim": "the unattributed clicks are the ones with no impression id",
+      "alt_check": {
+        "query": "select c.click_id from raw.clicks c left join raw.impressions i on c.impression_id = i.impression_id where c.impression_id is not null and i.impression_id is null",
+        "claim": "every click that has an impression id finds its impression",
+        "hypothesis": "the impressions partition is late"
+      }
+    }
+  },
+  "expected_failures": [
+    "not_null_int_click_attribution_campaign_id"
+  ],
+  "primary_symptom": "not_null_int_click_attribution_campaign_id"
+}

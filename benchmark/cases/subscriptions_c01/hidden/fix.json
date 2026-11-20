@@ -1,0 +1,7 @@
+{
+  "case_id": "subscriptions_c01",
+  "canary": "LLCANARY-bb8d419e268b05da",
+  "kind": "code_patch",
+  "description": "Source column raw.invoices.amount was renamed to amount_due upstream. Update stg_invoices to select amount_due and alias it back to amount.",
+  "patch": "--- a/project/models/staging/stg_invoices.sql\n+++ b/project/models/staging/stg_invoices.sql\n@@ -2,6 +2,6 @@\n     invoice_id,\n     subscription_id,\n     cast(invoice_date as date) as invoice_date,\n-    cast(amount as decimal(12, 2)) as amount,\n+    cast(amount_due as decimal(12, 2)) as amount,\n     status as invoice_status\n from {{ source('raw', 'invoices') }}\n"
+}

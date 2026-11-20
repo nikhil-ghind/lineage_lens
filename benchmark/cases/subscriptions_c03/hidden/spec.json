@@ -1,0 +1,20 @@
+{
+  "case_id": "subscriptions_c03",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "duplicate_delivery",
+    "params": {
+      "table": "invoices",
+      "key": "invoice_id",
+      "date_column": "invoice_date",
+      "date": "2026-11-01",
+      "staging_model": "stg_invoices"
+    }
+  },
+  "expected_failures": [
+    "unique_stg_invoices_invoice_id"
+  ],
+  "primary_symptom": "unique_stg_invoices_invoice_id"
+}

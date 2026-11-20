@@ -1,0 +1,39 @@
+{
+  "case_id": "orders_c10",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "config_error",
+    "params": {
+      "key": "ingest_tables",
+      "value": [
+        "customers",
+        "order_items",
+        "orders",
+        "products"
+      ],
+      "symptom_test": "assert_payments_match_order_totals",
+      "symptom_claim": "orders for the run date have no matching payment",
+      "log_pattern": "loaded table=raw\\.payments",
+      "log_expect": "absent",
+      "log_claim": "the ingest log shows no load of raw.payments in this run",
+      "check": {
+        "query": "select max(paid_at) as latest from raw.payments having max(cast(paid_at as date)) < date '2026-11-01'",
+        "expect": "rows",
+        "expect_fixed": "empty",
+        "claim": "raw.payments still holds only data up to the previous day"
+      },
+      "alt_hypothesis": "the payments partition arrived late",
+      "alt_ruled_out_by": [
+        "E2",
+        "E3"
+      ],
+      "fix_description": "The DAG setting ingest_tables was changed from all tables to an explicit list that leaves out payments, so raw.payments kept the previous day's contents. Restore ingest_tables to all and rerun."
+    }
+  },
+  "expected_failures": [
+    "assert_payments_match_order_totals"
+  ],
+  "primary_symptom": "assert_payments_match_order_totals"
+}

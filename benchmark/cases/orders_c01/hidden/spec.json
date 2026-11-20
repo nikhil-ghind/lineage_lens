@@ -1,0 +1,24 @@
+{
+  "case_id": "orders_c01",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "schema_drift",
+    "params": {
+      "table": "payments",
+      "column": "amount",
+      "new_name": "amount_usd",
+      "staging_model": "stg_payments",
+      "fix_find": "cast(amount as",
+      "fix_replace": "cast(amount_usd as",
+      "extra_assertions": [
+        "select order_id from main.fct_orders where amount_paid is null"
+      ]
+    }
+  },
+  "expected_failures": [
+    "stg_payments"
+  ],
+  "primary_symptom": "stg_payments"
+}

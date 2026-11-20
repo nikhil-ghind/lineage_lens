@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw extracts from the ad server and the advertiser CRM.
+    tables:
+      - name: advertisers
+      - name: campaigns
+      - name: impressions
+      - name: clicks
+      - name: conversions

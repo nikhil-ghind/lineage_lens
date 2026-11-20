@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c02",
+  "canary": "LLCANARY-878e4067d0e281ed",
+  "kind": "data_redelivery",
+  "description": "The raw.products extract arrived with unit_price null for about 20 percent of rows. Re-request the extract from the source and reload it.",
+  "patch": null
+}

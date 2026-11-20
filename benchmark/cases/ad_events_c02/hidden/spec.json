@@ -1,0 +1,28 @@
+{
+  "case_id": "ad_events_c02",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "null_rate_spike",
+    "params": {
+      "table": "campaigns",
+      "column": "channel",
+      "fraction": 0.15,
+      "seed": 2,
+      "symptom_test": "not_null_fct_channel_daily_channel",
+      "symptom_claim": "some channel rows have no channel",
+      "impact_query": "select distinct f.campaign_id from main.fct_campaign_daily f join raw.campaigns c on f.campaign_id = c.campaign_id where c.channel is null",
+      "impact_claim": "the affected campaigns have a null channel in the campaigns extract",
+      "alt_check": {
+        "query": "select distinct i.campaign_id from raw.impressions i left join raw.campaigns c on i.campaign_id = c.campaign_id where c.campaign_id is null",
+        "claim": "every campaign in the impressions exists in the campaigns extract",
+        "hypothesis": "impressions reference campaigns missing from the campaigns extract"
+      }
+    }
+  },
+  "expected_failures": [
+    "not_null_fct_channel_daily_channel"
+  ],
+  "primary_symptom": "not_null_fct_channel_daily_channel"
+}

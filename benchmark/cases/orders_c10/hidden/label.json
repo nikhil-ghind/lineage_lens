@@ -1,0 +1,90 @@
+{
+  "case_id": "orders_c10",
+  "topology": "orders",
+  "canary": "LLCANARY-61bfc946c1806e37",
+  "run_date": "2026-11-01",
+  "fault_type": "config_error",
+  "root_cause": "orchestrator.run_config",
+  "root_cause_on_graph": false,
+  "symptom_nodes": [
+    "test.orders.assert_payments_match_order_totals"
+  ],
+  "primary_symptom": "test.orders.assert_payments_match_order_totals",
+  "causal_path": [
+    "orchestrator.run_config",
+    "test.orders.assert_payments_match_order_totals"
+  ],
+  "blast_radius": [],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "orders for the run date have no matching payment",
+      "node": "test.orders.assert_payments_match_order_totals",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "config_diff",
+      "claim": "ingest_tables changed since the last successful run",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "ingest_tables",
+      "expect": "changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "log_match",
+      "claim": "the ingest log shows no load of raw.payments in this run",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "loaded table=raw\\.payments",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "absent",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "raw.payments still holds only data up to the previous day",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select max(paid_at) as latest from raw.payments having max(cast(paid_at as date)) < date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the payments partition arrived late",
+      "ruled_out_by": [
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "doc-orchestrator-run-config",
+    "incident-0006",
+    "runbook-config-error"
+  ]
+}

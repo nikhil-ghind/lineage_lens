@@ -1,0 +1,23 @@
+{
+  "case_id": "orders_c03",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "duplicate_delivery",
+    "params": {
+      "table": "payments",
+      "key": "payment_id",
+      "date_column": "paid_at",
+      "date": "2026-11-01",
+      "staging_model": "stg_payments",
+      "extra_assertions": [
+        "select order_id from main.fct_orders where abs(order_total - amount_paid) > 0.01 or order_total is null or amount_paid is null"
+      ]
+    }
+  },
+  "expected_failures": [
+    "unique_stg_payments_payment_id"
+  ],
+  "primary_symptom": "unique_stg_payments_payment_id"
+}

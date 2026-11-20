@@ -1,0 +1,24 @@
+{
+  "case_id": "subscriptions_c01",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "schema_drift",
+    "params": {
+      "table": "invoices",
+      "column": "amount",
+      "new_name": "amount_due",
+      "staging_model": "stg_invoices",
+      "fix_find": "cast(amount as",
+      "fix_replace": "cast(amount_due as",
+      "extra_assertions": [
+        "select invoice_id from main.fct_invoices where expected_amount is null or abs(amount - expected_amount) > 0.01"
+      ]
+    }
+  },
+  "expected_failures": [
+    "stg_invoices"
+  ],
+  "primary_symptom": "stg_invoices"
+}

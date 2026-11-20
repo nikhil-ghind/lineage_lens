@@ -1,0 +1,26 @@
+{
+  "case_id": "subscriptions_c09",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "schema_drift",
+    "params": {
+      "table": "plans",
+      "column": "monthly_price",
+      "new_name": "price_monthly",
+      "staging_model": "stg_plans",
+      "error_model": "int_subscription_plans",
+      "error_pattern": "monthly_price",
+      "fix_find": "select *",
+      "fix_replace": "select * rename (price_monthly as monthly_price)",
+      "extra_assertions": [
+        "select invoice_id from main.fct_invoices where expected_amount is null or abs(amount - expected_amount) > 0.01"
+      ]
+    }
+  },
+  "expected_failures": [
+    "int_subscription_plans"
+  ],
+  "primary_symptom": "int_subscription_plans"
+}

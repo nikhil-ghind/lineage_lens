@@ -1,0 +1,22 @@
+{
+  "case_id": "ad_events_c07",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "duplicate_delivery",
+    "params": {
+      "table": "clicks",
+      "key": "click_id",
+      "date_column": "event_ts",
+      "date": "2026-11-01",
+      "staging_model": "stg_clicks",
+      "symptom_test": "unique_int_click_attribution_click_id",
+      "symptom_claim": "int_click_attribution has repeated click ids"
+    }
+  },
+  "expected_failures": [
+    "unique_int_click_attribution_click_id"
+  ],
+  "primary_symptom": "unique_int_click_attribution_click_id"
+}

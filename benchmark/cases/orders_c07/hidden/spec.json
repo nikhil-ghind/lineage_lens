@@ -1,0 +1,21 @@
+{
+  "case_id": "orders_c07",
+  "topology": "orders",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "late_partition",
+    "params": {
+      "table": "payments",
+      "date_column": "paid_at",
+      "date": "2026-11-01",
+      "symptom_test": "assert_payments_match_order_totals",
+      "symptom_claim": "orders for the run date have no matching payment",
+      "orphan_query": "select o.order_id from raw.orders o left join raw.payments p on o.order_id = p.order_id where p.order_id is null"
+    }
+  },
+  "expected_failures": [
+    "assert_payments_match_order_totals"
+  ],
+  "primary_symptom": "assert_payments_match_order_totals"
+}

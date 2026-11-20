@@ -1,0 +1,7 @@
+{
+  "case_id": "subscriptions_c08",
+  "canary": "LLCANARY-c38fc9015ec5251b",
+  "kind": "code_patch",
+  "description": "A change to fct_invoices joined usage events on account_id to add a feature column. Accounts have many usage events, so every invoice is repeated once per event. Revert the join, or take one feature per account in a pre-aggregated model.",
+  "patch": "--- a/project/models/marts/fct_invoices.sql\n+++ b/project/models/marts/fct_invoices.sql\n@@ -5,10 +5,7 @@\n     i.invoice_date,\n     i.amount,\n     s.monthly_price as expected_amount,\n-    i.invoice_status,\n-    u.feature as recent_feature\n+    i.invoice_status\n from {{ ref('stg_invoices') }} as i\n left join {{ ref('int_subscription_plans') }} as s\n     on i.subscription_id = s.subscription_id\n-left join {{ ref('stg_usage_events') }} as u\n-    on u.account_id = s.account_id\n"
+}

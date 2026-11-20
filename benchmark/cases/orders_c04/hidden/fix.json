@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c04",
+  "canary": "LLCANARY-d5d7b3efa112b24c",
+  "kind": "data_redelivery",
+  "description": "The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.",
+  "patch": null
+}

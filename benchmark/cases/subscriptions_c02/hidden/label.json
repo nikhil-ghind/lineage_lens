@@ -1,0 +1,121 @@
+{
+  "case_id": "subscriptions_c02",
+  "topology": "subscriptions",
+  "canary": "LLCANARY-491a2e29b5d5bc0c",
+  "run_date": "2026-11-01",
+  "fault_type": "null_rate_spike",
+  "root_cause": "source.subscriptions.raw.plans",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.subscriptions.assert_invoice_amount_matches_plan",
+    "test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0"
+  ],
+  "primary_symptom": "test.subscriptions.assert_invoice_amount_matches_plan",
+  "causal_path": [
+    "source.subscriptions.raw.plans",
+    "model.subscriptions.stg_plans",
+    "model.subscriptions.int_subscription_plans",
+    "model.subscriptions.fct_invoices",
+    "test.subscriptions.assert_invoice_amount_matches_plan"
+  ],
+  "blast_radius": [
+    "exposure.subscriptions.finance_dashboard",
+    "model.subscriptions.dim_accounts",
+    "model.subscriptions.fct_daily_billing",
+    "model.subscriptions.fct_invoices",
+    "model.subscriptions.int_subscription_plans",
+    "model.subscriptions.stg_plans"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "invoices no longer match their plan price",
+      "node": "test.subscriptions.assert_invoice_amount_matches_plan",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.plans.monthly_price has nulls",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select * from raw.plans where monthly_price is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "the failing invoices belong to subscriptions on a plan whose price is null",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select i.invoice_id from raw.invoices i join raw.subscriptions s on i.subscription_id = s.subscription_id join raw.plans p on s.plan_id = p.plan_id where p.monthly_price is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "wherever the plan price is present, invoices bill it exactly",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select i.invoice_id from raw.invoices i join raw.subscriptions s on i.subscription_id = s.subscription_id join raw.plans p on s.plan_id = p.plan_id where p.monthly_price is not null and abs(i.amount - p.monthly_price) > 0.01",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E5",
+      "kind": "schema_diff",
+      "claim": "raw.plans schema is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "plans",
+      "column": "monthly_price",
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the invoice extract carries wrong amounts",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the raw.plans schema changed",
+      "ruled_out_by": [
+        "E5"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-subscriptions-raw.plans",
+    "incident-0002",
+    "incident-0009",
+    "runbook-null-rate-spike"
+  ]
+}

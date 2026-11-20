@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw extracts landed by the ingestion job.
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+        loaded_at_field: _loaded_at
+      - name: order_items
+      - name: payments

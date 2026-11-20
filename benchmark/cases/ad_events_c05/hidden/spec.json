@@ -1,0 +1,27 @@
+{
+  "case_id": "ad_events_c05",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "join_fanout",
+    "params": {
+      "model": "fct_campaign_daily",
+      "layer": "marts",
+      "key": "campaign_id, day",
+      "symptom_test": "assert_campaign_daily_grain",
+      "edits": [
+        [
+          "group by campaign_id, cast(click_ts as date)",
+          "group by campaign_id, cast(click_ts as date), hour(click_ts)"
+        ]
+      ],
+      "fix_description": "A change to fct_campaign_daily grouped clicks by hour as well as day, so the clicks join now matches several rows per campaign and day. Revert the extra grouping column.",
+      "inputs_unique_query": "select impression_id from raw.impressions group by impression_id having count(*) > 1 union all select click_id from raw.clicks group by click_id having count(*) > 1"
+    }
+  },
+  "expected_failures": [
+    "assert_campaign_daily_grain"
+  ],
+  "primary_symptom": "assert_campaign_daily_grain"
+}

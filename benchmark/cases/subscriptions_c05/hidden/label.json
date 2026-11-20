@@ -1,0 +1,92 @@
+{
+  "case_id": "subscriptions_c05",
+  "topology": "subscriptions",
+  "canary": "LLCANARY-39ceb49e3dcc7981",
+  "run_date": "2026-11-01",
+  "fault_type": "join_fanout",
+  "root_cause": "model.subscriptions.int_account_usage",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.subscriptions.unique_int_account_usage_account_id.4906c61de0"
+  ],
+  "primary_symptom": "test.subscriptions.unique_int_account_usage_account_id.4906c61de0",
+  "causal_path": [
+    "model.subscriptions.int_account_usage",
+    "test.subscriptions.unique_int_account_usage_account_id.4906c61de0"
+  ],
+  "blast_radius": [
+    "exposure.subscriptions.finance_dashboard",
+    "model.subscriptions.dim_accounts"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "int_account_usage no longer has one row per account_id",
+      "node": "test.subscriptions.unique_int_account_usage_account_id.4906c61de0",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "code_diff",
+      "claim": "int_account_usage SQL changed since the last successful run",
+      "node": "model.subscriptions.int_account_usage",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "int_account_usage has several rows per account_id",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select account_id, count(*) as n from main.int_account_usage group by account_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "the inputs of int_account_usage have unique keys, so the duplication is created inside int_account_usage",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select event_id from raw.usage_events group by event_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "an upstream extract delivered duplicate keys",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-subscriptions-int_account_usage",
+    "incident-0005",
+    "runbook-join-fanout"
+  ]
+}

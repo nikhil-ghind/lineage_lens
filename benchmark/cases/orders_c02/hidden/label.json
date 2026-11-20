@@ -1,0 +1,120 @@
+{
+  "case_id": "orders_c02",
+  "topology": "orders",
+  "canary": "LLCANARY-878e4067d0e281ed",
+  "run_date": "2026-11-01",
+  "fault_type": "null_rate_spike",
+  "root_cause": "source.orders.raw.products",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.orders.assert_payments_match_order_totals",
+    "test.orders.not_null_fct_orders_order_total.d5d9d1a2f6"
+  ],
+  "primary_symptom": "test.orders.assert_payments_match_order_totals",
+  "causal_path": [
+    "source.orders.raw.products",
+    "model.orders.stg_products",
+    "model.orders.int_order_totals",
+    "model.orders.fct_orders",
+    "test.orders.assert_payments_match_order_totals"
+  ],
+  "blast_radius": [
+    "exposure.orders.revenue_dashboard",
+    "model.orders.dim_customers",
+    "model.orders.fct_daily_revenue",
+    "model.orders.fct_orders",
+    "model.orders.int_order_totals",
+    "model.orders.stg_products"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "order totals no longer reconcile with payments",
+      "node": "test.orders.assert_payments_match_order_totals",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "sql_check",
+      "claim": "raw.products.unit_price has nulls",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select * from raw.products where unit_price is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "the mismatched orders contain items whose price is null",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select distinct i.order_id from raw.order_items i join raw.products p on i.product_id = p.product_id where p.unit_price is null",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "payments have no duplicates, so the payment side is not inflated",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select payment_id from raw.payments group by payment_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E5",
+      "kind": "schema_diff",
+      "claim": "raw.products schema is unchanged",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "products",
+      "column": "unit_price",
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "payments were duplicated or wrong",
+      "ruled_out_by": [
+        "E4"
+      ]
+    },
+    {
+      "hypothesis": "the raw.products schema changed",
+      "ruled_out_by": [
+        "E5"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-orders-raw.products",
+    "incident-0009",
+    "runbook-null-rate-spike"
+  ]
+}

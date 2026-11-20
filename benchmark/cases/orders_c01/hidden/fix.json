@@ -1,0 +1,7 @@
+{
+  "case_id": "orders_c01",
+  "canary": "LLCANARY-c4ee3c3b87534dd6",
+  "kind": "code_patch",
+  "description": "Source column raw.payments.amount was renamed to amount_usd upstream. Update stg_payments to select amount_usd and alias it back to amount.",
+  "patch": "--- a/project/models/staging/stg_payments.sql\n+++ b/project/models/staging/stg_payments.sql\n@@ -2,6 +2,6 @@\n     payment_id,\n     order_id,\n     method as payment_method,\n-    cast(amount as decimal(12, 2)) as amount,\n+    cast(amount_usd as decimal(12, 2)) as amount,\n     cast(paid_at as timestamp) as paid_at\n from {{ source('raw', 'payments') }}\n"
+}

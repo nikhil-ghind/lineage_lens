@@ -1,0 +1,21 @@
+{
+  "case_id": "ad_events_c01",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "schema_drift",
+    "params": {
+      "table": "impressions",
+      "column": "cost",
+      "new_name": "cost_usd",
+      "staging_model": "stg_impressions",
+      "fix_find": "cast(cost as",
+      "fix_replace": "cast(cost_usd as"
+    }
+  },
+  "expected_failures": [
+    "stg_impressions"
+  ],
+  "primary_symptom": "stg_impressions"
+}

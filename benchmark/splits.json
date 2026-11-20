@@ -1,0 +1,44 @@
+{
+  "split_by": "topology",
+  "dev_topologies": [
+    "orders"
+  ],
+  "test_topologies": [
+    "subscriptions",
+    "ad_events"
+  ],
+  "dev": [
+    "orders_c01",
+    "orders_c02",
+    "orders_c03",
+    "orders_c04",
+    "orders_c05",
+    "orders_c06",
+    "orders_c07",
+    "orders_c08",
+    "orders_c09",
+    "orders_c10"
+  ],
+  "test": [
+    "ad_events_c01",
+    "ad_events_c02",
+    "ad_events_c03",
+    "ad_events_c04",
+    "ad_events_c05",
+    "ad_events_c06",
+    "ad_events_c07",
+    "ad_events_c08",
+    "ad_events_c09",
+    "ad_events_c10",
+    "subscriptions_c01",
+    "subscriptions_c02",
+    "subscriptions_c03",
+    "subscriptions_c04",
+    "subscriptions_c05",
+    "subscriptions_c06",
+    "subscriptions_c07",
+    "subscriptions_c08",
+    "subscriptions_c09",
+    "subscriptions_c10"
+  ]
+}

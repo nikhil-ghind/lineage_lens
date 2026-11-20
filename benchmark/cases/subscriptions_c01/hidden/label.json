@@ -1,0 +1,115 @@
+{
+  "case_id": "subscriptions_c01",
+  "topology": "subscriptions",
+  "canary": "LLCANARY-bb8d419e268b05da",
+  "run_date": "2026-11-01",
+  "fault_type": "schema_drift",
+  "root_cause": "source.subscriptions.raw.invoices",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "model.subscriptions.stg_invoices"
+  ],
+  "primary_symptom": "model.subscriptions.stg_invoices",
+  "causal_path": [
+    "source.subscriptions.raw.invoices",
+    "model.subscriptions.stg_invoices"
+  ],
+  "blast_radius": [
+    "exposure.subscriptions.finance_dashboard",
+    "model.subscriptions.fct_daily_billing",
+    "model.subscriptions.fct_invoices",
+    "model.subscriptions.stg_invoices"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "model_error",
+      "claim": "stg_invoices fails to build",
+      "node": "model.subscriptions.stg_invoices",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "log_match",
+      "claim": "the build error concerns column amount",
+      "node": null,
+      "log": "dbt_build.log",
+      "pattern": "Binder Error: Column \"amount\"",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "schema_diff",
+      "claim": "raw.invoices.amount existed in the last successful run and is gone now",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "invoices",
+      "column": "amount",
+      "key": null,
+      "expect": "removed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "schema_diff",
+      "claim": "raw.invoices has a new column amount_due",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": "invoices",
+      "column": "amount_due",
+      "key": null,
+      "expect": "added",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E5",
+      "kind": "code_diff",
+      "claim": "stg_invoices SQL is unchanged since the last successful run",
+      "node": "model.subscriptions.stg_invoices",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "unchanged",
+      "expect_fixed": "any"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "a code change to stg_invoices broke it",
+      "ruled_out_by": [
+        "E5"
+      ]
+    },
+    {
+      "hypothesis": "raw.invoices failed to load",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-subscriptions-raw.invoices",
+    "incident-0001",
+    "incident-0008",
+    "runbook-schema-drift"
+  ]
+}

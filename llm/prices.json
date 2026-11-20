@@ -1,0 +1,19 @@
+{
+  "note": "USD per 1M tokens. Gemini keys are backend:model@service_tier. Paid prices must be verified against the source on verified_on; the client refuses paid calls while a price is null. Gemini output price includes thinking tokens. Prices below hold through 2026-12-31 and double on 2027-01-01 (per source).",
+  "verified_on": "2026-11-20",
+  "source": "https://ai.google.dev/gemini-api/docs/pricing (Gemini 3.8 Flash, Standard and Flex tabs, paid tier)",
+  "models": {
+    "ollama:qwen3.5:9b": {
+      "input_per_m": 0.0,
+      "output_per_m": 0.0
+    },
+    "gemini:gemini-3.8-flash@flex": {
+      "input_per_m": 0.375,
+      "output_per_m": 1.875
+    },
+    "gemini:gemini-3.8-flash@standard": {
+      "input_per_m": 0.75,
+      "output_per_m": 3.75
+    }
+  }
+}

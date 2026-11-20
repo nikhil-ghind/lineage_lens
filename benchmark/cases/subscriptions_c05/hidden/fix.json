@@ -1,0 +1,7 @@
+{
+  "case_id": "subscriptions_c05",
+  "canary": "LLCANARY-39ceb49e3dcc7981",
+  "kind": "code_patch",
+  "description": "A change to int_account_usage added feature to its group by, so it now has one row per account and feature instead of one per account. Revert the change, or build the feature breakdown in a separate model.",
+  "patch": "--- a/project/models/intermediate/int_account_usage.sql\n+++ b/project/models/intermediate/int_account_usage.sql\n@@ -1,7 +1,6 @@\n select\n     account_id,\n-    feature,\n     count(*) as n_events,\n     sum(quantity) as total_quantity\n from {{ ref('stg_usage_events') }}\n-group by account_id, feature\n+group by account_id\n"
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c08",
+  "canary": "LLCANARY-f4980a0f3d2a8107",
+  "kind": "code_patch",
+  "description": "A change to dim_campaigns grouped the spend subquery by day as well as campaign, so each campaign now joins to one row per active day. Revert the grouping change.",
+  "patch": "--- a/project/models/marts/dim_campaigns.sql\n+++ b/project/models/marts/dim_campaigns.sql\n@@ -4,7 +4,7 @@\n         sum(spend) as lifetime_spend,\n         max(day) as last_active_day\n     from {{ ref('fct_campaign_daily') }}\n-    group by campaign_id, day\n+    group by campaign_id\n )\n \n select\n"
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c07",
+  "canary": "LLCANARY-9e63c75f6d4eac84",
+  "kind": "code_patch",
+  "description": "The 2026-11-01 slice of raw.clicks was delivered twice. Deduplicate in stg_clicks on click_id so reloads are idempotent, and ask the source team why the slice was resent.",
+  "patch": "--- a/project/models/staging/stg_clicks.sql\n+++ b/project/models/staging/stg_clicks.sql\n@@ -3,3 +3,4 @@\n     impression_id,\n     cast(event_ts as timestamp) as click_ts\n from {{ source('raw', 'clicks') }}\n+qualify row_number() over (partition by click_id order by event_ts) = 1\n"
+}

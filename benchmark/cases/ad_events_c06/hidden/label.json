@@ -1,0 +1,91 @@
+{
+  "case_id": "ad_events_c06",
+  "topology": "ad_events",
+  "canary": "LLCANARY-70bd88920f97fd7e",
+  "run_date": "2026-11-01",
+  "fault_type": "config_error",
+  "root_cause": "orchestrator.run_config",
+  "root_cause_on_graph": false,
+  "symptom_nodes": [
+    "test.ad_events.assert_run_date_partition_present"
+  ],
+  "primary_symptom": "test.ad_events.assert_run_date_partition_present",
+  "causal_path": [
+    "orchestrator.run_config",
+    "test.ad_events.assert_run_date_partition_present"
+  ],
+  "blast_radius": [],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "the run date partition check fails",
+      "node": "test.ad_events.assert_run_date_partition_present",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "config_diff",
+      "claim": "run_date_offset_days changed since the last successful run",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": "run_date_offset_days",
+      "expect": "changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "log_match",
+      "claim": "the orchestrator resolved a run date one day later than the data",
+      "node": null,
+      "log": "orchestrator.log",
+      "pattern": "resolved run_date=2026-11-02",
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "present",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "the expected day's impressions did land",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select impression_id from raw.impressions where cast(event_ts as date) = date '2026-11-01'",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "rows"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "the impressions partition arrived late",
+      "ruled_out_by": [
+        "E2",
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "doc-orchestrator-run-config",
+    "incident-0006",
+    "incident-0010",
+    "runbook-config-error"
+  ]
+}

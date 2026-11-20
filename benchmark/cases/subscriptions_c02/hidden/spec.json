@@ -1,0 +1,32 @@
+{
+  "case_id": "subscriptions_c02",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "null_rate_spike",
+    "params": {
+      "table": "plans",
+      "column": "monthly_price",
+      "fraction": 0.17,
+      "seed": 1,
+      "symptom_test": "assert_invoice_amount_matches_plan",
+      "symptom_claim": "invoices no longer match their plan price",
+      "impact_query": "select i.invoice_id from raw.invoices i join raw.subscriptions s on i.subscription_id = s.subscription_id join raw.plans p on s.plan_id = p.plan_id where p.monthly_price is null",
+      "impact_claim": "the failing invoices belong to subscriptions on a plan whose price is null",
+      "alt_check": {
+        "query": "select i.invoice_id from raw.invoices i join raw.subscriptions s on i.subscription_id = s.subscription_id join raw.plans p on s.plan_id = p.plan_id where p.monthly_price is not null and abs(i.amount - p.monthly_price) > 0.01",
+        "claim": "wherever the plan price is present, invoices bill it exactly",
+        "hypothesis": "the invoice extract carries wrong amounts"
+      },
+      "extra_assertions": [
+        "select invoice_id from main.fct_invoices where expected_amount is null or abs(amount - expected_amount) > 0.01"
+      ]
+    }
+  },
+  "expected_failures": [
+    "assert_invoice_amount_matches_plan",
+    "not_null_fct_invoices_expected_amount"
+  ],
+  "primary_symptom": "assert_invoice_amount_matches_plan"
+}

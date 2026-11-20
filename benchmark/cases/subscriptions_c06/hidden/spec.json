@@ -1,0 +1,28 @@
+{
+  "case_id": "subscriptions_c06",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "config_error",
+    "params": {
+      "key": "run_date_offset_days",
+      "value": 0,
+      "symptom_test": "assert_run_date_partition_present",
+      "log_pattern": "resolved run_date=2026-11-02",
+      "log_claim": "the orchestrator resolved a run date one day later than the data",
+      "check": {
+        "query": "select invoice_id from raw.invoices where cast(invoice_date as date) = date '2026-11-01'",
+        "expect": "rows",
+        "expect_fixed": "rows",
+        "claim": "the expected day's invoices did land"
+      },
+      "alt_hypothesis": "the invoice partition arrived late",
+      "fix_description": "The DAG setting run_date_offset_days was changed from -1 to 0, so the run processed a logical date whose data cannot have landed yet. Restore -1 and rerun."
+    }
+  },
+  "expected_failures": [
+    "assert_run_date_partition_present"
+  ],
+  "primary_symptom": "assert_run_date_partition_present"
+}

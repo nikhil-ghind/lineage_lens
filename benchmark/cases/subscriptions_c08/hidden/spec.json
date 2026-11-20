@@ -1,0 +1,30 @@
+{
+  "case_id": "subscriptions_c08",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "join_fanout",
+    "params": {
+      "model": "fct_invoices",
+      "layer": "marts",
+      "key": "invoice_id",
+      "edits": [
+        [
+          "    i.invoice_status\n",
+          "    i.invoice_status,\n    u.feature as recent_feature\n"
+        ],
+        [
+          "    on i.subscription_id = s.subscription_id\n",
+          "    on i.subscription_id = s.subscription_id\nleft join {{ ref('stg_usage_events') }} as u\n    on u.account_id = s.account_id\n"
+        ]
+      ],
+      "fix_description": "A change to fct_invoices joined usage events on account_id to add a feature column. Accounts have many usage events, so every invoice is repeated once per event. Revert the join, or take one feature per account in a pre-aggregated model.",
+      "inputs_unique_query": "select invoice_id from raw.invoices group by invoice_id having count(*) > 1 union all select subscription_id from raw.subscriptions group by subscription_id having count(*) > 1"
+    }
+  },
+  "expected_failures": [
+    "unique_fct_invoices_invoice_id"
+  ],
+  "primary_symptom": "unique_fct_invoices_invoice_id"
+}

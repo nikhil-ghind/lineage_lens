@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: One row per customer account.
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: stg_plans
+    description: Price list, passed through from the billing system.
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+  - name: stg_subscriptions
+    description: One row per subscription (an account can hold several).
+    columns:
+      - name: subscription_id
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["active", "past_due"]
+  - name: stg_invoices
+    description: One row per invoice, billed on the subscription's monthly anniversary.
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+  - name: stg_usage_events
+    description: Product usage events from the tracker.
+    columns:
+      - name: event_id
+        data_tests: [not_null]
+  - name: int_subscription_plans
+    description: Each subscription with its plan name and monthly price.
+    columns:
+      - name: subscription_id
+        data_tests: [unique, not_null]
+  - name: int_account_usage
+    description: Usage totals per account.
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: fct_invoices
+    description: Invoices with the account and the plan price they should match.
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+      - name: expected_amount
+        data_tests: [not_null]
+      - name: account_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_accounts')
+                field: account_id
+  - name: dim_accounts
+    description: One row per account with subscription count, MRR and usage.
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: fct_daily_billing
+    description: Amount billed per day.
+    columns:
+      - name: invoice_date
+        data_tests: [unique, not_null]
+
+exposures:
+  - name: finance_dashboard
+    type: dashboard
+    owner:
+      name: finance
+    depends_on:
+      - ref('fct_daily_billing')
+      - ref('dim_accounts')

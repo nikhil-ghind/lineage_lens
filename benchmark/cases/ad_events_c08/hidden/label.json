@@ -1,0 +1,91 @@
+{
+  "case_id": "ad_events_c08",
+  "topology": "ad_events",
+  "canary": "LLCANARY-f4980a0f3d2a8107",
+  "run_date": "2026-11-01",
+  "fault_type": "join_fanout",
+  "root_cause": "model.ad_events.dim_campaigns",
+  "root_cause_on_graph": true,
+  "symptom_nodes": [
+    "test.ad_events.unique_dim_campaigns_campaign_id.efba50e300"
+  ],
+  "primary_symptom": "test.ad_events.unique_dim_campaigns_campaign_id.efba50e300",
+  "causal_path": [
+    "model.ad_events.dim_campaigns",
+    "test.ad_events.unique_dim_campaigns_campaign_id.efba50e300"
+  ],
+  "blast_radius": [
+    "exposure.ad_events.marketing_dashboard"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "test_failure",
+      "claim": "dim_campaigns no longer has one row per campaign_id",
+      "node": "test.ad_events.unique_dim_campaigns_campaign_id.efba50e300",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": null,
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E2",
+      "kind": "code_diff",
+      "claim": "dim_campaigns SQL changed since the last successful run",
+      "node": "model.ad_events.dim_campaigns",
+      "log": null,
+      "pattern": null,
+      "query": null,
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "changed",
+      "expect_fixed": "any"
+    },
+    {
+      "id": "E3",
+      "kind": "sql_check",
+      "claim": "dim_campaigns has several rows per campaign_id",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select campaign_id, count(*) as n from main.dim_campaigns group by campaign_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "rows",
+      "expect_fixed": "empty"
+    },
+    {
+      "id": "E4",
+      "kind": "sql_check",
+      "claim": "the inputs of dim_campaigns have unique keys, so the duplication is created inside dim_campaigns",
+      "node": null,
+      "log": null,
+      "pattern": null,
+      "query": "select campaign_id from raw.campaigns group by campaign_id having count(*) > 1 union all select advertiser_id from raw.advertisers group by advertiser_id having count(*) > 1",
+      "table": null,
+      "column": null,
+      "key": null,
+      "expect": "empty",
+      "expect_fixed": "empty"
+    }
+  ],
+  "alternatives": [
+    {
+      "hypothesis": "an upstream extract delivered duplicate keys",
+      "ruled_out_by": [
+        "E4"
+      ]
+    }
+  ],
+  "relevant_doc_ids": [
+    "component-ad_events-dim_campaigns",
+    "incident-0005",
+    "runbook-join-fanout"
+  ]
+}

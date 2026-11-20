@@ -1,0 +1,39 @@
+{
+  "case_id": "ad_events_c10",
+  "topology": "ad_events",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "config_error",
+    "params": {
+      "key": "ingest_tables",
+      "value": [
+        "advertisers",
+        "campaigns",
+        "clicks",
+        "conversions"
+      ],
+      "symptom_test": "assert_run_date_partition_present",
+      "log_pattern": "loaded table=raw\\.impressions",
+      "log_expect": "absent",
+      "log_claim": "the ingest log shows no load of raw.impressions in this run",
+      "check": {
+        "query": "select max(event_ts) as latest from raw.impressions having max(cast(event_ts as date)) < date '2026-11-01'",
+        "expect": "rows",
+        "expect_fixed": "empty",
+        "claim": "raw.impressions still holds only data up to the previous day"
+      },
+      "alt_hypothesis": "the impressions partition arrived late",
+      "alt_ruled_out_by": [
+        "E2",
+        "E3"
+      ],
+      "fix_description": "The DAG setting ingest_tables was changed from all tables to an explicit list that leaves out impressions, so raw.impressions kept the previous day's contents. Restore ingest_tables to all and rerun."
+    }
+  },
+  "expected_failures": [
+    "assert_run_date_partition_present",
+    "relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_"
+  ],
+  "primary_symptom": "assert_run_date_partition_present"
+}

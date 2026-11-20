@@ -1,0 +1,33 @@
+{
+  "case_id": "subscriptions_c05",
+  "topology": "subscriptions",
+  "seed": 0,
+  "run_date": "2026-11-01",
+  "fault": {
+    "type": "join_fanout",
+    "params": {
+      "model": "int_account_usage",
+      "layer": "intermediate",
+      "key": "account_id",
+      "edits": [
+        [
+          "count(*) as n_events,",
+          "feature,\n    count(*) as n_events,"
+        ],
+        [
+          "group by account_id",
+          "group by account_id, feature"
+        ]
+      ],
+      "fix_description": "A change to int_account_usage added feature to its group by, so it now has one row per account and feature instead of one per account. Revert the change, or build the feature breakdown in a separate model.",
+      "inputs_unique_query": "select event_id from raw.usage_events group by event_id having count(*) > 1",
+      "extra_assertions": [
+        "select account_id from main.dim_accounts group by account_id having count(*) > 1"
+      ]
+    }
+  },
+  "expected_failures": [
+    "unique_int_account_usage_account_id"
+  ],
+  "primary_symptom": "unique_int_account_usage_account_id"
+}

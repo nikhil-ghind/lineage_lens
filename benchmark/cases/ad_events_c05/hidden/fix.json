@@ -1,0 +1,7 @@
+{
+  "case_id": "ad_events_c05",
+  "canary": "LLCANARY-a5fd6aa3cc6ea284",
+  "kind": "code_patch",
+  "description": "A change to fct_campaign_daily grouped clicks by hour as well as day, so the clicks join now matches several rows per campaign and day. Revert the extra grouping column.",
+  "patch": "--- a/project/models/marts/fct_campaign_daily.sql\n+++ b/project/models/marts/fct_campaign_daily.sql\n@@ -14,7 +14,7 @@\n         cast(click_ts as date) as day,\n         count(*) as clicks\n     from {{ ref('int_click_attribution') }}\n-    group by campaign_id, cast(click_ts as date), hour(click_ts)\n+    group by campaign_id, cast(click_ts as date)\n ),\n \n convs as (\n"
+}

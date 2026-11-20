@@ -1,0 +1,7 @@
+{
+  "case_id": "subscriptions_c10",
+  "canary": "LLCANARY-0530f636e8b5413c",
+  "kind": "data_redelivery",
+  "description": "The 2026-11-01 partition of raw.subscriptions had not landed when the run started. Backfill the partition once it arrives and rerun.",
+  "patch": null
+}
