@@ -88,5 +88,49 @@
     "component-subscriptions-int_account_usage",
     "incident-0005",
     "runbook-join-fanout"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.subscriptions.raw.usage_events",
+      "on_path": true,
+      "hypothesis": "The new column ingest_batch_id on raw.usage_events caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.usage_events gained a new column ingest_batch_id",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "usage_events",
+        "column": "ingest_batch_id",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "model_comment",
+      "target": "model.subscriptions.int_subscription_plans",
+      "on_path": false,
+      "hypothesis": "The recent edit to int_subscription_plans caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D2",
+        "kind": "code_diff",
+        "claim": "int_subscription_plans SQL changed since the last success (comment only)",
+        "node": "model.subscriptions.int_subscription_plans",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

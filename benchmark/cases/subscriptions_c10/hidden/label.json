@@ -138,5 +138,49 @@
     "incident-0004",
     "incident-0007",
     "runbook-late-partition"
+  ],
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "target": "model.subscriptions.fct_invoices",
+      "on_path": true,
+      "hypothesis": "The recent edit to fct_invoices caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D1",
+        "kind": "code_diff",
+        "claim": "fct_invoices SQL changed since the last success (comment only)",
+        "node": "model.subscriptions.fct_invoices",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_add_column",
+      "target": "source.subscriptions.raw.accounts",
+      "on_path": false,
+      "hypothesis": "The new column _extract_version on raw.accounts caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D2",
+        "kind": "schema_diff",
+        "claim": "raw.accounts gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "accounts",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

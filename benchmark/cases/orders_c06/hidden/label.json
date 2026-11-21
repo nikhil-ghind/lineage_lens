@@ -86,5 +86,49 @@
     "doc-orchestrator-run-config",
     "incident-0010",
     "runbook-config-error"
+  ],
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "target": "model.orders.stg_orders",
+      "on_path": true,
+      "hypothesis": "The recent edit to stg_orders caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D1",
+        "kind": "code_diff",
+        "claim": "stg_orders SQL changed since the last success (comment only)",
+        "node": "model.orders.stg_orders",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.order_items",
+      "on_path": false,
+      "hypothesis": "The new column source_system on raw.order_items caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D2",
+        "kind": "schema_diff",
+        "claim": "raw.order_items gained a new column source_system",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "order_items",
+        "column": "source_system",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

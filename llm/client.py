@@ -101,9 +101,12 @@ class LLMClient:
         self.n_backend_calls = 0
 
     # ---------------------------------------------------------- public
-    def chat(self, messages: list[dict], tools: list[dict] | None = None, use_cache: bool = True) -> LLMResponse:
+    def chat(self, messages: list[dict], tools: list[dict] | None = None, use_cache: bool = True,
+             json_schema: dict | None = None) -> LLMResponse:
+        """json_schema constrains the reply to JSON matching the schema (structured output)."""
         request = {
             "backend": self.backend, "model": self.model, "messages": messages, "tools": tools or [],
+            "json_schema": json_schema,
             "temperature": self.temperature, "seed": self.seed,
             "max_output_tokens": self.max_output_tokens, "thinking": self.thinking,
             "service_tier": self.service_tier,
@@ -192,7 +195,7 @@ class LLMClient:
         tools = [{"type": "function", "function": t} for t in req["tools"]] or None
         think = req["thinking"] not in (None, "off")
         r = client.chat(
-            model=req["model"], messages=messages, tools=tools, think=think,
+            model=req["model"], messages=messages, tools=tools, think=think, format=req.get("json_schema"),
             options={"temperature": req["temperature"], "seed": req["seed"], "num_predict": req["max_output_tokens"]},
         )
         calls = [{"name": c.function.name, "args": dict(c.function.arguments or {})} for c in (r.message.tool_calls or [])]
@@ -233,6 +236,8 @@ class LLMClient:
                 types.FunctionDeclaration(name=t["name"], description=t["description"], parameters_json_schema=t["parameters"])
                 for t in req["tools"]])] if req["tools"] else None,
             thinking_config=types.ThinkingConfig(thinking_level=req["thinking"].upper()) if req["thinking"] else None,
+            response_mime_type="application/json" if req.get("json_schema") else None,
+            response_json_schema=req.get("json_schema"),
         )
         r = client.models.generate_content(model=req["model"], contents=contents, config=config)
         parts = (r.candidates[0].content.parts or []) if r.candidates and r.candidates[0].content else []

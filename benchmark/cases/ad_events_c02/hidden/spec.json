@@ -24,5 +24,19 @@
   "expected_failures": [
     "not_null_fct_channel_daily_channel"
   ],
-  "primary_symptom": "not_null_fct_channel_daily_channel"
+  "primary_symptom": "not_null_fct_channel_daily_channel",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "conversions",
+      "column": "_extract_version",
+      "value": "3"
+    },
+    {
+      "kind": "raw_add_column",
+      "table": "advertisers",
+      "column": "_extract_version",
+      "value": "3"
+    }
+  ]
 }

@@ -16,5 +16,17 @@
   "expected_failures": [
     "assert_run_date_partition_present"
   ],
-  "primary_symptom": "assert_run_date_partition_present"
+  "primary_symptom": "assert_run_date_partition_present",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "stg_orders",
+      "text": "maintained by analytics engineering"
+    },
+    {
+      "kind": "config_change",
+      "key": "owner",
+      "value": "analytics-eng"
+    }
+  ]
 }

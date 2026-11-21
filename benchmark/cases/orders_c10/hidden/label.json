@@ -86,5 +86,49 @@
     "doc-orchestrator-run-config",
     "incident-0006",
     "runbook-config-error"
+  ],
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "target": "model.orders.stg_products",
+      "on_path": true,
+      "hypothesis": "The recent edit to stg_products caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D1",
+        "kind": "code_diff",
+        "claim": "stg_products SQL changed since the last success (comment only)",
+        "node": "model.orders.stg_products",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.customers",
+      "on_path": false,
+      "hypothesis": "The new column ingest_batch_id on raw.customers caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D2",
+        "kind": "schema_diff",
+        "claim": "raw.customers gained a new column ingest_batch_id",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "customers",
+        "column": "ingest_batch_id",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

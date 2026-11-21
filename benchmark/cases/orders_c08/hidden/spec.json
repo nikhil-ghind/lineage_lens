@@ -23,5 +23,18 @@
   "expected_failures": [
     "int_order_totals"
   ],
-  "primary_symptom": "int_order_totals"
+  "primary_symptom": "int_order_totals",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "products",
+      "column": "source_system",
+      "value": "erp"
+    },
+    {
+      "kind": "config_change",
+      "key": "owner",
+      "value": "analytics-eng"
+    }
+  ]
 }

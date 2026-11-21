@@ -16,5 +16,19 @@
   "expected_failures": [
     "unique_stg_impressions_impression_id"
   ],
-  "primary_symptom": "unique_stg_impressions_impression_id"
+  "primary_symptom": "unique_stg_impressions_impression_id",
+  "distractors": [
+    {
+      "kind": "config_change",
+      "key": "owner",
+      "value": "analytics-eng"
+    },
+    {
+      "kind": "raw_null_noise",
+      "table": "campaigns",
+      "column": "start_date",
+      "fraction": 0.1,
+      "seed": 232
+    }
+  ]
 }

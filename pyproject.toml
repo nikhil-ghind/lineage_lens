@@ -25,3 +25,4 @@ dev = [
 pythonpath = ["."]
 testpaths = ["tests"]
 filterwarnings = ["ignore::DeprecationWarning"]
+markers = ["slow: needs a local Ollama model (deselect with -m \"not slow\")"]

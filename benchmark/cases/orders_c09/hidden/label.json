@@ -113,5 +113,49 @@
     "component-orders-raw.orders",
     "incident-0002",
     "runbook-null-rate-spike"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_null_noise",
+      "target": "source.orders.raw.payments",
+      "on_path": true,
+      "hypothesis": "Nulls in raw.payments.method caused the failure",
+      "benign_because": "method is not used by any tested model output",
+      "evidence": {
+        "id": "D1",
+        "kind": "sql_check",
+        "claim": "raw.payments.method has nulls",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": "select 1 from raw.payments where method is null limit 1",
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "rows",
+        "expect_fixed": "rows"
+      }
+    },
+    {
+      "kind": "model_comment",
+      "target": "model.orders.dim_customers",
+      "on_path": false,
+      "hypothesis": "The recent edit to dim_customers caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D2",
+        "kind": "code_diff",
+        "claim": "dim_customers SQL changed since the last success (comment only)",
+        "node": "model.orders.dim_customers",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

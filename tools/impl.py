@@ -104,10 +104,21 @@ def _lineage_node(g, uid: str, distance: int) -> LineageNode:
     return LineageNode(unique_id=uid, name=d["name"], resource_type=d["resource_type"], distance=distance)
 
 
+def _resolve(g, name: str) -> str:
+    """resolve(), plus a dbt unique_id given without its trailing hash (test.<project>.<name>)."""
+    try:
+        return resolve(g, name)
+    except KeyError:
+        matches = [u for u in g if u.startswith(name.strip() + ".")]
+        if len(matches) == 1:
+            return matches[0]
+        raise
+
+
 def query_lineage(env: CaseEnv, a: QueryLineageIn) -> QueryLineageOut:
     g = env.graph
     try:
-        start = resolve(g, a.node)
+        start = _resolve(g, a.node)
     except KeyError as e:
         raise ToolError(f"unknown node {a.node!r}") from e
     path = None
@@ -115,7 +126,7 @@ def query_lineage(env: CaseEnv, a: QueryLineageIn) -> QueryLineageOut:
         if not a.target:
             raise ToolError("direction=path needs a target")
         try:
-            target = resolve(g, a.target)
+            target = _resolve(g, a.target)
         except KeyError as e:
             raise ToolError(f"unknown node {a.target!r}") from e
         path = causal_path(g, start, target)
@@ -210,8 +221,12 @@ def inspect_schema_config_diff(env: CaseEnv, a: InspectDiffIn) -> InspectDiffOut
             else:
                 unchanged += 1
         compared = "orchestrator run config: last successful run vs current run"
+    note = None
+    if a.target and not changes and not unchanged:
+        note = (f"{a.target!r} matched nothing in scope={a.scope}. scope=schema covers raw source tables "
+                f"(raw.<table>), scope=code covers dbt model and test SQL, scope=config covers run config keys.")
     return InspectDiffOut(scope=a.scope, compared=compared, changes=changes[:MAX_NODES], n_unchanged=unchanged,
-                          truncated=len(changes) > MAX_NODES)
+                          note=note, truncated=len(changes) > MAX_NODES)
 
 
 def _jsonable(v):

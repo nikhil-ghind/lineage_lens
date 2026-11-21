@@ -20,5 +20,18 @@
   "expected_failures": [
     "stg_payments"
   ],
-  "primary_symptom": "stg_payments"
+  "primary_symptom": "stg_payments",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "orders",
+      "column": "_extract_version",
+      "value": "3"
+    },
+    {
+      "kind": "model_comment",
+      "model": "fct_orders",
+      "text": "see DATA-1187"
+    }
+  ]
 }

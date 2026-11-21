@@ -33,8 +33,10 @@ env/
 .opencode/
 opencode.json
 opencode.jsonc
-.claude/
-CLAUDE.md
+**/.claude/
+**/CLAUDE.md
+**/CLAUDE.local.md
+.claude*
 
 # Operating systems
 .DS_Store
@@ -63,3 +65,6 @@ runs/
 
 # Benchmark case artifacts (rebuilt by benchmark.build_case; hidden/ is committed)
 benchmark/cases/*/visible/
+
+# Local notes (decision log, scratch); never committed
+local/

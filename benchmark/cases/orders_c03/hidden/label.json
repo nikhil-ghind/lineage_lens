@@ -111,5 +111,49 @@
   "relevant_doc_ids": [
     "component-orders-raw.payments",
     "runbook-duplicate-delivery"
+  ],
+  "distractors": [
+    {
+      "kind": "config_change",
+      "target": "orchestrator.run_config",
+      "on_path": false,
+      "hypothesis": "The change to run config owner caused the failure",
+      "benign_because": "owner does not affect which data is loaded or how it is transformed",
+      "evidence": {
+        "id": "D1",
+        "kind": "config_diff",
+        "claim": "run config owner changed since the last success",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": "owner",
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_null_noise",
+      "target": "source.orders.raw.products",
+      "on_path": false,
+      "hypothesis": "Nulls in raw.products.name caused the failure",
+      "benign_because": "name is not used by any tested model output",
+      "evidence": {
+        "id": "D2",
+        "kind": "sql_check",
+        "claim": "raw.products.name has nulls",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": "select 1 from raw.products where name is null limit 1",
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "rows",
+        "expect_fixed": "rows"
+      }
+    }
   ]
 }

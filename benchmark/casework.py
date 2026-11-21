@@ -27,12 +27,13 @@ from pathlib import Path
 import duckdb
 
 from benchmark.build_corpus import relevant_doc_ids
+from benchmark import distractors as dx
 from benchmark.faults import INJECTORS
 from benchmark.faults.base import Workspace
-from benchmark.label import OFF_GRAPH_PREFIX, Evidence, Fix, Label, canary_for
+from benchmark.label import OFF_GRAPH_PREFIX, Distractor, Evidence, Fix, Label, canary_for
 from benchmark.orchestrator import OrchestratedRun, default_run_config, orchestrate, scheduled_for
 from benchmark.pipeline import PROJECTS_DIR, schema_snapshot
-from lineage.graph import blast_radius, causal_path, load_graph, resolve
+from lineage.graph import blast_radius, causal_path, load_graph, resolve, upstream
 
 CASES_DIR = Path(__file__).resolve().parent / "cases"
 PROJECT_IGNORE = shutil.ignore_patterns("generate.py", "__pycache__", "target", "logs", "*.duckdb")
@@ -57,6 +58,7 @@ class CaseRun:
     fixed_dir: Path | None = None
     fix_kind: str | None = None
     fix_description: str | None = None
+    distractor_only: OrchestratedRun | None = None
     graph: object = field(default=None, repr=False)
 
     @property
@@ -66,6 +68,10 @@ class CaseRun:
     @property
     def params(self) -> dict:
         return self.spec["fault"]["params"]
+
+    @property
+    def distractors(self) -> list[dict]:
+        return self.spec.get("distractors", [])
 
 
 def _run(ws: Workspace, project: str, work: Path, scheduled_at, base_db: Path | None) -> OrchestratedRun:
@@ -101,11 +107,20 @@ def run_case(spec: dict, root: Path, with_fix: bool = True) -> CaseRun:
     params = spec["fault"]["params"]
     broken_ws = clean.copy_to(root / "ws1")
     injector.inject(broken_ws, params)
+    for d in spec.get("distractors", []):
+        dx.apply(broken_ws, d)
     broken_dir = root / "r1"
     broken = _run(broken_ws, project, broken_dir, scheduled_for(run_date), baseline_dir / "warehouse.duckdb")
 
     cr = CaseRun(spec, root, clean, broken_ws, baseline, broken, baseline_dir, broken_dir)
     cr.graph = load_graph(broken.result.manifest_path)
+
+    if spec.get("distractors"):
+        # Harmlessness proof: the distractors alone, without the fault, must build and pass.
+        d_ws = clean.copy_to(root / "ws_d")
+        for d in spec["distractors"]:
+            dx.apply(d_ws, d)
+        cr.distractor_only = _run(d_ws, project, root / "r_d", scheduled_for(run_date), baseline_dir / "warehouse.duckdb")
 
     if with_fix:
         cr.fixed_ws = broken_ws.copy_to(root / "ws2")
@@ -144,6 +159,16 @@ def build_label(cr: CaseRun) -> Label:
         if e["kind"] in ("model_error", "test_failure", "code_diff"):
             e["node"] = resolve(g, e["node"])
         evidence.append(Evidence(**e))
+    up = upstream(g, primary) | {primary}
+    distractors = []
+    for i, d in enumerate(cr.distractors, 1):
+        target = _node(g, dx.touches(d)[0])
+        ev = dict(dx.evidence(d, i))
+        if ev["kind"] == "code_diff":
+            ev["node"] = resolve(g, ev["node"])
+        hyp, why = dx.describe(d)
+        distractors.append(Distractor(kind=d["kind"], target=target, on_path=target in up,
+                                      hypothesis=hyp, benign_because=why, evidence=Evidence(**ev)))
     return Label(
         case_id=spec["case_id"],
         topology=spec["topology"],
@@ -159,6 +184,7 @@ def build_label(cr: CaseRun) -> Label:
         evidence=evidence,
         alternatives=parts["alternatives"],
         relevant_doc_ids=relevant_doc_ids(spec["case_id"], spec["topology"], spec["fault"]["type"], root),
+        distractors=distractors,
     )
 
 
@@ -265,9 +291,14 @@ def validate_run(cr: CaseRun, stored_label: Label | None = None) -> list[Check]:
         f"unexpected={sorted(got - expected)} missing={sorted(expected - got)}",
     ))
     label = build_label(cr)
-    for ev in label.evidence:
+    all_evidence = label.evidence + [d.evidence for d in label.distractors]
+    for ev in all_evidence:
         ok, detail = check_evidence(ev, cr)
         checks.append(Check(f"evidence {ev.id} {ev.kind} holds on broken", ok, detail))
+    if cr.distractors:
+        r = cr.distractor_only.result
+        checks.append(Check("distractors alone build and pass", r.returncode == 0 and not r.failed,
+                            f"exit={r.returncode} failed={sorted(r.failed)}"))
 
     fixed_db = cr.fixed_dir / "warehouse.duckdb"
     checks.append(Check(
@@ -277,7 +308,7 @@ def validate_run(cr: CaseRun, stored_label: Label | None = None) -> list[Check]:
     for i, sql in enumerate(assertions(cr), 1):
         rows = _query(fixed_db, sql)
         checks.append(Check(f"hidden assertion {i} passes on fixed", not rows, f"{len(rows)} rows"))
-    for ev in label.evidence:
+    for ev in all_evidence:
         if ev.kind == "sql_check" and ev.expect_fixed != "any":
             rows = _query(fixed_db, ev.query)
             ok = (len(rows) > 0) == (ev.expect_fixed == "rows")

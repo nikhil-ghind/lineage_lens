@@ -89,5 +89,49 @@
     "component-ad_events-fct_campaign_daily",
     "incident-0005",
     "runbook-join-fanout"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.ad_events.raw.clicks",
+      "on_path": true,
+      "hypothesis": "The new column source_system on raw.clicks caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.clicks gained a new column source_system",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "clicks",
+        "column": "source_system",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "model_comment",
+      "target": "model.ad_events.stg_campaigns",
+      "on_path": false,
+      "hypothesis": "The recent edit to stg_campaigns caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D2",
+        "kind": "code_diff",
+        "claim": "stg_campaigns SQL changed since the last success (comment only)",
+        "node": "model.ad_events.stg_campaigns",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

@@ -111,5 +111,49 @@
     "component-orders-raw.payments",
     "incident-0008",
     "runbook-schema-drift"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.orders",
+      "on_path": false,
+      "hypothesis": "The new column _extract_version on raw.orders caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.orders gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "orders",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "model_comment",
+      "target": "model.orders.fct_orders",
+      "on_path": false,
+      "hypothesis": "The recent edit to fct_orders caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D2",
+        "kind": "code_diff",
+        "claim": "fct_orders SQL changed since the last success (comment only)",
+        "node": "model.orders.fct_orders",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

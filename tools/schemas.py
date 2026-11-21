@@ -112,6 +112,7 @@ class InspectDiffOut(Out):
     compared: str
     changes: list[Change]
     n_unchanged: int
+    note: str | None = None  # set when the target matched nothing in this scope
     truncated: bool = False
 
 

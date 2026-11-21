@@ -22,5 +22,18 @@
   "expected_failures": [
     "unique_dim_campaigns_campaign_id"
   ],
-  "primary_symptom": "unique_dim_campaigns_campaign_id"
+  "primary_symptom": "unique_dim_campaigns_campaign_id",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "campaigns",
+      "column": "_extract_version",
+      "value": "3"
+    },
+    {
+      "kind": "config_change",
+      "key": "owner",
+      "value": "analytics-eng"
+    }
+  ]
 }

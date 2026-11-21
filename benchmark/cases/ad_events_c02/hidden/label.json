@@ -113,5 +113,49 @@
     "incident-0002",
     "incident-0009",
     "runbook-null-rate-spike"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.ad_events.raw.conversions",
+      "on_path": true,
+      "hypothesis": "The new column _extract_version on raw.conversions caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.conversions gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "conversions",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_add_column",
+      "target": "source.ad_events.raw.advertisers",
+      "on_path": false,
+      "hypothesis": "The new column _extract_version on raw.advertisers caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D2",
+        "kind": "schema_diff",
+        "claim": "raw.advertisers gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "advertisers",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

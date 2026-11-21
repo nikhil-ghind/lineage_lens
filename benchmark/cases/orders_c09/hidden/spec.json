@@ -24,5 +24,19 @@
   "expected_failures": [
     "not_null_fct_orders_customer_id"
   ],
-  "primary_symptom": "not_null_fct_orders_customer_id"
+  "primary_symptom": "not_null_fct_orders_customer_id",
+  "distractors": [
+    {
+      "kind": "raw_null_noise",
+      "table": "payments",
+      "column": "method",
+      "fraction": 0.1,
+      "seed": 344
+    },
+    {
+      "kind": "model_comment",
+      "model": "dim_customers",
+      "text": "TODO: document column grain"
+    }
+  ]
 }

@@ -21,5 +21,19 @@
   "expected_failures": [
     "unique_int_subscription_plans_subscription_id"
   ],
-  "primary_symptom": "unique_int_subscription_plans_subscription_id"
+  "primary_symptom": "unique_int_subscription_plans_subscription_id",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "stg_plans",
+      "text": "TODO: document column grain"
+    },
+    {
+      "kind": "raw_null_noise",
+      "table": "accounts",
+      "column": "name",
+      "fraction": 0.1,
+      "seed": 569
+    }
+  ]
 }

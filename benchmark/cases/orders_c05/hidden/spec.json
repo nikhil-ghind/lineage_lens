@@ -29,5 +29,18 @@
   "expected_failures": [
     "unique_int_order_totals_order_id"
   ],
-  "primary_symptom": "unique_int_order_totals_order_id"
+  "primary_symptom": "unique_int_order_totals_order_id",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "products",
+      "column": "_extract_version",
+      "value": "3"
+    },
+    {
+      "kind": "model_comment",
+      "model": "dim_customers",
+      "text": "style: lowercase keywords"
+    }
+  ]
 }

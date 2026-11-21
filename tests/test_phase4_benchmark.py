@@ -194,3 +194,30 @@ def test_gold_path_is_real_lineage(cid):
     for a, b in zip(path, path[1:]):
         assert g.has_edge(a, b), (a, b)
     assert set(l.blast_radius) <= set(g.nodes)
+
+
+# ---------------------------------------------------------------- distractors (decision D10)
+
+def test_every_case_has_two_distractors_off_the_root_cause():
+    for cid, l in LABELS.items():
+        assert len(l.distractors) == 2, cid
+        assert all(d.target != l.root_cause for d in l.distractors), cid
+
+
+def test_distractor_kinds_cover_every_topology():
+    from benchmark.distractors import KINDS
+    for t in bc.TOPOLOGIES:
+        kinds = {d.kind for l in LABELS.values() if l.topology == t for d in l.distractors}
+        assert kinds == set(KINDS), (t, kinds)
+
+
+def test_many_cases_have_a_distractor_on_the_symptom_lineage():
+    """Lineage alone must not be enough: most cases carry a benign change upstream of the symptom."""
+    for t in bc.TOPOLOGIES:
+        ls = [l for l in LABELS.values() if l.topology == t]
+        assert sum(any(d.on_path for d in l.distractors) for l in ls) >= 6, t
+
+
+def test_distractor_hypotheses_never_reach_the_corpus_for_test_cases():
+    for cid in SPLITS["test"]:
+        assert not [d.hypothesis for d in LABELS[cid].distractors if d.hypothesis in CORPUS_TEXT and d.hypothesis not in PUBLIC]

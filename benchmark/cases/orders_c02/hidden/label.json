@@ -116,5 +116,49 @@
     "component-orders-raw.products",
     "incident-0009",
     "runbook-null-rate-spike"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.payments",
+      "on_path": true,
+      "hypothesis": "The new column source_system on raw.payments caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.payments gained a new column source_system",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "payments",
+        "column": "source_system",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.customers",
+      "on_path": false,
+      "hypothesis": "The new column _extract_version on raw.customers caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D2",
+        "kind": "schema_diff",
+        "claim": "raw.customers gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "customers",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

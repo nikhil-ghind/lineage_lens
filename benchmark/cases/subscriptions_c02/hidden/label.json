@@ -117,5 +117,49 @@
     "incident-0002",
     "incident-0009",
     "runbook-null-rate-spike"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.subscriptions.raw.subscriptions",
+      "on_path": true,
+      "hypothesis": "The new column _extract_version on raw.subscriptions caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.subscriptions gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "subscriptions",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_add_column",
+      "target": "source.subscriptions.raw.usage_events",
+      "on_path": false,
+      "hypothesis": "The new column _extract_version on raw.usage_events caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D2",
+        "kind": "schema_diff",
+        "claim": "raw.usage_events gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "usage_events",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

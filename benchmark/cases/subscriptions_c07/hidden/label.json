@@ -114,5 +114,49 @@
     "component-subscriptions-raw.subscriptions",
     "incident-0003",
     "runbook-duplicate-delivery"
+  ],
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "target": "model.subscriptions.stg_plans",
+      "on_path": true,
+      "hypothesis": "The recent edit to stg_plans caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D1",
+        "kind": "code_diff",
+        "claim": "stg_plans SQL changed since the last success (comment only)",
+        "node": "model.subscriptions.stg_plans",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "raw_null_noise",
+      "target": "source.subscriptions.raw.accounts",
+      "on_path": false,
+      "hypothesis": "Nulls in raw.accounts.name caused the failure",
+      "benign_because": "name is not used by any tested model output",
+      "evidence": {
+        "id": "D2",
+        "kind": "sql_check",
+        "claim": "raw.accounts.name has nulls",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": "select 1 from raw.accounts where name is null limit 1",
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "rows",
+        "expect_fixed": "rows"
+      }
+    }
   ]
 }

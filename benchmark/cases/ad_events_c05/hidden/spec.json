@@ -23,5 +23,18 @@
   "expected_failures": [
     "assert_campaign_daily_grain"
   ],
-  "primary_symptom": "assert_campaign_daily_grain"
+  "primary_symptom": "assert_campaign_daily_grain",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "clicks",
+      "column": "source_system",
+      "value": "erp"
+    },
+    {
+      "kind": "model_comment",
+      "model": "stg_campaigns",
+      "text": "style: lowercase keywords"
+    }
+  ]
 }

@@ -17,5 +17,19 @@
   "expected_failures": [
     "assert_payments_match_order_totals"
   ],
-  "primary_symptom": "assert_payments_match_order_totals"
+  "primary_symptom": "assert_payments_match_order_totals",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "stg_products",
+      "text": "maintained by analytics engineering"
+    },
+    {
+      "kind": "raw_null_noise",
+      "table": "customers",
+      "column": "name",
+      "fraction": 0.1,
+      "seed": 538
+    }
+  ]
 }

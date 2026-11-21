@@ -28,5 +28,19 @@
     "assert_payments_match_order_totals",
     "not_null_fct_orders_order_total"
   ],
-  "primary_symptom": "assert_payments_match_order_totals"
+  "primary_symptom": "assert_payments_match_order_totals",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "payments",
+      "column": "source_system",
+      "value": "erp"
+    },
+    {
+      "kind": "raw_add_column",
+      "table": "customers",
+      "column": "_extract_version",
+      "value": "3"
+    }
+  ]
 }

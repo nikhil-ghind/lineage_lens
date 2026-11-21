@@ -129,5 +129,49 @@
     "component-orders-raw.order_items",
     "incident-0001",
     "runbook-schema-drift"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.products",
+      "on_path": true,
+      "hypothesis": "The new column source_system on raw.products caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.products gained a new column source_system",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "products",
+        "column": "source_system",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "config_change",
+      "target": "orchestrator.run_config",
+      "on_path": false,
+      "hypothesis": "The change to run config owner caused the failure",
+      "benign_because": "owner does not affect which data is loaded or how it is transformed",
+      "evidence": {
+        "id": "D2",
+        "kind": "config_diff",
+        "claim": "run config owner changed since the last success",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": "owner",
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

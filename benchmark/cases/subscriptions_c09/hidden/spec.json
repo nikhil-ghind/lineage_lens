@@ -22,5 +22,17 @@
   "expected_failures": [
     "int_subscription_plans"
   ],
-  "primary_symptom": "int_subscription_plans"
+  "primary_symptom": "int_subscription_plans",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "stg_subscriptions",
+      "text": "style: lowercase keywords"
+    },
+    {
+      "kind": "model_comment",
+      "model": "stg_accounts",
+      "text": "TODO: document column grain"
+    }
+  ]
 }

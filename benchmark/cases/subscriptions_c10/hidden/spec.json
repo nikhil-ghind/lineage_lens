@@ -18,5 +18,18 @@
     "assert_invoice_amount_matches_plan",
     "not_null_fct_invoices_expected_amount"
   ],
-  "primary_symptom": "assert_invoice_amount_matches_plan"
+  "primary_symptom": "assert_invoice_amount_matches_plan",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "fct_invoices",
+      "text": "style: lowercase keywords"
+    },
+    {
+      "kind": "raw_add_column",
+      "table": "accounts",
+      "column": "_extract_version",
+      "value": "3"
+    }
+  ]
 }

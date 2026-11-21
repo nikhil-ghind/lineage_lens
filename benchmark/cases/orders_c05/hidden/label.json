@@ -89,5 +89,49 @@
   "relevant_doc_ids": [
     "component-orders-int_order_totals",
     "runbook-join-fanout"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.orders.raw.products",
+      "on_path": true,
+      "hypothesis": "The new column _extract_version on raw.products caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.products gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "products",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "model_comment",
+      "target": "model.orders.dim_customers",
+      "on_path": false,
+      "hypothesis": "The recent edit to dim_customers caused the failure",
+      "benign_because": "the edit only adds a SQL comment; the compiled logic is unchanged",
+      "evidence": {
+        "id": "D2",
+        "kind": "code_diff",
+        "claim": "dim_customers SQL changed since the last success (comment only)",
+        "node": "model.orders.dim_customers",
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": null,
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

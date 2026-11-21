@@ -18,5 +18,19 @@
   "expected_failures": [
     "unique_int_click_attribution_click_id"
   ],
-  "primary_symptom": "unique_int_click_attribution_click_id"
+  "primary_symptom": "unique_int_click_attribution_click_id",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "stg_impressions",
+      "text": "see DATA-1187"
+    },
+    {
+      "kind": "raw_null_noise",
+      "table": "campaigns",
+      "column": "start_date",
+      "fraction": 0.1,
+      "seed": 731
+    }
+  ]
 }

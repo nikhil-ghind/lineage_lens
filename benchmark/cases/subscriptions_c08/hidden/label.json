@@ -88,5 +88,49 @@
     "component-subscriptions-fct_invoices",
     "incident-0005",
     "runbook-join-fanout"
+  ],
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "target": "source.subscriptions.raw.subscriptions",
+      "on_path": true,
+      "hypothesis": "The new column _extract_version on raw.subscriptions caused the failure",
+      "benign_because": "no downstream model logic or test uses the new column",
+      "evidence": {
+        "id": "D1",
+        "kind": "schema_diff",
+        "claim": "raw.subscriptions gained a new column _extract_version",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": "subscriptions",
+        "column": "_extract_version",
+        "key": null,
+        "expect": "added",
+        "expect_fixed": "any"
+      }
+    },
+    {
+      "kind": "config_change",
+      "target": "orchestrator.run_config",
+      "on_path": false,
+      "hypothesis": "The change to run config retries caused the failure",
+      "benign_because": "retries does not affect which data is loaded or how it is transformed",
+      "evidence": {
+        "id": "D2",
+        "kind": "config_diff",
+        "claim": "run config retries changed since the last success",
+        "node": null,
+        "log": null,
+        "pattern": null,
+        "query": null,
+        "table": null,
+        "column": null,
+        "key": "retries",
+        "expect": "changed",
+        "expect_fixed": "any"
+      }
+    }
   ]
 }

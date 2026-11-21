@@ -20,5 +20,18 @@
   "expected_failures": [
     "stg_invoices"
   ],
-  "primary_symptom": "stg_invoices"
+  "primary_symptom": "stg_invoices",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "plans",
+      "column": "source_system",
+      "value": "erp"
+    },
+    {
+      "kind": "model_comment",
+      "model": "int_subscription_plans",
+      "text": "maintained by analytics engineering"
+    }
+  ]
 }

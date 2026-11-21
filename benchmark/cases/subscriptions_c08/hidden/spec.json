@@ -26,5 +26,18 @@
   "expected_failures": [
     "unique_fct_invoices_invoice_id"
   ],
-  "primary_symptom": "unique_fct_invoices_invoice_id"
+  "primary_symptom": "unique_fct_invoices_invoice_id",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "subscriptions",
+      "column": "_extract_version",
+      "value": "3"
+    },
+    {
+      "kind": "config_change",
+      "key": "retries",
+      "value": 2
+    }
+  ]
 }

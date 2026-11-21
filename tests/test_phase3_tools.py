@@ -98,8 +98,11 @@ def test_tools_surface_the_evidence(box):
     assert len(dup["result"]["rows"]) == 33 and not dup["result"]["truncated"]
 
     code = box("orders_c05").call("inspect_schema_config_diff", {"scope": "code"})["result"]
-    assert [c["object"] for c in code["changes"]] == ["model.orders.int_order_totals"]
-    assert "+group by i.order_id, p.category" in code["changes"][0]["diff"]
+    # the fault's edit is there, next to a benign distractor edit (comment-only) on another model
+    by_obj = {c["object"]: c for c in code["changes"]}
+    assert "+group by i.order_id, p.category" in by_obj["model.orders.int_order_totals"]["diff"]
+    others = [c for o, c in by_obj.items() if o != "model.orders.int_order_totals"]
+    assert others and all("+-- " in c["diff"] for c in others)
 
     cfg = box("orders_c06").call("inspect_schema_config_diff", {"scope": "config"})["result"]
     assert [(c["object"], c["before"], c["after"]) for c in cfg["changes"]] == [("run_date_offset_days", "-1", "0")]

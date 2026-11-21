@@ -97,6 +97,17 @@ class Alternative(Strict):
     ruled_out_by: list[str] = Field(min_length=1)
 
 
+class Distractor(Strict):
+    """A benign concurrent change or anomaly, proven by execution not to cause the failure."""
+
+    kind: Literal["config_change", "model_comment", "raw_add_column", "raw_null_noise"]
+    target: str  # unique_id of the touched node, or "orchestrator.run_config"
+    on_path: bool  # target is upstream of (or is) the primary symptom
+    hypothesis: str
+    benign_because: str
+    evidence: Evidence
+
+
 class Label(Strict):
     case_id: str
     topology: str
@@ -112,6 +123,7 @@ class Label(Strict):
     evidence: list[Evidence] = Field(min_length=2)
     alternatives: list[Alternative] = Field(min_length=1)
     relevant_doc_ids: list[str] = []  # retrieval corpus docs; filled in when the corpus exists (Phase 4)
+    distractors: list[Distractor] = []  # benign concurrent changes (Phase 5 difficulty pass)
 
     @model_validator(mode="after")
     def _consistent(self):
@@ -124,12 +136,16 @@ class Label(Strict):
         if self.root_cause_on_graph == self.root_cause.startswith(OFF_GRAPH_PREFIX):
             raise ValueError("root_cause_on_graph disagrees with the root_cause name")
         ids = [e.id for e in self.evidence]
-        if len(ids) != len(set(ids)):
+        all_ids = ids + [d.evidence.id for d in self.distractors]
+        if len(all_ids) != len(set(all_ids)):
             raise ValueError("duplicate evidence ids")
         for alt in self.alternatives:
             unknown = set(alt.ruled_out_by) - set(ids)
             if unknown:
                 raise ValueError(f"alternative cites unknown evidence {unknown}")
+        for d in self.distractors:
+            if d.target == self.root_cause:
+                raise ValueError("a distractor may not touch the root cause component")
         return self
 
 

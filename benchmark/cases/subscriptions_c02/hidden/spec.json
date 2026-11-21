@@ -28,5 +28,19 @@
     "assert_invoice_amount_matches_plan",
     "not_null_fct_invoices_expected_amount"
   ],
-  "primary_symptom": "assert_invoice_amount_matches_plan"
+  "primary_symptom": "assert_invoice_amount_matches_plan",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "subscriptions",
+      "column": "_extract_version",
+      "value": "3"
+    },
+    {
+      "kind": "raw_add_column",
+      "table": "usage_events",
+      "column": "_extract_version",
+      "value": "3"
+    }
+  ]
 }

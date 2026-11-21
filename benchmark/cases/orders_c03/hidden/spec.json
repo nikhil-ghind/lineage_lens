@@ -19,5 +19,19 @@
   "expected_failures": [
     "unique_stg_payments_payment_id"
   ],
-  "primary_symptom": "unique_stg_payments_payment_id"
+  "primary_symptom": "unique_stg_payments_payment_id",
+  "distractors": [
+    {
+      "kind": "config_change",
+      "key": "owner",
+      "value": "analytics-eng"
+    },
+    {
+      "kind": "raw_null_noise",
+      "table": "products",
+      "column": "name",
+      "fraction": 0.1,
+      "seed": 819
+    }
+  ]
 }

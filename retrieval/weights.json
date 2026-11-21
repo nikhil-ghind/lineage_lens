@@ -1,0 +1,368 @@
+{
+ "tuned_on": "dev",
+ "dev_cases": [
+  "orders_c01",
+  "orders_c02",
+  "orders_c03",
+  "orders_c04",
+  "orders_c05",
+  "orders_c06",
+  "orders_c07",
+  "orders_c08",
+  "orders_c09",
+  "orders_c10"
+ ],
+ "objective": "end-task: joint_top1, then joint_top3, then recall@5, then simplicity",
+ "model": "ollama:qwen3.5:9b",
+ "thinking": "off",
+ "k": 5,
+ "off_graph_slots": 2,
+ "max_incidents": 1,
+ "run_dir": "runs/tune_endtask/20261121T040936",
+ "dense": {
+  "weights": {
+   "dense": 1,
+   "bm25": 0,
+   "lineage": 0,
+   "temporal": 0
+  },
+  "dev": {
+   "joint_top1": 0.1,
+   "joint_top3": 0.3,
+   "recall_at_k": 0.13333333333333333,
+   "root_doc_hit": 0.0,
+   "coverage": 0.8,
+   "fault_type_macro_f1": 0.1111111111111111
+  }
+ },
+ "hybrid": {
+  "weights": {
+   "dense": 0.0,
+   "bm25": 1.0,
+   "lineage": 0,
+   "temporal": 0
+  },
+  "dev": {
+   "joint_top1": 0.1,
+   "joint_top3": 0.4,
+   "recall_at_k": 0.3333333333333333,
+   "root_doc_hit": 0.4,
+   "coverage": 0.8,
+   "fault_type_macro_f1": 0.03703703703703704
+  },
+  "grid": [
+   {
+    "weights": {
+     "dense": 1.0,
+     "bm25": 0.0,
+     "lineage": 0,
+     "temporal": 0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.3,
+    "recall_at_k": 0.13333333333333333,
+    "root_doc_hit": 0.0,
+    "coverage": 0.8,
+    "fault_type_macro_f1": 0.1111111111111111
+   },
+   {
+    "weights": {
+     "dense": 0.75,
+     "bm25": 0.25,
+     "lineage": 0,
+     "temporal": 0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.16666666666666666,
+    "root_doc_hit": 0.0,
+    "coverage": 0.7,
+    "fault_type_macro_f1": 0.1111111111111111
+   },
+   {
+    "weights": {
+     "dense": 0.5,
+     "bm25": 0.5,
+     "lineage": 0,
+     "temporal": 0
+    },
+    "joint_top1": 0.0,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.26666666666666666,
+    "root_doc_hit": 0.2,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.0
+   },
+   {
+    "weights": {
+     "dense": 0.25,
+     "bm25": 0.75,
+     "lineage": 0,
+     "temporal": 0
+    },
+    "joint_top1": 0.0,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.26666666666666666,
+    "root_doc_hit": 0.3,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.1111111111111111
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0,
+     "temporal": 0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.3333333333333333,
+    "root_doc_hit": 0.4,
+    "coverage": 0.8,
+    "fault_type_macro_f1": 0.03703703703703704
+   }
+  ]
+ },
+ "rerank": {
+  "weights": {
+   "dense": 0.0,
+   "bm25": 1.0,
+   "lineage": 0.25,
+   "temporal": 1.0
+  },
+  "dev": {
+   "joint_top1": 0.2,
+   "joint_top3": 0.6,
+   "recall_at_k": 0.36666666666666664,
+   "root_doc_hit": 0.6,
+   "coverage": 1.0,
+   "fault_type_macro_f1": 0.14814814814814814
+  },
+  "grid": [
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.0,
+     "temporal": 0.0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.3333333333333333,
+    "root_doc_hit": 0.4,
+    "coverage": 0.8,
+    "fault_type_macro_f1": 0.03703703703703704
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.0,
+     "temporal": 0.25
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.31666666666666665,
+    "root_doc_hit": 0.4,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.0,
+     "temporal": 0.5
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.6,
+    "recall_at_k": 0.35,
+    "root_doc_hit": 0.5,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.0,
+     "temporal": 1.0
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.35,
+    "root_doc_hit": 0.5,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.20833333333333334
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.25,
+     "temporal": 0.0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.3333333333333333,
+    "root_doc_hit": 0.4,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.03703703703703704
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.25,
+     "temporal": 0.25
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.5,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.25,
+     "temporal": 0.5
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.6,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.25,
+     "temporal": 1.0
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.6,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.6,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.5,
+     "temporal": 0.0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.5,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.5,
+     "temporal": 0.25
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.5,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.20370370370370372
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.5,
+     "temporal": 0.5
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.6,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 0.5,
+     "temporal": 1.0
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.6,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.6,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 1.0,
+     "temporal": 0.0
+    },
+    "joint_top1": 0.1,
+    "joint_top3": 0.4,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.5,
+    "coverage": 0.9,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 1.0,
+     "temporal": 0.25
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.5,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.20370370370370372
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 1.0,
+     "temporal": 0.5
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.6,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.14814814814814814
+   },
+   {
+    "weights": {
+     "dense": 0.0,
+     "bm25": 1.0,
+     "lineage": 1.0,
+     "temporal": 1.0
+    },
+    "joint_top1": 0.2,
+    "joint_top3": 0.5,
+    "recall_at_k": 0.36666666666666664,
+    "root_doc_hit": 0.6,
+    "coverage": 1.0,
+    "fault_type_macro_f1": 0.15277777777777776
+   }
+  ]
+ }
+}

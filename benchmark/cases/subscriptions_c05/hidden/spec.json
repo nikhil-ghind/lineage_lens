@@ -29,5 +29,18 @@
   "expected_failures": [
     "unique_int_account_usage_account_id"
   ],
-  "primary_symptom": "unique_int_account_usage_account_id"
+  "primary_symptom": "unique_int_account_usage_account_id",
+  "distractors": [
+    {
+      "kind": "raw_add_column",
+      "table": "usage_events",
+      "column": "ingest_batch_id",
+      "value": "b20261101"
+    },
+    {
+      "kind": "model_comment",
+      "model": "int_subscription_plans",
+      "text": "see DATA-1187"
+    }
+  ]
 }

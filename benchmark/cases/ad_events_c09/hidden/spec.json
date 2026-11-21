@@ -24,5 +24,17 @@
   "expected_failures": [
     "not_null_int_click_attribution_campaign_id"
   ],
-  "primary_symptom": "not_null_int_click_attribution_campaign_id"
+  "primary_symptom": "not_null_int_click_attribution_campaign_id",
+  "distractors": [
+    {
+      "kind": "model_comment",
+      "model": "stg_clicks",
+      "text": "maintained by analytics engineering"
+    },
+    {
+      "kind": "model_comment",
+      "model": "stg_conversions",
+      "text": "TODO: document column grain"
+    }
+  ]
 }

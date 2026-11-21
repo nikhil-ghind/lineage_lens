@@ -113,11 +113,18 @@ def _catalog(con) -> dict[tuple[str, str], list[str]]:
 
 
 def _split_table(name: str) -> tuple[str, str]:
-    parts = str(name).split(".")
+    """schema.table, a bare table (schema main), or a dbt unique_id: model.<project>.<name> maps to
+    main.<name> and source.<project>.<schema>.<name> to <schema>.<name>. The result is still checked
+    against the catalog, so this only changes spelling, never what can be read."""
+    parts = name.strip().split(".")
+    if parts[0] in ("model", "seed", "snapshot") and len(parts) == 3:
+        parts = ["main", parts[2]]
+    elif parts[0] == "source" and len(parts) == 4:
+        parts = parts[2:]
     if len(parts) == 1:
         parts = ["main", parts[0]]
     if len(parts) != 2 or not all(_IDENT.match(p) for p in parts):
-        raise SqlRejected(f"bad table name {name!r}; use schema.table, e.g. raw.orders")
+        raise SqlRejected(f"bad table name {name!r}; use schema.table, e.g. raw.orders or main.stg_orders")
     return parts[0].lower(), parts[1]
 
 
