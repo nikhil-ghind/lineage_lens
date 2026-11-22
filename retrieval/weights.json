@@ -18,7 +18,7 @@
  "k": 5,
  "off_graph_slots": 2,
  "max_incidents": 1,
- "run_dir": "runs/tune_endtask/20261121T040936",
+ "run_dir": "runs/tune_endtask/20261121T071530",
  "dense": {
   "weights": {
    "dense": 1,

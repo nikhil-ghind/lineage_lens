@@ -1,0 +1,177 @@
+{
+ "frozen": {
+  "agent": {
+   "checkpoint_at": 6,
+   "configs": {
+    "5a_agent": null,
+    "5b_checker": "checker",
+    "5c_critic": "llm"
+   },
+   "max_release_attempts": 3,
+   "max_tool_calls": 10,
+   "seed_retrieval": true
+  },
+  "models": {
+   "gemini": {
+    "backend": "gemini",
+    "configs": [
+     "1_alert_only",
+     "2_dense",
+     "3_hybrid",
+     "4_rerank",
+     "5a_agent",
+     "5b_checker",
+     "5c_critic"
+    ],
+    "max_output_tokens": 2048,
+    "model": "gemini-3.8-flash",
+    "reported_model_version": "gemini-3.8-flash",
+    "seed": 0,
+    "service_tier": "standard",
+    "temperature": 0.0,
+    "thinking": "low"
+   },
+   "qwen": {
+    "backend": "ollama",
+    "configs": [
+     "4_rerank",
+     "5b_checker",
+     "5c_critic"
+    ],
+    "max_output_tokens": 2048,
+    "model": "qwen3.5:9b",
+    "num_ctx": 16384,
+    "ollama_digest": "56671c2ab938",
+    "quantization": "Q4_K_M",
+    "seed": 0,
+    "temperature": 0.0,
+    "thinking": null
+   }
+  },
+  "output_schema_sha": "eae8143d447fb877",
+  "prices": {
+   "models": {
+    "gemini:gemini-3.8-flash@flex": {
+     "input_per_m": 0.375,
+     "output_per_m": 1.875
+    },
+    "gemini:gemini-3.8-flash@standard": {
+     "input_per_m": 0.75,
+     "output_per_m": 3.75
+    },
+    "ollama:qwen3.5:9b": {
+     "input_per_m": 0.0,
+     "output_per_m": 0.0
+    }
+   },
+   "note": "USD per 1M tokens. Gemini keys are backend:model@service_tier. Paid prices must be verified against the source on verified_on; the client refuses paid calls while a price is null. Gemini output price includes thinking tokens. Prices below hold through 2026-12-31 and double on 2027-01-01 (per source).",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing (Gemini 3.8 Flash, Standard and Flex tabs, paid tier)",
+   "verified_on": "2026-11-20"
+  },
+  "prompt_shas": {
+   "CRITIC_SYSTEM": "57b15f2e19f6ad74",
+   "DIAGNOSE_SYSTEM": "9b5618d1415bf624",
+   "EXECUTOR_SYSTEM": "3635b17e868f2957",
+   "PLANNER_SYSTEM": "aa7b2532d00d55a7",
+   "SYSTEM": "9b9ff239f0d975ab"
+  },
+  "retrieval": {
+   "corpus_hash": "7dbc5868b42f9b05",
+   "k": 5,
+   "max_incidents": 1,
+   "off_graph_slots": 2,
+   "weights": {
+    "hybrid": {
+     "bm25": 1.0,
+     "dense": 0.0,
+     "lineage": 0,
+     "temporal": 0
+    },
+    "rerank": {
+     "bm25": 1.0,
+     "dense": 0.0,
+     "lineage": 0.25,
+     "temporal": 1.0
+    }
+   },
+   "weights_sha": "243c66c276da2ee8"
+  },
+  "source_shas": {
+   "agent/__init__.py": "e3b0c44298fc1c14",
+   "agent/baseline.py": "be5e820f68f1f651",
+   "agent/closure_checker.py": "499d0c3f97b8f2b9",
+   "agent/components.py": "2057d871222da971",
+   "agent/configs.py": "d61999ded2b1d5ca",
+   "agent/loop.py": "988d155a087f59c4",
+   "agent/prompts.py": "eed192966f37d6c9",
+   "agent/schemas.py": "365e547ff4866294",
+   "eval/__init__.py": "e3b0c44298fc1c14",
+   "eval/run.py": "90ec397540ba75ae",
+   "eval/scorer.py": "76f82e45272e7860",
+   "lineage/__init__.py": "e3b0c44298fc1c14",
+   "lineage/graph.py": "9afcb4837ed1e72a",
+   "llm/__init__.py": "e3b0c44298fc1c14",
+   "llm/client.py": "97ac6761bc2ceab4",
+   "retrieval/__init__.py": "e3b0c44298fc1c14",
+   "retrieval/bm25.py": "9468af66b931c276",
+   "retrieval/corpus.py": "a9727dd8af8ec035",
+   "retrieval/dense.py": "0661020651e70f84",
+   "retrieval/hybrid.py": "6485c2b3bf37f241",
+   "retrieval/query.py": "e73048681aef62a7",
+   "retrieval/signals.py": "9083d87cb15762bc",
+   "tools/__init__.py": "e3b0c44298fc1c14",
+   "tools/env.py": "bd2de9f1ed40d3a0",
+   "tools/impl.py": "2b8cf742fbe64377",
+   "tools/ledger.py": "91b38b3a86c06a22",
+   "tools/schemas.py": "bbf24f3051356bc7",
+   "tools/sql_templates.py": "414eca08158d9c0c",
+   "tools/toolbox.py": "f339335bf450b67e",
+   "tools/untrusted.py": "66bd82da1b6b094b"
+  },
+  "splits": {
+   "dev": [
+    "orders_c01",
+    "orders_c02",
+    "orders_c03",
+    "orders_c04",
+    "orders_c05",
+    "orders_c06",
+    "orders_c07",
+    "orders_c08",
+    "orders_c09",
+    "orders_c10"
+   ],
+   "dev_topologies": [
+    "orders"
+   ],
+   "split_by": "topology",
+   "test": [
+    "ad_events_c01",
+    "ad_events_c02",
+    "ad_events_c03",
+    "ad_events_c04",
+    "ad_events_c05",
+    "ad_events_c06",
+    "ad_events_c07",
+    "ad_events_c08",
+    "ad_events_c09",
+    "ad_events_c10",
+    "subscriptions_c01",
+    "subscriptions_c02",
+    "subscriptions_c03",
+    "subscriptions_c04",
+    "subscriptions_c05",
+    "subscriptions_c06",
+    "subscriptions_c07",
+    "subscriptions_c08",
+    "subscriptions_c09",
+    "subscriptions_c10"
+   ],
+   "test_topologies": [
+    "subscriptions",
+    "ad_events"
+   ]
+  }
+ },
+ "frozen_at": "2026-11-22T03:13:04.009343+00:00"
+}

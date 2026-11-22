@@ -26,7 +26,7 @@ from pydantic import ValidationError
 
 from agent import closure_checker, prompts
 from agent.schemas import Diagnosis, diagnosis_json_schema
-from retrieval.hybrid import Retriever, load_weights
+from retrieval.query import query_from_alert
 from tools.env import CaseEnv
 from tools.ledger import Ledger
 from tools.toolbox import TOOLS, ToolBox, _strip_titles, tool_specs
@@ -38,6 +38,7 @@ MAX_RELEASE_ATTEMPTS = 3
 # (5a releases it; 5b and 5c judge it, and failed conditions are fed back for the remaining calls).
 CHECKPOINT_AT = 6
 RETRIEVAL_K = 5
+SEED_RETRIEVAL = True  # D32: start every agent config from config 4's top-k
 STATUSES = ["open", "supported", "ruled_out"]
 
 
@@ -87,7 +88,9 @@ class Usage:
     output_tokens: int = 0
     thinking_tokens: int = 0
     cost_usd: float = 0.0
+    standalone_cost_usd: float = 0.0
     latency_s: float = 0.0
+    standalone_latency_s: float = 0.0
     cached_calls: int = 0
     by_role: dict = field(default_factory=dict)
 
@@ -98,7 +101,9 @@ class Usage:
         self.output_tokens += resp.output_tokens or 0
         self.thinking_tokens += resp.thinking_tokens or 0
         self.cost_usd += resp.cost_usd or 0.0
+        self.standalone_cost_usd += getattr(resp, "standalone_cost_usd", None) or 0.0
         self.latency_s += 0.0 if resp.cached else resp.latency_s
+        self.standalone_latency_s += resp.latency_s or 0.0
         self.cached_calls += int(resp.cached)
 
 
@@ -118,8 +123,11 @@ class Agent:
             raise ValueError(config)
         self.config, self.critic = config, AGENT_CONFIGS[config]
         self.env, self.llm, self.ledger = env, llm, ledger
-        retriever = Retriever("rerank", load_weights("rerank"), env=env, exclude_case=case_id)
-        self.box = ToolBox(env, ledger, retriever=retriever)
+        from agent.configs import K, make_retriever  # local import: configs imports nothing from here
+        # the same retriever, weights and off-graph share as config 4, so 5a to 5c build on 4
+        self.box = ToolBox(env, ledger, retriever=make_retriever("4_rerank", env, case_id))
+        self.seed_k = K
+        self.n_seed = 0
         self.max_tool_calls, self.max_release_attempts = max_tool_calls, max_release_attempts
         self.checkpoint_at = min(CHECKPOINT_AT, max_tool_calls)
         self.usage = Usage()
@@ -136,7 +144,17 @@ class Agent:
 
     @property
     def tool_calls(self) -> int:
-        return len(self.ledger)
+        """Planner-chosen calls; the seed retrieval does not use the budget."""
+        return len(self.ledger) - self.n_seed
+
+    def seed(self) -> None:
+        """D32: the first ledger entry is config 4's top-k for the alert query, before any planning."""
+        e = self.box.call("retrieve_runbook_or_incident", {"query": query_from_alert(self.env.alert), "k": self.seed_k},
+                          step=0)
+        self.n_seed = 1
+        self.trace.append({"step": 0, "plan": {"done": False, "next_tool": "retrieve_runbook_or_incident",
+                                               "purpose": "seed: config 4 top-k for the alert"},
+                           "tool_call": e["evidence_id"], "judge": None})
 
     def plan(self, feedback: str | None) -> dict | None:
         out, err = _json_call(self.llm, "planner", self.planner_system,
@@ -200,6 +218,8 @@ class Agent:
     # ---------------------------------------------------------------- loop
 
     def run(self) -> dict:
+        if SEED_RETRIEVAL and not self.n_seed:
+            self.seed()
         feedback, attempts, released, withheld = None, 0, None, None
         step = 0
         while True:
@@ -266,7 +286,8 @@ def run_agent(config: str, env: CaseEnv, case_id: str, llm, ledger: Ledger):
                           for d in e["result"]["docs"]}),
         input_tokens=u.input_tokens, output_tokens=u.output_tokens, thinking_tokens=u.thinking_tokens,
         latency_s=round(u.latency_s if u.cached_calls < u.llm_calls else time.perf_counter() - t0, 3),
-        cost_usd=u.cost_usd, cached=u.cached_calls == u.llm_calls, llm_calls=u.llm_calls, tool_calls=len(entries),
+        cost_usd=u.cost_usd, standalone_cost_usd=round(u.standalone_cost_usd, 8),
+        standalone_latency_s=round(u.standalone_latency_s, 3), cached=u.cached_calls == u.llm_calls, llm_calls=u.llm_calls, tool_calls=len(entries),
         model_version=getattr(agent.llm, "model", None),
         extra={"withheld": result["withheld"], "attempts": result["attempts"], "trace": agent.trace,
                "llm_calls_by_role": u.by_role, "evidence_ids": [e["evidence_id"] for e in entries]},

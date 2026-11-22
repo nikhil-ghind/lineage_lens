@@ -114,8 +114,15 @@ def _mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
+# Configs whose retrieved list is the retriever's fixed top-k. An agent's retrieved list is whatever
+# its retrieval tool calls returned (often nothing), so top-k recall is not defined for it; agents
+# report how often they retrieved instead, and their recall stays per case only.
+TOPK_CONFIGS = {"2_dense", "3_hybrid", "4_rerank"}
+
+
 def score(rows: list[dict]) -> dict:
     cases = [score_case(r) for r in rows]
+    topk = [c for c, r in zip(cases, rows) if r.get("config") in TOPK_CONFIGS]
     n = len(cases)
     answered = [c for c in cases if c["answered"]]
     truth = [c["fault_type"] for c in cases]
@@ -133,9 +140,10 @@ def score(rows: list[dict]) -> dict:
         "coverage": len(answered) / n if n else None,
         "selective_accuracy": _mean([c["joint_top1"] for c in answered]),
         "valid_output_rate": _mean([c["valid"] for c in cases]),
-        "recall_at_k": _mean([c.get("recall_at_k") for c in cases]),
-        "precision_at_k": _mean([c.get("precision_at_k") for c in cases]),
-        "root_doc_hit": _mean([c.get("root_doc_hit") for c in cases]),
+        "recall_at_k": _mean([c.get("recall_at_k") for c in topk]),
+        "precision_at_k": _mean([c.get("precision_at_k") for c in topk]),
+        "root_doc_hit": _mean([c.get("root_doc_hit") for c in topk]),
+        "retrieval_used_rate": _mean([bool(r.get("retrieved")) for r in rows]),
         "cited_precision": _mean([c.get("cited_precision") for c in cases]),
         "citation_validity": _mean([c.get("citation_validity") for c in cases]),
         "joint_top1_by_fault_type": {t: _mean(v) for t, v in sorted(by_type.items())},
@@ -143,6 +151,9 @@ def score(rows: list[dict]) -> dict:
         "output_tokens_mean": _mean([r.get("output_tokens") for r in rows]),
         "latency_s_mean": _mean([r.get("latency_s") for r in rows]),
         "cost_usd_total": sum(r.get("cost_usd") or 0 for r in rows),
+        # per-case cost and latency as if every call ran uncached (use these to compare configs)
+        "standalone_cost_usd_mean": _mean([r.get("standalone_cost_usd") for r in rows]),
+        "standalone_latency_s_mean": _mean([r.get("standalone_latency_s") for r in rows]),
         "llm_calls_mean": _mean([r.get("llm_calls") for r in rows]),
         "tool_calls_mean": _mean([r.get("tool_calls") for r in rows]),
         "configs": dict(Counter(r["config"] for r in rows)),

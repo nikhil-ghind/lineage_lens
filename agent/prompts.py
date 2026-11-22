@@ -109,6 +109,14 @@ def render_entry(e: dict, max_chars: int = 1500) -> str:
     head = f"[{e['evidence_id']}] {e['tool']}({json.dumps(e['args'], sort_keys=True)})"
     if not e.get("ok"):
         return f"{head} -> ERROR: {e.get('error')}"
+    if e["tool"] == "retrieve_runbook_or_incident":
+        # every document is shown (each bounded by the tool's snippet limit), so a top-k result is never cut
+        # to its first document or two by the overall cap (D32)
+        docs = e["result"].get("docs") or []
+        body = "\n\n".join(f"doc_id: {d['doc_id']}\ntitle: {d['title']}"
+                           + ("\nsuspected_injection: true" if d.get("suspected_injection") else "")
+                           + f"\n{d['snippet']}" for d in docs) or "(no documents)"
+        return f"{head} ->\n" + fence(body, e["evidence_id"])
     return f"{head} ->\n" + fence(json.dumps(e["result"], separators=(",", ":"))[:max_chars], e["evidence_id"])
 
 

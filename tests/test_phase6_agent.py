@@ -6,6 +6,7 @@ import re
 import pytest
 
 from agent import closure_checker as cc
+from agent import loop
 from agent.loop import MAX_TOOL_CALLS, Agent, run_agent
 from benchmark.casework import CASES_DIR
 from llm.client import LLMResponse
@@ -16,6 +17,14 @@ from tools.toolbox import ToolBox
 CID = "orders_c05"  # join fan-out in int_order_totals; distractor: comment-only edit elsewhere
 ROOT = "model.orders.int_order_totals"
 FAILING = "test.orders.unique_int_order_totals_order_id"
+
+
+@pytest.fixture(autouse=True)
+def _seed_off_for_scripted_loops(request, monkeypatch):
+    """The scripted loop tests count ledger entries from ev-0001; the D32 seed is tested on its own below.
+    Slow tests (real model) keep the seed, as the experiment does."""
+    if not request.node.get_closest_marker("slow") and "seed" not in request.node.name:
+        monkeypatch.setattr(loop, "SEED_RETRIEVAL", False)
 
 
 @pytest.fixture
@@ -249,3 +258,30 @@ def test_abstaining_at_the_checkpoint_keeps_probing_in_every_config(env, tmp_pat
         agent = Agent(config, env, CID, llm, Ledger(tmp_path / f"{config}.jsonl"))
         out = agent.run()
         assert len(agent.ledger) == MAX_TOOL_CALLS and out["diagnosis"]["abstain"], config
+
+
+# ---------------------------------------------------------------- D32 seed retrieval
+
+def test_seed_is_config_4_top_k_and_uses_no_budget(env, tmp_path):
+    from agent.configs import K, make_retriever
+    from retrieval.query import query_from_alert
+    llm = FakeLLM([plan("get_failed_run")] * 50, ARGS, diag())
+    agent = Agent("5a_agent", env, CID, llm, Ledger(tmp_path / "l.jsonl"), max_tool_calls=4)
+    agent.run()
+    first = agent.ledger.entries()[0]
+    assert first["tool"] == "retrieve_runbook_or_incident" and first["ok"] and agent.trace[0]["step"] == 0
+    want = [d["doc_id"] for d in make_retriever("4_rerank", env, CID).search(query_from_alert(env.alert), K)]
+    assert [d["doc_id"] for d in first["result"]["docs"]] == want
+    assert len(agent.ledger) == 4 + 1 and agent.tool_calls == 4  # the seed is outside the planner budget
+
+
+def test_seed_documents_are_all_shown_to_the_planner(env, tmp_path):
+    llm = FakeLLM([plan(None, done=True)], ARGS, diag())
+    seen = []
+    orig = llm.chat
+    llm.chat = lambda messages, **kw: (seen.append(messages[1]["content"]), orig(messages, **kw))[1]
+    agent = Agent("5a_agent", env, CID, llm, Ledger(tmp_path / "l.jsonl"))
+    agent.run()
+    docs = agent.ledger.entries()[0]["result"]["docs"]
+    assert len(docs) == 5 and all(f"doc_id: {d['doc_id']}" in seen[0] for d in docs)
+    assert '<untrusted source="ev-0001">' in seen[0]

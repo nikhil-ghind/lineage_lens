@@ -99,6 +99,16 @@ def test_cost_and_budget_stop(mk, monkeypatch):
     assert len(calls) == 2
 
 
+def test_cache_hit_spends_nothing_but_keeps_its_standalone_cost(mk, monkeypatch):
+    monkeypatch.setenv("LL_ALLOW_PAID", "1")
+    monkeypatch.setattr(llm, "load_prices", lambda: {"gemini:test@standard": {"input_per_m": 1.0, "output_per_m": 10.0}})
+    c = mk("gemini", "test")
+    first, again = c.chat(MSGS), c.chat(MSGS)
+    assert not first.cached and again.cached
+    assert again.cost_usd == 0.0 and again.standalone_cost_usd == pytest.approx(first.cost_usd) == pytest.approx(0.006)
+    assert c.spent_usd() == pytest.approx(0.006)  # the budget only counts real spend
+
+
 def test_paid_prices_carry_a_verification_date_and_source():
     data = json.loads(llm.PRICES_PATH.read_text())
     paid = {k: v for k, v in data["models"].items() if k.split(":")[0] in llm.PAID_BACKENDS}
@@ -135,3 +145,14 @@ def test_gemini_smoke_tool_call(tmp_path):
     r = c.chat([{"role": "user", "content": "The run that refreshes fct_daily_revenue failed. Call one tool to start."}],
                tools=tool_specs())
     assert r.tool_calls
+
+
+@pytest.mark.slow
+def test_ollama_sees_the_whole_long_prompt(tmp_path):
+    """Regression: Ollama's default context silently kept only the tail of long prompts."""
+    c = LLMClient("ollama", "qwen3.5:9b", thinking=None, cache_dir=tmp_path / "c", cost_log=tmp_path / "l.jsonl",
+                  timeout_s=300, max_output_tokens=20)
+    filler = " ".join(f"row{i} value {i * 7}" for i in range(1500))  # well past 4k tokens
+    r = c.chat([{"role": "user", "content": "The secret code is PURPLE-42.\n" + filler +
+                 "\nWhat is the secret code? Answer with the code only."}])
+    assert "PURPLE-42" in r.text and r.input_tokens > 10000

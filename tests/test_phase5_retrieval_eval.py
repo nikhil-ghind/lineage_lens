@@ -162,3 +162,14 @@ def test_single_call_configs_give_valid_json_with_qwen():
     for config in SINGLE_CALL:
         o = run_single_call(config, env("orders_c01"), "orders_c01", llm)
         assert o.valid, (config, o.error)
+
+
+def test_agent_retrieval_does_not_enter_topk_recall():
+    l = load_label(CASES_DIR / "orders_c01")
+    rel = list(l.relevant_doc_ids)
+    agent = [dict(_row("orders_c01", None, None, abstain=True, retrieved=["not-relevant"]), config="5b_checker"),
+             dict(_row("orders_c02", None, None, abstain=True), config="5b_checker")]
+    s = score(agent)["summary"]
+    assert s["recall_at_k"] is None and s["root_doc_hit"] is None and s["retrieval_used_rate"] == 0.5
+    single = dict(_row("orders_c01", None, None, abstain=True, retrieved=rel[:1]), config="4_rerank")
+    assert score([single])["summary"]["recall_at_k"] == pytest.approx(1 / len(rel))

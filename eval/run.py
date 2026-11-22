@@ -59,7 +59,7 @@ def snapshot(config: str, case_ids: list[str], llm: LLMClient | None) -> dict:
         "llm": None if llm is None else {
             "backend": llm.backend, "model": llm.model, "service_tier": llm.service_tier,
             "temperature": llm.temperature, "seed": llm.seed, "max_output_tokens": llm.max_output_tokens,
-            "thinking": llm.thinking,
+            "thinking": llm.thinking, "num_ctx": getattr(llm, "num_ctx", None),
         },
         "retrieval": {"k": configs.K, "off_graph_slots": configs.OFF_GRAPH_SLOTS,
                       "weights_sha": _sha(WEIGHTS_PATH.read_text()) if WEIGHTS_PATH.exists() else None,
@@ -75,10 +75,17 @@ def snapshot(config: str, case_ids: list[str], llm: LLMClient | None) -> dict:
     }
 
 
-def run(config: str, case_ids: list[str], llm: LLMClient | None, out_root: Path = RUNS, tag: str = "") -> Path:
+def run(config: str, case_ids: list[str], llm: LLMClient | None, out_root: Path = RUNS, tag: str = "",
+        frozen: bool = False) -> Path:
     if config not in ALL_CONFIGS:
         raise ValueError(f"unknown config {config}; choose from {ALL_CONFIGS}")
     snap = snapshot(config, case_ids, llm)
+    if frozen:
+        from eval import freeze
+        diffs = freeze.check()
+        if diffs:
+            raise RuntimeError("tree differs from eval/frozen_config.json:\n  " + "\n  ".join(diffs))
+        snap["frozen_manifest_sha"] = freeze.manifest_sha()
     model = "none" if llm is None else f"{llm.backend}-{llm.model.replace(':', '_')}"
     run_id = f"{datetime.now(timezone.utc):%Y%m%dT%H%M%S}_{config}_{model}{'_' + tag if tag else ''}"
     out = Path(out_root) / run_id
@@ -117,13 +124,26 @@ def main(argv=None) -> None:
     ap.add_argument("--model", default="qwen3.5:9b")
     ap.add_argument("--tier", default="standard")
     ap.add_argument("--thinking", default="off")
+    ap.add_argument("--max-output-tokens", type=int, default=2048)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--frozen", action="store_true",
+                    help="refuse to run unless the tree matches eval/frozen_config.json; model settings come from it")
     args = ap.parse_args(argv)
     case_ids = args.cases or load_splits()[args.split]
-    llm = None if args.config == "0_baseline" else LLMClient(
-        args.backend, args.model, thinking=None if args.thinking == "off" else args.thinking,
-        service_tier=args.tier, timeout_s=300)
-    out = run(args.config, case_ids, llm, tag=args.tag)
+    if args.config == "0_baseline":
+        llm = None
+    elif args.frozen:
+        from eval import freeze
+        m = freeze.model_for(args.backend, args.model)
+        if args.config not in m["configs"]:
+            raise SystemExit(f"{args.config} is not frozen for {args.model}; frozen configs: {m['configs']}")
+        llm = LLMClient(m["backend"], m["model"], thinking=m["thinking"], temperature=m["temperature"], seed=m["seed"],
+                        max_output_tokens=m["max_output_tokens"], service_tier=m.get("service_tier") or "standard",
+                        timeout_s=600, **({"num_ctx": m["num_ctx"]} if m.get("num_ctx") else {}))
+    else:
+        llm = LLMClient(args.backend, args.model, thinking=None if args.thinking == "off" else args.thinking,
+                        service_tier=args.tier, timeout_s=600, max_output_tokens=args.max_output_tokens)
+    out = run(args.config, case_ids, llm, tag=args.tag, frozen=args.frozen)
     s = json.loads((out / "scores.json").read_text())["summary"]
     print(out.relative_to(RUNS.parent))
     for k in ("n", "joint_top1", "joint_top3", "coverage", "fault_type_macro_f1", "recall_at_k", "root_doc_hit", "latency_s_mean"):

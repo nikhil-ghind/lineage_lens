@@ -38,6 +38,15 @@ class BudgetError(RuntimeError):
     pass
 
 
+class ContextTruncated(RuntimeError):
+    """The backend reported far fewer prompt tokens than were sent: it silently dropped part of the prompt."""
+
+
+# Ollama's default context window silently keeps only the tail of a longer prompt (found 2026-11-20:
+# a 27k-token prompt was cut to 2,050 tokens). Every Ollama request sets it explicitly.
+OLLAMA_NUM_CTX = 16384
+
+
 @dataclass
 class LLMResponse:
     text: str
@@ -48,7 +57,10 @@ class LLMResponse:
     model_version: str | None
     latency_s: float
     cached: bool = False
-    cost_usd: float | None = None
+    cost_usd: float | None = None  # money actually spent on this call (0 on a cache hit)
+    # what the call costs when run standalone (priced from its tokens even on a cache hit), so configs
+    # that share cached calls are still compared at their true per-run cost
+    standalone_cost_usd: float | None = None
     request_hash: str = ""
     raw_finish: str | None = None
     extra: dict = field(default_factory=dict)
@@ -87,6 +99,7 @@ class LLMClient:
         timeout_s: float = 120.0,
         service_tier: str = "standard",  # gemini only: "standard" (default) or "flex" (half price, best effort; 503s and timeouts seen 2026-11-20)
         transport=None,  # tests inject a fake: transport(request) -> dict
+        num_ctx: int = OLLAMA_NUM_CTX,  # ollama only: context window (prompt + reply)
     ):
         if backend not in ("ollama", "gemini"):
             raise ValueError(backend)
@@ -97,6 +110,7 @@ class LLMClient:
         if service_tier not in ("flex", "standard"):
             raise ValueError(service_tier)
         self.service_tier = service_tier if backend == "gemini" else None
+        self.num_ctx = num_ctx if backend == "ollama" else None
         self._transport = transport
         self.n_backend_calls = 0
 
@@ -111,11 +125,14 @@ class LLMClient:
             "max_output_tokens": self.max_output_tokens, "thinking": self.thinking,
             "service_tier": self.service_tier,
         }
+        if self.backend == "ollama":
+            request["num_ctx"] = self.num_ctx  # part of the cache key: old truncated replies are never reused
         key = sha256(request)
         path = self.cache_dir / f"{key}.json"
         if use_cache and path.exists():
             resp = LLMResponse(**json.loads(path.read_text()))
             resp.cached, resp.cost_usd = True, 0.0
+            resp.standalone_cost_usd = self._cost(resp, self._price())
             self._log(resp)
             return resp
 
@@ -125,6 +142,7 @@ class LLMClient:
         self.n_backend_calls += 1
         resp = LLMResponse(latency_s=round(time.perf_counter() - t0, 3), request_hash=key, **out)
         resp.cost_usd = self._cost(resp, price)
+        resp.standalone_cost_usd = resp.cost_usd
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(asdict(resp), indent=1, default=str))
         self._log(resp)
@@ -196,8 +214,14 @@ class LLMClient:
         think = req["thinking"] not in (None, "off")
         r = client.chat(
             model=req["model"], messages=messages, tools=tools, think=think, format=req.get("json_schema"),
-            options={"temperature": req["temperature"], "seed": req["seed"], "num_predict": req["max_output_tokens"]},
+            options={"temperature": req["temperature"], "seed": req["seed"], "num_predict": req["max_output_tokens"],
+                     "num_ctx": req["num_ctx"]},
         )
+        sent_chars = sum(len(m["content"] or "") for m in messages) + len(json.dumps(req.get("json_schema") or {}))
+        if r.prompt_eval_count is not None and r.prompt_eval_count < sent_chars / 8:
+            # about 3 to 4 characters per token; under 1 token per 8 characters means the prompt was cut
+            raise ContextTruncated(f"sent ~{sent_chars} chars but the backend counted {r.prompt_eval_count} prompt "
+                                   f"tokens (num_ctx={req['num_ctx']})")
         calls = [{"name": c.function.name, "args": dict(c.function.arguments or {})} for c in (r.message.tool_calls or [])]
         return {
             "text": r.message.content or "", "tool_calls": calls,

@@ -40,6 +40,8 @@ class Outcome:
     thinking_tokens: int | None = None
     latency_s: float | None = None
     cost_usd: float | None = None
+    standalone_cost_usd: float | None = None
+    standalone_latency_s: float | None = None
     cached: bool = False
     request_hash: str | None = None
     model_version: str | None = None
@@ -77,6 +79,7 @@ def run_single_call(config: str, env: CaseEnv, case_id: str, llm, weights=None) 
         retrieved=[d["doc_id"] for d in docs or []],
         input_tokens=resp.input_tokens, output_tokens=resp.output_tokens, thinking_tokens=resp.thinking_tokens,
         latency_s=resp.latency_s if not resp.cached else round(time.perf_counter() - t0, 3),
-        cost_usd=resp.cost_usd, cached=resp.cached, request_hash=resp.request_hash,
+        cost_usd=resp.cost_usd, standalone_cost_usd=resp.standalone_cost_usd, standalone_latency_s=resp.latency_s,
+        cached=resp.cached, request_hash=resp.request_hash,
         model_version=resp.model_version, llm_calls=1,
     )
