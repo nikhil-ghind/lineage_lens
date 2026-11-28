@@ -1,0 +1,803 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c02 5a_agent</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c02: 5a agent, no gate</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T183505_5a_agent_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag warn">abstained</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 71 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.assert_invoice_amount_matches_plan&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  },
+  {
+   &quot;message&quot;: &quot;Got 71 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 4,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 11 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>53.25 ms, result hash ea98956ac366</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nfail assert_invoice_amount_matches_plan: Got 71 results, configured to fail if != 0\nfail not_null_fct_invoices_expected_amount: Got 71 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.subscriptions&quot;,
+   &quot;score&quot;: 1.193324,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.subscriptions.\nColumns: subscription_id BIGINT, account_id BIGINT, plan_id BIGINT, status VARCHAR, started_at DATE\nFeeds: stg_subscriptions&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.subscriptions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.usage_events&quot;,
+   &quot;score&quot;: 1.069226,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.usage_events.\nColumns: event_id BIGINT, account_id BIGINT, event_date DATE, feature VARCHAR, quantity BIGINT\nFeeds: stg_usage_events&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.usage_events&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-assert_invoice_amount_matches_plan&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: test.\nReads from: fct_invoices\nSQL:\n-- Every invoice must bill exactly its subscription&#x27;s plan price.\nselect invoice_id, amount, expected_amount\nfrom {{ ref(&#x27;fct_invoices&#x27;) }}\nwhere expected_amount is null\n   or abs(amount - expected_amount) &gt; 0.01&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions test assert_invoice_amount_matches_plan&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 0.593277,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.572481,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Find upstream lineage of fct_invoices to understand how expected_amount is populated and which upstream models/sources feed into it.</p><ul><li>fct_invoices / null_rate_spike: <span class='muted'>open</span></li><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>fct_invoices / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>query_lineage</code> <span class='muted'>0.35 ms, result hash cde4afbd891c</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;fct_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.subscriptions.fct_invoices&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_subscription_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.int_subscription_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_invoices&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_invoices&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.invoices&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.invoices&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.plans&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.plans&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.subscriptions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Check raw table schema and row counts differences between the failed run and the last successful run for raw.invoices, raw.subscriptions, and raw.plans to see if any upstream source table is missing rows or changed schema.</p><ul><li>raw.plans / late_partition: <span class='muted'>open</span></li><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>fct_invoices / null_rate_spike: <span class='muted'>open</span></li><li>fct_invoices / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>30.98 ms, result hash d1ab4c37ab76</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;250&quot;,
+   &quot;before&quot;: &quot;250&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.accounts&quot;
+  },
+  {
+   &quot;after&quot;: &quot;400&quot;,
+   &quot;before&quot;: &quot;383&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6&quot;,
+   &quot;before&quot;: &quot;6&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans&quot;
+  },
+  {
+   &quot;after&quot;: &quot;BIGINT&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.subscriptions._extract_version&quot;
+  },
+  {
+   &quot;after&quot;: &quot;400&quot;,
+   &quot;before&quot;: &quot;397&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.subscriptions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;BIGINT&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.usage_events._extract_version&quot;
+  },
+  {
+   &quot;after&quot;: &quot;1800&quot;,
+   &quot;before&quot;: &quot;1740&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.usage_events&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 24,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check if model SQL changed between the runs for fct_invoices or int_subscription_plans</p><ul><li>raw.subscriptions / null_rate_spike: <span class='muted'>open</span></li><li>raw.plans / late_partition: <span class='muted'>open</span></li><li>raw.invoices / null_rate_spike: <span class='muted'>open</span></li><li>fct_invoices / null_rate_spike: <span class='muted'>supported</span></li><li>fct_invoices / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>8.91 ms, result hash c4ed9dfc8c1b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;fct_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 1,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Check null count and null rate of plan_id in raw.subscriptions to determine if missing plan references cause null expected_amount in fct_invoices</p><ul><li>raw.subscriptions / null_rate_spike: <span class='muted'>open</span></li><li>raw.invoices / null_rate_spike: <span class='muted'>open</span></li><li>raw.subscriptions / schema_drift: <span class='muted'>open</span></li><li>fct_invoices / null_rate_spike: <span class='muted'>supported</span></li><li>raw.plans / late_partition: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0005</b> <code>run_readonly_sql</code> <span class='muted'>29.65 ms, result hash bf051ee30cce</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;plan_id&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   400,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;plan_id\&quot;) as n_null, round((count(*) - count(\&quot;plan_id\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;subscriptions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Check for SQL code changes in int_subscription_plans between the last successful run and current run.</p><ul><li>raw.subscriptions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.invoices / null_rate_spike: <span class='muted'>open</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>open</span></li><li>fct_invoices / null_rate_spike: <span class='muted'>supported</span></li><li>raw.subscriptions / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0006</b> <code>inspect_schema_config_diff</code> <span class='muted'>12.21 ms, result hash c4ed9dfc8c1b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 1,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Check for null expected_amount rows in fct_invoices to see why expected_amount is null, or inspect orphan subscription keys between raw.invoices and raw.subscriptions</p><ul><li>raw.subscriptions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.invoices / null_rate_spike: <span class='muted'>open</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>open</span></li><li>fct_invoices / null_rate_spike: <span class='muted'>supported</span></li><li>raw.subscriptions / duplicate_delivery: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='muted'>32.97 ms, result hash 9407c914964d</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;expected_amount&quot;,
+  &quot;table&quot;: &quot;fct_invoices&quot;
+ },
+ &quot;template&quot;: &quot;rows_where_null&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;invoice_id&quot;,
+  &quot;subscription_id&quot;,
+  &quot;account_id&quot;,
+  &quot;invoice_date&quot;,
+  &quot;amount&quot;,
+  &quot;expected_amount&quot;,
+  &quot;invoice_status&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   4,
+   220,
+   145,
+   &quot;2026-10-03&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   14,
+   107,
+   231,
+   &quot;2026-10-04&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   27,
+   303,
+   87,
+   &quot;2026-10-05&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   28,
+   333,
+   122,
+   &quot;2026-10-05&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   29,
+   363,
+   68,
+   &quot;2026-10-05&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   33,
+   54,
+   67,
+   &quot;2026-10-06&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   40,
+   229,
+   164,
+   &quot;2026-10-06&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   45,
+   304,
+   179,
+   &quot;2026-10-06&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   56,
+   305,
+   200,
+   &quot;2026-10-07&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   60,
+   24,
+   200,
+   &quot;2026-10-08&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   61,
+   60,
+   63,
+   &quot;2026-10-08&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   67,
+   18,
+   33,
+   &quot;2026-10-09&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   69,
+   52,
+   155,
+   &quot;2026-10-09&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   76,
+   195,
+   180,
+   &quot;2026-10-09&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   88,
+   58,
+   79,
+   &quot;2026-10-10&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   89,
+   79,
+   156,
+   &quot;2026-10-10&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   91,
+   115,
+   113,
+   &quot;2026-10-10&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   101,
+   63,
+   19,
+   &quot;2026-10-11&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   104,
+   145,
+   47,
+   &quot;2026-10-11&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   105,
+   166,
+   249,
+   &quot;2026-10-11&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   111,
+   309,
+   58,
+   &quot;2026-10-11&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   122,
+   310,
+   85,
+   &quot;2026-10-12&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   123,
+   340,
+   119,
+   &quot;2026-10-12&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   134,
+   311,
+   91,
+   &quot;2026-10-13&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   136,
+   371,
+   40,
+   &quot;2026-10-13&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   139,
+   31,
+   218,
+   &quot;2026-10-14&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   154,
+   81,
+   246,
+   &quot;2026-10-15&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   157,
+   117,
+   22,
+   &quot;2026-10-15&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   158,
+   134,
+   89,
+   &quot;2026-10-15&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   161,
+   200,
+   182,
+   &quot;2026-10-15&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   164,
+   313,
+   145,
+   &quot;2026-10-15&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   170,
+   168,
+   152,
+   &quot;2026-10-16&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   172,
+   216,
+   85,
+   &quot;2026-10-16&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   178,
+   96,
+   120,
+   &quot;2026-10-17&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   179,
+   112,
+   34,
+   &quot;2026-10-17&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   193,
+   152,
+   26,
+   &quot;2026-10-18&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   198,
+   316,
+   184,
+   &quot;2026-10-18&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   210,
+   234,
+   88,
+   &quot;2026-10-19&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   216,
+   59,
+   243,
+   &quot;2026-10-20&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   220,
+   108,
+   74,
+   &quot;2026-10-20&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   223,
+   188,
+   80,
+   &quot;2026-10-20&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   226,
+   251,
+   65,
+   &quot;2026-10-20&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   235,
+   38,
+   225,
+   &quot;2026-10-21&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   238,
+   142,
+   212,
+   &quot;2026-10-21&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;open&quot;
+  ],
+  [
+   239,
+   178,
+   247,
+   &quot;2026-10-21&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   247,
+   25,
+   159,
+   &quot;2026-10-22&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   255,
+   196,
+   216,
+   &quot;2026-10-22&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   256,
+   223,
+   1,
+   &quot;2026-10-22&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   257,
+   320,
+   38,
+   &quot;2026-10-22&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   260,
+   10,
+   232,
+   &quot;2026-10-23&quot;,
+   &quot;49.00&quot;,
+   null,
+   &quot;paid&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select * from \&quot;main\&quot;.\&quot;fct_invoices\&quot; where \&quot;expected_amount\&quot; is null order by all) as q limit 51&quot;,
+ &quot;template&quot;: &quot;rows_where_null&quot;,
+ &quot;truncated&quot;: true,
+
+[cut for display]</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><p class='muted'>missing: you abstained at the checkpoint, but tool calls remain; probe what is missing (what changed since the last success, and the data of the tables upstream of the failure)</p></div></div><div class='step'><b>Step 8</b><p>Planner: Check orphan plan_ids between raw.subscriptions and raw.plans to see why expected_amount is null in fct_invoices</p><ul><li>raw.plans / late_partition: <span class='muted'>open</span></li><li>raw.subscriptions / schema_drift: <span class='muted'>open</span></li><li>stg_subscriptions / config_error: <span class='muted'>open</span></li><li>raw.plans / null_rate_spike: <span class='muted'>open</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0008</b> <code>run_readonly_sql</code> <span class='muted'>28.05 ms, result hash 3c8c6519ed95</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;plan_id&quot;,
+  &quot;parent_column&quot;: &quot;plan_id&quot;,
+  &quot;parent_table&quot;: &quot;raw.plans&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;orphan_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;orphan_key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select c.\&quot;plan_id\&quot; as orphan_key, count(*) as n from \&quot;raw\&quot;.\&quot;subscriptions\&quot; as c left join \&quot;raw\&quot;.\&quot;plans\&quot; as p on c.\&quot;plan_id\&quot; = p.\&quot;plan_id\&quot; where p.\&quot;plan_id\&quot; is null group by 1 order by 1) as q limit 51&quot;,
+ &quot;template&quot;: &quot;orphan_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Check code diff for stg_subscriptions and stg_plans to see why expected_amount in fct_invoices is coming out null</p><ul><li>stg_subscriptions / config_error: <span class='muted'>open</span></li><li>raw.subscriptions / schema_drift: <span class='muted'>open</span></li><li>raw.plans / late_partition: <span class='muted'>ruled_out</span></li><li>raw.plans / null_rate_spike: <span class='muted'>ruled_out</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0009</b> <code>inspect_schema_config_diff</code> <span class='muted'>11.65 ms, result hash c4ed9dfc8c1b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;stg_subscriptions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 1,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 10</b><p>Planner: Check why expected_amount in fct_invoices is null by inspecting orphan_keys between raw.invoices (subscription_id) and int_subscription_plans or raw.subscriptions.</p><ul><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li><li>raw.subscriptions / schema_drift: <span class='muted'>open</span></li><li>stg_plans / schema_drift: <span class='muted'>open</span></li><li>fct_invoices / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='muted'>31.9 ms, result hash ab8a7287a5bc</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;subscription_id&quot;,
+  &quot;parent_column&quot;: &quot;subscription_id&quot;,
+  &quot;parent_table&quot;: &quot;int_subscription_plans&quot;,
+  &quot;table&quot;: &quot;stg_invoices&quot;
+ },
+ &quot;template&quot;: &quot;orphan_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;orphan_key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select c.\&quot;subscription_id\&quot; as orphan_key, count(*) as n from \&quot;main\&quot;.\&quot;stg_invoices\&quot; as c left join \&quot;main\&quot;.\&quot;int_subscription_plans\&quot; as p on c.\&quot;subscription_id\&quot; = p.\&quot;subscription_id\&quot; where p.\&quot;subscription_id\&quot; is null group by 1 order by 1) as q limit 51&quot;,
+ &quot;template&quot;: &quot;orphan_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Check the SQL definition and documentation for int_subscription_plans to understand how price/expected_amount is joined and why schema drift in raw.subscriptions (_extract_version) or duplicate rows affected expected_amount.</p><ul><li>raw.subscriptions / schema_drift: <span class='muted'>supported</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li><li>fct_invoices / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0011</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>19.97 ms, result hash a0540cc4ec7f</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;int_subscription_plans expected_amount assert_invoice_amount_matches_plan&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.subscriptions&quot;,
+   &quot;score&quot;: 1.194008,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.subscriptions.\nColumns: subscription_id BIGINT, account_id BIGINT, plan_id BIGINT, status VARCHAR, started_at DATE\nFeeds: stg_subscriptions&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.subscriptions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-fct_invoices&quot;,
+   &quot;score&quot;: 1.083243,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Invoices with the account and the plan price they should match.\nMaterialized as: table.\nReads from: int_subscription_plans, stg_invoices\nFeeds: fct_daily_billing\nTests: assert_invoice_amount_matches_plan, not_null_fct_invoices_expected_amount, not_null_fct_invoices_invoice_id, relationships_fct_invoices_account_id__account_id__ref_dim_accounts_, unique_fct_invoices_invoice_id\nSQL:\nselect\n    i.invoice_id,\n    i.subscription_id,\n    s.account_id,\n    i.invoice_date,\n    i.amount,\n    s.monthly_price as expected_amount,\n    i.invoice_status\nfrom {{ ref(&#x27;stg_invoices&#x27;) }} as i\nleft join {{ ref(&#x27;int_subscription_plans&#x27;) }} as s\n    on i.subscription_id = s.subscription_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model fct_invoices&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-assert_invoice_amount_matches_plan&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: test.\nReads from: fct_invoices\nSQL:\n-- Every invoice must bill exactly its subscription&#x27;s plan price.\nselect invoice_id, amount, expected_amount\nfrom {{ ref(&#x27;fct_invoices&#x27;) }}\nwhere expected_amount is null\n   or abs(amount - expected_amount) &gt; 0.01&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions test assert_invoice_amount_matches_plan&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-orders-assert_payments_match_order_totals&quot;,
+   &quot;score&quot;: 0.205402,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Kind: test.\nReads from: fct_orders\nSQL:\n-- Every order&#x27;s payment must equal its computed total (within one cent).\nselect order_id, order_total, amount_paid\nfrom {{ ref(&#x27;fct_orders&#x27;) }}\nwhere amount_paid is null\n   or abs(order_total - amount_paid) &gt; 0.01&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;orders test assert_payments_match_order_totals&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-orders-fct_orders&quot;,
+   &quot;score&quot;: 0.194449,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Kind: model.\nDescription: One row per order with computed total and amount paid.\nMaterialized as: table.\nReads from: int_order_totals, stg_orders, stg_payments\nFeeds: dim_customers, fct_daily_revenue\nTests: assert_payments_match_order_totals, not_null_fct_orders_customer_id, not_null_fct_orders_order_id, not_null_fct_orders_order_total, relationships_fct_orders_customer_id__customer_id__ref_dim_customers_, unique_fct_orders_order_id\nSQL:\nwith payments as (\n    select\n        order_id,\n        sum(amount) as amount_paid\n    from {{ ref(&#x27;stg_payments&#x27;) }}\n    group by order_id\n)\n\nselect\n    o.order_id,\n    o.customer_id,\n    o.order_date,\n    o.status,\n    t.n_items,\n    t.order_total,\n    p.amount_paid\nfrom {{ ref(&#x27;stg_orders&#x27;) }} as o\nleft join {{ ref(&#x27;int_order_totals&#x27;)  [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;orders model fct_orders&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 12</b><p>Planner: budget</p><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: abstain <span class='muted'>confidence 0.2</span><p>While 71 rows in fct_invoices failed with null expected_amount, the evidence shows that stg_invoices matches int_subscription_plans with 0 orphan keys, raw.subscriptions plan_id has a 0% null rate and matches raw.plans without orphans, and models have unchanged SQL code. The available evidence is contradictory or insufficient to definitively confirm the root cause mechanism.</p><p class='muted'>causal path: <br>cited: ev-0001, ev-0002, ev-0003, ev-0005, ev-0007, ev-0008, ev-0010, ev-0011</p></div><div class='card'><b>Withheld by the release gate</b>: abstain <span class='muted'>confidence 0.0</span><p>Tests assert_invoice_amount_matches_plan and not_null_fct_invoices_expected_amount failed due to 71 null values in fct_invoices.expected_amount. However, the available evidence does not reveal the underlying root cause: raw.subscriptions plan_id nulls were ruled out, code changes in fct_invoices and int_subscription_plans are absent, and neither raw.plans nor stg_subscriptions/int_subscription_plans join behavior has been investigated to determine whether the fault stems from schema_drift, missing dimension records, duplicate delivery, or another cause.</p><p class='muted'>causal path: <br>cited: ev-0001, ev-0002, ev-0003, ev-0004, ev-0005, ev-0006, ev-0007</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.plans / null_rate_spike<br><span class='muted'>gold causal path: source.subscriptions.raw.plans &gt; model.subscriptions.stg_plans &gt; model.subscriptions.int_subscription_plans &gt; model.subscriptions.fct_invoices &gt; test.subscriptions.assert_invoice_amount_matches_plan</span></div></main></body></html>

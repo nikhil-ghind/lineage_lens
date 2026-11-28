@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c03 5c_critic</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c03: 5c agent + LLM critic</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T185718_5c_critic_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 200 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.unique_stg_impressions_impression_id.49850804ea&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 15,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 5 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>50.59 ms, result hash d780bcc996d5</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of ad_events_daily for run date 2026-11-01.\nfail unique_stg_impressions_impression_id: Got 200 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;doc-orchestrator-run-config&quot;,
+   &quot;score&quot;: 1.281998,
+   &quot;snippet&quot;: &quot;Each pipeline runs as a daily DAG scheduled at 02:00 UTC. The run configuration has these settings:\n\n- run_date_offset_days: the logical run date is the scheduled date plus this offset. The standard value is -1: the 02:00 run on day D processes day D-1, whose data has fully landed. The resolved run date is printed in the orchestrator log and passed to dbt as the run_date variable, which the partition checks use.\n- ingest_tables: \&quot;all\&quot; reloads every landed extract into the raw schema. An explicit list reloads only those tables; any table not listed keeps whatever the warehouse already held from earlier runs, without an error.\n- landing_dir: where the extracts are picked up.\n- dbt_command and dbt_target: the dbt invocation.\n- retries and owner: operational settings.\n\nThe orchestrator log rec [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Orchestrator: daily DAG run configuration reference&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_impressions&quot;,
+   &quot;score&quot;: 0.995351,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Ad impressions served, with cost.\nMaterialized as: view.\nReads from: raw.impressions\nFeeds: fct_campaign_daily, int_click_attribution\nTests: assert_run_date_partition_present, not_null_stg_impressions_impression_id, relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_, unique_stg_impressions_impression_id\nSQL:\nselect\n    impression_id,\n    campaign_id,\n    cast(event_ts as timestamp) as impression_ts,\n    cast(cost as decimal(12, 4)) as cost\nfrom {{ source(&#x27;raw&#x27;, &#x27;impressions&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_impressions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-assert_run_date_partition_present&quot;,
+   &quot;score&quot;: 0.662108,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: test.\nReads from: stg_impressions\nSQL:\n-- The impressions partition for the scheduled run date must have landed.\nselect max(cast(impression_ts as date)) as latest_partition\nfrom {{ ref(&#x27;stg_impressions&#x27;) }}\nhaving max(cast(impression_ts as date)) &lt; cast(&#x27;{{ var(\&quot;run_date\&quot;) }}&#x27; as date)\n    or max(cast(impression_ts as date)) is null&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events test assert_run_date_partition_present&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-raw.impressions&quot;,
+   &quot;score&quot;: 0.596033,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: source.\nRaw extract landed by the daily ingest task into raw.impressions.\nColumns: impression_id BIGINT, campaign_id BIGINT, event_ts TIMESTAMP, cost DOUBLE\nFeeds: stg_impressions&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events source raw.impressions&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check raw table schema/row counts, model SQL, and orchestrator config diff between the failed run and the last successful run to identify what changed.</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>open</span></li><li>raw.impressions / config_error: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>15.85 ms, result hash f1d28a07261e</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;raw.impressions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;6200&quot;,
+   &quot;before&quot;: &quot;5800&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 4,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Check duplicate values of impression_id in raw.impressions to see if rows were duplicated in the raw source</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / config_error: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0003</b> <code>run_readonly_sql</code> <span class='muted'>14.73 ms, result hash 9963da9146f5</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_id&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   30,
+   2
+  ],
+  [
+   60,
+   2
+  ],
+  [
+   90,
+   2
+  ],
+  [
+   120,
+   2
+  ],
+  [
+   150,
+   2
+  ],
+  [
+   180,
+   2
+  ],
+  [
+   210,
+   2
+  ],
+  [
+   240,
+   2
+  ],
+  [
+   270,
+   2
+  ],
+  [
+   300,
+   2
+  ],
+  [
+   330,
+   2
+  ],
+  [
+   360,
+   2
+  ],
+  [
+   390,
+   2
+  ],
+  [
+   420,
+   2
+  ],
+  [
+   450,
+   2
+  ],
+  [
+   480,
+   2
+  ],
+  [
+   510,
+   2
+  ],
+  [
+   540,
+   2
+  ],
+  [
+   570,
+   2
+  ],
+  [
+   600,
+   2
+  ],
+  [
+   630,
+   2
+  ],
+  [
+   660,
+   2
+  ],
+  [
+   690,
+   2
+  ],
+  [
+   720,
+   2
+  ],
+  [
+   750,
+   2
+  ],
+  [
+   780,
+   2
+  ],
+  [
+   810,
+   2
+  ],
+  [
+   840,
+   2
+  ],
+  [
+   870,
+   2
+  ],
+  [
+   900,
+   2
+  ],
+  [
+   930,
+   2
+  ],
+  [
+   960,
+   2
+  ],
+  [
+   990,
+   2
+  ],
+  [
+   1020,
+   2
+  ],
+  [
+   1050,
+   2
+  ],
+  [
+   1080,
+   2
+  ],
+  [
+   1110,
+   2
+  ],
+  [
+   1140,
+   2
+  ],
+  [
+   1170,
+   2
+  ],
+  [
+   1200,
+   2
+  ],
+  [
+   1230,
+   2
+  ],
+  [
+   1260,
+   2
+  ],
+  [
+   1290,
+   2
+  ],
+  [
+   1320,
+   2
+  ],
+  [
+   1350,
+   2
+  ],
+  [
+   1380,
+   2
+  ],
+  [
+   1410,
+   2
+  ],
+  [
+   1440,
+   2
+  ],
+  [
+   1470,
+   2
+  ],
+  [
+   1500,
+   2
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select \&quot;impression_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;impressions\&quot; group by \&quot;impression_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: true,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check orchestrator config diff to confirm ingest configuration is unchanged and rule out config_error.</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / config_error: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>0.18 ms, result hash c7ec362cfcac</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;analytics-eng&quot;,
+   &quot;before&quot;: &quot;data-platform&quot;,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;owner&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;orchestrator run config: last successful run vs current run&quot;,
+ &quot;n_unchanged&quot;: 8,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Diagnosis confirmed: raw.impressions suffered duplicate delivery of impression records, creating duplicate impression_id values in raw.impressions and causing unique_stg_impressions_impression_id to fail.</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / config_error: <span class='muted'>ruled_out</span></li><li>stg_impressions / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='bad'>not met</td><td>The failure of test unique_stg_impressions_impression_id is not independently confirmed by a tool observation in the evidence ledger; only runbook retrieval queries and SQL/config inspections are present without dbt run/test log evidence.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>The candidate root cause component &#x27;raw.impressions&#x27; with fault type &#x27;duplicate_delivery&#x27; is identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>Lineage tracing shows stg_impressions directly views raw.impressions, propagating duplicate keys to the test.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>Orchestrator configuration modifications were inspected in ev-0004, ruling out run date/offset or ingestion config changes.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='bad'>not met</td><td>The claim that the test unique_stg_impressions_impression_id failed is not supported by ev-0001 (which only contains runbook retrieval search text and document definitions, not the test result observation itself).</td></tr></table></div><p class='muted'>missing: Inspect orchestrator or dbt test logs to confirm the failure of unique_stg_impressions_impression_id.</p></div></div><div class='step'><b>Step 5</b><p>Planner: Search dbt test logs for unique_stg_impressions_impression_id to confirm the failure details and error output.</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / config_error: <span class='muted'>ruled_out</span></li><li>stg_impressions / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0005</b> <code>search_task_logs</code> <span class='muted'>1.14 ms, result hash ed42f48171d2</span><details><summary>arguments</summary><pre>{
+ &quot;log&quot;: &quot;dbt_build.log&quot;,
+ &quot;query&quot;: &quot;unique_stg_impressions_impression_id&quot;,
+ &quot;run&quot;: &quot;current&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;hits&quot;: [
+  {
+   &quot;line_no&quot;: 40,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  17 of 32 START test unique_stg_impressions_impression_id ....................... [RUN]&quot;
+  },
+  {
+   &quot;line_no&quot;: 41,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  17 of 32 FAIL 200 unique_stg_impressions_impression_id ......................... [FAIL 200 in 0.01s]&quot;
+  },
+  {
+   &quot;line_no&quot;: 62,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  [ERROR]: in test unique_stg_impressions_impression_id (models/schema.yml)&quot;
+  },
+  {
+   &quot;line_no&quot;: 65,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z    compiled code at /srv/dataplatform/r1/target/compiled/ad_events/models/schema.yml/unique_stg_impressions_impression_id.sql&quot;
+  }
+ ],
+ &quot;total_matches&quot;: 4,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Diagnosis complete: duplicate delivery of records into raw.impressions introduced 200 duplicate impression_id rows, causing unique_stg_impressions_impression_id to fail.</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / config_error: <span class='muted'>ruled_out</span></li><li>stg_impressions / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The test failure symptom (unique_stg_impressions_impression_id failing with 200) is confirmed in dbt_build.log via ev-0005.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>The candidate root cause component raw.impressions (duplicate delivery) is clearly identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>Lineage from raw.impressions to stg_impressions (ev-0001) and to the uniqueness test is established, with duplicate keys directly observed in raw.impressions (ev-0003).</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>Orchestrator run config changes were inspected and ruled out as causal (only owner changed from data-platform to analytics-eng, with no relevant changes to ingest or run_date_offset_days) via ev-0004.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>All cited ledger IDs (ev-0002, ev-0003, ev-0005) exist and substantiate the claims made in the diagnosis.</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.impressions / duplicate_delivery <span class='muted'>confidence 0.99</span><p>The failure was triggered by the test unique_stg_impressions_impression_id failing with 200 duplicate records. Inspection of raw.impressions shows duplicate keys present directly in the raw source table (impression_id values appear with count &gt; 1) following an unexpected increase in row count, indicating duplicate delivery of impressions data.</p><p class='muted'>causal path: raw.impressions &gt; stg_impressions &gt; test.ad_events.unique_stg_impressions_impression_id.49850804ea<br>cited: ev-0002, ev-0003, ev-0005</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.ad_events.raw.impressions / duplicate_delivery<br><span class='muted'>gold causal path: source.ad_events.raw.impressions &gt; model.ad_events.stg_impressions &gt; test.ad_events.unique_stg_impressions_impression_id.49850804ea</span></div></main></body></html>

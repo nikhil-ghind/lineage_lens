@@ -1,0 +1,400 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c09 5b_checker</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c09: 5b agent + rule checker</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T184653_5b_checker_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 74 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 11,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 9 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>45.44 ms, result hash 02360ee3667b</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of ad_events_daily for run date 2026-11-01.\nfail not_null_int_click_attribution_campaign_id: Got 74 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_clicks&quot;,
+   &quot;score&quot;: 1.577587,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Clicks on served impressions.\nMaterialized as: view.\nReads from: raw.clicks\nFeeds: int_click_attribution\nTests: not_null_stg_clicks_click_id, relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_\nSQL:\nselect\n    click_id,\n    impression_id,\n    cast(event_ts as timestamp) as click_ts\nfrom {{ source(&#x27;raw&#x27;, &#x27;clicks&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_clicks&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_conversions&quot;,
+   &quot;score&quot;: 1.517727,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Conversions attributed to a click.\nMaterialized as: view.\nReads from: raw.conversions\nFeeds: int_conversion_attribution\nTests: not_null_stg_conversions_conversion_id, unique_stg_conversions_conversion_id\nSQL:\nselect\n    conversion_id,\n    click_id,\n    cast(event_ts as timestamp) as conversion_ts,\n    cast(revenue as decimal(12, 2)) as revenue\nfrom {{ source(&#x27;raw&#x27;, &#x27;conversions&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_conversions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-int_click_attribution&quot;,
+   &quot;score&quot;: 1.098061,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Each click with the campaign of the impression it came from.\nMaterialized as: view.\nReads from: stg_clicks, stg_impressions\nFeeds: fct_campaign_daily, int_conversion_attribution\nTests: not_null_int_click_attribution_campaign_id, not_null_int_click_attribution_click_id, unique_int_click_attribution_click_id\nSQL:\nselect\n    c.click_id,\n    c.click_ts,\n    i.impression_id,\n    i.campaign_id\nfrom {{ ref(&#x27;stg_clicks&#x27;) }} as c\nleft join {{ ref(&#x27;stg_impressions&#x27;) }} as i\n    on c.impression_id = i.impression_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model int_click_attribution&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.602267,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check the row count by day for raw.impressions to see if the partition for run date 2026-11-01 is missing or late.</p><ul><li>raw.impressions / late_partition: <span class='muted'>open</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>open</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>run_readonly_sql</code> <span class='muted'>16.47 ms, result hash 96d06373e727</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;impression_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;campaign_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;event_ts&quot;,
+   &quot;TIMESTAMP&quot;
+  ],
+  [
+   &quot;cost&quot;,
+   &quot;DOUBLE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;impressions&quot;
+ ]
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Check count_by_day on raw.impressions to see if the partition for run date 2026-11-01 is missing or late.</p><ul><li>raw.impressions / late_partition: <span class='muted'>open</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>open</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0003</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.65 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_time&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;count_by_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;impression_time&#x27; not in raw.impressions</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check daily row counts of raw.impressions using event_ts to verify if the 2026-11-01 partition is missing or late.</p><ul><li>raw.impressions / late_partition: <span class='muted'>open</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>open</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0004</b> <code>run_readonly_sql</code> <span class='muted'>14.41 ms, result hash 925f805aa70b</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;event_ts&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;count_by_day&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;day&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;2026-11-01&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-31&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-30&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-29&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-28&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-27&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-26&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-25&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-24&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-23&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-22&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-21&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-20&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-19&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-18&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-17&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-16&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-15&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-14&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-13&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-12&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-11&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-10&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-09&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-08&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-07&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-06&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-05&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-04&quot;,
+   200
+  ],
+  [
+   &quot;2026-10-03&quot;,
+   200
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select cast(\&quot;event_ts\&quot; as date) as day, count(*) as n from \&quot;raw\&quot;.\&quot;impressions\&quot; group by 1 order by 1 desc) as q limit 51&quot;,
+ &quot;template&quot;: &quot;count_by_day&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Check the null rate of campaign_id in raw.impressions to see if null campaign_ids originated directly from impressions.</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>open</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0005</b> <code>run_readonly_sql</code> <span class='muted'>13.21 ms, result hash 4c0d489df92d</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;campaign_id&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6000,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;campaign_id\&quot;) as n_null, round((count(*) - count(\&quot;campaign_id\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Check for orphan keys where raw.clicks references impression_id values not present in raw.impressions, causing campaign_id to become null in int_click_attribution</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='muted'>13.46 ms, result hash 325fc499b787</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_id&quot;,
+  &quot;parent_column&quot;: &quot;impression_id&quot;,
+  &quot;parent_table&quot;: &quot;raw.impressions&quot;,
+  &quot;table&quot;: &quot;raw.clicks&quot;
+ },
+ &quot;template&quot;: &quot;orphan_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;orphan_key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   null,
+   74
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select c.\&quot;impression_id\&quot; as orphan_key, count(*) as n from \&quot;raw\&quot;.\&quot;clicks\&quot; as c left join \&quot;raw\&quot;.\&quot;impressions\&quot; as p on c.\&quot;impression_id\&quot; = p.\&quot;impression_id\&quot; where p.\&quot;impression_id\&quot; is null group by 1 order by 1) as q limit 51&quot;,
+ &quot;template&quot;: &quot;orphan_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Check null_rate of impression_id in raw.clicks to confirm null_rate_spike on raw.clicks.impression_id</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>supported</span></li></ul><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='muted'>12.9 ms, result hash 29b39f5f48aa</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_id&quot;,
+  &quot;table&quot;: &quot;raw.clicks&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   738,
+   74,
+   0.1003
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;impression_id\&quot;) as n_null, round((count(*) - count(\&quot;impression_id\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;clicks\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='bad'>not met</td><td>no get_failed_run observation lists a failure</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>root cause resolves to source.ad_events.raw.clicks</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='bad'>not met</td><td>no lineage observation connects the root cause to a failing node</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>4 SQL or diff observation(s) examined another component</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>cites 4 ledger entries, 2 about the root</td></tr></table></div><p class='muted'>missing: C1 symptom independently confirmed by a tool observation: no get_failed_run observation lists a failure; C3 a causal link from that component to the symptom is traced through lineage: no lineage observation connects the root cause to a failing node</p></div></div><div class='step'><b>Step 8</b><p>Planner: Confirm the symptom directly from get_failed_run to satisfy C1.</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>supported</span></li></ul><div class='card'><b>ev-0008</b> <code>get_failed_run</code> <span class='muted'>1.24 ms, result hash 2dbb3f69939f</span><details><summary>arguments</summary><pre>{}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 74 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 20,
+ &quot;n_skipped&quot;: 11,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.ad_events.marketing_dashboard&quot;,
+  &quot;model.ad_events.dim_campaigns&quot;,
+  &quot;model.ad_events.fct_campaign_daily&quot;,
+  &quot;model.ad_events.fct_channel_daily&quot;,
+  &quot;model.ad_events.int_conversion_attribution&quot;,
+  &quot;test.ad_events.assert_campaign_daily_grain&quot;,
+  &quot;test.ad_events.assert_clicks_not_exceed_impressions&quot;,
+  &quot;test.ad_events.assert_spend_within_budget&quot;,
+  &quot;test.ad_events.not_null_dim_campaigns_campaign_id.b113a46344&quot;,
+  &quot;test.ad_events.not_null_fct_channel_daily_channel.8b59afa821&quot;,
+  &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Sufficient evidence has been gathered: raw.clicks has 74 rows with null impression_id (null_rate_spike), which caused 74 null campaign_id values in int_click_attribution through the left join, failing the not-null test.</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>supported</span></li></ul><div class='card'><b>Release check, attempt 2</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>1 get_failed_run observation(s) with failures</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>root cause resolves to source.ad_events.raw.clicks</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='bad'>not met</td><td>no lineage observation connects the root cause to a failing node</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>4 SQL or diff observation(s) examined another component</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>cites 4 ledger entries, 2 about the root</td></tr></table></div><p class='muted'>missing: C3 a causal link from that component to the symptom is traced through lineage: no lineage observation connects the root cause to a failing node</p></div></div><div class='step'><b>Step 10</b><p>Planner: Query lineage from raw.clicks downstream to test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406 to verify the path connecting the root cause to the failing node</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>supported</span></li></ul><div class='card'><b>ev-0009</b> <code>query_lineage</code> <span class='muted'>0.21 ms, result hash 436bddd166fb</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;include_tests&quot;: true,
+ &quot;node&quot;: &quot;raw.clicks&quot;,
+ &quot;target&quot;: &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;node&quot;: &quot;source.ad_events.raw.clicks&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 0,
+   &quot;name&quot;: &quot;raw.clicks&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_clicks&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;int_click_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_click_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;not_null_int_click_attribution_campaign_id&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;unique_id&quot;: &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;
+  }
+ ],
+ &quot;path&quot;: [
+  &quot;source.ad_events.raw.clicks&quot;,
+  &quot;model.ad_events.stg_clicks&quot;,
+  &quot;model.ad_events.int_click_attribution&quot;,
+  &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Diagnosis confirmed: raw.clicks arrived with 74 null impression_id values (null rate ~10%), causing int_click_attribution&#x27;s left join on impression_id to produce 74 null campaign_id records and failing not_null_int_click_attribution_campaign_id.</p><ul><li>raw.impressions / late_partition: <span class='muted'>ruled_out</span></li><li>raw.impressions / null_rate_spike: <span class='muted'>ruled_out</span></li><li>raw.clicks / null_rate_spike: <span class='muted'>supported</span></li></ul><div class='card'><b>Release check, attempt 3</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>1 get_failed_run observation(s) with failures</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>root cause resolves to source.ad_events.raw.clicks</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>ev-0009 (path from source.ad_events.raw.clicks)</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>4 SQL or diff observation(s) examined another component</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>cites 5 ledger entries, 3 about the root</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.clicks / null_rate_spike <span class='muted'>confidence 0.95</span><p>The test not_null_int_click_attribution_campaign_id failed with 74 null values. In model int_click_attribution, stg_clicks left joins stg_impressions on impression_id to fetch campaign_id. Inspection of raw.clicks reveals 74 rows with null impression_id (a null rate of ~10%), while raw.impressions has no missing campaign_id values and normal row counts. Because impression_id is null in raw.clicks, the join fails to match an impression, resulting in null campaign_id in int_click_attribution.</p><p class='muted'>causal path: raw.clicks &gt; stg_clicks &gt; int_click_attribution &gt; test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406<br>cited: ev-0001, ev-0006, ev-0007, ev-0008, ev-0009</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.ad_events.raw.clicks / null_rate_spike<br><span class='muted'>gold causal path: source.ad_events.raw.clicks &gt; model.ad_events.stg_clicks &gt; model.ad_events.int_click_attribution &gt; test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406</span></div></main></body></html>

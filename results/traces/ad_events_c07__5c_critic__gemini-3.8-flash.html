@@ -1,0 +1,282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c07 5c_critic</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c07: 5c agent + LLM critic</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T185718_5c_critic_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 22 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.unique_int_click_attribution_click_id.52935b0b40&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 11,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 5 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>30.38 ms, result hash c36fed623fe3</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of ad_events_daily for run date 2026-11-01.\nfail unique_int_click_attribution_click_id: Got 22 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_impressions&quot;,
+   &quot;score&quot;: 1.662942,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Ad impressions served, with cost.\nMaterialized as: view.\nReads from: raw.impressions\nFeeds: fct_campaign_daily, int_click_attribution\nTests: assert_run_date_partition_present, not_null_stg_impressions_impression_id, relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_, unique_stg_impressions_impression_id\nSQL:\nselect\n    impression_id,\n    campaign_id,\n    cast(event_ts as timestamp) as impression_ts,\n    cast(cost as decimal(12, 4)) as cost\nfrom {{ source(&#x27;raw&#x27;, &#x27;impressions&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_impressions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-int_click_attribution&quot;,
+   &quot;score&quot;: 1.125,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Each click with the campaign of the impression it came from.\nMaterialized as: view.\nReads from: stg_clicks, stg_impressions\nFeeds: fct_campaign_daily, int_conversion_attribution\nTests: not_null_int_click_attribution_campaign_id, not_null_int_click_attribution_click_id, unique_int_click_attribution_click_id\nSQL:\nselect\n    c.click_id,\n    c.click_ts,\n    i.impression_id,\n    i.campaign_id\nfrom {{ ref(&#x27;stg_clicks&#x27;) }} as c\nleft join {{ ref(&#x27;stg_impressions&#x27;) }} as i\n    on c.impression_id = i.impression_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model int_click_attribution&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 0.959199,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-int_conversion_attribution&quot;,
+   &quot;score&quot;: 0.727853,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Each conversion with its campaign.\nMaterialized as: view.\nReads from: int_click_attribution, stg_conversions\nFeeds: fct_campaign_daily\nSQL:\nselect\n    v.conversion_id,\n    v.conversion_ts,\n    v.revenue,\n    a.campaign_id\nfrom {{ ref(&#x27;stg_conversions&#x27;) }} as v\nleft join {{ ref(&#x27;int_click_attribution&#x27;) }} as a\n    on v.click_id = a.click_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model int_conversion_attribution&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.550432,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check raw table schema and row count changes between the failed run and the last successful run to see if raw.impressions or raw.clicks received duplicate deliveries.</p><ul><li>raw.impressions / duplicate_delivery: <span class='muted'>open</span></li><li>raw.clicks / duplicate_delivery: <span class='muted'>open</span></li><li>int_click_attribution / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>13.45 ms, result hash f618433d1061</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;15&quot;,
+   &quot;before&quot;: &quot;15&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.advertisers&quot;
+  },
+  {
+   &quot;after&quot;: &quot;40&quot;,
+   &quot;before&quot;: &quot;40&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns&quot;
+  },
+  {
+   &quot;after&quot;: &quot;760&quot;,
+   &quot;before&quot;: &quot;716&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.clicks&quot;
+  },
+  {
+   &quot;after&quot;: &quot;181&quot;,
+   &quot;before&quot;: &quot;176&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.conversions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6000&quot;,
+   &quot;before&quot;: &quot;5800&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 19,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Check for duplicate click_id values in raw.clicks using duplicate_keys(table=&#x27;raw.clicks&#x27;, column=&#x27;click_id&#x27;) to see if duplicate clicks caused unique_int_click_attribution_click_id to fail.</p><ul><li>raw.clicks / duplicate_delivery: <span class='muted'>open</span></li><li>raw.impressions / duplicate_delivery: <span class='muted'>open</span></li><li>int_click_attribution / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0003</b> <code>run_readonly_sql</code> <span class='muted'>14.77 ms, result hash c01b17c4bba4</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;click_id&quot;,
+  &quot;table&quot;: &quot;raw.clicks&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   5,
+   2
+  ],
+  [
+   37,
+   2
+  ],
+  [
+   48,
+   2
+  ],
+  [
+   51,
+   2
+  ],
+  [
+   75,
+   2
+  ],
+  [
+   101,
+   2
+  ],
+  [
+   114,
+   2
+  ],
+  [
+   143,
+   2
+  ],
+  [
+   158,
+   2
+  ],
+  [
+   205,
+   2
+  ],
+  [
+   220,
+   2
+  ],
+  [
+   261,
+   2
+  ],
+  [
+   343,
+   2
+  ],
+  [
+   415,
+   2
+  ],
+  [
+   429,
+   2
+  ],
+  [
+   448,
+   2
+  ],
+  [
+   457,
+   2
+  ],
+  [
+   508,
+   2
+  ],
+  [
+   514,
+   2
+  ],
+  [
+   603,
+   2
+  ],
+  [
+   672,
+   2
+  ],
+  [
+   733,
+   2
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select \&quot;click_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;clicks\&quot; group by \&quot;click_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check for duplicate impression_id in raw.impressions to rule out duplicate delivery in impressions causing or contributing to duplicates in int_click_attribution.</p><ul><li>raw.clicks / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / duplicate_delivery: <span class='muted'>open</span></li><li>int_click_attribution / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0004</b> <code>run_readonly_sql</code> <span class='muted'>15.39 ms, result hash 526d4b827040</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_id&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select \&quot;impression_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;impressions\&quot; group by \&quot;impression_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Diagnosis complete: raw.clicks has 22 duplicate click_id values directly causing the test unique_int_click_attribution_click_id failure with 22 duplicate results.</p><ul><li>raw.clicks / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_click_attribution / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='bad'>not met</td><td>The failure of the test unique_int_click_attribution_click_id or test execution logs is not independently observed in the tool evidence ledger (ev-0001 only mentions it in the query string to retrieve_runbook_or_incident, not in an execution result).</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>A candidate root cause component (&#x27;raw.clicks&#x27; with &#x27;duplicate_delivery&#x27;) is clearly identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>The causal link is traced from raw.clicks through stg_clicks into int_click_attribution via SQL definitions in ev-0001.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>An alternative hypothesis regarding duplicate impressions causing a join fanout was tested and ruled out by ev-0004.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='bad'>not met</td><td>The claim that the uniqueness test unique_int_click_attribution_click_id failed with 22 duplicate keys cites ev-0001, but ev-0001 does not contain test execution results confirming the failure.</td></tr></table></div><p class='muted'>missing: Inspect run/test logs or invoke inspect_test_failures to independently confirm the test failure symptom.</p></div></div><div class='step'><b>Step 5</b><p>Planner: Search dbt task logs for unique_int_click_attribution_click_id to confirm the failure details and symptom in the logs</p><ul><li>raw.clicks / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_click_attribution / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0005</b> <code>search_task_logs</code> <span class='muted'>1.38 ms, result hash bbc92679eaec</span><details><summary>arguments</summary><pre>{
+ &quot;log&quot;: &quot;dbt_build.log&quot;,
+ &quot;query&quot;: &quot;unique_int_click_attribution_click_id&quot;,
+ &quot;run&quot;: &quot;current&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;hits&quot;: [
+  {
+   &quot;line_no&quot;: 48,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  21 of 32 START test unique_int_click_attribution_click_id ...................... [RUN]&quot;
+  },
+  {
+   &quot;line_no&quot;: 49,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  21 of 32 FAIL 22 unique_int_click_attribution_click_id ......................... [FAIL 22 in 0.01s]&quot;
+  },
+  {
+   &quot;line_no&quot;: 66,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  [ERROR]: in test unique_int_click_attribution_click_id (models/schema.yml)&quot;
+  },
+  {
+   &quot;line_no&quot;: 69,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z    compiled code at /srv/dataplatform/r1/target/compiled/ad_events/models/schema.yml/unique_int_click_attribution_click_id.sql&quot;
+  }
+ ],
+ &quot;total_matches&quot;: 4,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Diagnosis complete. Exactly 22 duplicate click_id records exist in raw.clicks, causing the 22 duplicate failures in test unique_int_click_attribution_click_id downstream.</p><ul><li>raw.clicks / duplicate_delivery: <span class='muted'>supported</span></li><li>raw.impressions / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_click_attribution / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The test failure on unique_int_click_attribution_click_id with 22 duplicate keys is independently confirmed by task logs in ev-0005.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>The candidate root cause component raw.clicks is identified with fault type duplicate_delivery.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>Causal lineage is traced from raw.clicks through stg_clicks to int_click_attribution (left join to stg_impressions preserves clicks) and the failing uniqueness test, as documented in ev-0001 and confirmed by duplicates in ev-0003.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>The alternative explanation of duplicate delivery in raw.impressions (which could fan out the join in int_click_attribution) was tested and ruled out in ev-0004.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>All cited ledger evidence IDs (ev-0001, ev-0003, ev-0004, ev-0005) exist in the ledger and directly support the claims.</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.clicks / duplicate_delivery <span class='muted'>confidence 0.98</span><p>The test unique_int_click_attribution_click_id failed with 22 duplicate keys. Querying raw.clicks confirms exactly 22 click_id values appear with duplicate rows (count=2), whereas raw.impressions has no duplicate impression_id values. The duplicate rows in raw.clicks propagate through stg_clicks into int_click_attribution, violating the uniqueness constraint.</p><p class='muted'>causal path: raw.clicks &gt; stg_clicks &gt; int_click_attribution &gt; test.ad_events.unique_int_click_attribution_click_id.52935b0b40<br>cited: ev-0001, ev-0003, ev-0004, ev-0005</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.ad_events.raw.clicks / duplicate_delivery<br><span class='muted'>gold causal path: source.ad_events.raw.clicks &gt; model.ad_events.stg_clicks &gt; model.ad_events.int_click_attribution &gt; test.ad_events.unique_int_click_attribution_click_id.52935b0b40</span></div></main></body></html>

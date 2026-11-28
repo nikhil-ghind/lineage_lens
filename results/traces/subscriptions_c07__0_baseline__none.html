@@ -1,0 +1,426 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c07 0_baseline</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c07: 0 heuristic baseline</h1><p class='muted'>none, run 20261122T182835_0_baseline_none_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag bad">wrong</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 13,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 14 entries, hash chain verified.</p><h2>Evidence ledger</h2><div class='card'><b>ev-0001</b> <code>get_failed_run</code> <span class='muted'>2.81 ms, result hash 92410c0dd954</span><details><summary>arguments</summary><pre>{}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 20,
+ &quot;n_skipped&quot;: 13,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.subscriptions.finance_dashboard&quot;,
+  &quot;model.subscriptions.dim_accounts&quot;,
+  &quot;model.subscriptions.fct_daily_billing&quot;,
+  &quot;model.subscriptions.fct_invoices&quot;,
+  &quot;test.subscriptions.assert_invoice_amount_matches_plan&quot;,
+  &quot;test.subscriptions.not_null_dim_accounts_account_id.cc26245841&quot;,
+  &quot;test.subscriptions.not_null_fct_daily_billing_invoice_date.c1b8cd54e6&quot;,
+  &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;,
+  &quot;test.subscriptions.not_null_fct_invoices_invoice_id.52a055ef3f&quot;,
+  &quot;test.subscriptions.relationships_fct_invoices_account_id__account_id__ref_dim_accounts_.1094aa63fc&quot;,
+  &quot;test.subscriptions.unique_dim_accounts_account_id.bfd6344edc&quot;,
+  &quot;test.subscriptions.unique_fct_daily_billing_invoice_date.c19b7e10d4&quot;,
+  &quot;test.subscriptions.unique_fct_invoices_invoice_id.d277b7dc5b&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0002</b> <code>query_lineage</code> <span class='muted'>0.05 ms, result hash 2f2780d99c07</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_subscription_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.int_subscription_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.plans&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.plans&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.subscriptions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>0.33 ms, result hash 0b5c485aad8c</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;config&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;orchestrator run config: last successful run vs current run&quot;,
+ &quot;n_unchanged&quot;: 9,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>3.73 ms, result hash 5f537b1ff9fc</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/stg_plans\n+++ current/stg_plans\n@@ -1,2 +1,3 @@\n+-- TODO: document column grain\n select *\n from {{ source(&#x27;raw&#x27;, &#x27;plans&#x27;) }}&quot;,
+   &quot;object&quot;: &quot;model.subscriptions.stg_plans&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 32,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0005</b> <code>inspect_schema_config_diff</code> <span class='muted'>13.49 ms, result hash fb80b8e74788</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;250&quot;,
+   &quot;before&quot;: &quot;250&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.accounts&quot;
+  },
+  {
+   &quot;after&quot;: &quot;400&quot;,
+   &quot;before&quot;: &quot;383&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6&quot;,
+   &quot;before&quot;: &quot;6&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans&quot;
+  },
+  {
+   &quot;after&quot;: &quot;403&quot;,
+   &quot;before&quot;: &quot;397&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.subscriptions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;1800&quot;,
+   &quot;before&quot;: &quot;1740&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.usage_events&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 24,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='muted'>13.63 ms, result hash 80485f582e61</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;plan_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;plan_name&quot;,
+   &quot;VARCHAR&quot;
+  ],
+  [
+   &quot;monthly_price&quot;,
+   &quot;DOUBLE&quot;
+  ],
+  [
+   &quot;billing_period&quot;,
+   &quot;VARCHAR&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;plans&quot;
+ ]
+}</pre></details></div><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='muted'>13.98 ms, result hash e3f4cc0242aa</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;plan_id&quot;,
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select \&quot;plan_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;plans\&quot; group by \&quot;plan_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0008</b> <code>run_readonly_sql</code> <span class='muted'>12.87 ms, result hash a186a8d7a0c8</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;plan_id&quot;,
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;plan_id\&quot;) as n_null, round((count(*) - count(\&quot;plan_id\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;plans\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='muted'>12.84 ms, result hash 06b55864e01b</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;plan_name&quot;,
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;plan_name\&quot;) as n_null, round((count(*) - count(\&quot;plan_name\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;plans\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='muted'>12.74 ms, result hash 1e342acf3747</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;monthly_price&quot;,
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;monthly_price\&quot;) as n_null, round((count(*) - count(\&quot;monthly_price\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;plans\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0011</b> <code>run_readonly_sql</code> <span class='muted'>12.98 ms, result hash c43e1b560522</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;billing_period&quot;,
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;billing_period\&quot;) as n_null, round((count(*) - count(\&quot;billing_period\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;plans\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0012</b> <code>run_readonly_sql</code> <span class='muted'>13.59 ms, result hash 6332047aec08</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;subscription_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;account_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;plan_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;status&quot;,
+   &quot;VARCHAR&quot;
+  ],
+  [
+   &quot;started_at&quot;,
+   &quot;DATE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;subscriptions&quot;
+ ]
+}</pre></details></div><div class='card'><b>ev-0013</b> <code>run_readonly_sql</code> <span class='muted'>13.63 ms, result hash 0951e52ac17c</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;subscription_id&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   330,
+   2
+  ],
+  [
+   360,
+   2
+  ],
+  [
+   390,
+   2
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select \&quot;subscription_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;subscriptions\&quot; group by \&quot;subscription_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0014</b> <code>query_lineage</code> <span class='muted'>0.05 ms, result hash e02109d22708</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;node&quot;: &quot;stg_plans&quot;,
+ &quot;target&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;node&quot;: &quot;model.subscriptions.stg_plans&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 0,
+   &quot;name&quot;: &quot;stg_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_subscription_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.int_subscription_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;unique_int_subscription_plans_subscription_id&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;unique_id&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;
+  }
+ ],
+ &quot;path&quot;: [
+  &quot;model.subscriptions.stg_plans&quot;,
+  &quot;model.subscriptions.int_subscription_plans&quot;,
+  &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: stg_plans / join_fanout <span class='muted'>confidence 0.7</span><p>First change or anomaly found upstream of test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3.</p><p class='muted'>causal path: stg_plans &gt; int_subscription_plans &gt; unique_int_subscription_plans_subscription_id<br>cited: ev-0004, ev-0013</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.subscriptions / duplicate_delivery<br><span class='muted'>gold causal path: source.subscriptions.raw.subscriptions &gt; model.subscriptions.stg_subscriptions &gt; model.subscriptions.int_subscription_plans &gt; test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3</span></div></main></body></html>

@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c10 5b_checker</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c10: 5b agent + rule checker</h1><p class='muted'>Qwen3.5-9B, run 20261122T191033_5b_checker_ollama-qwen3.5_9b_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag warn">abstained</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.assert_invoice_amount_matches_plan&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  },
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 4,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 11 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>45.98 ms, result hash fc9acdd4c115</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nfail assert_invoice_amount_matches_plan: Got 3 results, configured to fail if != 0\nfail not_null_fct_invoices_expected_amount: Got 3 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-fct_invoices&quot;,
+   &quot;score&quot;: 1.912405,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Invoices with the account and the plan price they should match.\nMaterialized as: table.\nReads from: int_subscription_plans, stg_invoices\nFeeds: fct_daily_billing\nTests: assert_invoice_amount_matches_plan, not_null_fct_invoices_expected_amount, not_null_fct_invoices_invoice_id, relationships_fct_invoices_account_id__account_id__ref_dim_accounts_, unique_fct_invoices_invoice_id\nSQL:\nselect\n    i.invoice_id,\n    i.subscription_id,\n    s.account_id,\n    i.invoice_date,\n    i.amount,\n    s.monthly_price as expected_amount,\n    i.invoice_status\nfrom {{ ref(&#x27;stg_invoices&#x27;) }} as i\nleft join {{ ref(&#x27;int_subscription_plans&#x27;) }} as s\n    on i.subscription_id = s.subscription_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model fct_invoices&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.accounts&quot;,
+   &quot;score&quot;: 1.049444,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.accounts.\nColumns: account_id BIGINT, name VARCHAR, email VARCHAR, country VARCHAR, created_at TIMESTAMP\nFeeds: stg_accounts&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.accounts&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-assert_invoice_amount_matches_plan&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: test.\nReads from: fct_invoices\nSQL:\n-- Every invoice must bill exactly its subscription&#x27;s plan price.\nselect invoice_id, amount, expected_amount\nfrom {{ ref(&#x27;fct_invoices&#x27;) }}\nwhere expected_amount is null\n   or abs(amount - expected_amount) &gt; 0.01&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions test assert_invoice_amount_matches_plan&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 0.593277,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.572481,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Compare the failed run (2026-11-01) to the last successful run to see if raw.subscription_plans or stg_invoices schemas changed, rows dropped, or if a join condition broke due to missing keys.</p><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>25.63 ms, result hash ea90895412e6</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;raw.subscription_plans,stg_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;raw.subscription_plans,stg_invoices&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Identify the upstream source of fct_invoices (specifically stg_invoices and int_subscription_plans) to check if their row counts or schemas changed for run date 2026-11-01 compared to the last successful run.</p><div class='card'><b>ev-0003</b> <code>query_lineage</code> <span class='muted'>1.32 ms, result hash f6ac42269f17</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 2,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;include_tests&quot;: false,
+ &quot;node&quot;: &quot;fct_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.subscriptions.fct_invoices&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_subscription_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.int_subscription_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_invoices&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_invoices&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.invoices&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.invoices&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Compare the failed run (2026-11-01) to the last successful run for the upstream models int_subscription_plans and stg_invoices. Specifically check if &#x27;int_subscription_plans&#x27; has rows for 2026-11-01 or if it is empty/missing, which would explain the null expected_amounts in fct_invoices.</p><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>27.19 ms, result hash bb6261e4052f</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;int_subscription_plans,stg_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;int_subscription_plans,stg_invoices&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Check row counts and freshness of raw.subscription_plans for run date 2026-11-01 to confirm if it is a late partition (missing rows) or schema drift.</p><div class='card'><b>ev-0005</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>16.92 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;_date&quot;,
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>row_count: unexpected [&#x27;column&#x27;] missing []</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Check row counts for raw.subscription_plans and stg_invoices on run date 2026-11-01 to see if data is missing (late partition) or present.</p><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>29.89 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>table raw.subscription_plans does not exist</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Check row counts for raw.subscription_plans and stg_invoices on run date 2026-11-01 to see if data is missing (late partition) or present.</p><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>21.02 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>table raw.subscription_plans does not exist</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><p class='muted'>missing: you abstained at the checkpoint, but tool calls remain; probe what is missing (what changed since the last success, and the data of the tables upstream of the failure)</p></div></div><div class='step'><b>Step 8</b><p>Planner: Check row count and freshness of raw.subscription_plans for run date 2026-11-01 to confirm if the partition is missing (late_partition) or if the table structure has changed.</p><ul><li>raw.subscription_plans / late_partition: <span class='muted'>open</span></li><li>int_subscription_plans / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0008</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>31.25 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>table raw.subscription_plans does not exist</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Check row count and existence of raw.subscription_plans for run date 2026-11-01 to confirm if it is a late partition (missing rows) or schema drift.</p><ul><li>raw.subscription_plans / late_partition: <span class='muted'>open</span></li><li>int_subscription_plans / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>30.22 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>table raw.subscription_plans does not exist</pre></details></div></div><div class='step'><b>Step 10</b><p>Planner: Check row count for raw.subscription_plans on run date 2026-11-01 to confirm if the partition is missing (late_partition) or present.</p><ul><li>raw.subscription_plans / late_partition: <span class='muted'>open</span></li><li>int_subscription_plans / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>28.16 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>table raw.subscription_plans does not exist</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Check row count for raw.subscription_plans on run date 2026-11-01 to confirm if the partition is missing (late) or present.</p><ul><li>raw.subscription_plans / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0011</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>28.99 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>table raw.subscription_plans does not exist</pre></details></div></div><div class='step'><b>Step 12</b><p>Planner: budget</p><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: abstain <span class='muted'>confidence 0.0</span><p>The evidence provided (ev-0006 through ev-0011) indicates that the table `raw.subscription_plans` does not exist in the warehouse. However, the lineage query (ev-0003) shows that `fct_invoices` depends on `int_subscription_plans`, which is a model, not a raw source table named `raw.subscription_plans`. The error suggests a missing intermediate model or a schema mismatch where `int_subscription_plans` was expected but the system is looking for a raw source with a different name. Without confirmation that `int_subscription_plans` is missing or that `raw.subscription_plans` is the intended upstream table, and given the lack of evidence regarding data arrival times (late_partition) or schema changes (schema_drift) on the actual upstream tables (`stg_invoices`, `int_subscription_plans`), a definitive root cause cannot be determined from the current evidence.</p><p class='muted'>causal path: <br>cited: </p></div><div class='card'><b>Withheld by the release gate</b>: abstain <span class='muted'>confidence 0.0</span><p>The provided evidence is insufficient to diagnose the failure. The alert indicates tests failed on `fct_invoices` due to data mismatches (3 results). While lineage shows `fct_invoices` depends on `stg_invoices` and `int_subscription_plans`, the schema diff checks (`ev-0002`, `ev-0004`) returned no changes or matched nothing, failing to confirm a schema drift. Crucially, the SQL queries attempting to verify data state (`ev-0005`, `ev-0006`, `ev-0007`) failed with errors (missing column `_date` or table `raw.subscription_plans does not exist`). These errors prevent verifying if the source data is missing (late partition) or malformed. Without a successful query to inspect the raw data state or a confirmed schema change, no specific fault type can be assigned.</p><p class='muted'>causal path: <br>cited: </p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.subscriptions / late_partition<br><span class='muted'>gold causal path: source.subscriptions.raw.subscriptions &gt; model.subscriptions.stg_subscriptions &gt; model.subscriptions.int_subscription_plans &gt; model.subscriptions.fct_invoices &gt; test.subscriptions.assert_invoice_amount_matches_plan</span></div></main></body></html>

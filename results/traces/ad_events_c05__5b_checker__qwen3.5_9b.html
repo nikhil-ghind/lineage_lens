@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c05 5b_checker</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c05: 5b agent + rule checker</h1><p class='muted'>Qwen3.5-9B, run 20261122T191033_5b_checker_ollama-qwen3.5_9b_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag warn">abstained</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 141 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.assert_campaign_daily_grain&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 6,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 11 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>61.84 ms, result hash 36d0c3ee909f</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of ad_events_daily for run date 2026-11-01.\nfail assert_campaign_daily_grain: Got 141 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-fct_campaign_daily&quot;,
+   &quot;score&quot;: 1.682283,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: One row per campaign per day with impressions, spend, clicks, conversions and revenue.\nMaterialized as: table.\nReads from: int_click_attribution, int_conversion_attribution, stg_impressions\nFeeds: dim_campaigns, fct_channel_daily\nTests: assert_campaign_daily_grain, assert_clicks_not_exceed_impressions, assert_spend_within_budget\nSQL:\nwith imps as (\n    select\n        campaign_id,\n        cast(impression_ts as date) as day,\n        count(*) as impressions,\n        sum(cost) as spend\n    from {{ ref(&#x27;stg_impressions&#x27;) }}\n    group by campaign_id, cast(impression_ts as date)\n),\n\nclicks as (\n    select\n        campaign_id,\n        cast(click_ts as date) as day,\n        count(*) as clicks\n    from {{ ref(&#x27;int_click_attribution&#x27;) }}\n    group by cam [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model fct_campaign_daily&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_campaigns&quot;,
+   &quot;score&quot;: 1.376704,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: One row per campaign with channel and daily budget.\nMaterialized as: view.\nReads from: raw.campaigns\nFeeds: dim_campaigns, fct_channel_daily\nTests: accepted_values_stg_campaigns_channel__search__social__display__video, assert_spend_within_budget, not_null_stg_campaigns_campaign_id, unique_stg_campaigns_campaign_id\nSQL:\nselect\n    campaign_id,\n    advertiser_id,\n    channel,\n    cast(daily_budget as decimal(12, 2)) as daily_budget,\n    cast(start_date as date) as start_date\nfrom {{ source(&#x27;raw&#x27;, &#x27;campaigns&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_campaigns&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-raw.clicks&quot;,
+   &quot;score&quot;: 1.242689,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: source.\nRaw extract landed by the daily ingest task into raw.clicks.\nColumns: click_id BIGINT, impression_id BIGINT, event_ts TIMESTAMP\nFeeds: stg_clicks&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events source raw.clicks&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.546015,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Get the full list of failed and skipped nodes for run ad_events_daily__2026-11-02T02:00:00Z to understand the scope of the failure and identify upstream dependencies.</p><div class='card'><b>ev-0002</b> <code>get_failed_run</code> <span class='muted'>1.53 ms, result hash c5c413a6400a</span><details><summary>arguments</summary><pre>{
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 141 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.assert_campaign_daily_grain&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 25,
+ &quot;n_skipped&quot;: 6,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.ad_events.marketing_dashboard&quot;,
+  &quot;model.ad_events.dim_campaigns&quot;,
+  &quot;model.ad_events.fct_channel_daily&quot;,
+  &quot;test.ad_events.not_null_dim_campaigns_campaign_id.b113a46344&quot;,
+  &quot;test.ad_events.not_null_fct_channel_daily_channel.8b59afa821&quot;,
+  &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Compare the failed run (2026-11-01) to the last successful run to identify schema changes, row count drops, or SQL modifications in the upstream models (stg_impressions, int_click_attribution) that feed fct_campaign_daily. Specifically look for a sudden drop in rows or a change in how campaign_id is handled.</p><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>29.94 ms, result hash 8ec009aea472</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;fct_campaign_daily&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;fct_campaign_daily&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Identify the upstream models and sources feeding &#x27;test.ad_events.assert_campaign_daily_grain&#x27; to trace where the unexpected 141 results originate.</p><div class='card'><b>ev-0004</b> <code>query_lineage</code> <span class='muted'>0.51 ms, result hash 3e3fc30b9dcd</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 1,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.ad_events.assert_campaign_daily_grain&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.ad_events.assert_campaign_daily_grain&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;fct_campaign_daily&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.fct_campaign_daily&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Compare the SQL code and config for fct_campaign_daily between the last successful run and the current failed run to detect schema drift (e.g., column rename in upstream tables) or logic changes that could cause the grain assertion to fail.</p><div class='card'><b>ev-0005</b> <code>inspect_schema_config_diff</code> <span class='muted'>31.34 ms, result hash 8ec009aea472</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;fct_campaign_daily&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;fct_campaign_daily&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Identify all upstream models and raw sources feeding fct_campaign_daily to determine which components could have changed or failed for run date 2026-11-01.</p><div class='card'><b>ev-0006</b> <code>query_lineage</code> <span class='muted'>0.6 ms, result hash d7dfe45df463</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 10,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;fct_campaign_daily&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.ad_events.fct_campaign_daily&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_click_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_click_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_conversion_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_conversion_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_impressions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_clicks&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_conversions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_conversions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.impressions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.clicks&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.conversions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.conversions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Map the full upstream lineage of fct_campaign_daily to identify all source tables (raw.impressions, raw.clicks, raw.conversions) and intermediate models that could be missing data for run date 2026-11-01.</p><div class='card'><b>ev-0007</b> <code>query_lineage</code> <span class='muted'>1.48 ms, result hash d7dfe45df463</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 10,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;fct_campaign_daily&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.ad_events.fct_campaign_daily&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_click_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_click_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_conversion_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_conversion_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_impressions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_clicks&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_conversions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_conversions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.impressions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.clicks&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.conversions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.conversions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><p class='muted'>missing: you abstained at the checkpoint, but tool calls remain; probe what is missing (what changed since the last success, and the data of the tables upstream of the failure)</p></div></div><div class='step'><b>Step 8</b><p>Planner: Compare the raw source tables (raw.impressions, raw.clicks, raw.conversions) and their row counts between the last successful run and the current failed run to detect schema drift, null rate spikes, or missing partitions.</p><div class='card'><b>ev-0008</b> <code>inspect_schema_config_diff</code> <span class='muted'>32.3 ms, result hash 590950e82908</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;raw.campaigns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;40&quot;,
+   &quot;before&quot;: &quot;40&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 5,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Check row counts and freshness of raw sources (raw.impressions, raw.clicks, raw.conversions) for run date 2026-11-01 to identify if any source is missing or late.</p><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='muted'>28.2 ms, result hash 93be2373590c</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;row_count&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6000
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as row_count from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;row_count&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 10</b><p>Planner: Check row counts for raw sources (raw.clicks, raw.conversions) on run date 2026-11-01 to see if any are missing or late.</p><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='muted'>30.08 ms, result hash c35087c0e906</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.clicks&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;row_count&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   738
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as row_count from \&quot;raw\&quot;.\&quot;clicks\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;row_count&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Check row counts for raw.conversions and raw.clicks to see if any source table is missing data for run date 2026-11-01 (late partition) or has unexpected volume.</p><div class='card'><b>ev-0011</b> <code>run_readonly_sql</code> <span class='muted'>31.34 ms, result hash 0d56ce137e36</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.conversions&quot;
+ },
+ &quot;template&quot;: &quot;row_count&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;row_count&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   181
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as row_count from \&quot;raw\&quot;.\&quot;conversions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;row_count&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 12</b><p>Planner: budget</p><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: abstain <span class='muted'>confidence 0.0</span><p>The evidence provided shows a test failure (&#x27;assert_campaign_daily_grain&#x27;) with 141 results, indicating data quality issues (likely duplicates or schema drift) in the model &#x27;fct_campaign_daily&#x27;. However, the available tools and evidence do not contain specific diagnostic information to pinpoint the root cause. Specifically: 1) Schema diff checks for raw tables show no changes (ev-0003, ev-0005, ev-0008). 2) Row counts for raw sources are present but do not explain the grain assertion failure without seeing the actual failing SQL or a comparison of row counts between upstream and downstream. 3) Lineage queries confirm dependencies but don&#x27;t show data anomalies. 4) No evidence points to &#x27;late_partition&#x27; (ev-0001 mentions it as a past incident in &#x27;orders&#x27;, not &#x27;ad_events&#x27;). Without seeing the specific failing SQL logic or a direct comparison of row counts between the model and its inputs, I cannot distinguish between schema_drift, null_rate_spike, duplicate_delivery, join_fanout, or config_error. The evidence is insufficient to form a diagnosis.</p><p class='muted'>causal path: <br>cited: </p></div><div class='card'><b>Withheld by the release gate</b>: abstain <span class='muted'>confidence 0.0</span><p>The evidence provided shows a test failure (&#x27;assert_campaign_daily_grain&#x27;) with 141 results, but does not contain the specific data required to diagnose the root cause (e.g., row counts per source table, schema diffs of raw tables, or SQL changes). The &#x27;schema&#x27; scope checks returned no changes. Without seeing the actual row counts in the upstream sources or a diff of the model logic, it is impossible to distinguish between schema drift, null spikes, join fanout, or late partitions. Therefore, abstaining from a diagnosis.</p><p class='muted'>causal path: <br>cited: ev-0001, ev-0002, ev-0003, ev-0004, ev-0005, ev-0006, ev-0007</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>model.ad_events.fct_campaign_daily / join_fanout<br><span class='muted'>gold causal path: model.ad_events.fct_campaign_daily &gt; test.ad_events.assert_campaign_daily_grain</span></div></main></body></html>

@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c02 5a_agent</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c02: 5a agent, no gate</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T183505_5a_agent_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 30 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.not_null_fct_channel_daily_channel.8b59afa821&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 0,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 4 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>50.25 ms, result hash e5491ed3e6ba</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of ad_events_daily for run date 2026-11-01.\nfail not_null_fct_channel_daily_channel: Got 30 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-raw.conversions&quot;,
+   &quot;score&quot;: 1.208358,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: source.\nRaw extract landed by the daily ingest task into raw.conversions.\nColumns: conversion_id BIGINT, click_id BIGINT, event_ts TIMESTAMP, revenue DOUBLE\nFeeds: stg_conversions&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events source raw.conversions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-raw.advertisers&quot;,
+   &quot;score&quot;: 1.173002,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: source.\nRaw extract landed by the daily ingest task into raw.advertisers.\nColumns: advertiser_id BIGINT, name VARCHAR, country VARCHAR\nFeeds: stg_advertisers&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events source raw.advertisers&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-fct_channel_daily&quot;,
+   &quot;score&quot;: 0.941739,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Spend, revenue and ROAS per channel per day.\nMaterialized as: table.\nReads from: fct_campaign_daily, stg_campaigns\nFeeds: marketing_dashboard\nTests: not_null_fct_channel_daily_channel\nSQL:\nselect\n    c.channel,\n    f.day,\n    sum(f.impressions) as impressions,\n    sum(f.spend) as spend,\n    sum(f.revenue) as revenue,\n    round(sum(f.revenue) / nullif(sum(f.spend), 0), 4) as roas\nfrom {{ ref(&#x27;fct_campaign_daily&#x27;) }} as f\nleft join {{ ref(&#x27;stg_campaigns&#x27;) }} as c\n    on f.campaign_id = c.campaign_id\ngroup by c.channel, f.day&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model fct_channel_daily&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.590524,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Compare raw table row counts, model SQL, and configuration between the failed run and the last successful run to see what changed across campaigns and ad events sources/models.</p><ul><li>raw.campaigns / null_rate_spike: <span class='muted'>open</span></li><li>raw.campaigns / late_partition: <span class='muted'>open</span></li><li>fct_channel_daily / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>10.73 ms, result hash 1f617771ea3c</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 31,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Check raw table schema and row counts differences between the failed run and the last successful run via inspect_schema_config_diff with scope &#x27;raw_data&#x27;</p><ul><li>raw.campaigns / null_rate_spike: <span class='muted'>open</span></li><li>raw.campaigns / late_partition: <span class='muted'>open</span></li><li>fct_channel_daily / join_fanout: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>31.38 ms, result hash 218a1155fd5b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;BIGINT&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.advertisers._extract_version&quot;
+  },
+  {
+   &quot;after&quot;: &quot;15&quot;,
+   &quot;before&quot;: &quot;15&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.advertisers&quot;
+  },
+  {
+   &quot;after&quot;: &quot;40&quot;,
+   &quot;before&quot;: &quot;40&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns&quot;
+  },
+  {
+   &quot;after&quot;: &quot;738&quot;,
+   &quot;before&quot;: &quot;716&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.clicks&quot;
+  },
+  {
+   &quot;after&quot;: &quot;BIGINT&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.conversions._extract_version&quot;
+  },
+  {
+   &quot;after&quot;: &quot;181&quot;,
+   &quot;before&quot;: &quot;176&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.conversions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6000&quot;,
+   &quot;before&quot;: &quot;5800&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 19,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check null_rate of channel in raw.campaigns or stg_campaigns to see if missing campaign channels caused null channel values in fct_channel_daily</p><ul><li>raw.campaigns / null_rate_spike: <span class='muted'>open</span></li><li>fct_campaign_daily / join_fanout: <span class='muted'>ruled_out</span></li><li>raw.campaigns / late_partition: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0004</b> <code>run_readonly_sql</code> <span class='muted'>32.36 ms, result hash cb95a19bd288</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;channel&quot;,
+  &quot;table&quot;: &quot;raw.campaigns&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   40,
+   6,
+   0.15
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;channel\&quot;) as n_null, round((count(*) - count(\&quot;channel\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;campaigns\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Evidence is sufficient to diagnose: raw.campaigns has null channel values (6 out of 40 rows, 15% null rate), causing null channel entries in fct_channel_daily and failing the not_null test.</p><ul><li>raw.campaigns / null_rate_spike: <span class='muted'>supported</span></li><li>fct_campaign_daily / join_fanout: <span class='muted'>ruled_out</span></li><li>raw.campaigns / late_partition: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.campaigns / null_rate_spike <span class='muted'>confidence 0.95</span><p>The test not_null_fct_channel_daily_channel failed due to null values in the channel column of fct_channel_daily. In fct_channel_daily, channel is selected from stg_campaigns, which draws directly from raw.campaigns. Inspection of raw.campaigns confirms a null rate spike where 6 out of 40 records (15%) have null values in the channel column.</p><p class='muted'>causal path: raw.campaigns &gt; stg_campaigns &gt; fct_channel_daily &gt; test.ad_events.not_null_fct_channel_daily_channel.8b59afa821<br>cited: ev-0001, ev-0002, ev-0004</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.ad_events.raw.campaigns / null_rate_spike<br><span class='muted'>gold causal path: source.ad_events.raw.campaigns &gt; model.ad_events.stg_campaigns &gt; model.ad_events.fct_channel_daily &gt; test.ad_events.not_null_fct_channel_daily_channel.8b59afa821</span></div></main></body></html>

@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c01 5a_agent</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c01: 5a agent, no gate</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T183505_5a_agent_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:10Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Runtime Error in model stg_invoices (models/staging/stg_invoices.sql)\n  Binder Error: Column \&quot;amount\&quot; referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined&quot;,
+   &quot;node&quot;: &quot;model.subscriptions.stg_invoices&quot;,
+   &quot;status&quot;: &quot;error&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 13,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 3 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>46.78 ms, result hash 1a7eca2fa703</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nerror stg_invoices: Runtime Error in model stg_invoices (models/staging/stg_invoices.sql)\n  Binder Error: Column \&quot;amount\&quot; referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.invoices&quot;,
+   &quot;score&quot;: 1.819299,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.invoices.\nColumns: invoice_id BIGINT, subscription_id BIGINT, invoice_date DATE, amount DOUBLE, status VARCHAR\nFeeds: stg_invoices&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.invoices&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-int_subscription_plans&quot;,
+   &quot;score&quot;: 1.294711,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Each subscription with its plan name and monthly price.\nMaterialized as: view.\nReads from: stg_plans, stg_subscriptions\nFeeds: dim_accounts, fct_invoices\nTests: not_null_int_subscription_plans_subscription_id, unique_int_subscription_plans_subscription_id\nSQL:\nselect\n    s.subscription_id,\n    s.account_id,\n    s.status,\n    s.started_at,\n    p.plan_name,\n    cast(p.monthly_price as decimal(12, 2)) as monthly_price\nfrom {{ ref(&#x27;stg_subscriptions&#x27;) }} as s\nleft join {{ ref(&#x27;stg_plans&#x27;) }} as p\n    on s.plan_id = p.plan_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model int_subscription_plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.plans&quot;,
+   &quot;score&quot;: 1.144843,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.plans.\nColumns: plan_id BIGINT, plan_name VARCHAR, monthly_price DOUBLE, billing_period VARCHAR\nFeeds: stg_plans&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-schema-drift&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Symptoms: a model fails to build with a binder error (column not found, cannot be referenced) or a type error (no function matches the argument types, could not convert string). Often the first model that reads the source fails, but if a staging model passes columns through with select *, the failure appears one or more hops downstream.\n\nChecks:\n- Compare the raw table columns and types with the last successful run. Look for a removed column with a similarly named added column (rename), or a column whose type changed, for example from a number to VARCHAR.\n- Sample the column values: text such as units or currency symbols inside a numeric field explains a type change.\n- Check whether the failing model&#x27;s SQL changed since the last success. If the SQL is unchanged and the source shape changed [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: schema drift in a source extract&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0001&quot;,
+   &quot;score&quot;: 0.869301,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: stg_payments failed in the daily run.\nRoot cause: raw.payments (schema drift).\nPath: raw.payments -&gt; stg_payments.\nWhat confirmed it: stg_payments fails to build; the build error concerns column amount; raw.payments.amount existed in the last successful run and is gone now; raw.payments has a new column amount_usd; stg_payments SQL is unchanged since the last successful run.\nResolution: Source column raw.payments.amount was renamed to amount_usd upstream. Update stg_payments to select amount_usd and alias it back to amount.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: stg_payments failed&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check diff of raw schema and model SQL for raw.invoices and stg_invoices between the failed run and the last successful run</p><ul><li>raw.invoices / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>6.56 ms, result hash c4ed9dfc8c1b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;stg_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 1,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Compare raw table schema and row counts between the failed run and the last successful run for raw.invoices to check for column rename, removal, or type changes.</p><ul><li>raw.invoices / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>30.97 ms, result hash 84fd158f840a</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;raw.invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: &quot;DOUBLE&quot;,
+   &quot;change&quot;: &quot;removed&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices.amount&quot;
+  },
+  {
+   &quot;after&quot;: &quot;DOUBLE&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices.amount_due&quot;
+  },
+  {
+   &quot;after&quot;: &quot;400&quot;,
+   &quot;before&quot;: &quot;383&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 4,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Diagnosis complete: stg_invoices failed due to schema drift in upstream table raw.invoices, where column &#x27;amount&#x27; was renamed to &#x27;amount_due&#x27;, while stg_invoices SQL remained unchanged.</p><ul><li>raw.invoices / schema_drift: <span class='muted'>supported</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.invoices / schema_drift <span class='muted'>confidence 0.98</span><p>Staging model stg_invoices failed with a Binder Error referencing column &#x27;amount&#x27;. The SQL of stg_invoices did not change, but schema comparison of raw.invoices shows schema drift where column &#x27;amount&#x27; was removed and replaced by &#x27;amount_due&#x27;.</p><p class='muted'>causal path: raw.invoices &gt; stg_invoices<br>cited: ev-0001, ev-0002, ev-0003</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.invoices / schema_drift<br><span class='muted'>gold causal path: source.subscriptions.raw.invoices &gt; model.subscriptions.stg_invoices</span></div></main></body></html>

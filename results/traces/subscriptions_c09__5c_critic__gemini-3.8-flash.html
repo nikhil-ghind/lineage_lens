@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c09 5c_critic</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c09: 5c agent + LLM critic</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T185718_5c_critic_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Runtime Error in model int_subscription_plans (models/intermediate/int_subscription_plans.sql)\n  Binder Error: Values list \&quot;p\&quot; does not have a column named \&quot;monthly_price\&quot;\n  \n  LINE 11:     on s.plan_id = p.plan_id\n                            ^^^^^^^^^^^&quot;,
+   &quot;node&quot;: &quot;model.subscriptions.int_subscription_plans&quot;,
+   &quot;status&quot;: &quot;error&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 15,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 3 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>52.39 ms, result hash c0fe64660a7c</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nerror int_subscription_plans: Runtime Error in model int_subscription_plans (models/intermediate/int_subscription_plans.sql)\n  Binder Error: Values list \&quot;p\&quot; does not have a column named \&quot;monthly_price\&quot;\n  \n  LINE 11:     on s.plan_id = p.plan_id\n                            ^^^^^^^^^^^&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-stg_subscriptions&quot;,
+   &quot;score&quot;: 1.658372,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: One row per subscription (an account can hold several).\nMaterialized as: view.\nReads from: raw.subscriptions\nFeeds: int_subscription_plans\nTests: accepted_values_stg_subscriptions_status__active__past_due, not_null_stg_subscriptions_subscription_id\nSQL:\nselect\n    subscription_id,\n    account_id,\n    plan_id,\n    status,\n    cast(started_at as date) as started_at\nfrom {{ source(&#x27;raw&#x27;, &#x27;subscriptions&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model stg_subscriptions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.plans&quot;,
+   &quot;score&quot;: 1.530217,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.plans.\nColumns: plan_id BIGINT, plan_name VARCHAR, monthly_price DOUBLE, billing_period VARCHAR\nFeeds: stg_plans&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-int_subscription_plans&quot;,
+   &quot;score&quot;: 1.25,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Each subscription with its plan name and monthly price.\nMaterialized as: view.\nReads from: stg_plans, stg_subscriptions\nFeeds: dim_accounts, fct_invoices\nTests: not_null_int_subscription_plans_subscription_id, unique_int_subscription_plans_subscription_id\nSQL:\nselect\n    s.subscription_id,\n    s.account_id,\n    s.status,\n    s.started_at,\n    p.plan_name,\n    cast(p.monthly_price as decimal(12, 2)) as monthly_price\nfrom {{ ref(&#x27;stg_subscriptions&#x27;) }} as s\nleft join {{ ref(&#x27;stg_plans&#x27;) }} as p\n    on s.plan_id = p.plan_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model int_subscription_plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0007&quot;,
+   &quot;score&quot;: 0.387018,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_payments_match_order_totals failed in the daily run.\nRoot cause: raw.payments (late partition).\nPath: raw.payments -&gt; stg_payments -&gt; fct_orders -&gt; assert_payments_match_order_totals.\nWhat confirmed it: orders for the run date have no matching payment; raw.payments has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.payments; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.payments was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.payments had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_payments_match_order_totals failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-triage&quot;,
+   &quot;score&quot;: 0.343323,
+   &quot;snippet&quot;: &quot;Start from the failed run, not from the dashboard. List every node that errored or failed and every node that was skipped. Skipped nodes are not causes; they are downstream of a failure.\n\n1. Confirm the symptom. Read the exact error or the failing test and how many rows it returned.\n2. Separate model errors from test failures. A model error (binder error, conversion error, missing table) means the SQL could not run. A test failure means the SQL ran but the data broke an expectation.\n3. Walk lineage upstream from the failing node. Every upstream source and model is a candidate. Note the hop distance: problems usually originate in sources or recently changed models.\n4. Compare with the last successful run: raw schema and row counts, model SQL, and orchestrator configuration. Anything that ch [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: triaging a failed daily dbt run&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check raw table schema diffs and model SQL diffs between the failed run and the last successful run to identify what changed with monthly_price or raw.plans/stg_plans.</p><ul><li>raw.plans / schema_drift: <span class='muted'>open</span></li><li>stg_plans / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>16.15 ms, result hash e0b8c4952dd3</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;raw.plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: &quot;DOUBLE&quot;,
+   &quot;change&quot;: &quot;removed&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans.monthly_price&quot;
+  },
+  {
+   &quot;after&quot;: &quot;DOUBLE&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans.price_monthly&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6&quot;,
+   &quot;before&quot;: &quot;6&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 3,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Diagnosis confirmed: raw.plans underwent schema drift where monthly_price was renamed/removed and replaced with price_monthly, causing downstream binder failure in int_subscription_plans.</p><ul><li>raw.plans / schema_drift: <span class='muted'>supported</span></li><li>stg_plans / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The symptom (binder error on int_subscription_plans regarding monthly_price column) is confirmed via tool observation in ev-0001.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>A candidate root cause component (raw.plans schema drift) is identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>The lineage path raw.plans -&gt; stg_plans -&gt; int_subscription_plans is documented in ev-0001, and schema diff in ev-0002 shows monthly_price was removed and replaced with price_monthly in raw.plans.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='bad'>not met</td><td>No alternative explanations (such as code changes to stg_plans or int_subscription_plans, or orchestrator/query issues) were tested or ruled out by an observation.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>All material claims cite valid evidence ledger items (ev-0001 and ev-0002).</td></tr></table></div><p class='muted'>missing: Inspect code diff or configuration diff for intermediate/staging models (e.g. check if stg_plans or int_subscription_plans code changed) or test an alternative candidate upstream to rule it out.</p></div></div><div class='step'><b>Step 3</b><p>Planner: Check if model SQL for stg_plans or int_subscription_plans changed since the last successful run using inspect_schema_config_diff on model_sql.</p><ul><li>raw.plans / schema_drift: <span class='muted'>supported</span></li><li>int_subscription_plans / config_error: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>11.78 ms, result hash 0f3021583f95</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/stg_accounts\n+++ current/stg_accounts\n@@ -1,3 +1,4 @@\n+-- TODO: document column grain\n select\n     account_id,\n     name as account_name,\n&quot;,
+   &quot;object&quot;: &quot;model.subscriptions.stg_accounts&quot;
+  },
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/stg_subscriptions\n+++ current/stg_subscriptions\n@@ -1,3 +1,4 @@\n+-- style: lowercase keywords\n select\n     subscription_id,\n     account_id,\n&quot;,
+   &quot;object&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 31,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Diagnosis complete: raw.plans suffered schema drift where column monthly_price was renamed to price_monthly, causing the Binder Error in downstream model int_subscription_plans which still references monthly_price.</p><ul><li>raw.plans / schema_drift: <span class='muted'>supported</span></li><li>int_subscription_plans / config_error: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The symptom (Binder Error in int_subscription_plans regarding missing column monthly_price) is confirmed in runbook/incident query error logs (ev-0001).</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>A candidate root cause component (raw.plans schema_drift) is explicitly identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>Lineage is confirmed from raw.plans to stg_plans to int_subscription_plans via component docs in ev-0001 and schema change in ev-0002 showing monthly_price was dropped/renamed.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>Alternative explanation of code modifications to models in subscriptions pipeline was tested via code diff (ev-0003), ruling out code logic changes in upstream models as the cause.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>Every material claim cites valid evidence IDs in the ledger (ev-0001, ev-0002).</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.plans / schema_drift <span class='muted'>confidence 0.98</span><p>The schema diff confirms that raw.plans had its &#x27;monthly_price&#x27; column renamed to &#x27;price_monthly&#x27; (the column &#x27;monthly_price&#x27; was removed and &#x27;price_monthly&#x27; was added). This schema drift breaks downstream models referencing monthly_price, causing a binder error in int_subscription_plans.</p><p class='muted'>causal path: raw.plans &gt; stg_plans &gt; int_subscription_plans<br>cited: ev-0001, ev-0002</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.plans / schema_drift<br><span class='muted'>gold causal path: source.subscriptions.raw.plans &gt; model.subscriptions.stg_plans &gt; model.subscriptions.int_subscription_plans</span></div></main></body></html>

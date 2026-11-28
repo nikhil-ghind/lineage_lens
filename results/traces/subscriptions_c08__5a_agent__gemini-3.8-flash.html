@@ -1,0 +1,359 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c08 5a_agent</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c08: 5a agent, no gate</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T183505_5a_agent_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:10Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 396 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_fct_invoices_invoice_id.d277b7dc5b&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 4,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 6 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>49.52 ms, result hash 9790b4137143</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nfail unique_fct_invoices_invoice_id: Got 396 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-fct_invoices&quot;,
+   &quot;score&quot;: 1.827386,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Invoices with the account and the plan price they should match.\nMaterialized as: table.\nReads from: int_subscription_plans, stg_invoices\nFeeds: fct_daily_billing\nTests: assert_invoice_amount_matches_plan, not_null_fct_invoices_expected_amount, not_null_fct_invoices_invoice_id, relationships_fct_invoices_account_id__account_id__ref_dim_accounts_, unique_fct_invoices_invoice_id\nSQL:\nselect\n    i.invoice_id,\n    i.subscription_id,\n    s.account_id,\n    i.invoice_date,\n    i.amount,\n    s.monthly_price as expected_amount,\n    i.invoice_status\nfrom {{ ref(&#x27;stg_invoices&#x27;) }} as i\nleft join {{ ref(&#x27;int_subscription_plans&#x27;) }} as s\n    on i.subscription_id = s.subscription_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model fct_invoices&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;doc-orchestrator-run-config&quot;,
+   &quot;score&quot;: 1.279739,
+   &quot;snippet&quot;: &quot;Each pipeline runs as a daily DAG scheduled at 02:00 UTC. The run configuration has these settings:\n\n- run_date_offset_days: the logical run date is the scheduled date plus this offset. The standard value is -1: the 02:00 run on day D processes day D-1, whose data has fully landed. The resolved run date is printed in the orchestrator log and passed to dbt as the run_date variable, which the partition checks use.\n- ingest_tables: \&quot;all\&quot; reloads every landed extract into the raw schema. An explicit list reloads only those tables; any table not listed keeps whatever the warehouse already held from earlier runs, without an error.\n- landing_dir: where the extracts are picked up.\n- dbt_command and dbt_target: the dbt invocation.\n- retries and owner: operational settings.\n\nThe orchestrator log rec [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Orchestrator: daily DAG run configuration reference&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.subscriptions&quot;,
+   &quot;score&quot;: 1.230365,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.subscriptions.\nColumns: subscription_id BIGINT, account_id BIGINT, plan_id BIGINT, status VARCHAR, started_at DATE\nFeeds: stg_subscriptions&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.subscriptions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-stg_invoices&quot;,
+   &quot;score&quot;: 0.716654,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: One row per invoice, billed on the subscription&#x27;s monthly anniversary.\nMaterialized as: view.\nReads from: raw.invoices\nFeeds: fct_invoices\nTests: assert_run_date_partition_present, not_null_stg_invoices_invoice_id, unique_stg_invoices_invoice_id\nSQL:\nselect\n    invoice_id,\n    subscription_id,\n    cast(invoice_date as date) as invoice_date,\n    cast(amount as decimal(12, 2)) as amount,\n    status as invoice_status\nfrom {{ source(&#x27;raw&#x27;, &#x27;invoices&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model stg_invoices&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check model SQL changes, raw table schema/row count differences, and orchestrator config between the failed run and the last successful run to see if int_subscription_plans or raw sources changed.</p><ul><li>int_subscription_plans / join_fanout: <span class='muted'>open</span></li><li>raw.invoices / duplicate_delivery: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>11.46 ms, result hash c4ed9dfc8c1b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 1,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Check if raw.invoices contains duplicate invoice_id values using duplicate_keys(table=&#x27;raw.invoices&#x27;, column=&#x27;invoice_id&#x27;)</p><ul><li>raw.invoices / duplicate_delivery: <span class='muted'>open</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0003</b> <code>run_readonly_sql</code> <span class='muted'>30.63 ms, result hash 90a8440de630</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;invoice_id&quot;,
+  &quot;table&quot;: &quot;raw.invoices&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select \&quot;invoice_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;invoices\&quot; group by \&quot;invoice_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check if subscription_id has duplicate keys in int_subscription_plans causing fct_invoices to fan out.</p><ul><li>raw.invoices / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0004</b> <code>run_readonly_sql</code> <span class='muted'>31.37 ms, result hash 09fba592f06e</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;subscription_id&quot;,
+  &quot;table&quot;: &quot;int_subscription_plans&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select \&quot;subscription_id\&quot; as key, count(*) as n from \&quot;main\&quot;.\&quot;int_subscription_plans\&quot; group by \&quot;subscription_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Check duplicate keys in fct_invoices for invoice_id to examine why unique_fct_invoices_invoice_id failed when neither raw.invoices nor int_subscription_plans has duplicate keys.</p><ul><li>raw.invoices / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li><li>fct_invoices / duplicate_delivery: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0005</b> <code>run_readonly_sql</code> <span class='muted'>30.8 ms, result hash 62795d8c6925</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;invoice_id&quot;,
+  &quot;table&quot;: &quot;fct_invoices&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   122,
+   17
+  ],
+  [
+   172,
+   17
+  ],
+  [
+   25,
+   13
+  ],
+  [
+   73,
+   13
+  ],
+  [
+   79,
+   13
+  ],
+  [
+   110,
+   13
+  ],
+  [
+   191,
+   13
+  ],
+  [
+   200,
+   13
+  ],
+  [
+   244,
+   13
+  ],
+  [
+   303,
+   13
+  ],
+  [
+   324,
+   13
+  ],
+  [
+   329,
+   13
+  ],
+  [
+   55,
+   12
+  ],
+  [
+   84,
+   12
+  ],
+  [
+   86,
+   12
+  ],
+  [
+   90,
+   12
+  ],
+  [
+   121,
+   12
+  ],
+  [
+   132,
+   12
+  ],
+  [
+   155,
+   12
+  ],
+  [
+   193,
+   12
+  ],
+  [
+   223,
+   12
+  ],
+  [
+   243,
+   12
+  ],
+  [
+   294,
+   12
+  ],
+  [
+   339,
+   12
+  ],
+  [
+   347,
+   12
+  ],
+  [
+   379,
+   12
+  ],
+  [
+   391,
+   12
+  ],
+  [
+   393,
+   12
+  ],
+  [
+   399,
+   12
+  ],
+  [
+   21,
+   11
+  ],
+  [
+   51,
+   11
+  ],
+  [
+   74,
+   11
+  ],
+  [
+   78,
+   11
+  ],
+  [
+   96,
+   11
+  ],
+  [
+   111,
+   11
+  ],
+  [
+   154,
+   11
+  ],
+  [
+   179,
+   11
+  ],
+  [
+   228,
+   11
+  ],
+  [
+   258,
+   11
+  ],
+  [
+   259,
+   11
+  ],
+  [
+   295,
+   11
+  ],
+  [
+   300,
+   11
+  ],
+  [
+   301,
+   11
+  ],
+  [
+   321,
+   11
+  ],
+  [
+   346,
+   11
+  ],
+  [
+   365,
+   11
+  ],
+  [
+   366,
+   11
+  ],
+  [
+   381,
+   11
+  ],
+  [
+   394,
+   11
+  ],
+  [
+   7,
+   10
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select \&quot;invoice_id\&quot; as key, count(*) as n from \&quot;main\&quot;.\&quot;fct_invoices\&quot; group by \&quot;invoice_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: true,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Check the SQL code diff of fct_invoices between the last successful run and current run to see what join or model logic changed.</p><ul><li>raw.invoices / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li><li>fct_invoices / join_fanout: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0006</b> <code>inspect_schema_config_diff</code> <span class='muted'>11.84 ms, result hash 7d7b1315a9a5</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;fct_invoices&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/fct_invoices\n+++ current/fct_invoices\n@@ -5,7 +5,10 @@\n     i.invoice_date,\n     i.amount,\n     s.monthly_price as expected_amount,\n-    i.invoice_status\n+    i.invoice_status,\n+    u.feature as recent_feature\n from {{ ref(&#x27;stg_invoices&#x27;) }} as i\n left join {{ ref(&#x27;int_subscription_plans&#x27;) }} as s\n-    on i.subscription_id = s.subscription_id+    on i.subscription_id = s.subscription_id\n+left join {{ ref(&#x27;stg_usage_events&#x27;) }} as u\n+    on u.account_id = s.account_id&quot;,
+   &quot;object&quot;: &quot;model.subscriptions.fct_invoices&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Diagnosis complete: A recent code modification in fct_invoices added an unaggregated left join to stg_usage_events on account_id, resulting in join fanout that duplicated invoice_id rows and broke the unique_fct_invoices_invoice_id test.</p><ul><li>raw.invoices / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>int_subscription_plans / join_fanout: <span class='muted'>ruled_out</span></li><li>fct_invoices / join_fanout: <span class='muted'>supported</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: fct_invoices / join_fanout <span class='muted'>confidence 0.99</span><p>A code diff in fct_invoices added a left join to stg_usage_events on u.account_id = s.account_id without aggregating usage events. This introduced a 1-to-many join fanout causing duplicate rows per invoice_id in fct_invoices, which caused unique_fct_invoices_invoice_id to fail. The raw invoices and intermediate subscription plans tables have no duplicate keys.</p><p class='muted'>causal path: fct_invoices &gt; test.subscriptions.unique_fct_invoices_invoice_id.d277b7dc5b<br>cited: ev-0003, ev-0004, ev-0005, ev-0006</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>model.subscriptions.fct_invoices / join_fanout<br><span class='muted'>gold causal path: model.subscriptions.fct_invoices &gt; test.subscriptions.unique_fct_invoices_invoice_id.d277b7dc5b</span></div></main></body></html>

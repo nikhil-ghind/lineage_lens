@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c10 5b_checker</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c10: 5b agent + rule checker</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T184653_5b_checker_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.assert_invoice_amount_matches_plan&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  },
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 4,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 11 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>51.27 ms, result hash fc9acdd4c115</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nfail assert_invoice_amount_matches_plan: Got 3 results, configured to fail if != 0\nfail not_null_fct_invoices_expected_amount: Got 3 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-fct_invoices&quot;,
+   &quot;score&quot;: 1.912405,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Invoices with the account and the plan price they should match.\nMaterialized as: table.\nReads from: int_subscription_plans, stg_invoices\nFeeds: fct_daily_billing\nTests: assert_invoice_amount_matches_plan, not_null_fct_invoices_expected_amount, not_null_fct_invoices_invoice_id, relationships_fct_invoices_account_id__account_id__ref_dim_accounts_, unique_fct_invoices_invoice_id\nSQL:\nselect\n    i.invoice_id,\n    i.subscription_id,\n    s.account_id,\n    i.invoice_date,\n    i.amount,\n    s.monthly_price as expected_amount,\n    i.invoice_status\nfrom {{ ref(&#x27;stg_invoices&#x27;) }} as i\nleft join {{ ref(&#x27;int_subscription_plans&#x27;) }} as s\n    on i.subscription_id = s.subscription_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model fct_invoices&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.accounts&quot;,
+   &quot;score&quot;: 1.049444,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.accounts.\nColumns: account_id BIGINT, name VARCHAR, email VARCHAR, country VARCHAR, created_at TIMESTAMP\nFeeds: stg_accounts&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.accounts&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-assert_invoice_amount_matches_plan&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: test.\nReads from: fct_invoices\nSQL:\n-- Every invoice must bill exactly its subscription&#x27;s plan price.\nselect invoice_id, amount, expected_amount\nfrom {{ ref(&#x27;fct_invoices&#x27;) }}\nwhere expected_amount is null\n   or abs(amount - expected_amount) &gt; 0.01&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions test assert_invoice_amount_matches_plan&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 0.593277,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.572481,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check rows in fct_invoices where expected_amount is null to identify the missing subscription_ids</p><ul><li>int_subscription_plans / null_rate_spike: <span class='muted'>open</span></li><li>int_subscription_plans / late_partition: <span class='muted'>open</span></li><li>stg_invoices / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>run_readonly_sql</code> <span class='muted'>15.88 ms, result hash 6700b545983d</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;expected_amount&quot;,
+  &quot;table&quot;: &quot;fct_invoices&quot;
+ },
+ &quot;template&quot;: &quot;rows_where_null&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;invoice_id&quot;,
+  &quot;subscription_id&quot;,
+  &quot;account_id&quot;,
+  &quot;invoice_date&quot;,
+  &quot;amount&quot;,
+  &quot;expected_amount&quot;,
+  &quot;invoice_status&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   398,
+   330,
+   null,
+   &quot;2026-11-01&quot;,
+   &quot;99.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   399,
+   360,
+   null,
+   &quot;2026-11-01&quot;,
+   &quot;499.00&quot;,
+   null,
+   &quot;paid&quot;
+  ],
+  [
+   400,
+   390,
+   null,
+   &quot;2026-11-01&quot;,
+   &quot;99.00&quot;,
+   null,
+   &quot;paid&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select * from \&quot;main\&quot;.\&quot;fct_invoices\&quot; where \&quot;expected_amount\&quot; is null order by all) as q limit 51&quot;,
+ &quot;template&quot;: &quot;rows_where_null&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Query upstream lineage of int_subscription_plans to identify the raw source tables feeding into it.</p><ul><li>int_subscription_plans / late_partition: <span class='muted'>open</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>open</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0003</b> <code>query_lineage</code> <span class='muted'>0.07 ms, result hash 9ba35e89282d</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.subscriptions.int_subscription_plans&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.plans&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.subscriptions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Check raw table schema and row counts between the failed run and the last successful run for raw.subscriptions, raw.plans, and raw.invoices to see if a raw partition was missed or dropped.</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>open</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>15.14 ms, result hash 0184651fe2e3</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;BIGINT&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.accounts._extract_version&quot;
+  },
+  {
+   &quot;after&quot;: &quot;250&quot;,
+   &quot;before&quot;: &quot;250&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.accounts&quot;
+  },
+  {
+   &quot;after&quot;: &quot;400&quot;,
+   &quot;before&quot;: &quot;383&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6&quot;,
+   &quot;before&quot;: &quot;6&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans&quot;
+  },
+  {
+   &quot;after&quot;: &quot;397&quot;,
+   &quot;before&quot;: &quot;397&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.subscriptions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;1800&quot;,
+   &quot;before&quot;: &quot;1740&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.usage_events&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 24,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Check min_max or max date in raw.subscriptions to determine if the 2026-11-01 partition is missing or if raw.subscriptions did not land new rows</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>open</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0005</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>19.78 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;updated_at&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;min_max&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;updated_at&#x27; not in raw.subscriptions</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Find the columns and types of raw.subscriptions using table_columns to identify date/timestamp fields or check subscription_id presence for missing IDs (330, 360, 390).</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>open</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='muted'>14.29 ms, result hash 6332047aec08</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;subscription_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;account_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;plan_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;status&quot;,
+   &quot;VARCHAR&quot;
+  ],
+  [
+   &quot;started_at&quot;,
+   &quot;DATE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;subscriptions&quot;
+ ]
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Check min and max of started_at in raw.subscriptions to see if the table stops short of run date 2026-11-01</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>open</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='muted'>12.83 ms, result hash 95c73f77b18a</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;started_at&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;min_max&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;min_value&quot;,
+  &quot;max_value&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;2025-10-05&quot;,
+   &quot;2026-10-31&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select min(\&quot;started_at\&quot;) as min_value, max(\&quot;started_at\&quot;) as max_value from \&quot;raw\&quot;.\&quot;subscriptions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;min_max&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='bad'>not met</td><td>no get_failed_run observation lists a failure</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>root cause resolves to source.subscriptions.raw.subscriptions</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='bad'>not met</td><td>no lineage observation connects the root cause to a failing node</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>2 SQL or diff observation(s) examined another component</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>cites 5 ledger entries, 2 about the root</td></tr></table></div><p class='muted'>missing: C1 symptom independently confirmed by a tool observation: no get_failed_run observation lists a failure; C3 a causal link from that component to the symptom is traced through lineage: no lineage observation connects the root cause to a failing node</p></div></div><div class='step'><b>Step 8</b><p>Planner: Confirm the symptom independently by retrieving the failed run details including failed and skipped nodes.</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>ruled_out</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0008</b> <code>get_failed_run</code> <span class='muted'>1.66 ms, result hash d5e1f7e0c356</span><details><summary>arguments</summary><pre>{
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.assert_invoice_amount_matches_plan&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  },
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 28,
+ &quot;n_skipped&quot;: 4,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.subscriptions.finance_dashboard&quot;,
+  &quot;model.subscriptions.fct_daily_billing&quot;,
+  &quot;test.subscriptions.not_null_fct_daily_billing_invoice_date.c1b8cd54e6&quot;,
+  &quot;test.subscriptions.unique_fct_daily_billing_invoice_date.c19b7e10d4&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Check for orphan subscription keys between raw.invoices and raw.subscriptions to verify if invoices for 2026-11-01 reference subscriptions not landed in raw.subscriptions</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>ruled_out</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>18.11 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;subscription_id&quot;,
+  &quot;parent_column&quot;: &quot;id&quot;,
+  &quot;parent_table&quot;: &quot;raw.subscriptions&quot;,
+  &quot;table&quot;: &quot;raw.invoices&quot;
+ },
+ &quot;template&quot;: &quot;orphan_keys&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;id&#x27; not in raw.subscriptions</pre></details></div></div><div class='step'><b>Step 10</b><p>Planner: Check for orphan keys where subscription_id in raw.invoices does not match subscription_id in raw.subscriptions to confirm missing subscriptions partition for 2026-11-01</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>ruled_out</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='muted'>30.3 ms, result hash a6b7ff96d2dc</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;subscription_id&quot;,
+  &quot;parent_column&quot;: &quot;subscription_id&quot;,
+  &quot;parent_table&quot;: &quot;raw.subscriptions&quot;,
+  &quot;table&quot;: &quot;raw.invoices&quot;
+ },
+ &quot;template&quot;: &quot;orphan_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;orphan_key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   330,
+   1
+  ],
+  [
+   360,
+   1
+  ],
+  [
+   390,
+   1
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select c.\&quot;subscription_id\&quot; as orphan_key, count(*) as n from \&quot;raw\&quot;.\&quot;invoices\&quot; as c left join \&quot;raw\&quot;.\&quot;subscriptions\&quot; as p on c.\&quot;subscription_id\&quot; = p.\&quot;subscription_id\&quot; where p.\&quot;subscription_id\&quot; is null group by 1 order by 1) as q limit 51&quot;,
+ &quot;template&quot;: &quot;orphan_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Sufficient evidence collected: raw.subscriptions row count was unchanged (397 rows) and max started_at is 2026-10-31, leaving orphan subscription_ids (330, 360, 390) in newly landed raw.invoices for run_date 2026-11-01, causing null expected_amount in fct_invoices and test failures.</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>ruled_out</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 2</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>1 get_failed_run observation(s) with failures</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>root cause resolves to source.subscriptions.raw.subscriptions</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='bad'>not met</td><td>no lineage observation connects the root cause to a failing node</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>3 SQL or diff observation(s) examined another component</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>cites 5 ledger entries, 3 about the root</td></tr></table></div><p class='muted'>missing: C3 a causal link from that component to the symptom is traced through lineage: no lineage observation connects the root cause to a failing node</p></div></div><div class='step'><b>Step 12</b><p>Planner: Trace the lineage path from raw.subscriptions to the failing test node test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>supported</span></li><li>int_subscription_plans / null_rate_spike: <span class='muted'>ruled_out</span></li><li>stg_invoices / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0011</b> <code>query_lineage</code> <span class='muted'>0.28 ms, result hash d03eb570f29a</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;include_tests&quot;: true,
+ &quot;node&quot;: &quot;raw.subscriptions&quot;,
+ &quot;target&quot;: &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;node&quot;: &quot;source.subscriptions.raw.subscriptions&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 0,
+   &quot;name&quot;: &quot;raw.subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;int_subscription_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.int_subscription_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;fct_invoices&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.fct_invoices&quot;
+  },
+  {
+   &quot;distance&quot;: 4,
+   &quot;name&quot;: &quot;not_null_fct_invoices_expected_amount&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;unique_id&quot;: &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;
+  }
+ ],
+ &quot;path&quot;: [
+  &quot;source.subscriptions.raw.subscriptions&quot;,
+  &quot;model.subscriptions.stg_subscriptions&quot;,
+  &quot;model.subscriptions.int_subscription_plans&quot;,
+  &quot;model.subscriptions.fct_invoices&quot;,
+  &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 13</b><p>Planner: budget</p><div class='card'><b>Release check, attempt 3</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>1 get_failed_run observation(s) with failures</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>root cause resolves to source.subscriptions.raw.subscriptions</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>ev-0011 (path from source.subscriptions.raw.subscriptions)</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>3 SQL or diff observation(s) examined another component</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>cites 5 ledger entries, 4 about the root</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.subscriptions / late_partition <span class='muted'>confidence 0.95</span><p>Invoices arrived for run date 2026-11-01 (raw.invoices grew from 383 to 400 rows), but raw.subscriptions had 0 new rows and max started_at is 2026-10-31. When joining raw.invoices to raw.subscriptions, 3 orphan subscription_ids (330, 360, 390) were missing from raw.subscriptions, causing null expected_amount in fct_invoices and failing the not-null and amount-match tests.</p><p class='muted'>causal path: raw.subscriptions &gt; stg_subscriptions &gt; int_subscription_plans &gt; fct_invoices &gt; test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0<br>cited: ev-0002, ev-0004, ev-0007, ev-0010, ev-0011</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.subscriptions / late_partition<br><span class='muted'>gold causal path: source.subscriptions.raw.subscriptions &gt; model.subscriptions.stg_subscriptions &gt; model.subscriptions.int_subscription_plans &gt; model.subscriptions.fct_invoices &gt; test.subscriptions.assert_invoice_amount_matches_plan</span></div></main></body></html>

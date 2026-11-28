@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c04 5c_critic</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c04: 5c agent + LLM critic</h1><p class='muted'>Qwen3.5-9B, run 20261122T195247_5c_critic_ollama-qwen3.5_9b_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 1 result, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.assert_run_date_partition_present&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  },
+  {
+   &quot;message&quot;: &quot;Got 22 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_.61fa9d9dbd&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 15,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 11 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>35.25 ms, result hash c25ebf34cd68</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of ad_events_daily for run date 2026-11-01.\nfail assert_run_date_partition_present: Got 1 result, configured to fail if != 0\nfail relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_: Got 22 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_impressions&quot;,
+   &quot;score&quot;: 2.125,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Ad impressions served, with cost.\nMaterialized as: view.\nReads from: raw.impressions\nFeeds: fct_campaign_daily, int_click_attribution\nTests: assert_run_date_partition_present, not_null_stg_impressions_impression_id, relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_, unique_stg_impressions_impression_id\nSQL:\nselect\n    impression_id,\n    campaign_id,\n    cast(event_ts as timestamp) as impression_ts,\n    cast(cost as decimal(12, 4)) as cost\nfrom {{ source(&#x27;raw&#x27;, &#x27;impressions&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_impressions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;doc-orchestrator-run-config&quot;,
+   &quot;score&quot;: 1.360086,
+   &quot;snippet&quot;: &quot;Each pipeline runs as a daily DAG scheduled at 02:00 UTC. The run configuration has these settings:\n\n- run_date_offset_days: the logical run date is the scheduled date plus this offset. The standard value is -1: the 02:00 run on day D processes day D-1, whose data has fully landed. The resolved run date is printed in the orchestrator log and passed to dbt as the run_date variable, which the partition checks use.\n- ingest_tables: \&quot;all\&quot; reloads every landed extract into the raw schema. An explicit list reloads only those tables; any table not listed keeps whatever the warehouse already held from earlier runs, without an error.\n- landing_dir: where the extracts are picked up.\n- dbt_command and dbt_target: the dbt invocation.\n- retries and owner: operational settings.\n\nThe orchestrator log rec [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Orchestrator: daily DAG run configuration reference&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 0.932273,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-stg_clicks&quot;,
+   &quot;score&quot;: 0.897395,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: model.\nDescription: Clicks on served impressions.\nMaterialized as: view.\nReads from: raw.clicks\nFeeds: int_click_attribution\nTests: not_null_stg_clicks_click_id, relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_\nSQL:\nselect\n    click_id,\n    impression_id,\n    cast(event_ts as timestamp) as click_ts\nfrom {{ source(&#x27;raw&#x27;, &#x27;clicks&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events model stg_clicks&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-ad_events-assert_run_date_partition_present&quot;,
+   &quot;score&quot;: 0.800021,
+   &quot;snippet&quot;: &quot;Pipeline: ad_events. Kind: test.\nReads from: stg_impressions\nSQL:\n-- The impressions partition for the scheduled run date must have landed.\nselect max(cast(impression_ts as date)) as latest_partition\nfrom {{ ref(&#x27;stg_impressions&#x27;) }}\nhaving max(cast(impression_ts as date)) &lt; cast(&#x27;{{ var(\&quot;run_date\&quot;) }}&#x27; as date)\n    or max(cast(impression_ts as date)) is null&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;ad_events test assert_run_date_partition_present&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Confirm the exact run ID, run date, and list of failed/skipped nodes to ensure we are analyzing the correct failure context before diving into logs or schema diffs.</p><div class='card'><b>ev-0002</b> <code>get_failed_run</code> <span class='muted'>0.3 ms, result hash 1cb1a9d5cf3d</span><details><summary>arguments</summary><pre>{
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 1 result, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.assert_run_date_partition_present&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  },
+  {
+   &quot;message&quot;: &quot;Got 22 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_.61fa9d9dbd&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 15,
+ &quot;n_skipped&quot;: 15,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.ad_events.marketing_dashboard&quot;,
+  &quot;model.ad_events.dim_campaigns&quot;,
+  &quot;model.ad_events.fct_campaign_daily&quot;,
+  &quot;model.ad_events.fct_channel_daily&quot;,
+  &quot;model.ad_events.int_click_attribution&quot;,
+  &quot;model.ad_events.int_conversion_attribution&quot;,
+  &quot;test.ad_events.assert_campaign_daily_grain&quot;,
+  &quot;test.ad_events.assert_clicks_not_exceed_impressions&quot;,
+  &quot;test.ad_events.assert_spend_within_budget&quot;,
+  &quot;test.ad_events.not_null_dim_campaigns_campaign_id.b113a46344&quot;,
+  &quot;test.ad_events.not_null_fct_channel_daily_channel.8b59afa821&quot;,
+  &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;,
+  &quot;test.ad_events.not_null_int_click_attribution_click_id.c638731b3b&quot;,
+  &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;,
+  &quot;test.ad_events.unique_int_click_attribution_click_id.52935b0b40&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Compare the failed run (2026-11-01) to the last successful run to see if raw.impressions schema changed, rows were missing for that date, or config settings like ingest_tables differed.</p><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>14.44 ms, result hash 076067cf5d6e</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;raw.impressions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;5800&quot;,
+   &quot;before&quot;: &quot;5800&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 4,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Identify the upstream source of stg_impressions to confirm if raw.impressions is missing rows for run_date 2026-11-01.</p><div class='card'><b>ev-0004</b> <code>query_lineage</code> <span class='muted'>0.05 ms, result hash 814f3dc0bace</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 2,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;stg_impressions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.ad_events.stg_impressions&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;raw.impressions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.impressions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Check row count and date distribution of raw.impressions for run_date 2026-11-01 to confirm if the partition is missing (late_partition) or if data exists but fails the test logic.</p><ul><li>raw.impressions / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0005</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.43 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;run_date&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;run_date&#x27; not in raw.impressions</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Check if raw.impressions has any rows for the run date 2026-11-01 using the correct column name (impression_ts) to confirm late partition.</p><ul><li>raw.impressions / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.3 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_ts&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;impression_ts&#x27; not in raw.impressions</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Check if raw.impressions has any rows for run date 2026-11-01 using the impression_ts column to confirm late partition.</p><ul><li>raw.impressions / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.25 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_ts&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;impression_ts&#x27; not in raw.impressions</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='bad'>not met</td><td>The symptom (test failure) is confirmed by ev-0001 and ev-0002, but the diagnosis claims &#x27;late_partition&#x27; as the root cause. The evidence shows row counts are unchanged (ev-0003), which contradicts a missing partition scenario. Furthermore, direct queries fail due to missing columns (ev-0005, ev-0006), indicating a schema issue rather than a data arrival timing issue.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>The candidate root cause component &#x27;raw.impressions&#x27; is identified in the diagnosis and supported by evidence ev-0004 (lineage) and ev-0003/ev-0005/ev-0006 (schema inspection).</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='bad'>not met</td><td>The causal link is traced to &#x27;late_partition&#x27; in the diagnosis. However, ev-0003 explicitly shows row counts are unchanged (&#x27;before&#x27;: 5800, &#x27;after&#x27;: 5800), which rules out a missing partition (late arrival) as the cause for the data volume. The failure is instead linked to column names (schema drift), not data absence.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>Alternative explanations are tested: ev-0003 rules out late partition by showing row counts are stable. The diagnosis also considers &#x27;config_error&#x27; and &#x27;schema_drift&#x27; as candidates in the provided text.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>The cited evidence IDs (ev-0001 through ev-0004) exist in the ledger. Note: The diagnosis text mentions ev-0005/ev-0006 as errors; these are present in the provided ledger.</td></tr></table></div><p class='muted'>missing: Condition 1 (Symptom confirmation vs Root Cause validity): While the symptom exists, the proposed root cause &#x27;late_partition&#x27; is not independently confirmed by tool observations because row counts are stable (ev-0003). Condition 3 (Causal Link): The link to &#x27;late_partition&#x27; fails because the evidence points to schema drift (missing columns ev-0005/ev-0006) rather than missing data partitions.</p></div></div><div class='step'><b>Step 8</b><p>Planner: Inspect the current schema of raw.impressions to confirm if columns impression_ts or run_date are missing (schema drift) or if they exist but contain no rows for 2026-11-01 (late partition).</p><ul><li>raw.impressions / schema_drift: <span class='muted'>open</span></li><li>stg_impressions / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0008</b> <code>run_readonly_sql</code> <span class='muted'>27.05 ms, result hash 96d06373e727</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;impression_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;campaign_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;event_ts&quot;,
+   &quot;TIMESTAMP&quot;
+  ],
+  [
+   &quot;cost&quot;,
+   &quot;DOUBLE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;impressions&quot;
+ ]
+}</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Inspect the current schema of raw.impressions to confirm if the column &#x27;impression_ts&#x27; exists or has been renamed/removed, which would explain the SQL errors in ev-005 through ev-007.</p><ul><li>raw.impressions / schema_drift: <span class='muted'>supported</span></li><li>stg_impressions / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='muted'>33.54 ms, result hash 96d06373e727</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;impression_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;campaign_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;event_ts&quot;,
+   &quot;TIMESTAMP&quot;
+  ],
+  [
+   &quot;cost&quot;,
+   &quot;DOUBLE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;impressions&quot;
+ ]
+}</pre></details></div></div><div class='step'><b>Step 10</b><p>Planner: Check the current schema of raw.impressions to confirm if the column &#x27;impression_ts&#x27; exists or was renamed/removed (schema_drift), which would explain why the test failed.</p><ul><li>raw.impressions / schema_drift: <span class='muted'>supported</span></li><li>stg_impressions / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='muted'>33.69 ms, result hash 96d06373e727</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;impression_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;campaign_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;event_ts&quot;,
+   &quot;TIMESTAMP&quot;
+  ],
+  [
+   &quot;cost&quot;,
+   &quot;DOUBLE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;impressions&quot;
+ ]
+}</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Verify if the raw.impressions table actually contains rows for run_date 2026-11-01 by querying event_ts directly.</p><ul><li>raw.impressions / schema_drift: <span class='muted'>ruled_out</span></li><li>stg_impressions / late_partition: <span class='muted'>supported</span></li></ul><div class='card'><b>ev-0011</b> <code>run_readonly_sql</code> <span class='muted'>34.69 ms, result hash 305afd549e86</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;event_ts&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n from \&quot;raw\&quot;.\&quot;impressions\&quot; where cast(\&quot;event_ts\&quot; as date) = cast(? as date)) as q limit 51&quot;,
+ &quot;template&quot;: &quot;rows_on_day&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;2026-11-01&quot;
+ ]
+}</pre></details></div></div><div class='step'><b>Step 12</b><p>Planner: budget</p><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The symptom (test failure) is confirmed by ev-0001 and ev-0002 showing the test `assert_run_date_partition_present` failed. The specific data anomaly (missing rows for 2026-11-01 in source) is confirmed by ev-0011.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>The candidate root cause component `raw.impressions` is explicitly identified in the diagnosis and supported by evidence ev-0004 (lineage) and ev-0011 (data check).</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>The causal link is traced: `raw.impressions` lacks data for the run date (ev-0011), which feeds `stg_impressions` (ev-0004), causing the test to fail. The nature of the failure (late partition) matches the pattern in ev-0001 and historical precedent in ev-0002.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>Alternative explanations are ruled out: Schema drift is ruled out by ev-0003 (row counts unchanged) and ev-0008 (columns unchanged). The diagnosis explicitly states schema is unchanged.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>All cited evidence IDs (`ev-0001`, `ev-0002`, `ev-0003`, `ev-0004`, `ev-0008`, `ev-0011`) exist in the provided ledger and support the claims made in the diagnosis.</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.impressions / late_partition <span class='muted'>confidence 0.95</span><p>The test `assert_run_date_partition_present` failed because it found rows in `stg_impressions` with a timestamp older than the expected run date (2026-11-01). Evidence ev-0011 confirms that `raw.impressions` has zero rows for 2026-11-01. Since `stg_impressions` reads directly from `raw.impressions` (ev-0004), the presence of older data in the staging model implies that the current day&#x27;s partition failed to land in the source table. The schema is unchanged (ev-0003, ev-0008), ruling out schema drift.</p><p class='muted'>causal path: raw.impressions &gt; stg_impressions &gt; test.ad_events.assert_run_date_partition_present<br>cited: ev-0001, ev-0002, ev-0003, ev-0004, ev-0008, ev-0011</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.ad_events.raw.impressions / late_partition<br><span class='muted'>gold causal path: source.ad_events.raw.impressions &gt; model.ad_events.stg_impressions &gt; test.ad_events.assert_run_date_partition_present</span></div></main></body></html>

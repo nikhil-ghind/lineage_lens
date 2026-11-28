@@ -1,0 +1,375 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c01 0_baseline</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c01: 0 heuristic baseline</h1><p class='muted'>none, run 20261122T182835_0_baseline_none_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Runtime Error in model stg_impressions (models/staging/stg_impressions.sql)\n  Binder Error: Column \&quot;cost\&quot; referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined&quot;,
+   &quot;node&quot;: &quot;model.ad_events.stg_impressions&quot;,
+   &quot;status&quot;: &quot;error&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 19,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 13 entries, hash chain verified.</p><h2>Evidence ledger</h2><div class='card'><b>ev-0001</b> <code>get_failed_run</code> <span class='muted'>4.02 ms, result hash 8d7d0aa045a8</span><details><summary>arguments</summary><pre>{}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Runtime Error in model stg_impressions (models/staging/stg_impressions.sql)\n  Binder Error: Column \&quot;cost\&quot; referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined&quot;,
+   &quot;node&quot;: &quot;model.ad_events.stg_impressions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;status&quot;: &quot;error&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 12,
+ &quot;n_skipped&quot;: 19,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.ad_events.marketing_dashboard&quot;,
+  &quot;model.ad_events.dim_campaigns&quot;,
+  &quot;model.ad_events.fct_campaign_daily&quot;,
+  &quot;model.ad_events.fct_channel_daily&quot;,
+  &quot;model.ad_events.int_click_attribution&quot;,
+  &quot;model.ad_events.int_conversion_attribution&quot;,
+  &quot;test.ad_events.assert_campaign_daily_grain&quot;,
+  &quot;test.ad_events.assert_clicks_not_exceed_impressions&quot;,
+  &quot;test.ad_events.assert_run_date_partition_present&quot;,
+  &quot;test.ad_events.assert_spend_within_budget&quot;,
+  &quot;test.ad_events.not_null_dim_campaigns_campaign_id.b113a46344&quot;,
+  &quot;test.ad_events.not_null_fct_channel_daily_channel.8b59afa821&quot;,
+  &quot;test.ad_events.not_null_int_click_attribution_campaign_id.921c8a7406&quot;,
+  &quot;test.ad_events.not_null_int_click_attribution_click_id.c638731b3b&quot;,
+  &quot;test.ad_events.not_null_stg_impressions_impression_id.f19dc666d8&quot;,
+  &quot;test.ad_events.relationships_stg_clicks_impression_id__impression_id__ref_stg_impressions_.61fa9d9dbd&quot;,
+  &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;,
+  &quot;test.ad_events.unique_int_click_attribution_click_id.52935b0b40&quot;,
+  &quot;test.ad_events.unique_stg_impressions_impression_id.49850804ea&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0002</b> <code>query_lineage</code> <span class='muted'>0.21 ms, result hash 814f3dc0bace</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.ad_events.stg_impressions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.ad_events.stg_impressions&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;raw.impressions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.impressions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>0.48 ms, result hash 0b5c485aad8c</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;config&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;orchestrator run config: last successful run vs current run&quot;,
+ &quot;n_unchanged&quot;: 9,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>3.92 ms, result hash 68f456c23225</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/stg_clicks\n+++ current/stg_clicks\n@@ -1,3 +1,4 @@\n+-- TODO: document column grain\n select\n     click_id,\n     impression_id,\n&quot;,
+   &quot;object&quot;: &quot;model.ad_events.stg_clicks&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 30,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0005</b> <code>inspect_schema_config_diff</code> <span class='muted'>96.19 ms, result hash 78d44194d56d</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;15&quot;,
+   &quot;before&quot;: &quot;15&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.advertisers&quot;
+  },
+  {
+   &quot;after&quot;: &quot;VARCHAR&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns.ingest_batch_id&quot;
+  },
+  {
+   &quot;after&quot;: &quot;40&quot;,
+   &quot;before&quot;: &quot;40&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns&quot;
+  },
+  {
+   &quot;after&quot;: &quot;738&quot;,
+   &quot;before&quot;: &quot;716&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.clicks&quot;
+  },
+  {
+   &quot;after&quot;: &quot;181&quot;,
+   &quot;before&quot;: &quot;176&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.conversions&quot;
+  },
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: &quot;DOUBLE&quot;,
+   &quot;change&quot;: &quot;removed&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions.cost&quot;
+  },
+  {
+   &quot;after&quot;: &quot;DOUBLE&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions.cost_usd&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6000&quot;,
+   &quot;before&quot;: &quot;5800&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 18,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='muted'>14.61 ms, result hash 68db00253b19</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;impression_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;campaign_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;event_ts&quot;,
+   &quot;TIMESTAMP&quot;
+  ],
+  [
+   &quot;cost_usd&quot;,
+   &quot;DOUBLE&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;impressions&quot;
+ ]
+}</pre></details></div><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='muted'>20.74 ms, result hash 526d4b827040</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_id&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select \&quot;impression_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;impressions\&quot; group by \&quot;impression_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0008</b> <code>run_readonly_sql</code> <span class='muted'>13.95 ms, result hash 7c8e31144688</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;event_ts&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;min_max&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;min_value&quot;,
+  &quot;max_value&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;2026-10-03 00:00:33&quot;,
+   &quot;2026-11-01 23:42:51&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select min(\&quot;event_ts\&quot;) as min_value, max(\&quot;event_ts\&quot;) as max_value from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;min_max&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='muted'>14.5 ms, result hash 13de79ccc3b3</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;impression_id&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6000,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;impression_id\&quot;) as n_null, round((count(*) - count(\&quot;impression_id\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='muted'>13.3 ms, result hash 4c0d489df92d</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;campaign_id&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6000,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;campaign_id\&quot;) as n_null, round((count(*) - count(\&quot;campaign_id\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0011</b> <code>run_readonly_sql</code> <span class='muted'>13.08 ms, result hash b163b132507a</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;event_ts&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6000,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;event_ts\&quot;) as n_null, round((count(*) - count(\&quot;event_ts\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0012</b> <code>run_readonly_sql</code> <span class='muted'>12.95 ms, result hash 686f70256621</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;cost_usd&quot;,
+  &quot;table&quot;: &quot;raw.impressions&quot;
+ },
+ &quot;template&quot;: &quot;null_rate&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;n_rows&quot;,
+  &quot;n_null&quot;,
+  &quot;null_rate&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   6000,
+   0,
+   0.0
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select count(*) as n_rows, count(*) - count(\&quot;cost_usd\&quot;) as n_null, round((count(*) - count(\&quot;cost_usd\&quot;)) / nullif(count(*), 0), 4) as null_rate from \&quot;raw\&quot;.\&quot;impressions\&quot;) as q limit 51&quot;,
+ &quot;template&quot;: &quot;null_rate&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><div class='card'><b>ev-0013</b> <code>query_lineage</code> <span class='muted'>0.32 ms, result hash 35fff8a5d8e2</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;node&quot;: &quot;raw.impressions&quot;,
+ &quot;target&quot;: &quot;model.ad_events.stg_impressions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;path&quot;,
+ &quot;node&quot;: &quot;source.ad_events.raw.impressions&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 0,
+   &quot;name&quot;: &quot;raw.impressions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_impressions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_impressions&quot;
+  }
+ ],
+ &quot;path&quot;: [
+  &quot;source.ad_events.raw.impressions&quot;,
+  &quot;model.ad_events.stg_impressions&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.impressions / schema_drift <span class='muted'>confidence 0.7</span><p>First change or anomaly found upstream of model.ad_events.stg_impressions.</p><p class='muted'>causal path: raw.impressions &gt; stg_impressions<br>cited: ev-0005</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.ad_events.raw.impressions / schema_drift<br><span class='muted'>gold causal path: source.ad_events.raw.impressions &gt; model.ad_events.stg_impressions</span></div></main></body></html>

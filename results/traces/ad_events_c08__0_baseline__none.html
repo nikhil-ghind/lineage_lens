@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ad_events_c08 0_baseline</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>ad_events_c08: 0 heuristic baseline</h1><p class='muted'>none, run 20261122T182835_0_baseline_none_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag bad">wrong</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 40 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 0,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 5 entries, hash chain verified.</p><h2>Evidence ledger</h2><div class='card'><b>ev-0001</b> <code>get_failed_run</code> <span class='muted'>3.0 ms, result hash e7a9ad3e9bd9</span><details><summary>arguments</summary><pre>{}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;ad_events_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 40 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 31,
+ &quot;n_skipped&quot;: 0,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;ad_events_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [],
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0002</b> <code>query_lineage</code> <span class='muted'>0.06 ms, result hash e3f124ee5604</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.ad_events.unique_dim_campaigns_campaign_id.efba50e300&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;dim_campaigns&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.dim_campaigns&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;fct_campaign_daily&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.fct_campaign_daily&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_advertisers&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_advertisers&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;stg_campaigns&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_campaigns&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;int_click_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_click_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;int_conversion_attribution&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.int_conversion_attribution&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;stg_impressions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.advertisers&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.advertisers&quot;
+  },
+  {
+   &quot;distance&quot;: 3,
+   &quot;name&quot;: &quot;raw.campaigns&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.campaigns&quot;
+  },
+  {
+   &quot;distance&quot;: 4,
+   &quot;name&quot;: &quot;stg_clicks&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 4,
+   &quot;name&quot;: &quot;stg_conversions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.ad_events.stg_conversions&quot;
+  },
+  {
+   &quot;distance&quot;: 4,
+   &quot;name&quot;: &quot;raw.impressions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.impressions&quot;
+  },
+  {
+   &quot;distance&quot;: 5,
+   &quot;name&quot;: &quot;raw.clicks&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.clicks&quot;
+  },
+  {
+   &quot;distance&quot;: 5,
+   &quot;name&quot;: &quot;raw.conversions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.ad_events.raw.conversions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>0.56 ms, result hash c7ec362cfcac</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;config&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;analytics-eng&quot;,
+   &quot;before&quot;: &quot;data-platform&quot;,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;owner&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;orchestrator run config: last successful run vs current run&quot;,
+ &quot;n_unchanged&quot;: 8,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>3.82 ms, result hash 609831e48343</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/dim_campaigns\n+++ current/dim_campaigns\n@@ -4,7 +4,7 @@\n         sum(spend) as lifetime_spend,\n         max(day) as last_active_day\n     from {{ ref(&#x27;fct_campaign_daily&#x27;) }}\n-    group by campaign_id\n+    group by campaign_id, day\n )\n \n select\n&quot;,
+   &quot;object&quot;: &quot;model.ad_events.dim_campaigns&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 30,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0005</b> <code>inspect_schema_config_diff</code> <span class='muted'>13.42 ms, result hash 25f9d1a845f0</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;15&quot;,
+   &quot;before&quot;: &quot;15&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.advertisers&quot;
+  },
+  {
+   &quot;after&quot;: &quot;BIGINT&quot;,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;added&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns._extract_version&quot;
+  },
+  {
+   &quot;after&quot;: &quot;40&quot;,
+   &quot;before&quot;: &quot;40&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.campaigns&quot;
+  },
+  {
+   &quot;after&quot;: &quot;738&quot;,
+   &quot;before&quot;: &quot;716&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.clicks&quot;
+  },
+  {
+   &quot;after&quot;: &quot;181&quot;,
+   &quot;before&quot;: &quot;176&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.conversions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6000&quot;,
+   &quot;before&quot;: &quot;5800&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.impressions&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 19,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: orchestrator.run_config / config_error <span class='muted'>confidence 0.8</span><p>First change or anomaly found upstream of test.ad_events.unique_dim_campaigns_campaign_id.efba50e300.</p><p class='muted'>causal path: <br>cited: ev-0003, ev-0004, ev-0005</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>model.ad_events.dim_campaigns / join_fanout<br><span class='muted'>gold causal path: model.ad_events.dim_campaigns &gt; test.ad_events.unique_dim_campaigns_campaign_id.efba50e300</span></div></main></body></html>

@@ -32,7 +32,7 @@ FROZEN_PATH = REPO / "eval" / "frozen_config.json"
 SOURCE_FILES = sorted(
     str(p.relative_to(REPO)) for pkg in ("agent", "tools", "retrieval", "lineage", "llm", "eval")
     for p in (REPO / pkg).glob("*.py")
-    if p.name not in ("freeze.py", "tune_endtask.py", "tune_retrieval.py")
+    if p.name not in ("freeze.py", "tune_endtask.py", "tune_retrieval.py", "report_tables.py")
 )
 
 MODELS = {

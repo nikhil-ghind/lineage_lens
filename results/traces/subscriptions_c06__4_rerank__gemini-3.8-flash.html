@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c06 4_rerank</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c06: 4 hybrid + lineage rerank</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T183319_4_rerank_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag bad">wrong</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 1 result, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.assert_run_date_partition_present&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-02&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 10,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><h2>Retrieved documents (top 5)</h2><pre>doc-orchestrator-run-config
+component-subscriptions-stg_invoices
+component-subscriptions-raw.accounts
+incident-0004
+runbook-late-partition</pre><h2>Diagnosis</h2><div class='card'><b>Released</b>: raw.invoices / late_partition <span class='muted'>confidence 0.85</span><p>The test `assert_run_date_partition_present` failed during the daily run. As documented in the stg_invoices component definition, this test is defined on `stg_invoices`, which reads from the raw source table `raw.invoices`. The failure pattern matches a missing/late partition for the run date in `raw.invoices`.</p><p class='muted'>causal path: raw.invoices &gt; stg_invoices &gt; test.subscriptions.assert_run_date_partition_present<br>cited: alert-subscriptions_daily__2026-11-02T02:00:00Z, component-subscriptions-stg_invoices, incident-0004, runbook-late-partition</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>orchestrator.run_config / config_error<br><span class='muted'>gold causal path: orchestrator.run_config &gt; test.subscriptions.assert_run_date_partition_present</span></div></main></body></html>

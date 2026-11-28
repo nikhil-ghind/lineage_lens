@@ -227,7 +227,8 @@ def test_agent_configs_run_end_to_end_with_qwen(config, tmp_path):
     from llm.client import LLMClient
     llm = LLMClient("ollama", "qwen3.5:9b", thinking=None, timeout_s=300)
     o = run_agent(config, CaseEnv(CASES_DIR / CID / "visible"), CID, llm, Ledger(tmp_path / "l.jsonl"))
-    assert o.valid and 1 <= o.tool_calls <= MAX_TOOL_CALLS
+    # outcome tool_calls is the ledger length, which includes the seed retrieval outside the budget (D32)
+    assert o.valid and 1 <= o.tool_calls <= MAX_TOOL_CALLS + 1
 
 
 def test_checkpoint_forces_a_judged_diagnosis_and_feedback_uses_the_remaining_budget(env, tmp_path):

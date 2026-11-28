@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c07 5c_critic</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c07: 5c agent + LLM critic</h1><p class='muted'>Qwen3.5-9B, run 20261122T195247_5c_critic_ollama-qwen3.5_9b_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag warn">abstained</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 3 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 13,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 11 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>48.8 ms, result hash 6cf843848b77</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nfail unique_int_subscription_plans_subscription_id: Got 3 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-stg_plans&quot;,
+   &quot;score&quot;: 1.693144,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Price list, passed through from the billing system.\nMaterialized as: view.\nReads from: raw.plans\nFeeds: int_subscription_plans\nTests: not_null_stg_plans_plan_id, unique_stg_plans_plan_id\nSQL:\nselect *\nfrom {{ source(&#x27;raw&#x27;, &#x27;plans&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model stg_plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-int_subscription_plans&quot;,
+   &quot;score&quot;: 1.011719,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Each subscription with its plan name and monthly price.\nMaterialized as: view.\nReads from: stg_plans, stg_subscriptions\nFeeds: dim_accounts, fct_invoices\nTests: not_null_int_subscription_plans_subscription_id, unique_int_subscription_plans_subscription_id\nSQL:\nselect\n    s.subscription_id,\n    s.account_id,\n    s.status,\n    s.started_at,\n    p.plan_name,\n    cast(p.monthly_price as decimal(12, 2)) as monthly_price\nfrom {{ ref(&#x27;stg_subscriptions&#x27;) }} as s\nleft join {{ ref(&#x27;stg_plans&#x27;) }} as p\n    on s.plan_id = p.plan_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model int_subscription_plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-stg_subscriptions&quot;,
+   &quot;score&quot;: 0.711577,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: One row per subscription (an account can hold several).\nMaterialized as: view.\nReads from: raw.subscriptions\nFeeds: int_subscription_plans\nTests: accepted_values_stg_subscriptions_status__active__past_due, not_null_stg_subscriptions_subscription_id\nSQL:\nselect\n    subscription_id,\n    account_id,\n    plan_id,\n    status,\n    cast(started_at as date) as started_at\nfrom {{ source(&#x27;raw&#x27;, &#x27;subscriptions&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model stg_subscriptions&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.57452,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Compare the failed run (2026-11-01) to the last successful run to check for schema drift in stg_plans or int_subscription_plans, and verify if row counts dropped significantly for the run date.</p><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>17.7 ms, result hash 7697ae643df6</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;stg_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;stg_plans&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Trace the lineage of the failing test &#x27;unique_int_subscription_plans_subscription_id&#x27; to identify its upstream models (specifically int_subscription_plans) and confirm if data for run date 2026-11-01 is missing in the source tables.</p><div class='card'><b>ev-0003</b> <code>query_lineage</code> <span class='muted'>0.06 ms, result hash b20e58f91b7a</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 1,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;int_subscription_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.int_subscription_plans&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 3</b><p>Planner: Compare the SQL code and config for &#x27;int_subscription_plans&#x27; between the last successful run and the current failed run to detect schema drift (e.g., new columns added to stg_plans or stg_subscriptions) or logic changes that could introduce duplicate subscription_ids.</p><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>15.09 ms, result hash 1dfc0f2af046</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;stg_subscriptions&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;stg_subscriptions&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Compare the SQL code and config for &#x27;int_subscription_plans&#x27; between the last successful run and the current failed run to check for schema drift (e.g., a new column added to stg_plans or stg_subscriptions that breaks the join) or logic changes.</p><div class='card'><b>ev-0005</b> <code>inspect_schema_config_diff</code> <span class='muted'>14.26 ms, result hash ff7a67c8923d</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;int_subscription_plans&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 5</b><p>Planner: Compare the SQL code and config for &#x27;int_subscription_plans&#x27; between the last successful run and the current failed run to detect schema drift (e.g., a new column added to stg_plans or stg_subscriptions that breaks the join, or a test definition change).</p><div class='card'><b>ev-0006</b> <code>inspect_schema_config_diff</code> <span class='muted'>14.66 ms, result hash ff7a67c8923d</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;target&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: &quot;&#x27;int_subscription_plans&#x27; matched nothing in scope=schema. scope=schema covers raw source tables (raw.&lt;table&gt;), scope=code covers dbt model and test SQL, scope=config covers run config keys.&quot;,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Identify upstream dependencies of int_subscription_plans to determine if a late partition in raw.subscriptions or stg_subscriptions could cause duplicate subscription_ids.</p><div class='card'><b>ev-0007</b> <code>query_lineage</code> <span class='muted'>0.07 ms, result hash 9ba35e89282d</span><details><summary>arguments</summary><pre>{
+ &quot;depth&quot;: 2,
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;model.subscriptions.int_subscription_plans&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_plans&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_plans&quot;
+  },
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_subscriptions&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.plans&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.plans&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.subscriptions&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.subscriptions&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 7</b><p>Planner: checkpoint</p><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><p class='muted'>missing: you abstained at the checkpoint, but tool calls remain; probe what is missing (what changed since the last success, and the data of the tables upstream of the failure)</p></div></div><div class='step'><b>Step 8</b><p>Planner: Compare the failed run to the last successful run for scope=code (model SQL) and scope=config on int_subscription_plans to detect any recent changes that might explain the duplicate keys.</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>raw.plans / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0008</b> <code>inspect_schema_config_diff</code> <span class='muted'>3.95 ms, result hash c4ed9dfc8c1b</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;int_subscription_plans&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 1,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 9</b><p>Planner: Check row counts for run_date 2026-11-01 in raw.subscriptions and raw.plans to confirm which source table is missing data (late partition).</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>raw.plans / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0009</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.61 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;run_date&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;run_date&#x27; not in raw.subscriptions</pre></details></div></div><div class='step'><b>Step 10</b><p>Planner: Check row counts for run_date 2026-11-01 in raw.subscriptions and raw.plans to confirm if partitions are missing (late_partition) or present.</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>raw.plans / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0010</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.59 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;run_date&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.plans&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;run_date&#x27; not in raw.plans</pre></details></div></div><div class='step'><b>Step 11</b><p>Planner: Check row counts for run date 2026-11-01 in raw.subscriptions and raw.plans to confirm if data is missing (late partition) or present.</p><ul><li>raw.subscriptions / late_partition: <span class='muted'>open</span></li><li>raw.plans / late_partition: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0011</b> <code>run_readonly_sql</code> <span class='tag bad'>error</span> <span class='muted'>13.44 ms, result hash None</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;run_date&quot;,
+  &quot;day&quot;: &quot;2026-11-01&quot;,
+  &quot;table&quot;: &quot;raw.subscriptions&quot;
+ },
+ &quot;template&quot;: &quot;rows_on_day&quot;
+}</pre></details><details><summary>result</summary><pre>column &#x27;run_date&#x27; not in raw.subscriptions</pre></details></div></div><div class='step'><b>Step 12</b><p>Planner: budget</p><div class='card'><b>Release check, attempt 2</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: abstain <span class='muted'>confidence 0.0</span><p>Evidence ev-0009 and ev-0010 indicate that the raw source tables (raw.subscriptions, raw.plans) do not contain a &#x27;run_date&#x27; column. This contradicts the hypothesis of &#x27;late_partition&#x27; which typically implies missing rows for a specific date in a partitioned table with a date column. The absence of this column suggests a schema drift (column removal or rename) rather than late data arrival. However, ev-0002 and ev-0004 report no schema changes detected by the inspection tool, creating a contradiction between the SQL query errors and the schema diff results. Additionally, ev-0008 shows code changes but does not specify what they are. Due to these conflicting signals (SQL error vs Schema Diff &#x27;no change&#x27;) and insufficient evidence to confirm if the column was removed recently or if the inspection tool missed it, a definitive diagnosis cannot be made.</p><p class='muted'>causal path: <br>cited: ev-0001, ev-0008, ev-0009, ev-0010</p></div><div class='card'><b>Withheld by the release gate</b>: abstain <span class='muted'>confidence 0.0</span><p>The evidence provided (schema diffs, lineage) does not confirm any specific fault type. The schema checks returned &#x27;unchanged&#x27; for the relevant models, and no data content anomalies (like missing partitions or duplicate rows in the source) were explicitly identified in the retrieved logs. Without confirmation of a specific data anomaly (e.g., a late partition arrival or a column rename), a definitive diagnosis cannot be made.</p><p class='muted'>causal path: <br>cited: ev-0001, ev-0002, ev-0003, ev-0004, ev-0005, ev-0006, ev-0007</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.subscriptions / duplicate_delivery<br><span class='muted'>gold causal path: source.subscriptions.raw.subscriptions &gt; model.subscriptions.stg_subscriptions &gt; model.subscriptions.int_subscription_plans &gt; test.subscriptions.unique_int_subscription_plans_subscription_id.277fa0a3a3</span></div></main></body></html>

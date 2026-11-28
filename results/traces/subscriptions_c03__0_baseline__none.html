@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c03 0_baseline</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c03: 0 heuristic baseline</h1><p class='muted'>none, run 20261122T182835_0_baseline_none_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag bad">wrong</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 17 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 10,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 7 entries, hash chain verified.</p><h2>Evidence ledger</h2><div class='card'><b>ev-0001</b> <code>get_failed_run</code> <span class='muted'>3.01 ms, result hash 936aae7a3c36</span><details><summary>arguments</summary><pre>{}</pre></details><details><summary>result</summary><pre>{
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 17 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5&quot;,
+   &quot;resource_type&quot;: &quot;test&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;n_passed&quot;: 23,
+ &quot;n_skipped&quot;: 10,
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped&quot;: [
+  &quot;exposure.subscriptions.finance_dashboard&quot;,
+  &quot;model.subscriptions.fct_daily_billing&quot;,
+  &quot;model.subscriptions.fct_invoices&quot;,
+  &quot;test.subscriptions.assert_invoice_amount_matches_plan&quot;,
+  &quot;test.subscriptions.not_null_fct_daily_billing_invoice_date.c1b8cd54e6&quot;,
+  &quot;test.subscriptions.not_null_fct_invoices_expected_amount.2013083ee0&quot;,
+  &quot;test.subscriptions.not_null_fct_invoices_invoice_id.52a055ef3f&quot;,
+  &quot;test.subscriptions.relationships_fct_invoices_account_id__account_id__ref_dim_accounts_.1094aa63fc&quot;,
+  &quot;test.subscriptions.unique_fct_daily_billing_invoice_date.c19b7e10d4&quot;,
+  &quot;test.subscriptions.unique_fct_invoices_invoice_id.d277b7dc5b&quot;
+ ],
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0002</b> <code>query_lineage</code> <span class='muted'>0.04 ms, result hash 7dd6081e4228</span><details><summary>arguments</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;direction&quot;: &quot;upstream&quot;,
+ &quot;node&quot;: &quot;test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;distance&quot;: 1,
+   &quot;name&quot;: &quot;stg_invoices&quot;,
+   &quot;resource_type&quot;: &quot;model&quot;,
+   &quot;unique_id&quot;: &quot;model.subscriptions.stg_invoices&quot;
+  },
+  {
+   &quot;distance&quot;: 2,
+   &quot;name&quot;: &quot;raw.invoices&quot;,
+   &quot;resource_type&quot;: &quot;source&quot;,
+   &quot;unique_id&quot;: &quot;source.subscriptions.raw.invoices&quot;
+  }
+ ],
+ &quot;path&quot;: null,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0003</b> <code>inspect_schema_config_diff</code> <span class='muted'>0.51 ms, result hash c7ec362cfcac</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;config&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;analytics-eng&quot;,
+   &quot;before&quot;: &quot;data-platform&quot;,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;owner&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;orchestrator run config: last successful run vs current run&quot;,
+ &quot;n_unchanged&quot;: 8,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0004</b> <code>inspect_schema_config_diff</code> <span class='muted'>3.95 ms, result hash 35c2b0811a98</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 33,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0005</b> <code>inspect_schema_config_diff</code> <span class='muted'>13.56 ms, result hash a519bf21bde6</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;schema&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;250&quot;,
+   &quot;before&quot;: &quot;250&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.accounts&quot;
+  },
+  {
+   &quot;after&quot;: &quot;417&quot;,
+   &quot;before&quot;: &quot;383&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.invoices&quot;
+  },
+  {
+   &quot;after&quot;: &quot;6&quot;,
+   &quot;before&quot;: &quot;6&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.plans&quot;
+  },
+  {
+   &quot;after&quot;: &quot;400&quot;,
+   &quot;before&quot;: &quot;397&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.subscriptions&quot;
+  },
+  {
+   &quot;after&quot;: &quot;1800&quot;,
+   &quot;before&quot;: &quot;1740&quot;,
+   &quot;change&quot;: &quot;row_count&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;raw.usage_events&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;raw schema and row counts: last successful run vs current warehouse&quot;,
+ &quot;n_unchanged&quot;: 24,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;schema&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div><div class='card'><b>ev-0006</b> <code>run_readonly_sql</code> <span class='muted'>13.96 ms, result hash 71ada78758f6</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;table&quot;: &quot;raw.invoices&quot;
+ },
+ &quot;template&quot;: &quot;table_columns&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;column_name&quot;,
+  &quot;data_type&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   &quot;invoice_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;subscription_id&quot;,
+   &quot;BIGINT&quot;
+  ],
+  [
+   &quot;invoice_date&quot;,
+   &quot;DATE&quot;
+  ],
+  [
+   &quot;amount&quot;,
+   &quot;DOUBLE&quot;
+  ],
+  [
+   &quot;status&quot;,
+   &quot;VARCHAR&quot;
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select column_name, data_type from information_schema.columns where table_schema = ? and table_name = ? order by ordinal_position) as q limit 51&quot;,
+ &quot;template&quot;: &quot;table_columns&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: [
+  &quot;raw&quot;,
+  &quot;invoices&quot;
+ ]
+}</pre></details></div><div class='card'><b>ev-0007</b> <code>run_readonly_sql</code> <span class='muted'>13.6 ms, result hash 40d919bd5b1f</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;invoice_id&quot;,
+  &quot;table&quot;: &quot;raw.invoices&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [
+  [
+   384,
+   2
+  ],
+  [
+   385,
+   2
+  ],
+  [
+   386,
+   2
+  ],
+  [
+   387,
+   2
+  ],
+  [
+   388,
+   2
+  ],
+  [
+   389,
+   2
+  ],
+  [
+   390,
+   2
+  ],
+  [
+   391,
+   2
+  ],
+  [
+   392,
+   2
+  ],
+  [
+   393,
+   2
+  ],
+  [
+   394,
+   2
+  ],
+  [
+   395,
+   2
+  ],
+  [
+   396,
+   2
+  ],
+  [
+   397,
+   2
+  ],
+  [
+   398,
+   2
+  ],
+  [
+   399,
+   2
+  ],
+  [
+   400,
+   2
+  ]
+ ],
+ &quot;sql&quot;: &quot;select * from (select \&quot;invoice_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;invoices\&quot; group by \&quot;invoice_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: orchestrator.run_config / config_error <span class='muted'>confidence 0.8</span><p>First change or anomaly found upstream of test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5.</p><p class='muted'>causal path: <br>cited: ev-0003, ev-0007</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>source.subscriptions.raw.invoices / duplicate_delivery<br><span class='muted'>gold causal path: source.subscriptions.raw.invoices &gt; model.subscriptions.stg_invoices &gt; test.subscriptions.unique_stg_invoices_invoice_id.ecfaf1d4b5</span></div></main></body></html>

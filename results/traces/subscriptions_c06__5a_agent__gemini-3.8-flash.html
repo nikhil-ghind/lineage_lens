@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c06 5a_agent</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c06: 5a agent, no gate</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T183505_5a_agent_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 1 result, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.assert_run_date_partition_present&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-02&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 10,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 2 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>40.83 ms, result hash 7f3861a04b18</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-02.\nfail assert_run_date_partition_present: Got 1 result, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;doc-orchestrator-run-config&quot;,
+   &quot;score&quot;: 1.553165,
+   &quot;snippet&quot;: &quot;Each pipeline runs as a daily DAG scheduled at 02:00 UTC. The run configuration has these settings:\n\n- run_date_offset_days: the logical run date is the scheduled date plus this offset. The standard value is -1: the 02:00 run on day D processes day D-1, whose data has fully landed. The resolved run date is printed in the orchestrator log and passed to dbt as the run_date variable, which the partition checks use.\n- ingest_tables: \&quot;all\&quot; reloads every landed extract into the raw schema. An explicit list reloads only those tables; any table not listed keeps whatever the warehouse already held from earlier runs, without an error.\n- landing_dir: where the extracts are picked up.\n- dbt_command and dbt_target: the dbt invocation.\n- retries and owner: operational settings.\n\nThe orchestrator log rec [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Orchestrator: daily DAG run configuration reference&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-stg_invoices&quot;,
+   &quot;score&quot;: 1.50661,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: One row per invoice, billed on the subscription&#x27;s monthly anniversary.\nMaterialized as: view.\nReads from: raw.invoices\nFeeds: fct_invoices\nTests: assert_run_date_partition_present, not_null_stg_invoices_invoice_id, unique_stg_invoices_invoice_id\nSQL:\nselect\n    invoice_id,\n    subscription_id,\n    cast(invoice_date as date) as invoice_date,\n    cast(amount as decimal(12, 2)) as amount,\n    status as invoice_status\nfrom {{ source(&#x27;raw&#x27;, &#x27;invoices&#x27;) }}&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model stg_invoices&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.accounts&quot;,
+   &quot;score&quot;: 1.091329,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.accounts.\nColumns: account_id BIGINT, name VARCHAR, email VARCHAR, country VARCHAR, created_at TIMESTAMP\nFeeds: stg_accounts&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.accounts&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.576434,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check orchestrator config diff and raw table row count diffs between the failed run and the last successful run to see if run_date_offset_days or ingest_tables changed, or if a raw table stopped receiving rows.</p><ul><li>raw.invoices / late_partition: <span class='muted'>open</span></li><li>subscriptions_daily / config_error: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>0.72 ms, result hash 147b73d450a3</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;target&quot;: null
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: &quot;0&quot;,
+   &quot;before&quot;: &quot;-1&quot;,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: null,
+   &quot;object&quot;: &quot;run_date_offset_days&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;orchestrator run config: last successful run vs current run&quot;,
+ &quot;n_unchanged&quot;: 8,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;config&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: The orchestrator run configuration modified run_date_offset_days from -1 to 0, causing the run date passed to dbt to be 2026-11-02 instead of 2026-11-01 at 02:00 UTC before day 2026-11-02&#x27;s data had landed, triggering assert_run_date_partition_present to fail.</p><ul><li>subscriptions_daily / config_error: <span class='muted'>supported</span></li><li>raw.invoices / late_partition: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag ok'>release</span></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: orchestrator.run_config / config_error <span class='muted'>confidence 0.95</span><p>The orchestrator run configuration modified &#x27;run_date_offset_days&#x27; from -1 to 0, which caused the pipeline scheduled on 2026-11-02 to look for partitions from 2026-11-02 instead of the expected completed partition 2026-11-01, failing the partition existence check.</p><p class='muted'>causal path: orchestrator.run_config &gt; test.subscriptions.assert_run_date_partition_present<br>cited: ev-0001, ev-0002, doc-orchestrator-run-config</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>orchestrator.run_config / config_error<br><span class='muted'>gold causal path: orchestrator.run_config &gt; test.subscriptions.assert_run_date_partition_present</span></div></main></body></html>

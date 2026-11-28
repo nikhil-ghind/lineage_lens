@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>subscriptions_c05 5c_critic</title><style>
+:root { --bg:#fbfbf9; --fg:#1d1f21; --muted:#5f6368; --card:#ffffff; --line:#dcdcd6; --ok:#1a7f37;
+        --bad:#b3261e; --warn:#8a5a00; --code:#f3f3ef; --accent:#2f5d9e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --fg:#e6e6e3;
+  --muted:#a0a39f; --card:#1c1d20; --line:#33353a; --ok:#57c26d; --bad:#f2827a; --warn:#e3b25a;
+  --code:#24262a; --accent:#8fb3e8; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+.muted { color:var(--muted); } a { color:var(--accent); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+.step { border-left:3px solid var(--line); padding-left:12px; margin:14px 0; }
+pre { background:var(--code); padding:10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap;
+      word-break:break-word; font:12.5px/1.45 ui-monospace,Menlo,monospace; margin:6px 0; }
+.tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+.scroll { overflow-x:auto; }
+details > summary { cursor:pointer; }
+</style></head><body><main><p><a href='index.html'>All cases</a></p><h1>subscriptions_c05: 5c agent + LLM critic</h1><p class='muted'>Gemini 3.8 Flash, run 20261122T185718_5c_critic_gemini-gemini-3.8-flash_final_test, freeze a4ffb8fe4f244ea1</p><p>Outcome: <span class="tag ok">correct</span></p><h2>Alert</h2><pre>{
+ &quot;alert_id&quot;: &quot;alert-subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;dag_id&quot;: &quot;subscriptions_daily&quot;,
+ &quot;failed_at&quot;: &quot;2026-11-02T02:00:09Z&quot;,
+ &quot;failed_task&quot;: &quot;dbt_build&quot;,
+ &quot;failures&quot;: [
+  {
+   &quot;message&quot;: &quot;Got 240 results, configured to fail if != 0&quot;,
+   &quot;node&quot;: &quot;test.subscriptions.unique_int_account_usage_account_id.4906c61de0&quot;,
+   &quot;status&quot;: &quot;fail&quot;
+  }
+ ],
+ &quot;run_date&quot;: &quot;2026-11-01&quot;,
+ &quot;run_id&quot;: &quot;subscriptions_daily__2026-11-02T02:00:00Z&quot;,
+ &quot;scheduled_at&quot;: &quot;2026-11-02T02:00:00Z&quot;,
+ &quot;skipped_nodes&quot;: 5,
+ &quot;source&quot;: &quot;orchestrator&quot;
+}</pre><p class='muted'>Evidence ledger: 4 entries, hash chain verified.</p><h2>Investigation</h2><div class='step'><b>Step 0</b><p>Planner: seed: config 4 top-k for the alert</p><div class='card'><b>ev-0001</b> <code>retrieve_runbook_or_incident</code> <span class='muted'>43.43 ms, result hash d743c45995f7</span><details><summary>arguments</summary><pre>{
+ &quot;k&quot;: 5,
+ &quot;query&quot;: &quot;Failed run of subscriptions_daily for run date 2026-11-01.\nfail unique_int_account_usage_account_id: Got 240 results, configured to fail if != 0&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;docs&quot;: [
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-int_account_usage&quot;,
+   &quot;score&quot;: 2.112184,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Usage totals per account.\nMaterialized as: view.\nReads from: stg_usage_events\nFeeds: dim_accounts\nTests: not_null_int_account_usage_account_id, unique_int_account_usage_account_id\nSQL:\nselect\n    account_id,\n    count(*) as n_events,\n    sum(quantity) as total_quantity\nfrom {{ ref(&#x27;stg_usage_events&#x27;) }}\ngroup by account_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model int_account_usage&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-raw.usage_events&quot;,
+   &quot;score&quot;: 1.682432,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: source.\nRaw extract landed by the daily ingest task into raw.usage_events.\nColumns: event_id BIGINT, account_id BIGINT, event_date DATE, feature VARCHAR, quantity BIGINT\nFeeds: stg_usage_events&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions source raw.usage_events&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;component-subscriptions-int_subscription_plans&quot;,
+   &quot;score&quot;: 1.338222,
+   &quot;snippet&quot;: &quot;Pipeline: subscriptions. Kind: model.\nDescription: Each subscription with its plan name and monthly price.\nMaterialized as: view.\nReads from: stg_plans, stg_subscriptions\nFeeds: dim_accounts, fct_invoices\nTests: not_null_int_subscription_plans_subscription_id, unique_int_subscription_plans_subscription_id\nSQL:\nselect\n    s.subscription_id,\n    s.account_id,\n    s.status,\n    s.started_at,\n    p.plan_name,\n    cast(p.monthly_price as decimal(12, 2)) as monthly_price\nfrom {{ ref(&#x27;stg_subscriptions&#x27;) }} as s\nleft join {{ ref(&#x27;stg_plans&#x27;) }} as p\n    on s.plan_id = p.plan_id&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;subscriptions model int_subscription_plans&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;incident-0004&quot;,
+   &quot;score&quot;: 1.0,
+   &quot;snippet&quot;: &quot;Pipeline: orders. Symptom: assert_run_date_partition_present failed in the daily run.\nRoot cause: raw.orders (late partition).\nPath: raw.orders -&gt; stg_orders -&gt; assert_run_date_partition_present.\nWhat confirmed it: the run date partition check fails; raw.orders has no rows for 2026-11-01; other extracts for 2026-11-01 landed and reference keys missing from raw.orders; the run date configuration is unchanged; the set of ingested tables is unchanged; raw.orders was reloaded in this run.\nResolution: The 2026-11-01 partition of raw.orders had not landed when the run started. Backfill the partition once it arrives and rerun.&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Past incident in orders: assert_run_date_partition_present failed&quot;
+  },
+  {
+   &quot;doc_id&quot;: &quot;runbook-late-partition&quot;,
+   &quot;score&quot;: 0.57452,
+   &quot;snippet&quot;: &quot;Symptoms: a freshness or partition check fails for the run date; or a reconciliation fails because rows for the run date exist in one table but not in a related one (child rows whose parent rows are missing, or parent rows with no matching child rows).\n\nChecks:\n- Find the latest date in each candidate raw table. The late table stops one day short.\n- Look for orphans: related tables that did land for the run date reference keys missing from the late table. This proves there was activity that day and the data simply has not arrived.\n- Confirm the table was actually reloaded in this run (ingest log) and that the ingest configuration did not change. A table dropped from the ingest list looks exactly like a late partition.\n- Confirm the run date passed to dbt is the expected one. A wrong run da [truncated]&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;title&quot;: &quot;Runbook: late or missing partition&quot;
+  }
+ ],
+ &quot;retriever&quot;: &quot;rerank&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 1</b><p>Planner: Check diff in model SQL and raw table schema/row counts between the failed run and the last successful run to see why int_account_usage produced duplicate account_id values.</p><ul><li>int_account_usage / join_fanout: <span class='muted'>open</span></li><li>stg_usage_events / schema_drift: <span class='muted'>open</span></li></ul><div class='card'><b>ev-0002</b> <code>inspect_schema_config_diff</code> <span class='muted'>4.38 ms, result hash 8c6a49cd25c7</span><details><summary>arguments</summary><pre>{
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;target&quot;: &quot;int_account_usage&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;changes&quot;: [
+  {
+   &quot;after&quot;: null,
+   &quot;before&quot;: null,
+   &quot;change&quot;: &quot;modified&quot;,
+   &quot;diff&quot;: &quot;--- last_success/int_account_usage\n+++ current/int_account_usage\n@@ -1,6 +1,7 @@\n select\n     account_id,\n+    feature,\n     count(*) as n_events,\n     sum(quantity) as total_quantity\n from {{ ref(&#x27;stg_usage_events&#x27;) }}\n-group by account_id+group by account_id, feature&quot;,
+   &quot;object&quot;: &quot;model.subscriptions.int_account_usage&quot;
+  }
+ ],
+ &quot;compared&quot;: &quot;dbt node SQL: last successful run manifest vs current manifest&quot;,
+ &quot;n_unchanged&quot;: 0,
+ &quot;note&quot;: null,
+ &quot;scope&quot;: &quot;code&quot;,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 2</b><p>Planner: Diagnosis confirmed: the model int_account_usage SQL was changed to include `feature` in select and group by (`group by account_id, feature`), which breaks the uniqueness test on account_id by producing multiple rows per account_id.</p><ul><li>int_account_usage / join_fanout: <span class='muted'>supported</span></li><li>stg_usage_events / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 1</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='bad'>not met</td><td>The failure symptom (unique_int_account_usage_account_id failure) is mentioned only in the user query to retrieve_runbook_or_incident, but not independently confirmed by a tool observation of run logs, manifest, or test run results.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>Candidate root cause component int_account_usage is identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>The code change diff shows grouping changed to (account_id, feature) in int_account_usage, which directly leads to duplicate account_id values.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='bad'>not met</td><td>No alternative explanation (such as duplicate keys in upstream raw.usage_events or stg_usage_events) has been tested or ruled out by observation.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>Cited evidence IDs ev-0001 and ev-0002 exist in the ledger and support the respective claims.</td></tr></table></div><p class='muted'>missing: Confirm the failure symptom directly via run/test execution logs or test result inspection, and rule out upstream duplicate account_id or raw event anomalies as an alternative cause.</p></div></div><div class='step'><b>Step 3</b><p>Planner: Check the test execution logs for unique_int_account_usage_account_id to inspect the exact failure message and query details</p><ul><li>int_account_usage / join_fanout: <span class='muted'>supported</span></li><li>raw.usage_events / duplicate_delivery: <span class='muted'>open</span></li><li>stg_usage_events / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0003</b> <code>search_task_logs</code> <span class='muted'>0.8 ms, result hash 0d61f9fcfe09</span><details><summary>arguments</summary><pre>{
+ &quot;log&quot;: &quot;dbt_build.log&quot;,
+ &quot;query&quot;: &quot;unique_int_account_usage_account_id&quot;,
+ &quot;run&quot;: &quot;current&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;hits&quot;: [
+  {
+   &quot;line_no&quot;: 48,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  21 of 34 START test unique_int_account_usage_account_id ........................ [RUN]&quot;
+  },
+  {
+   &quot;line_no&quot;: 49,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  21 of 34 FAIL 240 unique_int_account_usage_account_id .......................... [FAIL 240 in 0.01s]&quot;
+  },
+  {
+   &quot;line_no&quot;: 76,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z  [ERROR]: in test unique_int_account_usage_account_id (models/schema.yml)&quot;
+  },
+  {
+   &quot;line_no&quot;: 79,
+   &quot;log&quot;: &quot;dbt_build.log&quot;,
+   &quot;suspected_injection&quot;: false,
+   &quot;text&quot;: &quot;2026-11-02T02:00:08Z    compiled code at /srv/dataplatform/r1/target/compiled/subscriptions/models/schema.yml/unique_int_account_usage_account_id.sql&quot;
+  }
+ ],
+ &quot;total_matches&quot;: 4,
+ &quot;truncated&quot;: false
+}</pre></details></div></div><div class='step'><b>Step 4</b><p>Planner: Diagnosis complete: model int_account_usage was modified to group by both account_id and feature instead of just account_id, changing the grain of the model and causing the unique_int_account_usage_account_id test to fail due to fanout.</p><ul><li>int_account_usage / join_fanout: <span class='muted'>supported</span></li><li>raw.usage_events / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>stg_usage_events / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 2</b> <span class='tag bad'>blocked</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The symptom (failure of unique_int_account_usage_account_id with 240 duplicate results) is independently confirmed by dbt_build.log in ev-0003.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>The candidate root cause component int_account_usage is clearly identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>A direct causal path from int_account_usage to test.subscriptions.unique_int_account_usage_account_id.4906c61de0 is established by the code diff in ev-0002 showing a change in group by grain from account_id to account_id, feature.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='bad'>not met</td><td>No alternative explanations (such as duplicate records in the upstream source stg_usage_events or raw.usage_events, ingest anomalies, or environment config issues) have been probed or ruled out in the evidence ledger.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>All cited ledger evidence IDs (ev-0001, ev-0002, ev-0003) exist and support the material claims made.</td></tr></table></div><p class='muted'>missing: Inspect upstream tables/sources (e.g., stg_usage_events or raw.usage_events) or ingest logs to test/rule out upstream data duplication as an alternative explanation.</p></div></div><div class='step'><b>Step 5</b><p>Planner: Check for duplicate event keys in raw.usage_events using duplicate_keys template to rule out duplicate delivery as an alternative explanation.</p><ul><li>int_account_usage / join_fanout: <span class='muted'>supported</span></li><li>raw.usage_events / duplicate_delivery: <span class='muted'>open</span></li><li>stg_usage_events / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>ev-0004</b> <code>run_readonly_sql</code> <span class='muted'>30.77 ms, result hash c4e71763c29e</span><details><summary>arguments</summary><pre>{
+ &quot;params&quot;: {
+  &quot;column&quot;: &quot;event_id&quot;,
+  &quot;table&quot;: &quot;raw.usage_events&quot;
+ },
+ &quot;template&quot;: &quot;duplicate_keys&quot;
+}</pre></details><details><summary>result</summary><pre>{
+ &quot;columns&quot;: [
+  &quot;key&quot;,
+  &quot;n&quot;
+ ],
+ &quot;rows&quot;: [],
+ &quot;sql&quot;: &quot;select * from (select \&quot;event_id\&quot; as key, count(*) as n from \&quot;raw\&quot;.\&quot;usage_events\&quot; group by \&quot;event_id\&quot; having count(*) &gt; 1 order by n desc, key) as q limit 51&quot;,
+ &quot;template&quot;: &quot;duplicate_keys&quot;,
+ &quot;truncated&quot;: false,
+ &quot;values&quot;: []
+}</pre></details></div></div><div class='step'><b>Step 6</b><p>Planner: Diagnosis complete: model int_account_usage was modified to add feature and group by account_id, feature, breaking the uniqueness of account_id expected by unique_int_account_usage_account_id.</p><ul><li>int_account_usage / join_fanout: <span class='muted'>supported</span></li><li>raw.usage_events / duplicate_delivery: <span class='muted'>ruled_out</span></li><li>stg_usage_events / schema_drift: <span class='muted'>ruled_out</span></li></ul><div class='card'><b>Release check, attempt 3</b> <span class='tag ok'>release</span><div class='scroll'><table><tr><td>C1</td><td>symptom confirmed by a tool observation</td><td class='ok'>met</td><td>The symptom (failure of test unique_int_account_usage_account_id with 240 failures) is independently confirmed by tool observation ev-0003.</td></tr><tr><td>C2</td><td>root cause component identified</td><td class='ok'>met</td><td>A candidate root cause component, int_account_usage (modified SQL granularity), is identified.</td></tr><tr><td>C3</td><td>causal link traced through lineage</td><td class='ok'>met</td><td>The causal link is traced: SQL diff in ev-0002 adds &#x27;feature&#x27; to SELECT and GROUP BY in int_account_usage, changing the uniqueness granularity away from account_id alone, causing test unique_int_account_usage_account_id to fail.</td></tr><tr><td>C4</td><td>an alternative tested or ruled out</td><td class='ok'>met</td><td>An alternative explanation, duplicate event delivery in raw.usage_events, was tested and ruled out by ev-0004.</td></tr><tr><td>C5</td><td>every claim cites an existing evidence id</td><td class='ok'>met</td><td>All cited evidence IDs (ev-0002, ev-0003, ev-0004) exist in the ledger and support their respective material claims.</td></tr></table></div></div></div><h2>Diagnosis</h2><div class='card'><b>Released</b>: int_account_usage / join_fanout <span class='muted'>confidence 0.98</span><p>A code diff in int_account_usage added &#x27;feature&#x27; to the SELECT and GROUP BY clause (&#x27;group by account_id, feature&#x27; instead of &#x27;group by account_id&#x27;). This changed the granularity from per-account to per-account-and-feature, causing duplicate account_id rows and failing unique_int_account_usage_account_id.</p><p class='muted'>causal path: int_account_usage &gt; test.subscriptions.unique_int_account_usage_account_id.4906c61de0<br>cited: ev-0002, ev-0003, ev-0004</p></div><h2>Hidden label (scoring only, never shown to the agent)</h2><div class='card'>model.subscriptions.int_account_usage / join_fanout<br><span class='muted'>gold causal path: model.subscriptions.int_account_usage &gt; test.subscriptions.unique_int_account_usage_account_id.4906c61de0</span></div></main></body></html>
