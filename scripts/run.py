@@ -7,8 +7,7 @@
 
 Output: <out>/<experiment>/<config>/<model>/<incident_id>__r<repeat>.json
 
-Wave 1 wires only `alert_only` and the LLM clients. The `make_*` factories below are
-where Wave 2 plugs in the real tools, retrievers and critic.
+All 7 configs are wired through `lineage_lens.agents.factories`. `heuristic` uses no LLM.
 """
 
 from __future__ import annotations
@@ -21,15 +20,12 @@ from typing import Any
 
 import yaml
 
-from lineage_lens.agents.common import Budgets
-from lineage_lens.agents.loop import AgentDiagnoser
-from lineage_lens.agents.rag import AlertOnlyDiagnoser, RAGDiagnoser
+from lineage_lens.agents import factories
 from lineage_lens.llm.scripted import ScriptedLLM
 from lineage_lens.schemas import (
     Alert,
     Diagnoser,
     LLMClient,
-    Retriever,
     Tool,
     ToolContext,
     Workspace,
@@ -41,34 +37,28 @@ FEWSHOT_DIR = REPO_ROOT / "src" / "lineage_lens" / "agents" / "prompts" / "fewsh
 
 
 # ---------------------------------------------------------------------------
-# Factories (Wave 2 fills the NotImplementedError ones)
+# Factories (real implementations live in lineage_lens.agents.factories)
 # ---------------------------------------------------------------------------
 
 
 def make_tools() -> dict[str, Tool]:
     """All 6 tools from `lineage_lens.tools`, keyed by tool name."""
-    raise NotImplementedError("Wave 2: return {tool.name: tool} for the 6 tools in tools/")
+    return factories.make_tools()
 
 
 def make_tool_context(workspace: Workspace) -> ToolContext:
     """Open the read-only DuckDB connection, graph, retriever and allow-list for a workspace."""
-    raise NotImplementedError("Wave 2: build ToolContext from tools/ (read_only DuckDB etc.)")
+    return factories.make_tool_context(workspace)
 
 
 def make_retriever_factory(mode: str, retrieval_cfg: dict[str, Any]):
     """Return `(workspace, graph) -> Retriever` for dense_rag / hybrid_rag / hybrid_lineage_rag."""
-
-    def factory(workspace: Workspace, graph: Any) -> Retriever:
-        raise NotImplementedError(f"Wave 2: build the {mode} retriever from retrieval/")
-
-    return factory
+    return factories.make_retriever_factory(mode, retrieval_cfg)
 
 
 def make_critic():
     """Return `check_closure(draft, ledger, graph, alert) -> ClosureReport`."""
-    from lineage_lens.agents.critic import check_closure  # built by eval+critic agent
-
-    return check_closure
+    return factories.make_critic()
 
 
 def load_fewshot() -> list[str] | None:
@@ -77,22 +67,7 @@ def load_fewshot() -> list[str] | None:
 
 
 def make_diagnoser(config: str, exp: dict[str, Any]) -> Diagnoser:
-    budgets = Budgets.from_config(exp.get("budgets"), exp.get("llm"))
-    retrieval = exp.get("retrieval", {})
-    if config == "alert_only":
-        return AlertOnlyDiagnoser(budgets=budgets)
-    if config in ("dense_rag", "hybrid_rag", "hybrid_lineage_rag"):
-        return RAGDiagnoser(
-            config, make_retriever_factory(config, retrieval), k=retrieval.get("k", 8),
-            budgets=budgets,
-        )
-    if config in ("agent", "agent_no_critic"):
-        return AgentDiagnoser(
-            config, tools=make_tools(), make_ctx=make_tool_context,
-            critic=make_critic() if config == "agent" else None,
-            budgets=budgets, fewshot=load_fewshot(),
-        )
-    raise NotImplementedError(f"config {config!r} is not wired into run.py yet")
+    return factories.make_diagnoser(config, exp, fewshot=load_fewshot())
 
 
 def make_llm(model: str, exp: dict[str, Any], scripted: list[Any] | None) -> LLMClient:
@@ -160,7 +135,7 @@ def main(argv: list[str] | None = None) -> list[Path]:
     for incident_id, ws in resolve_incidents(args.incidents, args.workspaces):
         alert = Alert.model_validate_json(ws.alert_path.read_text())
         for r in range(args.repeats):
-            llm = make_llm(args.model, exp, scripted)
+            llm = None if args.config == "heuristic" else make_llm(args.model, exp, scripted)
             trace = diagnoser.diagnose(ws, alert, llm)
             trace = trace.model_copy(update={
                 "repeat": r, "incident_id": incident_id,
