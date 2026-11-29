@@ -282,13 +282,13 @@ def main() -> None:
             if day == 2:  # the fault: 30% of day-2 orders arrive with a NULL customer_id
                 for row in data["orders"][::3]:
                     row["customer_id"] = None
-            snapshot(ws, day, project, db)
             xlog = LogWriter(ws.log_path("extract", day), ts(day, 5))
             con = duckdb.connect(str(db))
             load(con, day, data, xlog)
             con.close()
             xlog.save()
             run_results, manifest = run_dbt(project, db, day)
+            snapshot(ws, day, project, db)  # v1.2: after the run (project unchanged by it)
             dlog = LogWriter(ws.log_path("dbt", day), ts(day, 6))
             dlog("INFO", "runner", f"dbt build logical_date={DAYS[day]}")
             nodes = node_results(run_results, manifest, dlog)
@@ -322,6 +322,12 @@ def main() -> None:
 
     graph = LineageGraph.from_manifest(ws.manifest_path, ws.lineage_extras_path)
     alert = choose_alert(run, graph)
+    if alert.signal in ("test_failure", "dbt_error"):  # v1.2: time of the FAIL/ERROR line
+        for line in ws.log_path("dbt", 2).read_text().splitlines():
+            if " ERROR [" in line and (" FAIL " in line or " ERROR " in line):
+                alert = alert.model_copy(update={"timestamp": datetime.fromisoformat(
+                    line.split()[0].replace("Z", "+00:00"))})
+                break
     ws.alert_path.write_text(alert.model_dump_json(indent=2))
 
     root = "source.toy.raw.orders"

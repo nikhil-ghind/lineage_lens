@@ -5,14 +5,14 @@
   "model": "scripted",
   "repeat": 0,
   "git_commit": "0000000",
-  "contract_version": "1.1",
+  "contract_version": "1.2",
   "started_at": "2026-11-01T12:00:00Z",
   "alert": {
     "run_id": "toy-null_spike-001-day2",
     "failing_node": "model.toy.fct_orders",
     "signal": "test_failure",
     "message": "not_null_fct_orders_customer_id: Got 7 results, configured to fail if != 0",
-    "timestamp": "2026-03-02T06:30:00Z"
+    "timestamp": "2026-03-02T06:00:28Z"
   },
   "steps": [
     {

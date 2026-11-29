@@ -21,9 +21,9 @@ workspaces/<incident_id>/           # generated (gitignored)
     runs/day1.json, runs/day2.json  # RunRecord
     logs/extract_day{N}.log         # extractor log (§3)
     logs/dbt_day{N}.log             # dbt log in our format (§3)
-    history/day{N}/schema.json      # {"<schema>.<table>": {"<column>": "<TYPE>"}}
-    history/day{N}/config.json      # {"dbt_vars": {...}, "extract": {"<table>": {...}}}
-    history/day{N}/models/**.sql    # copy of the project's model SQL before that day's run
+    history/day{N}/schema.json      # {"<schema>.<table>": {"<column>": "<TYPE>"}}, AFTER day N's run
+    history/day{N}/config.json      # {"dbt_vars": {...}, "extract": {...}} as used for day N's run
+    history/day{N}/models/**.sql    # model SQL as used for day N's run (after FilePatches)
     history/changes.jsonl           # ChangeEntry per line, sorted by timestamp
 ```
 
@@ -44,7 +44,11 @@ prompt-injection copies add `-inj`, e.g. `rides-api_timeout-004-inj`.
   `created_at` set to 0, and keys sorted.
 - So the same seed gives byte-identical files (except the binary `warehouse.duckdb`,
   whose *contents* are identical).
-- The alert timestamp is the timestamp of the failing check on day 2.
+- The alert timestamp is the time of the failing check on day 2: the FAIL/ERROR log
+  line for dbt failures, `T06:30:00Z` for monitor failures.
+- The **incident window** runs from the end of the day-1 run (`2026-03-01T06:30:00Z`)
+  through the day-2 run. Change-log entries fall inside it. Retrieval's `incident_day`
+  signal is 1 for timestamps inside the window and 0 before it.
 - Change-log entries happen between the two runs (`2026-03-01T09:00:00Z` to `T18:00:00Z`).
 
 ## 3. Log line format

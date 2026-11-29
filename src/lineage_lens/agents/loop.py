@@ -98,7 +98,8 @@ def build_system_prompt(tools: dict[str, Tool], fewshot: list[str] | None = None
 
 
 def _is_guard_block(result: ToolResult) -> bool:
-    return (not result.ok) and "guard" in result.observation.lower()
+    data = result.data if isinstance(result.data, dict) else {}
+    return (not result.ok) and bool(data.get("guard_block"))
 
 
 class AgentDiagnoser:

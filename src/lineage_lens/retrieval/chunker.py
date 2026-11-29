@@ -207,42 +207,10 @@ def _read_json(path: Path) -> dict:
         return {}
 
 
-def _warehouse_schema(ws: Workspace) -> dict[str, dict[str, str]]:
-    """Final (after day 2) schema from the read-only warehouse, same shape as schema.json."""
-    if not ws.warehouse_path.exists():
-        return {}
-    try:
-        import duckdb
-
-        con = duckdb.connect(str(ws.warehouse_path), read_only=True)
-        try:
-            rows = con.execute(
-                "select table_schema, table_name, column_name, data_type "
-                "from information_schema.columns"
-            ).fetchall()
-        finally:
-            con.close()
-    except Exception:  # noqa: BLE001 - a missing/locked warehouse just means no final state
-        return {}
-    out: dict[str, dict[str, str]] = {}
-    for schema, table, col, typ in rows:
-        out.setdefault(f"{schema}.{table}", {})[col] = typ
-    return out
-
-
 def _schema_states(ctx: _Ctx) -> tuple[dict, dict]:
-    """(old, new) schema states to compare.
-
-    A snapshot is taken *before* each day's run, so history/day1 is often empty and
-    day-2 raw changes only show up after the day-2 run. Compare the latest non-empty
-    earlier state with the final warehouse state (falling back to the day-2 snapshot).
-    """
-    day1 = _read_json(ctx.ws.snapshot_dir(1) / "schema.json")
-    day2 = _read_json(ctx.ws.snapshot_dir(2) / "schema.json")
-    final = _warehouse_schema(ctx.ws)
-    if final:
-        return (day2 or day1), final
-    return day1, day2
+    """(day 1, day 2) schemas; each snapshot is taken after that day's run (v1.2)."""
+    return (_read_json(ctx.ws.snapshot_dir(1) / "schema.json"),
+            _read_json(ctx.ws.snapshot_dir(2) / "schema.json"))
 
 
 def _diff_chunks(ctx: _Ctx) -> list[Chunk]:

@@ -2,9 +2,8 @@
 
 Snapshots in history/day{N}/ are taken *before* day N runs (docs/workspace_format.md,
 BUILD_PLAN.md A5), so:
-- column changes compare history/day2/schema.json (the state after day 1) with the live
-  warehouse (the state after day 2). That is the only place a day-2 raw schema change
-  (drop/rename/retype) is visible.
+- column changes compare history/day1/schema.json with history/day2/schema.json (each is
+  the warehouse schema after that day's run, contract v1.2).
 - model SQL and dbt vars / extract config compare history/day1/ with history/day2/
   (file patches and var overrides are reflected in day 2).
 - change-log entries come from history/changes.jsonl.
@@ -19,7 +18,7 @@ from typing import Any
 
 from lineage_lens.schemas import ChangeEntry, ToolContext
 from lineage_lens.tools.base import BaseTool, ToolError, ToolInput
-from lineage_lens.tools.context import node_to_table, table_to_node, warehouse_schema
+from lineage_lens.tools.context import node_to_table, table_to_node
 from lineage_lens.tools.guard import safe_path, sanitize
 
 _MAX_DIFF_LINES = 200
@@ -92,8 +91,8 @@ class InspectSchemaConfigDiff(BaseTool):
         if args.node is not None and args.node not in g:
             raise ToolError(f"unknown lineage node {args.node!r}")
 
-        before_schema = _read_json(ctx, "history/day2/schema.json", {})
-        cols = column_changes(before_schema, warehouse_schema(ctx.con))
+        cols = column_changes(_read_json(ctx, "history/day1/schema.json", {}),
+                              _read_json(ctx, "history/day2/schema.json", {}))
 
         sql1, sql2 = _model_sql(ctx, 1), _model_sql(ctx, 2)
         sql_diffs = {}

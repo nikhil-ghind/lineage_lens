@@ -3,5 +3,5 @@
   "failing_node": "model.toy.fct_orders",
   "signal": "test_failure",
   "message": "not_null_fct_orders_customer_id: Got 7 results, configured to fail if != 0",
-  "timestamp": "2026-03-02T06:30:00Z"
+  "timestamp": "2026-03-02T06:00:28Z"
 }

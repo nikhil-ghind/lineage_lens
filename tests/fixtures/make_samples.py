@@ -143,6 +143,7 @@ def sample_chunks() -> list[Chunk]:
               text="Runbook: join fan-out. A unique test fails on a mart after a join. Look for "
                    "duplicate keys in the dimension table being joined."),
         Chunk(chunk_id="cc-shop-null_spike-001", source="case_card",
+              nodes=["source.shop.raw.orders"],
               text="Past incident: shop orders arrived with NULL customer_id after a vendor "
                    "export bug. Root cause: source.shop.raw.orders. Fixed by re-delivery."),
         Chunk(chunk_id="log-toy-day2-0028", source="log", timestamp=day2,

@@ -12,7 +12,7 @@ Pipeline per query:
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Literal
 
 import numpy as np
@@ -98,7 +98,14 @@ class HybridRetriever:
             return 0.5
         if incident_date is None:
             return 0.0
-        return 1.0 if chunk.timestamp.date() == date.fromisoformat(incident_date[:10]) else 0.0
+        # Incident window (contract v1.2): from the end of the previous day's run
+        # (06:30Z) onward. Change-log entries between the runs count as incident-day.
+        start = datetime.combine(
+            date.fromisoformat(incident_date[:10]) - timedelta(days=1), time(6, 30),
+            tzinfo=UTC)
+        ts = chunk.timestamp if chunk.timestamp.tzinfo else chunk.timestamp.replace(
+            tzinfo=UTC)
+        return 1.0 if ts >= start else 0.0
 
     # ------------------------------------------------------------------ search
     def search(

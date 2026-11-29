@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from lineage_lens.lineage.graph import LineageGraph
 
-CONTRACT_VERSION = "1.1"
+CONTRACT_VERSION = "1.2"
 
 # ---------------------------------------------------------------------------
 # Enumerations
@@ -390,7 +390,7 @@ class ToolContext:
     observable_dir: Path
     con: "duckdb.DuckDBPyConnection"    # opened read_only=True
     graph: "LineageGraph"
-    retriever: "Retriever"
+    retriever: "Retriever | None"
     allowed_tables: dict[str, set[str]] = field(default_factory=dict)  # table -> columns
 
 

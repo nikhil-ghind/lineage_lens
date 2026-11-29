@@ -1,1 +1,53 @@
-{}
+{
+  "main.dim_customers": {
+    "customer_id": "INTEGER",
+    "customer_name": "VARCHAR",
+    "order_count": "BIGINT",
+    "signup_date": "DATE"
+  },
+  "main.fct_orders": {
+    "customer_id": "INTEGER",
+    "customer_name": "VARCHAR",
+    "order_date": "DATE",
+    "order_id": "INTEGER",
+    "status": "VARCHAR",
+    "total_amount": "DECIMAL(38,2)"
+  },
+  "main.stg_customers": {
+    "customer_id": "INTEGER",
+    "customer_name": "VARCHAR",
+    "signup_date": "DATE"
+  },
+  "main.stg_orders": {
+    "customer_id": "INTEGER",
+    "order_date": "DATE",
+    "order_id": "INTEGER",
+    "status": "VARCHAR"
+  },
+  "main.stg_payments": {
+    "amount": "DECIMAL(10,2)",
+    "method": "VARCHAR",
+    "order_id": "INTEGER",
+    "payment_id": "INTEGER"
+  },
+  "raw.customers": {
+    "_loaded_at": "TIMESTAMP",
+    "customer_id": "INTEGER",
+    "name": "VARCHAR",
+    "signup_date": "DATE"
+  },
+  "raw.orders": {
+    "_loaded_at": "TIMESTAMP",
+    "customer_id": "INTEGER",
+    "order_date": "DATE",
+    "order_id": "INTEGER",
+    "status": "VARCHAR"
+  },
+  "raw.payments": {
+    "_loaded_at": "TIMESTAMP",
+    "amount": "DOUBLE",
+    "method": "VARCHAR",
+    "order_id": "INTEGER",
+    "payment_id": "INTEGER"
+  }
+}

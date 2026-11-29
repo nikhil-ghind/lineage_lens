@@ -530,7 +530,7 @@ If `abstain=true`, the closure check is skipped and the abstention is recorded a
 
 ### 5.9 Evaluation (`eval/`)
 ```python
-def score_run(trace: RunTrace, gold: Gold, graph: LineageGraph) -> RunScores
+def score_run(trace: RunTrace, gold: Gold, spec: IncidentSpec, graph: LineageGraph) -> RunScores
 def aggregate(scores: list[RunScores], by: list[str]) -> pd.DataFrame
 def paired_bootstrap(a: list[float], b: list[float], n: int = 2000) -> CI
 ```
