@@ -148,6 +148,59 @@ Subset: ad_events_c06, subscriptions_c03, ad_events_c05, subscriptions_c04, ad_e
 | 5b agent + rule checker | Gemini 3.8 Flash | 0.413 |
 | 5c agent + LLM critic | Gemini 3.8 Flash | 0.327 |
 
+## Table 10. Process: how the tool calls were spent (test)
+
+Computed after the runs from the saved ledgers by eval/grounding.py (D39); configs 1 to 4 make no tool calls. Rates are pooled over all calls of a run, the seed retrieval of 5a to 5c included. A near repeat is the same tool, scope, template or direction and the same examined components as an earlier call (exact repeats included). A useful call is one the final diagnosis cites.
+
+| Config | Model | Calls/case | Valid call rate | Ran without error | Exact repeats | Near repeats | Useful calls |
+|---|---|---|---|---|---|---|---|
+| 0 heuristic baseline | none | 14.8 | 1.00 | 1.00 | 0.00 | 0.23 | 0.15 |
+| 5a agent, no gate | Gemini 3.8 Flash | 4.2 | 1.00 | 0.95 | 0.00 | 0.00 | 0.81 |
+| 5b agent + rule checker | Gemini 3.8 Flash | 6.3 | 1.00 | 0.96 | 0.00 | 0.00 | 0.76 |
+| 5c agent + LLM critic | Gemini 3.8 Flash | 5.3 | 1.00 | 0.96 | 0.00 | 0.00 | 0.72 |
+| 5b agent + rule checker | Qwen3.5-9B | 10.8 | 1.00 | 0.87 | 0.31 | 0.31 | 0.40 |
+| 5c agent + LLM critic | Qwen3.5-9B | 9.6 | 1.00 | 0.89 | 0.27 | 0.27 | 0.43 |
+
+## Table 11. Evidence grounding against the curated labels (test)
+
+Defined after the runs (D39). Evidence recall: share of each label's root-cause evidence items that some successful ledger entry observed (mean over cases). Cited precision: share of the ledger entries cited by released diagnoses that match curated evidence (root-cause items, distractor items, the gold causal path, or a retrieval that returned a relevant document). Verified: share of those cited entries that reproduce their recorded result hash when re-run now against the read-only warehouse. Matching is at the level of what was examined (tool, table, model, key or log), not the exact predicate.
+
+| Config | Model | Evidence recall | Cited entries | Cited precision | Verified |
+|---|---|---|---|---|---|
+| 0 heuristic baseline | none | 0.78 | 45 | 1.00 | 1.00 |
+| 5a agent, no gate | Gemini 3.8 Flash | 0.49 | 60 | 0.77 | 1.00 |
+| 5b agent + rule checker | Gemini 3.8 Flash | 0.74 | 70 | 0.89 | 1.00 |
+| 5c agent + LLM critic | Gemini 3.8 Flash | 0.71 | 62 | 0.81 | 1.00 |
+| 5b agent + rule checker | Qwen3.5-9B | 0.43 | 26 | 0.65 | 1.00 |
+| 5c agent + LLM critic | Qwen3.5-9B | 0.38 | 40 | 0.70 | 1.00 |
+
+Paired differences in evidence recall (test, 95% paired bootstrap over cases):
+
+| Model | Comparison | Difference [95% CI] | Cases higher in first | Cases higher in second |
+|---|---|---|---|---|
+| Gemini 3.8 Flash | 5b_checker vs 5a_agent | 0.25 [0.19, 0.32] | 19 | 0 |
+| Gemini 3.8 Flash | 5c_critic vs 5a_agent | 0.22 [0.14, 0.30] | 15 | 0 |
+| Gemini 3.8 Flash | 5c_critic vs 5b_checker | -0.03 [-0.09, 0.03] | 3 | 6 |
+| Qwen3.5-9B | 5c_critic vs 5b_checker | -0.05 [-0.10, 0.01] | 1 | 5 |
+
+## Table 12. Blast radius derived from the diagnosis (test)
+
+Computed after the runs (D41): the blast radius of each answered diagnosis is computed from its root cause through the lineage graph with the same function the labels use; the model does not generate it. An orchestrator config root is off-graph and has an empty blast radius, as in the labels. Over answered cases.
+
+| Config | Model | Answered | Exact match | Mean Jaccard |
+|---|---|---|---|---|
+| 0 heuristic baseline | none | 20 | 0.35 | 0.59 |
+| 1 alert only | Gemini 3.8 Flash | 3 | 0.00 | 0.14 |
+| 2 dense RAG | Gemini 3.8 Flash | 6 | 0.83 | 0.83 |
+| 3 hybrid BM25 + dense | Gemini 3.8 Flash | 11 | 0.82 | 0.89 |
+| 4 hybrid + lineage rerank | Gemini 3.8 Flash | 12 | 0.75 | 0.77 |
+| 5a agent, no gate | Gemini 3.8 Flash | 19 | 1.00 | 1.00 |
+| 5b agent + rule checker | Gemini 3.8 Flash | 14 | 1.00 | 1.00 |
+| 5c agent + LLM critic | Gemini 3.8 Flash | 17 | 1.00 | 1.00 |
+| 4 hybrid + lineage rerank | Qwen3.5-9B | 10 | 0.70 | 0.70 |
+| 5b agent + rule checker | Qwen3.5-9B | 6 | 0.33 | 0.49 |
+| 5c agent + LLM critic | Qwen3.5-9B | 10 | 0.60 | 0.72 |
+
 ## Appendix A. Development split (tuning split, 10 cases on orders)
 
 Weights and prompts were tuned on this split, so these numbers are not held-out results. Configs 1 to 4 were run before the D32 refreeze; the scorer is re-applied to their outcomes.

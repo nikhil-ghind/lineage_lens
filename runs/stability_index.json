@@ -1,0 +1,84 @@
+{
+ "cases": [
+  "ad_events_c06",
+  "subscriptions_c03",
+  "ad_events_c05",
+  "subscriptions_c04",
+  "ad_events_c02",
+  "subscriptions_c01"
+ ],
+ "runs": [
+  {
+   "repeat": 1,
+   "config": "4_rerank",
+   "run": "20261122T224943_4_rerank_ollama-qwen3.5_9b_stability_r1",
+   "joint_top1": 0.3333333333333333,
+   "coverage": 0.6666666666666666,
+   "selective_accuracy": 0.5
+  },
+  {
+   "repeat": 1,
+   "config": "5b_checker",
+   "run": "20261122T225114_5b_checker_ollama-qwen3.5_9b_stability_r1",
+   "joint_top1": 0.16666666666666666,
+   "coverage": 0.3333333333333333,
+   "selective_accuracy": 0.5
+  },
+  {
+   "repeat": 1,
+   "config": "5c_critic",
+   "run": "20261122T230259_5c_critic_ollama-qwen3.5_9b_stability_r1",
+   "joint_top1": 0.5,
+   "coverage": 0.6666666666666666,
+   "selective_accuracy": 0.75
+  },
+  {
+   "repeat": 2,
+   "config": "4_rerank",
+   "run": "20261122T230424_4_rerank_ollama-qwen3.5_9b_stability_r2",
+   "joint_top1": 0.3333333333333333,
+   "coverage": 0.6666666666666666,
+   "selective_accuracy": 0.5
+  },
+  {
+   "repeat": 2,
+   "config": "5b_checker",
+   "run": "20261122T230550_5b_checker_ollama-qwen3.5_9b_stability_r2",
+   "joint_top1": 0.16666666666666666,
+   "coverage": 0.3333333333333333,
+   "selective_accuracy": 0.5
+  },
+  {
+   "repeat": 2,
+   "config": "5c_critic",
+   "run": "20261122T231749_5c_critic_ollama-qwen3.5_9b_stability_r2",
+   "joint_top1": 0.5,
+   "coverage": 0.6666666666666666,
+   "selective_accuracy": 0.75
+  },
+  {
+   "repeat": 3,
+   "config": "4_rerank",
+   "run": "20261122T231914_4_rerank_ollama-qwen3.5_9b_stability_r3",
+   "joint_top1": 0.3333333333333333,
+   "coverage": 0.6666666666666666,
+   "selective_accuracy": 0.5
+  },
+  {
+   "repeat": 3,
+   "config": "5b_checker",
+   "run": "20261122T232040_5b_checker_ollama-qwen3.5_9b_stability_r3",
+   "joint_top1": 0.16666666666666666,
+   "coverage": 0.3333333333333333,
+   "selective_accuracy": 0.5
+  },
+  {
+   "repeat": 3,
+   "config": "5c_critic",
+   "run": "20261122T233237_5c_critic_ollama-qwen3.5_9b_stability_r3",
+   "joint_top1": 0.5,
+   "coverage": 0.6666666666666666,
+   "selective_accuracy": 0.75
+  }
+ ]
+}

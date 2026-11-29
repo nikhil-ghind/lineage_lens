@@ -23,7 +23,7 @@ from collections import Counter
 from math import comb
 from pathlib import Path
 
-from eval import freeze
+from eval import freeze, grounding
 from eval.run import RUNS
 from eval.scorer import TOPK_CONFIGS, score, score_case
 
@@ -211,6 +211,10 @@ def build() -> dict:
     res = {"freeze_sha": sha, "test": {}, "dev": {}, "comparisons": {}, "stability": stability(), "spend": spend()}
     for (config, model), d in sorted(test.items(), key=order):
         res["test"][f"{config}|{model}"] = analyse(d)
+        res["test"][f"{config}|{model}"]["blast_radius"] = grounding.blast_radius_metrics(load_rows(d))
+        proc = grounding.run_metrics(d, load_rows(d))
+        if proc:
+            res["test"][f"{config}|{model}"]["process"] = proc
     for (config, model), d in sorted(latest_runs("frozen_dev").items(),
                                      key=order):
         res["dev"][f"{config}|{model}"] = analyse(d)
@@ -227,7 +231,26 @@ def build() -> dict:
         if ka in res["test"] and kb in res["test"]:
             res["comparisons"][f"test|transfer|{config} gemini vs qwen"] = paired(
                 res["test"][ka]["per_case"], res["test"][kb]["per_case"])
+    res["recall_comparisons"] = recall_comparisons(res["test"])
     return res
+
+
+def recall_comparisons(T: dict) -> dict:
+    """Paired bootstrap of the per-case evidence recall difference between agent configs (D39)."""
+    out = {}
+    for model in ("gemini-3.8-flash", "qwen3.5:9b"):
+        for a, b in (("5b_checker", "5a_agent"), ("5c_critic", "5a_agent"), ("5c_critic", "5b_checker")):
+            pa, pb = (T.get(f"{x}|{model}", {}).get("process") for x in (a, b))
+            if not (pa and pb):
+                continue
+            ra = {c["case_id"]: c["evidence_recall"] for c in pa["per_case"]}
+            rb = {c["case_id"]: c["evidence_recall"] for c in pb["per_case"]}
+            ids = sorted(i for i in set(ra) & set(rb) if ra[i] is not None and rb[i] is not None)
+            diffs = [ra[i] - rb[i] for i in ids]
+            out[f"{model}|{a} vs {b}"] = {"n": len(ids), "diff": mean(diffs), "ci95": list(boot_ci(diffs)),
+                                         "higher_in_a": sum(d > 0 for d in diffs),
+                                         "higher_in_b": sum(d < 0 for d in diffs)}
+    return out
 
 
 # ----------------------------------------------------------------------------- markdown
@@ -329,6 +352,44 @@ def markdown(res: dict) -> str:
                      [[MODEL_NAMES.get(m, m), f(v, 3)] for m, v in res["spend"]["all_runs_to_date_usd"].items()]))
     out.append(table(["Config", "Model", "Actual spend in the final test run $"],
                      [[*label(k), f(r["cost_usd_actual"], 3)] for k, r in T.items() if r["cost_usd_actual"]]))
+
+    P = {k: r["process"] for k, r in T.items() if r.get("process")}
+    out.append("\n## Table 10. Process: how the tool calls were spent (test)\n")
+    out.append("Computed after the runs from the saved ledgers by eval/grounding.py (D39); configs 1 to 4 make no "
+               "tool calls. Rates are pooled over all calls of a run, the seed retrieval of 5a to 5c included. A near "
+               "repeat is the same tool, scope, template or direction and the same examined components as an earlier "
+               "call (exact repeats included). A useful call is one the final diagnosis cites.\n")
+    out.append(table(["Config", "Model", "Calls/case", "Valid call rate", "Ran without error", "Exact repeats",
+                      "Near repeats", "Useful calls"],
+                     [[*label(k), f(p["calls_mean"], 1), f(p["valid_call_rate"]), f(p["ok_call_rate"]),
+                       f(p["exact_repeat_rate"]), f(p["near_repeat_rate"]), f(p["useful_call_rate"])]
+                      for k, p in P.items()]))
+
+    out.append("\n## Table 11. Evidence grounding against the curated labels (test)\n")
+    out.append("Defined after the runs (D39). Evidence recall: share of each label's root-cause evidence items that some "
+               "successful ledger entry observed (mean over cases). Cited precision: share of the ledger entries cited "
+               "by released diagnoses that match curated evidence (root-cause items, distractor items, the gold causal "
+               "path, or a retrieval that returned a relevant document). Verified: share of those cited entries that "
+               "reproduce their recorded result hash when re-run now against the read-only warehouse. Matching is at "
+               "the level of what was examined (tool, table, model, key or log), not the exact predicate.\n")
+    out.append(table(["Config", "Model", "Evidence recall", "Cited entries", "Cited precision", "Verified"],
+                     [[*label(k), f(p["evidence_recall"]), p["cited_entries"], f(p["cited_precision"]),
+                       f(p["verified_rate"])] for k, p in P.items()]))
+
+    if res.get("recall_comparisons"):
+        out.append("\nPaired differences in evidence recall (test, 95% paired bootstrap over cases):\n")
+        out.append(table(["Model", "Comparison", "Difference [95% CI]", "Cases higher in first", "Cases higher in second"],
+                         [[MODEL_NAMES[k.split("|")[0]], k.split("|")[1],
+                           f"{f(v['diff'])} [{f(v['ci95'][0])}, {f(v['ci95'][1])}]", v["higher_in_a"], v["higher_in_b"]]
+                          for k, v in res["recall_comparisons"].items()]))
+
+    out.append("\n## Table 12. Blast radius derived from the diagnosis (test)\n")
+    out.append("Computed after the runs (D41): the blast radius of each answered diagnosis is computed from its root cause "
+               "through the lineage graph with the same function the labels use; the model does not generate it. An "
+               "orchestrator config root is off-graph and has an empty blast radius, as in the labels. Over answered cases.\n")
+    out.append(table(["Config", "Model", "Answered", "Exact match", "Mean Jaccard"],
+                     [[*label(k), r["blast_radius"]["answered"], f(r["blast_radius"]["exact_match"]),
+                       f(r["blast_radius"]["mean_jaccard"])] for k, r in T.items() if r.get("blast_radius")]))
 
     out.append("\n## Appendix A. Development split (tuning split, 10 cases on orders)\n")
     out.append("Weights and prompts were tuned on this split, so these numbers are not held-out results. "

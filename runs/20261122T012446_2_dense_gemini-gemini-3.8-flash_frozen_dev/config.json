@@ -1,0 +1,51 @@
+{
+  "config": "2_dense",
+  "created_at": "2026-11-22T01:24:46.759933+00:00",
+  "git_commit": "3e863cdb9aeb2a60b3fbaf3b683b281fe09ce79b",
+  "cases": [
+    "orders_c01",
+    "orders_c02",
+    "orders_c03",
+    "orders_c04",
+    "orders_c05",
+    "orders_c06",
+    "orders_c07",
+    "orders_c08",
+    "orders_c09",
+    "orders_c10"
+  ],
+  "llm": {
+    "backend": "gemini",
+    "model": "gemini-3.8-flash",
+    "service_tier": "standard",
+    "temperature": 0.0,
+    "seed": 0,
+    "max_output_tokens": 2048,
+    "thinking": "low",
+    "num_ctx": null
+  },
+  "retrieval": {
+    "k": 5,
+    "off_graph_slots": 2,
+    "weights_sha": "243c66c276da2ee8",
+    "weights": {
+      "hybrid": {
+        "dense": 0.0,
+        "bm25": 1.0,
+        "lineage": 0,
+        "temporal": 0
+      },
+      "rerank": {
+        "dense": 0.0,
+        "bm25": 1.0,
+        "lineage": 0.25,
+        "temporal": 1.0
+      }
+    },
+    "corpus_hash": "7dbc5868b42f9b05"
+  },
+  "prompt_sha": "9b9ff239f0d975ab",
+  "agent": null,
+  "output_schema_sha": "eae8143d447fb877",
+  "frozen_manifest_sha": "7e05af2803c903a5"
+}

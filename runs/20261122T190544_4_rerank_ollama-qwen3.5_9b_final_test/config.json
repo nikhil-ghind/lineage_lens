@@ -1,0 +1,61 @@
+{
+  "config": "4_rerank",
+  "created_at": "2026-11-22T19:05:44.813652+00:00",
+  "git_commit": "3e863cdb9aeb2a60b3fbaf3b683b281fe09ce79b",
+  "cases": [
+    "ad_events_c01",
+    "ad_events_c02",
+    "ad_events_c03",
+    "ad_events_c04",
+    "ad_events_c05",
+    "ad_events_c06",
+    "ad_events_c07",
+    "ad_events_c08",
+    "ad_events_c09",
+    "ad_events_c10",
+    "subscriptions_c01",
+    "subscriptions_c02",
+    "subscriptions_c03",
+    "subscriptions_c04",
+    "subscriptions_c05",
+    "subscriptions_c06",
+    "subscriptions_c07",
+    "subscriptions_c08",
+    "subscriptions_c09",
+    "subscriptions_c10"
+  ],
+  "llm": {
+    "backend": "ollama",
+    "model": "qwen3.5:9b",
+    "service_tier": null,
+    "temperature": 0.0,
+    "seed": 0,
+    "max_output_tokens": 2048,
+    "thinking": null,
+    "num_ctx": 16384
+  },
+  "retrieval": {
+    "k": 5,
+    "off_graph_slots": 2,
+    "weights_sha": "243c66c276da2ee8",
+    "weights": {
+      "hybrid": {
+        "dense": 0.0,
+        "bm25": 1.0,
+        "lineage": 0,
+        "temporal": 0
+      },
+      "rerank": {
+        "dense": 0.0,
+        "bm25": 1.0,
+        "lineage": 0.25,
+        "temporal": 1.0
+      }
+    },
+    "corpus_hash": "7dbc5868b42f9b05"
+  },
+  "prompt_sha": "9b9ff239f0d975ab",
+  "agent": null,
+  "output_schema_sha": "eae8143d447fb877",
+  "frozen_manifest_sha": "a4ffb8fe4f244ea1"
+}

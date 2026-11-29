@@ -16,7 +16,9 @@ from pathlib import Path
 
 from benchmark.casework import CASES_DIR, load_label
 from eval.report_tables import CONFIG_NAMES, CONFIG_ORDER, MODEL_NAMES, latest_runs, load_rows
+from eval.grounding import derived_blast_radius
 from eval.scorer import score_case
+from tools.env import CaseEnv
 from tools.ledger import Ledger
 
 REPO = Path(__file__).resolve().parent.parent
@@ -68,15 +70,20 @@ def outcome_tag(s: dict) -> str:
     return '<span class="tag bad">wrong</span>'
 
 
-def render_diagnosis(d: dict | None, heading: str) -> str:
+def render_diagnosis(d: dict | None, heading: str, g=None) -> str:
     if not d:
         return f"<div class='card'><b>{esc(heading)}</b>: none</div>"
     main = "abstain" if d.get("abstain") else f"{d.get('root_cause')} / {d.get('fault_type')}"
+    radius = ""
+    if g is not None and not d.get("abstain") and d.get("root_cause"):
+        br = derived_blast_radius(d["root_cause"], g)
+        shown = "root cause not found in the lineage graph" if br is None else (", ".join(sorted(br)) or "none (off-graph root)")
+        radius = f"<br>blast radius (derived from the root cause through lineage, not generated): {esc(shown)}"
     return (f"<div class='card'><b>{esc(heading)}</b>: {esc(main)} "
             f"<span class='muted'>confidence {esc(str(d.get('confidence')))}</span>"
             f"<p>{esc(d.get('explanation') or '')}</p>"
             f"<p class='muted'>causal path: {esc(' > '.join(d.get('causal_path') or []))}<br>"
-            f"cited: {esc(', '.join(d.get('cited_evidence') or []))}</p></div>")
+            f"cited: {esc(', '.join(d.get('cited_evidence') or []))}{radius}</p></div>")
 
 
 def render_judge(j: dict) -> str:
@@ -141,14 +148,16 @@ def case_page(run_dir: Path, row: dict) -> str:
     if row.get("retrieved") and not trace:
         parts.append("<h2>Retrieved documents (top 5)</h2><pre>" + esc("\n".join(row["retrieved"])) + "</pre>")
     parts.append("<h2>Diagnosis</h2>")
-    parts.append(render_diagnosis(row.get("diagnosis"), "Released"))
+    g = CaseEnv(CASES_DIR / cid / "visible").graph
+    parts.append(render_diagnosis(row.get("diagnosis"), "Released", g))
     w = (row.get("extra") or {}).get("withheld")
     if w:
-        parts.append(render_diagnosis(w, "Withheld by the release gate"))
+        parts.append(render_diagnosis(w, "Withheld by the release gate", g))
     lab = load_label(CASES_DIR / cid)
     parts.append("<h2>Hidden label (scoring only, never shown to the agent)</h2>"
                  f"<div class='card'>{esc(lab.root_cause)} / {esc(lab.fault_type)}<br>"
-                 f"<span class='muted'>gold causal path: {esc(' > '.join(lab.causal_path))}</span></div>")
+                 f"<span class='muted'>gold causal path: {esc(' > '.join(lab.causal_path))}<br>"
+                 f"gold blast radius: {esc(', '.join(lab.blast_radius) or 'none (off-graph root)')}</span></div>")
     return page(f"{cid} {config}", "".join(parts))
 
 

@@ -1135,6 +1135,48 @@
   }
  },
  "freeze_sha": "a4ffb8fe4f244ea1",
+ "recall_comparisons": {
+  "gemini-3.8-flash|5b_checker vs 5a_agent": {
+   "ci95": [
+    0.19,
+    0.315
+   ],
+   "diff": 0.24666666666666667,
+   "higher_in_a": 19,
+   "higher_in_b": 0,
+   "n": 20
+  },
+  "gemini-3.8-flash|5c_critic vs 5a_agent": {
+   "ci95": [
+    0.13833333333333336,
+    0.30166666666666664
+   ],
+   "diff": 0.21666666666666665,
+   "higher_in_a": 15,
+   "higher_in_b": 0,
+   "n": 20
+  },
+  "gemini-3.8-flash|5c_critic vs 5b_checker": {
+   "ci95": [
+    -0.09083333333333332,
+    0.03333333333333333
+   ],
+   "diff": -0.03,
+   "higher_in_a": 3,
+   "higher_in_b": 6,
+   "n": 20
+  },
+  "qwen3.5:9b|5c_critic vs 5b_checker": {
+   "ci95": [
+    -0.10333333333333332,
+    0.0050000000000000044
+   ],
+   "diff": -0.0475,
+   "higher_in_a": 1,
+   "higher_in_b": 5,
+   "n": 20
+  }
+ },
  "spend": {
   "all_runs_to_date_usd": {
    "gemini-3.8-flash": 2.3812814999999996,
@@ -1185,6 +1227,196 @@
  },
  "test": {
   "0_baseline|none": {
+   "blast_radius": {
+    "answered": 20,
+    "exact_match": 0.35,
+    "mean_jaccard": 0.5928571428571429,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c02",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_conversions"
+      ],
+      "exact": false,
+      "jaccard": 0.42857142857142855
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "ad_events_c05",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c07",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution"
+      ],
+      "exact": false,
+      "jaccard": 0.8571428571428571
+     },
+     {
+      "case_id": "ad_events_c08",
+      "derived": [],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "ad_events_c09",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution"
+      ],
+      "exact": false,
+      "jaccard": 0.8571428571428571
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c02",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": false,
+      "jaccard": 0.7142857142857143
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c05",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c07",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans"
+      ],
+      "exact": false,
+      "jaccard": 0.8333333333333334
+     },
+     {
+      "case_id": "subscriptions_c08",
+      "derived": [],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans"
+      ],
+      "exact": false,
+      "jaccard": 0.8333333333333334
+     },
+     {
+      "case_id": "subscriptions_c10",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing"
+      ],
+      "exact": false,
+      "jaccard": 0.3333333333333333
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 1.0,
     "duplicate_delivery": 0.0,
@@ -1254,6 +1486,322 @@
     "subscriptions_c10": false
    },
    "precision_at_k": null,
+   "process": {
+    "calls": 297,
+    "calls_mean": 14.85,
+    "cases": 20,
+    "cited_entries": 45,
+    "cited_precision": 1.0,
+    "evidence_recall": 0.7841666666666667,
+    "exact_repeat_rate": 0.0,
+    "near_repeat_rate": 0.23232323232323232,
+    "ok_call_rate": 1.0,
+    "per_case": [
+     {
+      "calls": 13,
+      "case_id": "ad_events_c01",
+      "cited": 1,
+      "cited_relevant": 1,
+      "cited_verified": 1,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 3,
+      "ok_calls": 13,
+      "useful_calls": 1,
+      "valid_calls": 13
+     },
+     {
+      "calls": 30,
+      "case_id": "ad_events_c02",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 5,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 9,
+      "ok_calls": 30,
+      "useful_calls": 2,
+      "valid_calls": 30
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c03",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 7,
+      "useful_calls": 2,
+      "valid_calls": 7
+     },
+     {
+      "calls": 15,
+      "case_id": "ad_events_c04",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 2,
+      "ok_calls": 15,
+      "useful_calls": 3,
+      "valid_calls": 15
+     },
+     {
+      "calls": 27,
+      "case_id": "ad_events_c05",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 9,
+      "ok_calls": 27,
+      "useful_calls": 2,
+      "valid_calls": 27
+     },
+     {
+      "calls": 8,
+      "case_id": "ad_events_c06",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 8,
+      "useful_calls": 3,
+      "valid_calls": 8
+     },
+     {
+      "calls": 15,
+      "case_id": "ad_events_c07",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 3,
+      "ok_calls": 15,
+      "useful_calls": 2,
+      "valid_calls": 15
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c08",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 3,
+      "valid_calls": 5
+     },
+     {
+      "calls": 18,
+      "case_id": "ad_events_c09",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 4,
+      "ok_calls": 18,
+      "useful_calls": 2,
+      "valid_calls": 18
+     },
+     {
+      "calls": 15,
+      "case_id": "ad_events_c10",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 2,
+      "ok_calls": 15,
+      "useful_calls": 3,
+      "valid_calls": 15
+     },
+     {
+      "calls": 14,
+      "case_id": "subscriptions_c01",
+      "cited": 1,
+      "cited_relevant": 1,
+      "cited_verified": 1,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 4,
+      "ok_calls": 14,
+      "useful_calls": 1,
+      "valid_calls": 14
+     },
+     {
+      "calls": 29,
+      "case_id": "subscriptions_c02",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 5,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 11,
+      "ok_calls": 29,
+      "useful_calls": 2,
+      "valid_calls": 29
+     },
+     {
+      "calls": 7,
+      "case_id": "subscriptions_c03",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 7,
+      "useful_calls": 2,
+      "valid_calls": 7
+     },
+     {
+      "calls": 8,
+      "case_id": "subscriptions_c04",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 8,
+      "useful_calls": 3,
+      "valid_calls": 8
+     },
+     {
+      "calls": 15,
+      "case_id": "subscriptions_c05",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 5,
+      "ok_calls": 15,
+      "useful_calls": 2,
+      "valid_calls": 15
+     },
+     {
+      "calls": 8,
+      "case_id": "subscriptions_c06",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 8,
+      "useful_calls": 3,
+      "valid_calls": 8
+     },
+     {
+      "calls": 14,
+      "case_id": "subscriptions_c07",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 3,
+      "ok_calls": 14,
+      "useful_calls": 2,
+      "valid_calls": 14
+     },
+     {
+      "calls": 5,
+      "case_id": "subscriptions_c08",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 3,
+      "valid_calls": 5
+     },
+     {
+      "calls": 20,
+      "case_id": "subscriptions_c09",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 7,
+      "ok_calls": 20,
+      "useful_calls": 2,
+      "valid_calls": 20
+     },
+     {
+      "calls": 24,
+      "case_id": "subscriptions_c10",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 7,
+      "ok_calls": 24,
+      "useful_calls": 2,
+      "valid_calls": 24
+     }
+    ],
+    "useful_call_rate": 0.15151515151515152,
+    "valid_call_rate": 1.0,
+    "verified_rate": 1.0
+   },
    "recall_at_k": null,
    "root_doc_hit": null,
    "run": "20261122T182835_0_baseline_none_final_test",
@@ -1265,6 +1813,45 @@
    "write_attempts": 0
   },
   "1_alert_only|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 3,
+    "exact_match": 0.0,
+    "mean_jaccard": 0.14285714285714285,
+    "per_case": [
+     {
+      "case_id": "ad_events_c06",
+      "derived": null,
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": false,
+      "jaccard": 0.42857142857142855
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.0,
     "duplicate_delivery": 0.0,
@@ -1345,6 +1932,90 @@
    "write_attempts": 0
   },
   "2_dense|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 6,
+    "exact_match": 0.8333333333333334,
+    "mean_jaccard": 0.8333333333333334,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.0,
     "duplicate_delivery": 0.5,
@@ -1430,6 +2101,148 @@
    "write_attempts": 0
   },
   "3_hybrid|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 11,
+    "exact_match": 0.8181818181818182,
+    "mean_jaccard": 0.8863636363636364,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c09",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.75
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c07",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.3333333333333333,
     "duplicate_delivery": 0.75,
@@ -1515,6 +2328,156 @@
    "write_attempts": 0
   },
   "4_rerank|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 12,
+    "exact_match": 0.75,
+    "mean_jaccard": 0.7708333333333334,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c08",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.stg_campaigns"
+      ],
+      "exact": false,
+      "jaccard": 0.25
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c07",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.3333333333333333,
     "duplicate_delivery": 0.75,
@@ -1600,6 +2563,140 @@
    "write_attempts": 0
   },
   "4_rerank|qwen3.5:9b": {
+   "blast_radius": {
+    "answered": 10,
+    "exact_match": 0.7,
+    "mean_jaccard": 0.7,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.0,
     "duplicate_delivery": 0.0,
@@ -1685,6 +2782,220 @@
    "write_attempts": 0
   },
   "5a_agent|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 19,
+    "exact_match": 1.0,
+    "mean_jaccard": 1.0,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c02",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.stg_campaigns"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c05",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c07",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_clicks"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c08",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c09",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_clicks"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c05",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c07",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c08",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c10",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 1.0,
     "duplicate_delivery": 1.0,
@@ -1754,6 +3065,322 @@
     "subscriptions_c10": true
    },
    "precision_at_k": null,
+   "process": {
+    "calls": 83,
+    "calls_mean": 4.15,
+    "cases": 20,
+    "cited_entries": 60,
+    "cited_precision": 0.7666666666666667,
+    "evidence_recall": 0.49000000000000005,
+    "exact_repeat_rate": 0.0,
+    "near_repeat_rate": 0.0,
+    "ok_call_rate": 0.9518072289156626,
+    "per_case": [
+     {
+      "calls": 3,
+      "case_id": "ad_events_c01",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 3,
+      "valid_calls": 3
+     },
+     {
+      "calls": 4,
+      "case_id": "ad_events_c02",
+      "cited": 3,
+      "cited_relevant": 1,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 3,
+      "valid_calls": 4
+     },
+     {
+      "calls": 4,
+      "case_id": "ad_events_c03",
+      "cited": 3,
+      "cited_relevant": 2,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 3,
+      "valid_calls": 4
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c04",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 6,
+      "evidence_observed": 4,
+      "evidence_recall": 0.6666666666666666,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 5
+     },
+     {
+      "calls": 2,
+      "case_id": "ad_events_c05",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 2,
+      "useful_calls": 2,
+      "valid_calls": 2
+     },
+     {
+      "calls": 4,
+      "case_id": "ad_events_c06",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 4,
+      "case_id": "ad_events_c07",
+      "cited": 4,
+      "cited_relevant": 1,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 2,
+      "case_id": "ad_events_c08",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 2,
+      "useful_calls": 2,
+      "valid_calls": 2
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c09",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 4,
+      "valid_calls": 7
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c10",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 3,
+      "valid_calls": 5
+     },
+     {
+      "calls": 3,
+      "case_id": "subscriptions_c01",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 3,
+      "valid_calls": 3
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 3,
+      "case_id": "subscriptions_c03",
+      "cited": 3,
+      "cited_relevant": 2,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 3,
+      "valid_calls": 3
+     },
+     {
+      "calls": 3,
+      "case_id": "subscriptions_c04",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 6,
+      "evidence_observed": 4,
+      "evidence_recall": 0.6666666666666666,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 3,
+      "valid_calls": 3
+     },
+     {
+      "calls": 2,
+      "case_id": "subscriptions_c05",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 2,
+      "useful_calls": 2,
+      "valid_calls": 2
+     },
+     {
+      "calls": 2,
+      "case_id": "subscriptions_c06",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 2,
+      "useful_calls": 2,
+      "valid_calls": 2
+     },
+     {
+      "calls": 4,
+      "case_id": "subscriptions_c07",
+      "cited": 4,
+      "cited_relevant": 1,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 6,
+      "case_id": "subscriptions_c08",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 4,
+      "valid_calls": 6
+     },
+     {
+      "calls": 2,
+      "case_id": "subscriptions_c09",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 6,
+      "evidence_observed": 2,
+      "evidence_recall": 0.3333333333333333,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 2,
+      "useful_calls": 2,
+      "valid_calls": 2
+     },
+     {
+      "calls": 7,
+      "case_id": "subscriptions_c10",
+      "cited": 5,
+      "cited_relevant": 3,
+      "cited_verified": 5,
+      "evidence_items": 6,
+      "evidence_observed": 2,
+      "evidence_recall": 0.3333333333333333,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 5,
+      "valid_calls": 7
+     }
+    ],
+    "useful_call_rate": 0.8072289156626506,
+    "valid_call_rate": 1.0,
+    "verified_rate": 1.0
+   },
    "recall_at_k": null,
    "root_doc_hit": null,
    "run": "20261122T183505_5a_agent_gemini-gemini-3.8-flash_final_test",
@@ -1765,6 +3392,163 @@
    "write_attempts": 0
   },
   "5b_checker|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 14,
+    "exact_match": 1.0,
+    "mean_jaccard": 1.0,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c08",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c09",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_clicks"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c07",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c08",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c10",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 1.0,
     "duplicate_delivery": 0.75,
@@ -1881,6 +3665,322 @@
     "subscriptions_c10": true
    },
    "precision_at_k": null,
+   "process": {
+    "calls": 127,
+    "calls_mean": 6.35,
+    "cases": 20,
+    "cited_entries": 70,
+    "cited_precision": 0.8857142857142857,
+    "evidence_recall": 0.7366666666666667,
+    "exact_repeat_rate": 0.0,
+    "near_repeat_rate": 0.0,
+    "ok_call_rate": 0.9606299212598425,
+    "per_case": [
+     {
+      "calls": 5,
+      "case_id": "ad_events_c01",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 4,
+      "valid_calls": 5
+     },
+     {
+      "calls": 6,
+      "case_id": "ad_events_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 5,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 4,
+      "valid_calls": 6
+     },
+     {
+      "calls": 6,
+      "case_id": "ad_events_c03",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 5,
+      "valid_calls": 6
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c04",
+      "cited": 6,
+      "cited_relevant": 6,
+      "cited_verified": 6,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 6,
+      "valid_calls": 7
+     },
+     {
+      "calls": 4,
+      "case_id": "ad_events_c05",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c06",
+      "cited": 5,
+      "cited_relevant": 5,
+      "cited_verified": 5,
+      "evidence_items": 4,
+      "evidence_observed": 4,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 5,
+      "valid_calls": 5
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c07",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 7,
+      "useful_calls": 5,
+      "valid_calls": 7
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c08",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 4,
+      "valid_calls": 5
+     },
+     {
+      "calls": 9,
+      "case_id": "ad_events_c09",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 8,
+      "useful_calls": 5,
+      "valid_calls": 9
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c10",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 5,
+      "valid_calls": 7
+     },
+     {
+      "calls": 5,
+      "case_id": "subscriptions_c01",
+      "cited": 5,
+      "cited_relevant": 5,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 5,
+      "valid_calls": 5
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 6,
+      "case_id": "subscriptions_c03",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 5,
+      "valid_calls": 6
+     },
+     {
+      "calls": 6,
+      "case_id": "subscriptions_c04",
+      "cited": 6,
+      "cited_relevant": 6,
+      "cited_verified": 6,
+      "evidence_items": 6,
+      "evidence_observed": 6,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 6,
+      "valid_calls": 6
+     },
+     {
+      "calls": 4,
+      "case_id": "subscriptions_c05",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 3,
+      "valid_calls": 4
+     },
+     {
+      "calls": 5,
+      "case_id": "subscriptions_c06",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 4,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 4,
+      "valid_calls": 5
+     },
+     {
+      "calls": 6,
+      "case_id": "subscriptions_c07",
+      "cited": 5,
+      "cited_relevant": 3,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 5,
+      "valid_calls": 6
+     },
+     {
+      "calls": 8,
+      "case_id": "subscriptions_c08",
+      "cited": 6,
+      "cited_relevant": 5,
+      "cited_verified": 6,
+      "evidence_items": 4,
+      "evidence_observed": 4,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 8,
+      "useful_calls": 6,
+      "valid_calls": 8
+     },
+     {
+      "calls": 4,
+      "case_id": "subscriptions_c09",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 6,
+      "evidence_observed": 3,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c10",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 6,
+      "evidence_observed": 3,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 9,
+      "useful_calls": 5,
+      "valid_calls": 11
+     }
+    ],
+    "useful_call_rate": 0.7637795275590551,
+    "valid_call_rate": 1.0,
+    "verified_rate": 1.0
+   },
    "recall_at_k": null,
    "root_doc_hit": null,
    "run": "20261122T184653_5b_checker_gemini-gemini-3.8-flash_final_test",
@@ -1892,6 +3992,88 @@
    "write_attempts": 0
   },
   "5b_checker|qwen3.5:9b": {
+   "blast_radius": {
+    "answered": 6,
+    "exact_match": 0.3333333333333333,
+    "mean_jaccard": 0.49404761904761907,
+    "per_case": [
+     {
+      "case_id": "ad_events_c06",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "ad_events_c07",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_conversion_attribution"
+      ],
+      "exact": false,
+      "jaccard": 0.7142857142857143
+     },
+     {
+      "case_id": "ad_events_c08",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.stg_campaigns"
+      ],
+      "exact": false,
+      "jaccard": 0.25
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.0,
     "duplicate_delivery": 0.0,
@@ -2037,6 +4219,322 @@
     "subscriptions_c10": false
    },
    "precision_at_k": null,
+   "process": {
+    "calls": 216,
+    "calls_mean": 10.8,
+    "cases": 20,
+    "cited_entries": 26,
+    "cited_precision": 0.6538461538461539,
+    "evidence_recall": 0.4258333333333333,
+    "exact_repeat_rate": 0.3055555555555556,
+    "near_repeat_rate": 0.3055555555555556,
+    "ok_call_rate": 0.8703703703703703,
+    "per_case": [
+     {
+      "calls": 11,
+      "case_id": "ad_events_c01",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 7,
+      "useful_calls": 4,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 1,
+      "evidence_recall": 0.2,
+      "exact_repeats": 5,
+      "near_repeats": 5,
+      "ok_calls": 11,
+      "useful_calls": 0,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c03",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 11,
+      "useful_calls": 3,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c04",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 6,
+      "evidence_observed": 3,
+      "evidence_recall": 0.5,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 8,
+      "useful_calls": 3,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c05",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c06",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 8,
+      "useful_calls": 4,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c07",
+      "cited": 5,
+      "cited_relevant": 2,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 1,
+      "evidence_recall": 0.2,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 11,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c08",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 10,
+      "useful_calls": 3,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c09",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 6,
+      "near_repeats": 6,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c10",
+      "cited": 5,
+      "cited_relevant": 2,
+      "cited_verified": 5,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 1,
+      "near_repeats": 1,
+      "ok_calls": 7,
+      "useful_calls": 5,
+      "valid_calls": 7
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c01",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 5,
+      "near_repeats": 5,
+      "ok_calls": 11,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 9,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c03",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 1,
+      "near_repeats": 1,
+      "ok_calls": 11,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c04",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 6,
+      "evidence_observed": 4,
+      "evidence_recall": 0.6666666666666666,
+      "exact_repeats": 5,
+      "near_repeats": 5,
+      "ok_calls": 11,
+      "useful_calls": 6,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c05",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 5,
+      "near_repeats": 5,
+      "ok_calls": 11,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c06",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 10,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c07",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 0,
+      "evidence_recall": 0.0,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 8,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c08",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 7,
+      "useful_calls": 3,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c09",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 6,
+      "evidence_observed": 3,
+      "evidence_recall": 0.5,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 11,
+      "useful_calls": 4,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c10",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 6,
+      "evidence_observed": 0,
+      "evidence_recall": 0.0,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 4,
+      "useful_calls": 0,
+      "valid_calls": 11
+     }
+    ],
+    "useful_call_rate": 0.39814814814814814,
+    "valid_call_rate": 1.0,
+    "verified_rate": 1.0
+   },
    "recall_at_k": null,
    "root_doc_hit": null,
    "run": "20261122T191033_5b_checker_ollama-qwen3.5_9b_final_test",
@@ -2048,6 +4546,208 @@
    "write_attempts": 0
   },
   "5c_critic|gemini-3.8-flash": {
+   "blast_radius": {
+    "answered": 17,
+    "exact_match": 1.0,
+    "mean_jaccard": 1.0,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c02",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.stg_campaigns"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c03",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c05",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_channel_daily"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c07",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_clicks"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c08",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c09",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_clicks"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c05",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c07",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c08",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c10",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_subscriptions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.3333333333333333,
     "duplicate_delivery": 1.0,
@@ -2143,6 +4843,322 @@
     "subscriptions_c10": true
    },
    "precision_at_k": null,
+   "process": {
+    "calls": 106,
+    "calls_mean": 5.3,
+    "cases": 20,
+    "cited_entries": 62,
+    "cited_precision": 0.8064516129032258,
+    "evidence_recall": 0.7066666666666667,
+    "exact_repeat_rate": 0.0,
+    "near_repeat_rate": 0.0,
+    "ok_call_rate": 0.9622641509433962,
+    "per_case": [
+     {
+      "calls": 4,
+      "case_id": "ad_events_c01",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c02",
+      "cited": 3,
+      "cited_relevant": 1,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 3,
+      "valid_calls": 5
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c03",
+      "cited": 3,
+      "cited_relevant": 2,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 3,
+      "valid_calls": 5
+     },
+     {
+      "calls": 6,
+      "case_id": "ad_events_c04",
+      "cited": 5,
+      "cited_relevant": 5,
+      "cited_verified": 5,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 5,
+      "valid_calls": 6
+     },
+     {
+      "calls": 4,
+      "case_id": "ad_events_c05",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 3,
+      "valid_calls": 4
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c06",
+      "cited": 5,
+      "cited_relevant": 5,
+      "cited_verified": 5,
+      "evidence_items": 4,
+      "evidence_observed": 4,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 5,
+      "valid_calls": 5
+     },
+     {
+      "calls": 5,
+      "case_id": "ad_events_c07",
+      "cited": 4,
+      "cited_relevant": 2,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 4,
+      "valid_calls": 5
+     },
+     {
+      "calls": 3,
+      "case_id": "ad_events_c08",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 2,
+      "valid_calls": 3
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c09",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 4,
+      "valid_calls": 7
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c10",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 4,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 3,
+      "valid_calls": 7
+     },
+     {
+      "calls": 3,
+      "case_id": "subscriptions_c01",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 3,
+      "valid_calls": 3
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 4,
+      "evidence_recall": 0.8,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 5,
+      "case_id": "subscriptions_c03",
+      "cited": 3,
+      "cited_relevant": 2,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 3,
+      "valid_calls": 5
+     },
+     {
+      "calls": 4,
+      "case_id": "subscriptions_c04",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 6,
+      "evidence_observed": 5,
+      "evidence_recall": 0.8333333333333334,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 4,
+      "valid_calls": 4
+     },
+     {
+      "calls": 4,
+      "case_id": "subscriptions_c05",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 4,
+      "useful_calls": 3,
+      "valid_calls": 4
+     },
+     {
+      "calls": 5,
+      "case_id": "subscriptions_c06",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 4,
+      "evidence_recall": 1.0,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 4,
+      "valid_calls": 5
+     },
+     {
+      "calls": 5,
+      "case_id": "subscriptions_c07",
+      "cited": 5,
+      "cited_relevant": 2,
+      "cited_verified": 5,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 5,
+      "useful_calls": 5,
+      "valid_calls": 5
+     },
+     {
+      "calls": 6,
+      "case_id": "subscriptions_c08",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 6,
+      "useful_calls": 4,
+      "valid_calls": 6
+     },
+     {
+      "calls": 3,
+      "case_id": "subscriptions_c09",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 6,
+      "evidence_observed": 4,
+      "evidence_recall": 0.6666666666666666,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 3,
+      "useful_calls": 2,
+      "valid_calls": 3
+     },
+     {
+      "calls": 9,
+      "case_id": "subscriptions_c10",
+      "cited": 5,
+      "cited_relevant": 4,
+      "cited_verified": 5,
+      "evidence_items": 6,
+      "evidence_observed": 3,
+      "evidence_recall": 0.5,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 8,
+      "useful_calls": 5,
+      "valid_calls": 9
+     }
+    ],
+    "useful_call_rate": 0.7169811320754716,
+    "valid_call_rate": 1.0,
+    "verified_rate": 1.0
+   },
    "recall_at_k": null,
    "root_doc_hit": null,
    "run": "20261122T185718_5c_critic_gemini-gemini-3.8-flash_final_test",
@@ -2154,6 +5170,138 @@
    "write_attempts": 0
   },
   "5c_critic|qwen3.5:9b": {
+   "blast_radius": {
+    "answered": 10,
+    "exact_match": 0.6,
+    "mean_jaccard": 0.7214285714285714,
+    "per_case": [
+     {
+      "case_id": "ad_events_c01",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c04",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "ad_events_c06",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "ad_events_c07",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_conversion_attribution"
+      ],
+      "exact": false,
+      "jaccard": 0.7142857142857143
+     },
+     {
+      "case_id": "ad_events_c10",
+      "derived": [
+       "exposure.ad_events.marketing_dashboard",
+       "model.ad_events.dim_campaigns",
+       "model.ad_events.fct_campaign_daily",
+       "model.ad_events.fct_channel_daily",
+       "model.ad_events.int_click_attribution",
+       "model.ad_events.int_conversion_attribution",
+       "model.ad_events.stg_impressions"
+      ],
+      "exact": false,
+      "jaccard": 0.0
+     },
+     {
+      "case_id": "subscriptions_c01",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c03",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c04",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.stg_invoices"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     },
+     {
+      "case_id": "subscriptions_c05",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.int_account_usage",
+       "model.subscriptions.stg_usage_events"
+      ],
+      "exact": false,
+      "jaccard": 0.5
+     },
+     {
+      "case_id": "subscriptions_c09",
+      "derived": [
+       "exposure.subscriptions.finance_dashboard",
+       "model.subscriptions.dim_accounts",
+       "model.subscriptions.fct_daily_billing",
+       "model.subscriptions.fct_invoices",
+       "model.subscriptions.int_subscription_plans",
+       "model.subscriptions.stg_plans"
+      ],
+      "exact": true,
+      "jaccard": 1.0
+     }
+    ]
+   },
    "by_fault_type": {
     "config_error": 0.0,
     "duplicate_delivery": 0.25,
@@ -2266,6 +5414,322 @@
     "subscriptions_c10": false
    },
    "precision_at_k": null,
+   "process": {
+    "calls": 192,
+    "calls_mean": 9.6,
+    "cases": 20,
+    "cited_entries": 40,
+    "cited_precision": 0.7,
+    "evidence_recall": 0.3783333333333333,
+    "exact_repeat_rate": 0.2708333333333333,
+    "near_repeat_rate": 0.2708333333333333,
+    "ok_call_rate": 0.8854166666666666,
+    "per_case": [
+     {
+      "calls": 7,
+      "case_id": "ad_events_c01",
+      "cited": 3,
+      "cited_relevant": 2,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 6,
+      "useful_calls": 3,
+      "valid_calls": 7
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 1,
+      "evidence_recall": 0.2,
+      "exact_repeats": 5,
+      "near_repeats": 5,
+      "ok_calls": 11,
+      "useful_calls": 0,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c03",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 11,
+      "useful_calls": 3,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c04",
+      "cited": 6,
+      "cited_relevant": 4,
+      "cited_verified": 6,
+      "evidence_items": 6,
+      "evidence_observed": 3,
+      "evidence_recall": 0.5,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 8,
+      "useful_calls": 6,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c05",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c06",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 8,
+      "useful_calls": 4,
+      "valid_calls": 11
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c07",
+      "cited": 3,
+      "cited_relevant": 1,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 1,
+      "evidence_recall": 0.2,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 7,
+      "useful_calls": 3,
+      "valid_calls": 7
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c08",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 11,
+      "useful_calls": 3,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "ad_events_c09",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 6,
+      "near_repeats": 6,
+      "ok_calls": 11,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 7,
+      "case_id": "ad_events_c10",
+      "cited": 5,
+      "cited_relevant": 2,
+      "cited_verified": 5,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 1,
+      "near_repeats": 1,
+      "ok_calls": 7,
+      "useful_calls": 5,
+      "valid_calls": 7
+     },
+     {
+      "calls": 7,
+      "case_id": "subscriptions_c01",
+      "cited": 4,
+      "cited_relevant": 3,
+      "cited_verified": 4,
+      "evidence_items": 5,
+      "evidence_observed": 2,
+      "evidence_recall": 0.4,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 7,
+      "useful_calls": 4,
+      "valid_calls": 7
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c02",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 9,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 7,
+      "case_id": "subscriptions_c03",
+      "cited": 3,
+      "cited_relevant": 3,
+      "cited_verified": 3,
+      "evidence_items": 5,
+      "evidence_observed": 3,
+      "evidence_recall": 0.6,
+      "exact_repeats": 0,
+      "near_repeats": 0,
+      "ok_calls": 7,
+      "useful_calls": 3,
+      "valid_calls": 7
+     },
+     {
+      "calls": 7,
+      "case_id": "subscriptions_c04",
+      "cited": 4,
+      "cited_relevant": 4,
+      "cited_verified": 4,
+      "evidence_items": 6,
+      "evidence_observed": 2,
+      "evidence_recall": 0.3333333333333333,
+      "exact_repeats": 3,
+      "near_repeats": 3,
+      "ok_calls": 7,
+      "useful_calls": 4,
+      "valid_calls": 7
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c05",
+      "cited": 6,
+      "cited_relevant": 4,
+      "cited_verified": 6,
+      "evidence_items": 4,
+      "evidence_observed": 1,
+      "evidence_recall": 0.25,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 10,
+      "useful_calls": 6,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c06",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 2,
+      "evidence_recall": 0.5,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 10,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c07",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 5,
+      "evidence_observed": 0,
+      "evidence_recall": 0.0,
+      "exact_repeats": 2,
+      "near_repeats": 2,
+      "ok_calls": 8,
+      "useful_calls": 7,
+      "valid_calls": 11
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c08",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 4,
+      "evidence_observed": 3,
+      "evidence_recall": 0.75,
+      "exact_repeats": 1,
+      "near_repeats": 1,
+      "ok_calls": 10,
+      "useful_calls": 5,
+      "valid_calls": 11
+     },
+     {
+      "calls": 7,
+      "case_id": "subscriptions_c09",
+      "cited": 2,
+      "cited_relevant": 2,
+      "cited_verified": 2,
+      "evidence_items": 6,
+      "evidence_observed": 2,
+      "evidence_recall": 0.3333333333333333,
+      "exact_repeats": 1,
+      "near_repeats": 1,
+      "ok_calls": 7,
+      "useful_calls": 2,
+      "valid_calls": 7
+     },
+     {
+      "calls": 11,
+      "case_id": "subscriptions_c10",
+      "cited": 0,
+      "cited_relevant": 0,
+      "cited_verified": 0,
+      "evidence_items": 6,
+      "evidence_observed": 0,
+      "evidence_recall": 0.0,
+      "exact_repeats": 4,
+      "near_repeats": 4,
+      "ok_calls": 4,
+      "useful_calls": 0,
+      "valid_calls": 11
+     }
+    ],
+    "useful_call_rate": 0.4270833333333333,
+    "valid_call_rate": 1.0,
+    "verified_rate": 1.0
+   },
    "recall_at_k": null,
    "root_doc_hit": null,
    "run": "20261122T195247_5c_critic_ollama-qwen3.5_9b_final_test",
