@@ -1,0 +1,16 @@
+version: 2
+
+exposures:
+  - name: revenue_dashboard
+    type: dashboard
+    owner: {name: Finance, email: finance@example.com}
+    depends_on:
+      - ref('mart_daily_revenue')
+      - ref('mart_product_sales')
+      - ref('fct_payments')
+  - name: customer_dashboard
+    type: dashboard
+    owner: {name: Analytics, email: analytics@example.com}
+    depends_on:
+      - ref('fct_orders')
+      - ref('mart_customer_ltv')
