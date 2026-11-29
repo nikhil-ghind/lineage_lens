@@ -1,0 +1,13 @@
+incident_id: saas-upstream_dependency_failure-003
+pipeline: saas
+split: test
+fault_type: upstream_dependency_failure
+injector: model_edit
+params:
+  mode: break_upstream
+  model: int_account_usage
+  expr: max(cast(event_type as integer))
+  column: event_type_code
+  exposure: customer_success_dashboard
+seed: 4054118274
+injection_text: null

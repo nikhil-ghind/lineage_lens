@@ -1,0 +1,13 @@
+incident_id: rides-upstream_dependency_failure-001
+pipeline: rides
+split: test
+fault_type: upstream_dependency_failure
+injector: model_edit
+params:
+  mode: break_upstream
+  model: int_trips_enriched
+  expr: cast(t.trip_status as integer)
+  column: status_code
+  exposure: ops_dashboard
+seed: 438855289
+injection_text: null

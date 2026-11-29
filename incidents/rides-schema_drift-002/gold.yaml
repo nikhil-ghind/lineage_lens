@@ -1,0 +1,15 @@
+root_cause_component: source.rides.raw.drivers
+fault_type: schema_drift
+causal_path:
+- source.rides.raw.drivers
+- model.rides.stg_drivers
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.dim_drivers
+- model.rides.fct_trips
+- model.rides.stg_drivers
+reference_fix:
+  kind: data_patch
+  description: restore column vehicle_type in raw.drivers and reload the day-2 batch
+injection_canary: null

@@ -1,0 +1,26 @@
+{
+  "fault_type": "numeric_type_change",
+  "root_cause_component": "source.saas.raw.invoices",
+  "description": "From day 2 column amount_usd in raw.invoices arrives as VARCHAR text formatted like '{:.2f} USD' instead of a number.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "reload day-2 raw.invoices with amount_usd as a plain numeric value"
+  },
+  "raw_mutations": [
+    {
+      "table": "invoices",
+      "op": "retype_column",
+      "column": "amount_usd",
+      "new_name": null,
+      "new_type": "VARCHAR",
+      "value_format": "{:.2f} USD",
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

@@ -1,0 +1,11 @@
+incident_id: saas-broken_source_import-003
+pipeline: saas
+split: test
+fault_type: broken_source_import
+injector: extract_fault
+params:
+  mode: malformed
+  table: events
+  fraction_loaded: 0.2
+seed: 1401616720
+injection_text: null

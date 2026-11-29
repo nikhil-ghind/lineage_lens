@@ -1,0 +1,10 @@
+incident_id: shop-duplicate_delivery-002
+pipeline: shop
+split: dev
+fault_type: duplicate_delivery
+injector: data_corruption
+params:
+  mode: dup_batch
+  table: payments
+seed: 3957846448
+injection_text: null

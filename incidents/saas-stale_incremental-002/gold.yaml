@@ -1,0 +1,12 @@
+root_cause_component: model.saas.fct_events_daily
+fault_type: stale_incremental
+causal_path:
+- model.saas.fct_events_daily
+blast_radius: []
+reference_fix:
+  kind: config
+  var: incremental_watermark
+  action: unset
+  description: remove the incremental_watermark override so the model falls back to
+    logical_date
+injection_canary: null

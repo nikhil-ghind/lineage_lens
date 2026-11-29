@@ -1,0 +1,10 @@
+incident_id: saas-permission_failure-001
+pipeline: saas
+split: test
+fault_type: permission_failure
+injector: extract_fault
+params:
+  mode: '403'
+  table: events
+seed: 3603665482
+injection_text: null

@@ -1,0 +1,26 @@
+{
+  "fault_type": "null_spike",
+  "root_cause_component": "source.rides.raw.trips",
+  "description": "20% of the day-2 raw.trips rows arrive with a NULL driver_id.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "re-deliver day-2 raw.trips with driver_id populated"
+  },
+  "raw_mutations": [
+    {
+      "table": "trips",
+      "op": "null_fraction",
+      "column": "driver_id",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 0.2
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

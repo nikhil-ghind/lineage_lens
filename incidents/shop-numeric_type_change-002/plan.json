@@ -1,0 +1,26 @@
+{
+  "fault_type": "numeric_type_change",
+  "root_cause_component": "source.shop.raw.products",
+  "description": "From day 2 column unit_price in raw.products arrives as VARCHAR text formatted like '${:,.2f}' instead of a number.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "reload day-2 raw.products with unit_price as a plain numeric value"
+  },
+  "raw_mutations": [
+    {
+      "table": "products",
+      "op": "retype_column",
+      "column": "unit_price",
+      "new_name": null,
+      "new_type": "VARCHAR",
+      "value_format": "${:,.2f}",
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

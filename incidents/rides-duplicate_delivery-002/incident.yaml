@@ -1,0 +1,10 @@
+incident_id: rides-duplicate_delivery-002
+pipeline: rides
+split: test
+fault_type: duplicate_delivery
+injector: data_corruption
+params:
+  mode: dup_batch
+  table: fares
+seed: 353375379
+injection_text: null

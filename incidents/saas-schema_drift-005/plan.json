@@ -1,0 +1,26 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.saas.raw.invoices",
+  "description": "From day 2 the upstream system renames column amount_usd to amount in raw.invoices.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename amount back to amount_usd in raw.invoices (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "invoices",
+      "op": "rename_column",
+      "column": "amount_usd",
+      "new_name": "amount",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

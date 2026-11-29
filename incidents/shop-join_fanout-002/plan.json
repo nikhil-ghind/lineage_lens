@@ -1,0 +1,26 @@
+{
+  "fault_type": "join_fanout",
+  "root_cause_component": "source.shop.raw.products",
+  "description": "The day-2 raw.products batch contains duplicate primary keys, so joins to it fan out.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "deduplicate day-2 raw.products on its key and reload"
+  },
+  "raw_mutations": [
+    {
+      "table": "products",
+      "op": "duplicate_keys",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 0.4
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

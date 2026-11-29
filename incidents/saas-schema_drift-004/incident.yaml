@@ -1,0 +1,12 @@
+incident_id: saas-schema_drift-004
+pipeline: saas
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: events
+  column: event_type
+  new_name: type
+seed: 2957593066
+injection_text: null

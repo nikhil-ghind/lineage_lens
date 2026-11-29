@@ -1,0 +1,10 @@
+incident_id: shop-duplicate_delivery-001
+pipeline: shop
+split: dev
+fault_type: duplicate_delivery
+injector: data_corruption
+params:
+  mode: dup_batch
+  table: orders
+seed: 1042210101
+injection_text: null

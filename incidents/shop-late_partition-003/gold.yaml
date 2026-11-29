@@ -1,0 +1,17 @@
+root_cause_component: task.shop.extract_customers
+fault_type: late_partition
+causal_path:
+- task.shop.extract_customers
+- source.shop.raw.customers
+blast_radius:
+- exposure.shop.customer_dashboard
+- model.shop.dim_customers
+- model.shop.fct_orders
+- model.shop.mart_customer_ltv
+- model.shop.stg_customers
+reference_fix:
+  kind: data_patch
+  task: task.shop.extract_customers
+  table: raw.customers
+  action: backfill the missing day-2 partition once it lands, then re-run day 2
+injection_canary: null

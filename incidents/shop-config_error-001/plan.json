@@ -1,0 +1,38 @@
+{
+  "fault_type": "config_error",
+  "root_cause_component": "model.shop.stg_orders",
+  "description": "The dbt var valid_order_statuses was changed from 'placed, shipped, completed, returned' to 'placed, returned', so stg_orders, which filters on it, dropped most day-2 rows and downstream marts lost volume.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "valid_order_statuses",
+    "value": [
+      "placed",
+      "shipped",
+      "completed",
+      "returned"
+    ],
+    "description": "restore valid_order_statuses to its previous value"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "valid_order_statuses": [
+      "placed",
+      "returned"
+    ]
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-86fc8a",
+      "timestamp": "2026-03-01T14:00:00Z",
+      "author": "kim@example.com",
+      "message": "config: set valid_order_statuses to [placed, returned]",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null
+}

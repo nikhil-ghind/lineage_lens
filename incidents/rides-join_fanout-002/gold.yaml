@@ -1,0 +1,12 @@
+root_cause_component: source.rides.raw.riders
+fault_type: join_fanout
+causal_path:
+- source.rides.raw.riders
+- model.rides.stg_riders
+blast_radius:
+- model.rides.dim_riders
+- model.rides.stg_riders
+reference_fix:
+  kind: data_patch
+  description: deduplicate day-2 raw.riders on its key and reload
+injection_canary: null

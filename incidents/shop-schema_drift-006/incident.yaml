@@ -1,0 +1,12 @@
+incident_id: shop-schema_drift-006
+pipeline: shop
+split: dev
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: payments
+  column: payment_date
+  new_name: paid_at
+seed: 565473549
+injection_text: null

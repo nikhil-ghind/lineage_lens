@@ -22,15 +22,19 @@ from lineage_lens.schemas import Chunk, Gold, IncidentSpec
 GLOBAL_SOURCES = ("runbook", "case_card")
 
 
-def _test_incidents(incidents_root: Path) -> list[tuple[str, Gold]]:
+def _incidents(incidents_root: Path, split: str) -> list[tuple[str, Gold]]:
     out = []
     for spec_path in sorted(Path(incidents_root).glob("*/incident.yaml")):
         spec = IncidentSpec.model_validate(yaml.safe_load(spec_path.read_text()))
         gold_path = spec_path.parent / "gold.yaml"
-        if spec.split != "test" or not gold_path.exists():
+        if spec.split != split or not gold_path.exists():
             continue
         out.append((spec.incident_id, Gold.model_validate(yaml.safe_load(gold_path.read_text()))))
     return out
+
+
+def _test_incidents(incidents_root: Path) -> list[tuple[str, Gold]]:
+    return _incidents(incidents_root, "test")
 
 
 def gold_strings(gold: Gold) -> list[str]:
@@ -45,12 +49,17 @@ def check_leakage(global_chunks: list[Chunk], incidents_root: Path) -> list[str]
     """Return a list of problems (empty = clean)."""
     problems: list[str] = []
     chunks = [c for c in global_chunks if c.source in GLOBAL_SOURCES]
+    # Strings that also occur in some dev incident's gold are generic fault-class text
+    # (e.g. a templated fix sentence), not test-specific information.
+    dev_strings = {x.lower() for _, g in _incidents(incidents_root, "dev") for x in gold_strings(g)}
     for iid, gold in _test_incidents(incidents_root):
         for c in chunks:
             if c.source == "case_card" and (c.chunk_id == f"cc-{iid}" or iid in c.text):
                 problems.append(f"{c.chunk_id}: case card from test incident {iid} is indexed")
             text = c.text.lower()
             for s in gold_strings(gold):
+                if s.lower() in dev_strings:
+                    continue
                 if s.lower() in text or s in c.nodes:
                     problems.append(f"{c.chunk_id}: contains gold string {s!r} of test incident {iid}")
     return problems

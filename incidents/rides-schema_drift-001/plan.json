@@ -1,0 +1,26 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.rides.raw.trips",
+  "description": "From day 2 the upstream system stops sending column duration_min in raw.trips.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "restore column duration_min in raw.trips and reload the day-2 batch"
+  },
+  "raw_mutations": [
+    {
+      "table": "trips",
+      "op": "drop_column",
+      "column": "duration_min",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

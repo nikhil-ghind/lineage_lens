@@ -1,0 +1,26 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.rides.raw.fares",
+  "description": "From day 2 the upstream system renames column tip_amount to tip in raw.fares.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename tip back to tip_amount in raw.fares (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "fares",
+      "op": "rename_column",
+      "column": "tip_amount",
+      "new_name": "tip",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

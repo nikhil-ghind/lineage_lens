@@ -1,0 +1,26 @@
+{
+  "fault_type": "duplicate_delivery",
+  "root_cause_component": "task.shop.extract_orders",
+  "description": "The extract task for orders loads the day-2 batch twice, so raw.orders holds duplicate rows for day 2.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "delete the duplicated day-2 rows from raw.orders and make the orders load idempotent"
+  },
+  "raw_mutations": [
+    {
+      "table": "orders",
+      "op": "duplicate_rows",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 1.0
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

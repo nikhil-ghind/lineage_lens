@@ -1,0 +1,13 @@
+incident_id: shop-upstream_dependency_failure-001
+pipeline: shop
+split: dev
+fault_type: upstream_dependency_failure
+injector: model_edit
+params:
+  mode: break_upstream
+  model: int_orders_enriched
+  expr: cast(o.status as integer)
+  column: status_code
+  exposure: revenue_dashboard
+seed: 3217516152
+injection_text: null

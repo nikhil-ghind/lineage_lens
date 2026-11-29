@@ -1,0 +1,26 @@
+{
+  "fault_type": "numeric_type_change",
+  "root_cause_component": "source.rides.raw.trips",
+  "description": "From day 2 column distance_km in raw.trips arrives as VARCHAR text formatted like '{:.1f} km' instead of a number.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "reload day-2 raw.trips with distance_km as a plain numeric value"
+  },
+  "raw_mutations": [
+    {
+      "table": "trips",
+      "op": "retype_column",
+      "column": "distance_km",
+      "new_name": null,
+      "new_type": "VARCHAR",
+      "value_format": "{:.1f} km",
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

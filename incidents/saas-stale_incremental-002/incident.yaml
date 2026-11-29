@@ -1,0 +1,11 @@
+incident_id: saas-stale_incremental-002
+pipeline: saas
+split: test
+fault_type: stale_incremental
+injector: config_fault
+params:
+  mode: watermark
+  model: fct_events_daily
+  value: '2026-04-02'
+seed: 1919844727
+injection_text: null

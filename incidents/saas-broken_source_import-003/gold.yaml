@@ -1,0 +1,22 @@
+root_cause_component: task.saas.extract_events
+fault_type: broken_source_import
+causal_path:
+- task.saas.extract_events
+- source.saas.raw.events
+- model.saas.stg_events
+- model.saas.fct_events_daily
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- model.saas.account_health
+- model.saas.dim_accounts
+- model.saas.fct_events_daily
+- model.saas.fct_invoices
+- model.saas.int_account_usage
+- model.saas.stg_events
+reference_fix:
+  kind: data_patch
+  task: task.saas.extract_events
+  table: raw.events
+  action: re-export a well-formed day-2 file from the source, reload it, then re-run
+    day 2
+injection_canary: null

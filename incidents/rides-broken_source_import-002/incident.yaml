@@ -1,0 +1,11 @@
+incident_id: rides-broken_source_import-002
+pipeline: rides
+split: test
+fault_type: broken_source_import
+injector: extract_fault
+params:
+  mode: malformed
+  table: fares
+  fraction_loaded: 0.0
+seed: 776479109
+injection_text: null

@@ -1,0 +1,11 @@
+incident_id: shop-broken_source_import-003
+pipeline: shop
+split: dev
+fault_type: broken_source_import
+injector: extract_fault
+params:
+  mode: malformed
+  table: payments
+  fraction_loaded: 0.15
+seed: 2038519379
+injection_text: null

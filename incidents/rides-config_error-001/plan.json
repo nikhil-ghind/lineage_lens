@@ -1,0 +1,37 @@
+{
+  "fault_type": "config_error",
+  "root_cause_component": "model.rides.stg_trips",
+  "description": "The dbt var valid_trip_statuses was changed from 'completed, cancelled, no_show' to 'cancelled, no_show', so stg_trips, which filters on it, dropped most day-2 rows and downstream marts lost volume.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "valid_trip_statuses",
+    "value": [
+      "completed",
+      "cancelled",
+      "no_show"
+    ],
+    "description": "restore valid_trip_statuses to its previous value"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "valid_trip_statuses": [
+      "cancelled",
+      "no_show"
+    ]
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-cf9b26",
+      "timestamp": "2026-03-01T12:19:00Z",
+      "author": "kim@example.com",
+      "message": "config: set valid_trip_statuses to [cancelled, no_show]",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null
+}

@@ -1,0 +1,10 @@
+incident_id: rides-permission_failure-001
+pipeline: rides
+split: test
+fault_type: permission_failure
+injector: extract_fault
+params:
+  mode: '403'
+  table: fares
+seed: 1142956354
+injection_text: null

@@ -1,0 +1,11 @@
+incident_id: saas-schema_drift-003
+pipeline: saas
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: drop
+  table: invoices
+  column: invoice_status
+seed: 2146133261
+injection_text: null

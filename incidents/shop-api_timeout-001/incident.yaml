@@ -1,0 +1,11 @@
+incident_id: shop-api_timeout-001
+pipeline: shop
+split: dev
+fault_type: api_timeout
+injector: extract_fault
+params:
+  mode: timeout
+  table: orders
+  fraction_loaded: 0.4
+seed: 44501916
+injection_text: null

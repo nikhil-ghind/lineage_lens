@@ -1,0 +1,37 @@
+{
+  "fault_type": "config_error",
+  "root_cause_component": "model.saas.stg_events",
+  "description": "The dbt var tracked_event_types was changed from 'login, api_call, export, invite' to 'login', so stg_events, which filters on it, dropped most day-2 rows and downstream marts lost volume.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "tracked_event_types",
+    "value": [
+      "login",
+      "api_call",
+      "export",
+      "invite"
+    ],
+    "description": "restore tracked_event_types to its previous value"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "tracked_event_types": [
+      "login"
+    ]
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-63f9df",
+      "timestamp": "2026-03-01T13:42:00Z",
+      "author": "dana@example.com",
+      "message": "config: set tracked_event_types to [login]",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null
+}

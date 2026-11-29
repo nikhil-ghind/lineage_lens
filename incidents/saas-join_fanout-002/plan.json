@@ -1,0 +1,26 @@
+{
+  "fault_type": "join_fanout",
+  "root_cause_component": "source.saas.raw.subscriptions",
+  "description": "The day-2 raw.subscriptions batch contains duplicate primary keys, so joins to it fan out.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "deduplicate day-2 raw.subscriptions on its key and reload"
+  },
+  "raw_mutations": [
+    {
+      "table": "subscriptions",
+      "op": "duplicate_keys",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 0.4
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

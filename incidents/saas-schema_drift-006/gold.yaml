@@ -1,0 +1,16 @@
+root_cause_component: source.saas.raw.accounts
+fault_type: schema_drift
+causal_path:
+- source.saas.raw.accounts
+- model.saas.stg_accounts
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- model.saas.account_health
+- model.saas.dim_accounts
+- model.saas.fct_invoices
+- model.saas.stg_accounts
+reference_fix:
+  kind: data_patch
+  description: rename geo back to region in raw.accounts (or map it in the staging
+    model) and reload day 2
+injection_canary: null

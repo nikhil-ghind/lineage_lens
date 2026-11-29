@@ -1,0 +1,10 @@
+incident_id: shop-permission_failure-002
+pipeline: shop
+split: dev
+fault_type: permission_failure
+injector: extract_fault
+params:
+  mode: '403'
+  table: products
+seed: 191989978
+injection_text: null

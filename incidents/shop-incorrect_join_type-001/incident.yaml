@@ -1,0 +1,11 @@
+incident_id: shop-incorrect_join_type-001
+pipeline: shop
+split: dev
+fault_type: incorrect_join_type
+injector: model_edit
+params:
+  mode: join_type
+  model: int_orders_enriched
+  join: left join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id
+seed: 1767865041
+injection_text: null

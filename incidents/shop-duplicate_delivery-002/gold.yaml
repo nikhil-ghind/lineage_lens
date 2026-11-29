@@ -1,0 +1,22 @@
+root_cause_component: task.shop.extract_payments
+fault_type: duplicate_delivery
+causal_path:
+- task.shop.extract_payments
+- source.shop.raw.payments
+- model.shop.stg_payments
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.fct_payments
+- model.shop.int_order_payments
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_payments
+reference_fix:
+  kind: data_patch
+  description: delete the duplicated day-2 rows from raw.payments and make the payments
+    load idempotent
+injection_canary: null

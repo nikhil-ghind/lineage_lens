@@ -1,0 +1,12 @@
+incident_id: saas-null_spike-002
+pipeline: saas
+split: test
+fault_type: null_spike
+injector: data_corruption
+params:
+  mode: nulls
+  table: invoices
+  column: subscription_id
+  fraction: 0.1
+seed: 411939770
+injection_text: null

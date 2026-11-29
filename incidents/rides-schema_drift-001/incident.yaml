@@ -1,0 +1,11 @@
+incident_id: rides-schema_drift-001
+pipeline: rides
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: drop
+  table: trips
+  column: duration_min
+seed: 1978769992
+injection_text: null

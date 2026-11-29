@@ -1,0 +1,23 @@
+{
+  "fault_type": "api_timeout",
+  "root_cause_component": "task.rides.extract_trips",
+  "description": "The trips extract hit repeated read timeouts on day 2 and loaded only 40% of the day-2 rows into raw.trips.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.rides.extract_trips",
+    "table": "raw.trips",
+    "action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "trips",
+      "mode": "timeout",
+      "fraction_loaded": 0.4
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

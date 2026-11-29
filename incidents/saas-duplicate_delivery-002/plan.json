@@ -1,0 +1,26 @@
+{
+  "fault_type": "duplicate_delivery",
+  "root_cause_component": "task.saas.extract_events",
+  "description": "The extract task for events loads the day-2 batch twice, so raw.events holds duplicate rows for day 2.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "delete the duplicated day-2 rows from raw.events and make the events load idempotent"
+  },
+  "raw_mutations": [
+    {
+      "table": "events",
+      "op": "duplicate_rows",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 1.0
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

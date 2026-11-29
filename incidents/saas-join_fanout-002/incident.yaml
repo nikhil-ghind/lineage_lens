@@ -1,0 +1,11 @@
+incident_id: saas-join_fanout-002
+pipeline: saas
+split: test
+fault_type: join_fanout
+injector: data_corruption
+params:
+  mode: dup_dim_keys
+  table: subscriptions
+  fraction: 0.4
+seed: 648488867
+injection_text: null

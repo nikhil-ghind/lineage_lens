@@ -1,0 +1,21 @@
+root_cause_component: source.rides.raw.trips
+fault_type: null_spike
+causal_path:
+- source.rides.raw.trips
+- model.rides.stg_trips
+- model.rides.int_trips_enriched
+- model.rides.fct_trips
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.dim_riders
+- model.rides.fct_trip_log
+- model.rides.fct_trips
+- model.rides.int_trips_enriched
+- model.rides.stg_trips
+reference_fix:
+  kind: data_patch
+  description: re-deliver day-2 raw.trips with rider_id populated
+injection_canary: null

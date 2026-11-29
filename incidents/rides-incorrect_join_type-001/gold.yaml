@@ -1,0 +1,17 @@
+root_cause_component: model.rides.int_trips_enriched
+fault_type: incorrect_join_type
+causal_path:
+- model.rides.int_trips_enriched
+- model.rides.fct_trips
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.fct_trips
+reference_fix:
+  kind: file_patch
+  path: models/intermediate/int_trips_enriched.sql
+  find: inner join {{ ref('int_trip_fares') }} as f on t.trip_id = f.trip_id
+  replace: left join {{ ref('int_trip_fares') }} as f on t.trip_id = f.trip_id
+injection_canary: null

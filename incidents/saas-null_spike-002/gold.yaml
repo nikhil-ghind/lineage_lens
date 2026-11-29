@@ -1,0 +1,19 @@
+root_cause_component: source.saas.raw.invoices
+fault_type: null_spike
+causal_path:
+- source.saas.raw.invoices
+- model.saas.stg_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.fct_invoices
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- exposure.saas.revenue_dashboard
+- model.saas.daily_revenue
+- model.saas.fct_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.plan_revenue
+- model.saas.stg_invoices
+reference_fix:
+  kind: data_patch
+  description: re-deliver day-2 raw.invoices with subscription_id populated
+injection_canary: null

@@ -1,0 +1,22 @@
+root_cause_component: task.shop.extract_payments
+fault_type: late_partition
+causal_path:
+- task.shop.extract_payments
+- source.shop.raw.payments
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.fct_payments
+- model.shop.int_order_payments
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_payments
+reference_fix:
+  kind: data_patch
+  task: task.shop.extract_payments
+  table: raw.payments
+  action: backfill the missing day-2 partition once it lands, then re-run day 2
+injection_canary: null

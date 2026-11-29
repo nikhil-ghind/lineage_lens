@@ -1,0 +1,12 @@
+incident_id: rides-null_spike-001
+pipeline: rides
+split: test
+fault_type: null_spike
+injector: data_corruption
+params:
+  mode: nulls
+  table: trips
+  column: driver_id
+  fraction: 0.2
+seed: 4096911841
+injection_text: null

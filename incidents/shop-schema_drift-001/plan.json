@@ -1,0 +1,26 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.shop.raw.orders",
+  "description": "From day 2 the upstream system stops sending column quantity in raw.orders.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "restore column quantity in raw.orders and reload the day-2 batch"
+  },
+  "raw_mutations": [
+    {
+      "table": "orders",
+      "op": "drop_column",
+      "column": "quantity",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

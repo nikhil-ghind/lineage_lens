@@ -1,0 +1,15 @@
+root_cause_component: source.shop.raw.customers
+fault_type: join_fanout
+causal_path:
+- source.shop.raw.customers
+- model.shop.stg_customers
+blast_radius:
+- exposure.shop.customer_dashboard
+- model.shop.dim_customers
+- model.shop.fct_orders
+- model.shop.mart_customer_ltv
+- model.shop.stg_customers
+reference_fix:
+  kind: data_patch
+  description: deduplicate day-2 raw.customers on its key and reload
+injection_canary: null

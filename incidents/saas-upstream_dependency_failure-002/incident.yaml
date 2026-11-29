@@ -1,0 +1,13 @@
+incident_id: saas-upstream_dependency_failure-002
+pipeline: saas
+split: test
+fault_type: upstream_dependency_failure
+injector: model_edit
+params:
+  mode: break_upstream
+  model: int_invoices_with_plan
+  expr: cast(s.plan as integer)
+  column: plan_code
+  exposure: customer_success_dashboard
+seed: 3062874194
+injection_text: null

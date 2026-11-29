@@ -1,0 +1,13 @@
+incident_id: saas-upstream_dependency_failure-001
+pipeline: saas
+split: test
+fault_type: upstream_dependency_failure
+injector: model_edit
+params:
+  mode: break_upstream
+  model: int_invoices_with_plan
+  expr: cast(i.invoice_status as integer)
+  column: status_code
+  exposure: revenue_dashboard
+seed: 1170309559
+injection_text: null

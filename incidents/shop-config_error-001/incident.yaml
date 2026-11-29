@@ -1,0 +1,14 @@
+incident_id: shop-config_error-001
+pipeline: shop
+split: dev
+fault_type: config_error
+injector: config_fault
+params:
+  mode: var
+  model: stg_orders
+  var: valid_order_statuses
+  value:
+  - placed
+  - returned
+seed: 1949723931
+injection_text: null

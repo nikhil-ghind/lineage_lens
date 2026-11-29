@@ -1,0 +1,23 @@
+{
+  "fault_type": "late_partition",
+  "root_cause_component": "task.shop.extract_payments",
+  "description": "The day-2 partition of payments was not present at the source when the extract ran, so raw.payments received no rows for 2026-03-02 (no error logged).",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.shop.extract_payments",
+    "table": "raw.payments",
+    "action": "backfill the missing day-2 partition once it lands, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "payments",
+      "mode": "skip",
+      "fraction_loaded": 0.0
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

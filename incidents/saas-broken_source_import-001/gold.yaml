@@ -1,0 +1,23 @@
+root_cause_component: task.saas.extract_invoices
+fault_type: broken_source_import
+causal_path:
+- task.saas.extract_invoices
+- source.saas.raw.invoices
+- model.saas.stg_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.fct_invoices
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- exposure.saas.revenue_dashboard
+- model.saas.daily_revenue
+- model.saas.fct_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.plan_revenue
+- model.saas.stg_invoices
+reference_fix:
+  kind: data_patch
+  task: task.saas.extract_invoices
+  table: raw.invoices
+  action: re-export a well-formed day-2 file from the source, reload it, then re-run
+    day 2
+injection_canary: null

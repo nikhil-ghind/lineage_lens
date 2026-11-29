@@ -1,0 +1,19 @@
+root_cause_component: source.shop.raw.products
+fault_type: join_fanout
+causal_path:
+- source.shop.raw.products
+- model.shop.stg_products
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.dim_products
+- model.shop.fct_orders
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_products
+reference_fix:
+  kind: data_patch
+  description: deduplicate day-2 raw.products on its key and reload
+injection_canary: null

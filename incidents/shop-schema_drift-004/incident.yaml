@@ -1,0 +1,12 @@
+incident_id: shop-schema_drift-004
+pipeline: shop
+split: dev
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: customers
+  column: name
+  new_name: customer_name
+seed: 723599494
+injection_text: null

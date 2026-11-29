@@ -1,0 +1,12 @@
+incident_id: rides-schema_drift-005
+pipeline: rides
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: trips
+  column: trip_status
+  new_name: status
+seed: 3379082970
+injection_text: null

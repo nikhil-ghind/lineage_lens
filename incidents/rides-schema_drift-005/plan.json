@@ -1,0 +1,26 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.rides.raw.trips",
+  "description": "From day 2 the upstream system renames column trip_status to status in raw.trips.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename status back to trip_status in raw.trips (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "trips",
+      "op": "rename_column",
+      "column": "trip_status",
+      "new_name": "status",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

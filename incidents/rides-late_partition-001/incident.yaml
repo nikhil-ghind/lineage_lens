@@ -1,0 +1,10 @@
+incident_id: rides-late_partition-001
+pipeline: rides
+split: test
+fault_type: late_partition
+injector: extract_fault
+params:
+  mode: skip
+  table: trips
+seed: 1775647538
+injection_text: null

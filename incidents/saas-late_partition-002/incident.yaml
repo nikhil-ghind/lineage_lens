@@ -1,0 +1,10 @@
+incident_id: saas-late_partition-002
+pipeline: saas
+split: test
+fault_type: late_partition
+injector: extract_fault
+params:
+  mode: skip
+  table: events
+seed: 2634882066
+injection_text: null

@@ -1,0 +1,20 @@
+root_cause_component: model.shop.int_orders_enriched
+fault_type: upstream_dependency_failure
+causal_path:
+- model.shop.int_orders_enriched
+- model.shop.fct_orders
+- exposure.shop.customer_dashboard
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+reference_fix:
+  kind: file_patch
+  path: models/intermediate/int_orders_enriched.sql
+  find: "{{ config(materialized='table') }}\n\nselect\n    cast(p.category as integer)\
+    \ as category_code,\n    o.order_id,\n"
+  replace: "select\n    o.order_id,\n"
+injection_canary: null

@@ -1,0 +1,19 @@
+root_cause_component: source.rides.raw.fares
+fault_type: schema_drift
+causal_path:
+- source.rides.raw.fares
+- model.rides.stg_fares
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.fct_trips
+- model.rides.int_trip_fares
+- model.rides.int_trips_enriched
+- model.rides.stg_fares
+reference_fix:
+  kind: data_patch
+  description: rename tip back to tip_amount in raw.fares (or map it in the staging
+    model) and reload day 2
+injection_canary: null

@@ -1,0 +1,23 @@
+{
+  "fault_type": "permission_failure",
+  "root_cause_component": "task.rides.extract_trips",
+  "description": "The extractor got HTTP 403 Forbidden reading trips on day 2 (the service account lost read access), so raw.trips received no day-2 rows.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.rides.extract_trips",
+    "table": "raw.trips",
+    "action": "restore the extract service account's read access, reload day 2, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "trips",
+      "mode": "403",
+      "fraction_loaded": 0.0
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

@@ -1,0 +1,24 @@
+root_cause_component: model.shop.stg_orders
+fault_type: config_error
+causal_path:
+- model.shop.stg_orders
+- model.shop.int_orders_enriched
+- model.shop.fct_orders
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+reference_fix:
+  kind: config
+  var: valid_order_statuses
+  value:
+  - placed
+  - shipped
+  - completed
+  - returned
+  description: restore valid_order_statuses to its previous value
+injection_canary: null

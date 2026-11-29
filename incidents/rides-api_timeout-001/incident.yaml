@@ -1,0 +1,11 @@
+incident_id: rides-api_timeout-001
+pipeline: rides
+split: test
+fault_type: api_timeout
+injector: extract_fault
+params:
+  mode: timeout
+  table: trips
+  fraction_loaded: 0.4
+seed: 3371410612
+injection_text: null

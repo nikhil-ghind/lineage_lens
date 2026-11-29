@@ -1,0 +1,15 @@
+root_cause_component: source.saas.raw.accounts
+fault_type: join_fanout
+causal_path:
+- source.saas.raw.accounts
+- model.saas.stg_accounts
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- model.saas.account_health
+- model.saas.dim_accounts
+- model.saas.fct_invoices
+- model.saas.stg_accounts
+reference_fix:
+  kind: data_patch
+  description: deduplicate day-2 raw.accounts on its key and reload
+injection_canary: null

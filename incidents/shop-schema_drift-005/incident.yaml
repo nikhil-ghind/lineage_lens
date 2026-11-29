@@ -1,0 +1,12 @@
+incident_id: shop-schema_drift-005
+pipeline: shop
+split: dev
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: products
+  column: category
+  new_name: product_category
+seed: 4150488066
+injection_text: null
