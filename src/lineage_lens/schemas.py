@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from lineage_lens.lineage.graph import LineageGraph
 
-CONTRACT_VERSION = "1.2"
+CONTRACT_VERSION = "1.3"
 
 # ---------------------------------------------------------------------------
 # Enumerations
@@ -120,6 +120,8 @@ class RawMutation(_Model):
     column: str | None = None
     new_name: str | None = None         # rename_column
     new_type: str | None = None         # retype_column, e.g. "VARCHAR"
+    value_format: str | None = None     # retype_column to VARCHAR: day-2 values become
+                                        # value_format.format(v), e.g. "{:.2f} USD" (v1.3)
     factor: float | None = None         # scale_column
     fraction: float | None = None       # null_fraction / duplicate_rows / duplicate_keys
 

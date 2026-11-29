@@ -94,6 +94,9 @@ def apply_mutation(
         _rebuild(con, m.table, [
             f"cast({_q(c)} as {m.new_type}) as {_q(c)}" if c == m.column else _q(c) for c in names
         ])
+        if m.value_format and m.new_type.upper() in ("VARCHAR", "TEXT", "STRING"):
+            return [{**r, m.column: None if r.get(m.column) is None
+                     else m.value_format.format(r[m.column])} for r in rows]
         return [{**r, m.column: _cast_py(r.get(m.column), m.new_type)} for r in rows]
     if m.op == "scale_column":
         factor = 1.0 if m.factor is None else m.factor

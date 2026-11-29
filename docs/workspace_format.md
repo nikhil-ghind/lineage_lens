@@ -150,7 +150,7 @@ tie. `blast_radius` = `LineageGraph.blast_radius(root)`.
 
 ## 10. Validation
 
-`validate_incident` (1) checks the alert matches the expected node and signal family,
+`validate_incident` (1) checks there is an alert and it is downstream of the root cause,
 (2) re-runs day 2 from the day-1 state **without** the FaultPlan and checks every test
 and monitor passes, and (3) checks `gold.causal_path` with `LineageGraph.is_path`.
 
