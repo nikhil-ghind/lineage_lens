@@ -1,0 +1,36 @@
+name: rides
+raw_tables:
+  - name: drivers
+    rows_per_day: 10
+    columns:
+      - {name: driver_id, type: INTEGER, kind: id}
+      - {name: driver_name, type: VARCHAR, kind: label, params: {prefix: driver}}
+      - {name: city, type: VARCHAR, kind: choice, params: {values: [sf, la, nyc, sea]}}
+      - {name: vehicle_type, type: VARCHAR, kind: choice, params: {values: [sedan, suv, ev]}}
+      - {name: onboarded_date, type: DATE, kind: day_date}
+  - name: riders
+    rows_per_day: 30
+    columns:
+      - {name: rider_id, type: INTEGER, kind: id}
+      - {name: rider_name, type: VARCHAR, kind: label, params: {prefix: rider}}
+      - {name: home_city, type: VARCHAR, kind: choice, params: {values: [sf, la, nyc, sea]}}
+      - {name: signup_date, type: DATE, kind: day_date}
+  - name: trips
+    rows_per_day: 120
+    columns:
+      - {name: trip_id, type: INTEGER, kind: id}
+      - {name: driver_id, type: INTEGER, kind: fk, params: {table: drivers}}
+      - {name: rider_id, type: INTEGER, kind: fk, params: {table: riders}}
+      - {name: trip_date, type: DATE, kind: day_date}
+      - {name: distance_km, type: DOUBLE, kind: float_range, params: {low: 0.5, high: 40}}
+      - {name: duration_min, type: INTEGER, kind: int_range, params: {low: 3, high: 90}}
+      - {name: trip_status, type: VARCHAR, kind: choice, params: {values: [completed, cancelled, no_show], weights: [0.85, 0.1, 0.05]}}
+  - name: fares
+    rows_per_day: 120
+    columns:
+      - {name: fare_id, type: INTEGER, kind: id}
+      - {name: trip_id, type: INTEGER, kind: fk, params: {table: trips}}
+      - {name: fare_amount, type: DOUBLE, kind: float_range, params: {low: 4, high: 120}}
+      - {name: tip_amount, type: DOUBLE, kind: float_range, params: {low: 0, high: 20}}
+      - {name: payment_type, type: VARCHAR, kind: choice, params: {values: [card, cash, wallet]}}
+      - {name: fare_date, type: DATE, kind: day_date}

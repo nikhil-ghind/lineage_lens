@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: stg_subscriptions
+    columns:
+      - name: subscription_id
+        data_tests: [unique, not_null]
+  - name: stg_invoices
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+      - name: subscription_id
+        data_tests:
+          - relationships: {to: ref('stg_subscriptions'), field: subscription_id}
+  - name: stg_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: int_invoices_with_plan
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+  - name: int_account_usage
+    columns:
+      - name: account_id
+        data_tests: [unique]
+  - name: dim_accounts
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+  - name: fct_invoices
+    description: One row per invoice with plan and account attributes.
+    meta:
+      ll_monitor: {date_column: invoice_date}
+    columns:
+      - name: invoice_id
+        data_tests: [unique]
+      - name: account_id
+        data_tests: [not_null]
+  - name: daily_revenue
+    description: One row per invoice day.
+    meta:
+      ll_monitor: {date_column: invoice_date}
+    columns:
+      - name: invoice_date
+        data_tests: [unique, not_null]
+  - name: plan_revenue
+    columns:
+      - name: plan
+        data_tests: [unique]
+  - name: account_health
+    columns:
+      - name: account_id
+        data_tests: [unique]
+  - name: fct_events_daily
+    description: Incremental event log, loaded by logical date.
+    meta:
+      ll_monitor: {date_column: event_date}
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]

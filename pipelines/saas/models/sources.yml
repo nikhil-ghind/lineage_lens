@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: accounts
+        columns:
+          - name: account_id
+          - name: account_name
+          - name: industry
+          - name: region
+          - name: created_date
+          - name: _loaded_at
+      - name: subscriptions
+        columns:
+          - name: subscription_id
+          - name: account_id
+          - name: plan
+          - name: seats
+          - name: sub_status
+          - name: start_date
+          - name: _loaded_at
+      - name: invoices
+        columns:
+          - name: invoice_id
+          - name: subscription_id
+          - name: amount_usd
+          - name: invoice_status
+          - name: invoice_date
+          - name: _loaded_at
+      - name: events
+        columns:
+          - name: event_id
+          - name: account_id
+          - name: event_type
+          - name: event_count
+          - name: event_date
+          - name: _loaded_at
