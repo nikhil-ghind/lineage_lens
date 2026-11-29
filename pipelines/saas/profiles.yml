@@ -1,0 +1,8 @@
+saas:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LL_DUCKDB_PATH') }}"
+      schema: main
+      threads: 1

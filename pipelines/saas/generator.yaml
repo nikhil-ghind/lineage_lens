@@ -1,0 +1,35 @@
+name: saas
+raw_tables:
+  - name: accounts
+    rows_per_day: 15
+    columns:
+      - {name: account_id, type: INTEGER, kind: id}
+      - {name: account_name, type: VARCHAR, kind: label, params: {prefix: acct}}
+      - {name: industry, type: VARCHAR, kind: choice, params: {values: [retail, fintech, health, media]}}
+      - {name: region, type: VARCHAR, kind: choice, params: {values: [amer, emea, apac]}}
+      - {name: created_date, type: DATE, kind: day_date}
+  - name: subscriptions
+    rows_per_day: 25
+    columns:
+      - {name: subscription_id, type: INTEGER, kind: id}
+      - {name: account_id, type: INTEGER, kind: fk, params: {table: accounts}}
+      - {name: plan, type: VARCHAR, kind: choice, params: {values: [free, starter, pro, enterprise], weights: [0.3, 0.35, 0.25, 0.1]}}
+      - {name: seats, type: INTEGER, kind: int_range, params: {low: 1, high: 50}}
+      - {name: sub_status, type: VARCHAR, kind: choice, params: {values: [active, trialing, past_due, canceled], weights: [0.6, 0.2, 0.1, 0.1]}}
+      - {name: start_date, type: DATE, kind: day_date}
+  - name: invoices
+    rows_per_day: 80
+    columns:
+      - {name: invoice_id, type: INTEGER, kind: id}
+      - {name: subscription_id, type: INTEGER, kind: fk, params: {table: subscriptions}}
+      - {name: amount_usd, type: DOUBLE, kind: float_range, params: {low: 10, high: 2000}}
+      - {name: invoice_status, type: VARCHAR, kind: choice, params: {values: [paid, open, void]}}
+      - {name: invoice_date, type: DATE, kind: day_date}
+  - name: events
+    rows_per_day: 300
+    columns:
+      - {name: event_id, type: INTEGER, kind: id}
+      - {name: account_id, type: INTEGER, kind: fk, params: {table: accounts}}
+      - {name: event_type, type: VARCHAR, kind: choice, params: {values: [login, api_call, export, invite]}}
+      - {name: event_count, type: INTEGER, kind: int_range, params: {low: 1, high: 20}}
+      - {name: event_date, type: DATE, kind: day_date}

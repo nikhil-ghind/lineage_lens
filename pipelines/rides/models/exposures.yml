@@ -1,0 +1,15 @@
+version: 2
+
+exposures:
+  - name: ops_dashboard
+    type: dashboard
+    owner: {name: Rides Ops, email: ops@example.com}
+    depends_on:
+      - ref('fct_trips')
+      - ref('agg_daily_rides')
+  - name: driver_payouts_report
+    type: analysis
+    owner: {name: Finance, email: finance@example.com}
+    depends_on:
+      - ref('agg_driver_daily')
+      - ref('dim_drivers')

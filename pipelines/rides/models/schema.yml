@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_drivers
+    columns:
+      - name: driver_id
+        data_tests: [unique, not_null]
+  - name: stg_riders
+    columns:
+      - name: rider_id
+        data_tests: [unique, not_null]
+  - name: stg_trips
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+      - name: driver_id
+        data_tests:
+          - relationships: {to: ref('stg_drivers'), field: driver_id}
+  - name: stg_fares
+    columns:
+      - name: fare_id
+        data_tests: [unique, not_null]
+  - name: int_trip_fares
+    columns:
+      - name: trip_id
+        data_tests: [unique]
+  - name: int_trips_enriched
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+  - name: dim_drivers
+    columns:
+      - name: driver_id
+        data_tests: [unique, not_null]
+  - name: dim_riders
+    columns:
+      - name: rider_id
+        data_tests: [unique, not_null]
+  - name: fct_trips
+    description: One row per trip with driver attributes and fare totals.
+    meta:
+      ll_monitor: {date_column: trip_date}
+    columns:
+      - name: trip_id
+        data_tests: [unique]
+      - name: driver_id
+        data_tests: [not_null]
+      - name: rider_id
+        data_tests: [not_null]
+  - name: agg_driver_daily
+    description: One row per driver per day.
+  - name: agg_daily_rides
+    description: One row per day of trip activity.
+    meta:
+      ll_monitor: {date_column: trip_date}
+    columns:
+      - name: trip_date
+        data_tests: [unique, not_null]
+  - name: fct_trip_log
+    description: Incremental log of trips, loaded by logical date.
+    meta:
+      ll_monitor: {date_column: trip_date}
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]

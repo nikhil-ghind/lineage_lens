@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: drivers
+        columns:
+          - name: driver_id
+          - name: driver_name
+          - name: city
+          - name: vehicle_type
+          - name: onboarded_date
+          - name: _loaded_at
+      - name: riders
+        columns:
+          - name: rider_id
+          - name: rider_name
+          - name: home_city
+          - name: signup_date
+          - name: _loaded_at
+      - name: trips
+        columns:
+          - name: trip_id
+          - name: driver_id
+          - name: rider_id
+          - name: trip_date
+          - name: distance_km
+          - name: duration_min
+          - name: trip_status
+          - name: _loaded_at
+      - name: fares
+        columns:
+          - name: fare_id
+          - name: trip_id
+          - name: fare_amount
+          - name: tip_amount
+          - name: payment_type
+          - name: fare_date
+          - name: _loaded_at

@@ -1,0 +1,23 @@
+name: rides
+version: "1.0.0"
+config-version: 2
+profile: rides
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target"]
+
+vars:
+  logical_date: "2026-03-01"
+  valid_trip_statuses: ["completed", "cancelled", "no_show"]
+  min_trip_distance_km: 0
+  long_trip_km: 20
+
+models:
+  rides:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
