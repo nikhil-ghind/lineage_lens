@@ -56,7 +56,7 @@ is listed in §1 so it can be stated openly in the report.
 
 ## 2. Tech stack and repo layout
 
-Python 3.11, `uv`, pydantic v2, dbt-core + dbt-duckdb, duckdb, networkx, rank-bm25,
+Python 3.12, `uv`, pydantic v2, dbt-core + dbt-duckdb, duckdb, networkx, rank-bm25,
 sentence-transformers, anthropic (official SDK), pytest, streamlit, pandas, jupyter, ruff.
 
 ```
@@ -168,6 +168,8 @@ each wave, and is the only one allowed to change the shared contract.
 
 ### 4.1 How parallel work stays safe
 
+0. **`develop` is the integration branch** (this plan's "`main`"). It is merged into
+   `main` at the end of the build.
 1. **Contract first.** Wave 0 writes the complete `schemas.py`, the Protocols in §5, the
    lineage graph, `ScriptedLLM`, a hand-built toy incident, and sample fixture files
    (a run trace, chunks, a scores CSV). Every later agent builds against these files, not
@@ -225,7 +227,7 @@ benchmark is.
 | **sim-core** | Data generator, 2-day runner, snapshots, change log, monitors, alert detection (§3.2) | `sim/` (except `sim/injectors/`) | The generator is deterministic (same seed gives the same hash). | The runner turns the toy pipeline into an `observable/` folder that matches `workspace_format.md`. |
 | **pipelines-dev** | `shop` dbt project plus its generator schema | `pipelines/shop/` | Healthy `dbt build` with all tests passing. | Builds clean on 2 days of generated data. |
 | **pipelines-test** | `rides` and `saas` dbt projects plus generator schemas | `pipelines/rides/`, `pipelines/saas/` | Same as above. | Same as above. |
-| **eval+critic** | Scorer, metrics (§7), paired bootstrap, oracle/random diagnosers, injection-success check, critic (§5.8) | `eval/`, `agents/critic.py`, `agents/oracle.py` | Oracle scores 1.0 and random scores near chance. Removing each of the 5 conditions in turn makes the critic flag exactly that condition. Injection detection catches a scripted run that follows the injection. | `score.py` scores `sample_run.json`. |
+| **eval+critic** | Scorer, metrics (§7), paired bootstrap, oracle/random diagnosers, injection-success check, critic (§5.8), `score.py` | `eval/`, `agents/critic.py`, `agents/oracle.py`, `scripts/score.py` | Oracle scores 1.0 and random scores near chance. Removing each of the 5 conditions in turn makes the critic flag exactly that condition. Injection detection catches a scripted run that follows the injection. | `score.py` scores `sample_run.json`. |
 | **tools** | All 6 tools, ToolContext, evidence ledger, truncation, SQL templates, guardrails (§5.4) | `tools/` | Templates reject non-allow-listed tables and columns (about 8 cases). Path traversal is rejected. Golden output per tool on the toy incident. | All tools run on the toy incident. |
 | **retrieval** | Chunker, BM25, dense retrieval, hybrid and lineage reranking (§5.5), `check_leakage.py` | `retrieval/`, `scripts/check_leakage.py` | The expected chunk ranks in the top 3. Lineage reranking moves an on-path chunk above an off-path chunk that is lexically similar. | Indexes the toy incident and `sample_chunks.jsonl`. |
 | **llm+agent** | `ClaudeClient` (official SDK, disk cache, prompt caching; tested against a mocked SDK), the agent loop (§5.7), the AlertOnly and RAG diagnosers, `run.py` | `llm/`, `agents/` (except `critic.py` and `oracle.py`), `scripts/run.py` | A scripted 4-step trace gives the expected ledger and final JSON. Bad model output doesn't crash the loop. | `run.py` runs on the toy incident with `ScriptedLLM` and fake tools. |
@@ -243,7 +245,7 @@ tools, retrieval, llm+agent and eval+critic.
 | **inj-schema+data** | `schema_drift`, `data_corruption` (classes 1, 3, 4, 5, 7) | `sim/injectors/schema_drift.py`, `data_corruption.py` | Per injector: after injection the expected alert fires, and after the fix it clears. | Each mode produces a valid incident on `shop`. |
 | **inj-model+extract** | `model_edit`, `extract_fault` (classes 2, 6, 9, 10, 11, 12) | `sim/injectors/model_edit.py`, `extract_fault.py` | Same as above. | Same as above. |
 | **inj-config+cards** | `config_fault` (classes 8, 13), `build_incidents.py` (generates incident specs over parameter grids), `validate_incidents.py`, case-card generator | `sim/injectors/config_fault.py`, `sim/cards.py`, `scripts/build_incidents.py`, `scripts/validate_incidents.py` | Same as above. | Validation runs over every toy and `shop` incident it generates. |
-| **integration** | Wires the real tools, retriever and critic into the agent; heuristic baseline; `score.py`; abstain-after-2-rejections logic | `agents/heuristic.py`, `scripts/score.py`, glue code agreed with the lead | After 2 critic rejections the agent abstains. Toy end to end: simulate → tools → `ScriptedLLM` agent → score. | All 7 configs run on the toy incident with `ScriptedLLM`. |
+| **integration** | Wires the real tools, retriever and critic into the agent and `run.py`; heuristic baseline; abstain-after-2-rejections check | `agents/heuristic.py`, `agents/factories.py`, glue code agreed with the lead | After 2 critic rejections the agent abstains. Toy end to end: simulate → tools → `ScriptedLLM` agent → score. | All 7 configs run on the toy incident with `ScriptedLLM`. |
 
 **Integration check:** build 1 incident per class on `shop` and run all configs on them
 with `ScriptedLLM`.
