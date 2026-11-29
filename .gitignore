@@ -68,3 +68,11 @@ benchmark/cases/*/visible/
 
 # Local notes (decision log, scratch); never committed
 local/
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.synctex.gz
