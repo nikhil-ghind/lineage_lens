@@ -12,10 +12,11 @@ dependencies = [
     "networkx>=3.3",
     "numpy>=1.26",
     "pandas>=2.2",
+    "rank-bm25>=0.2",
 ]
 
 [project.optional-dependencies]
-retrieval = ["rank-bm25>=0.2", "sentence-transformers>=3.0"]
+retrieval = ["sentence-transformers>=3.0"]
 llm = ["anthropic>=0.60"]
 ui = ["streamlit>=1.38", "graphviz>=0.20"]
 report = ["jupyter>=1.0", "matplotlib>=3.9"]

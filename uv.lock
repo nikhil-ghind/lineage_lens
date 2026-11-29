@@ -1349,6 +1349,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pydantic" },
     { name = "pyyaml" },
+    { name = "rank-bm25" },
 ]
 
 [package.optional-dependencies]
@@ -1364,7 +1365,6 @@ report = [
     { name = "matplotlib" },
 ]
 retrieval = [
-    { name = "rank-bm25" },
     { name = "sentence-transformers" },
 ]
 ui = [
@@ -1387,7 +1387,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pyyaml", specifier = ">=6" },
-    { name = "rank-bm25", marker = "extra == 'retrieval'", specifier = ">=0.2" },
+    { name = "rank-bm25", specifier = ">=0.2" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
     { name = "sentence-transformers", marker = "extra == 'retrieval'", specifier = ">=3.0" },
     { name = "streamlit", marker = "extra == 'ui'", specifier = ">=1.38" },
