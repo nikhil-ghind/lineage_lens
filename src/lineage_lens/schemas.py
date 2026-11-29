@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from lineage_lens.lineage.graph import LineageGraph
 
-CONTRACT_VERSION = "1"
+CONTRACT_VERSION = "1.1"
 
 # ---------------------------------------------------------------------------
 # Enumerations

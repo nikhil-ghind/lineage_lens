@@ -5,7 +5,7 @@
   "model": "scripted",
   "repeat": 0,
   "git_commit": "0000000",
-  "contract_version": "1",
+  "contract_version": "1.1",
   "started_at": "2026-11-01T12:00:00Z",
   "alert": {
     "run_id": "toy-null_spike-001-day2",
