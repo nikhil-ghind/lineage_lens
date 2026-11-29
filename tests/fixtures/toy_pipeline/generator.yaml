@@ -1,0 +1,22 @@
+name: toy
+raw_tables:
+  - name: customers
+    rows_per_day: 5
+    columns:
+      - {name: customer_id, type: INTEGER, kind: id}
+      - {name: name, type: VARCHAR, kind: label, params: {prefix: customer}}
+      - {name: signup_date, type: DATE, kind: day_date}
+  - name: orders
+    rows_per_day: 20
+    columns:
+      - {name: order_id, type: INTEGER, kind: id}
+      - {name: customer_id, type: INTEGER, kind: fk, params: {table: customers}}
+      - {name: order_date, type: DATE, kind: day_date}
+      - {name: status, type: VARCHAR, kind: choice, params: {values: [placed, shipped, completed, returned]}}
+  - name: payments
+    rows_per_day: 20
+    columns:
+      - {name: payment_id, type: INTEGER, kind: id}
+      - {name: order_id, type: INTEGER, kind: fk, params: {table: orders}}
+      - {name: amount, type: DOUBLE, kind: float_range, params: {low: 5, high: 200}}
+      - {name: method, type: VARCHAR, kind: choice, params: {values: [card, paypal]}}

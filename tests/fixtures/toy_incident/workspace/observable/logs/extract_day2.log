@@ -1,0 +1,6 @@
+2026-03-02T05:00:00Z INFO [task.toy.extract_orders] START extract raw.orders partition=2026-03-02
+2026-03-02T05:00:01Z INFO [task.toy.extract_orders] loaded 20 rows into raw.orders
+2026-03-02T05:00:02Z INFO [task.toy.extract_customers] START extract raw.customers partition=2026-03-02
+2026-03-02T05:00:03Z INFO [task.toy.extract_customers] loaded 5 rows into raw.customers
+2026-03-02T05:00:04Z INFO [task.toy.extract_payments] START extract raw.payments partition=2026-03-02
+2026-03-02T05:00:05Z INFO [task.toy.extract_payments] loaded 20 rows into raw.payments

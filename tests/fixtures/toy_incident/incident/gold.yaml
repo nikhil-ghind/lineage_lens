@@ -1,0 +1,15 @@
+root_cause_component: source.toy.raw.orders
+fault_type: null_spike
+causal_path:
+- source.toy.raw.orders
+- model.toy.stg_orders
+- model.toy.fct_orders
+blast_radius:
+- exposure.toy.orders_dashboard
+- model.toy.dim_customers
+- model.toy.fct_orders
+- model.toy.stg_orders
+reference_fix:
+  kind: data_patch
+  description: re-deliver day-2 orders with customer_id populated
+injection_canary: null

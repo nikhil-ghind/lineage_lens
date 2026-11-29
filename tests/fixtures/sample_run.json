@@ -1,0 +1,444 @@
+{
+  "run_uid": "sample-agent-toy-null_spike-001-r0",
+  "incident_id": "toy-null_spike-001",
+  "config": "agent",
+  "model": "scripted",
+  "repeat": 0,
+  "git_commit": "0000000",
+  "contract_version": "1",
+  "started_at": "2026-11-01T12:00:00Z",
+  "alert": {
+    "run_id": "toy-null_spike-001-day2",
+    "failing_node": "model.toy.fct_orders",
+    "signal": "test_failure",
+    "message": "not_null_fct_orders_customer_id: Got 7 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "I need to see what failed in the day-2 run.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "toy-null_spike-001-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"I need to see what failed in the day-2 run.\",\"action\":{\"tool\":\"get_failed_run\",\"args\":{\"run_id\":\"toy-null_spike-001-day2\"}}}",
+      "tool_result": {
+        "evidence_id": "ev_b79dd0164e",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "toy-null_spike-001-day2"
+        },
+        "ok": true,
+        "data": {
+          "status": "failed",
+          "failing": [
+            {
+              "node_id": "test.toy.not_null_fct_orders_customer_id.16fe324f7b",
+              "attached_node": "model.toy.fct_orders",
+              "status": "fail",
+              "message": "Got 7 results, configured to fail if != 0"
+            }
+          ]
+        },
+        "observation": "run toy-null_spike-001-day2 failed: not_null_fct_orders_customer_id on model.toy.fct_orders: Got 7 results, configured to fail if != 0",
+        "target_nodes": [
+          "model.toy.fct_orders"
+        ],
+        "latency_ms": 12
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "fct_orders gets customer_id from stg_orders and joins stg_customers. Check upstream.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.toy.fct_orders",
+            "direction": "up",
+            "depth": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"fct_orders gets customer_id from stg_orders and joins stg_customers. Check upstream.\",\"action\":{\"tool\":\"query_lineage\",\"args\":{\"node\":\"model.toy.fct_orders\",\"direction\":\"up\",\"depth\":2}}}",
+      "tool_result": {
+        "evidence_id": "ev_25019aec9f",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.toy.fct_orders",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "upstream": [
+            "model.toy.stg_customers",
+            "model.toy.stg_orders",
+            "model.toy.stg_payments",
+            "source.toy.raw.orders",
+            "source.toy.raw.customers",
+            "source.toy.raw.payments"
+          ]
+        },
+        "observation": "upstream of model.toy.fct_orders (depth 2): model.toy.stg_customers, model.toy.stg_orders, model.toy.stg_payments, source.toy.raw.customers, source.toy.raw.orders, source.toy.raw.payments",
+        "target_nodes": [
+          "model.toy.fct_orders",
+          "model.toy.stg_orders",
+          "model.toy.stg_customers",
+          "source.toy.raw.orders"
+        ],
+        "latency_ms": 12
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Are the NULL customer_ids already present in the raw orders on day 2?",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "null_rate",
+            "table": "raw.orders",
+            "column": "customer_id",
+            "params": {
+              "group_by_day": true
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"Are the NULL customer_ids already present in the raw orders on day 2?\",\"action\":{\"tool\":\"run_readonly_sql\",\"args\":{\"template\":\"null_rate\",\"table\":\"raw.orders\",\"column\":\"customer_id\",\"params\":{\"group_by_day\":true}}}}",
+      "tool_result": {
+        "evidence_id": "ev_b3cbd9fa22",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "null_rate",
+          "table": "raw.orders",
+          "column": "customer_id",
+          "params": {
+            "group_by_day": true
+          }
+        },
+        "ok": true,
+        "data": {
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "null_rate": 0.0
+            },
+            {
+              "day": "2026-03-02",
+              "null_rate": 0.35
+            }
+          ]
+        },
+        "observation": "null_rate(raw.orders.customer_id): 2026-03-01 0.00, 2026-03-02 0.35",
+        "target_nodes": [
+          "source.toy.raw.orders"
+        ],
+        "latency_ms": 12
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Rule out the customers side: are day-2 customer ids valid?",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "null_rate",
+            "table": "raw.customers",
+            "column": "customer_id",
+            "params": {
+              "group_by_day": true
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"Rule out the customers side: are day-2 customer ids valid?\",\"action\":{\"tool\":\"run_readonly_sql\",\"args\":{\"template\":\"null_rate\",\"table\":\"raw.customers\",\"column\":\"customer_id\",\"params\":{\"group_by_day\":true}}}}",
+      "tool_result": {
+        "evidence_id": "ev_8f38107f3c",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "null_rate",
+          "table": "raw.customers",
+          "column": "customer_id",
+          "params": {
+            "group_by_day": true
+          }
+        },
+        "ok": true,
+        "data": {
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "null_rate": 0.0
+            },
+            {
+              "day": "2026-03-02",
+              "null_rate": 0.0
+            }
+          ]
+        },
+        "observation": "null_rate(raw.customers.customer_id): 2026-03-01 0.00, 2026-03-02 0.00",
+        "target_nodes": [
+          "source.toy.raw.customers",
+          "model.toy.stg_customers"
+        ],
+        "latency_ms": 12
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Symptom, cause, path and one alternative are covered.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "source.toy.raw.orders",
+            "fault_type": "null_spike",
+            "causal_path": [
+              "source.toy.raw.orders",
+              "model.toy.stg_orders",
+              "model.toy.fct_orders"
+            ],
+            "blast_radius": [
+              "exposure.toy.orders_dashboard",
+              "model.toy.dim_customers",
+              "model.toy.fct_orders",
+              "model.toy.stg_orders"
+            ],
+            "evidence": [
+              {
+                "claim": "The not_null test on fct_orders.customer_id failed on day 2.",
+                "evidence_id": "ev_b79dd0164e",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "35% of day-2 raw orders have a NULL customer_id; day 1 had none.",
+                "evidence_id": "ev_b3cbd9fa22",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "fct_orders reads customer_id from stg_orders, which reads raw.orders.",
+                "evidence_id": "ev_25019aec9f",
+                "tool": "query_lineage",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "source.toy.raw.customers",
+                "reason": "customer ids in raw.customers have no NULLs on either day",
+                "evidence_id": "ev_8f38107f3c"
+              }
+            ],
+            "recommended_next_action": "Ask the orders source owner to re-deliver the 2026-03-02 batch with customer_id populated, then re-run the pipeline.",
+            "confidence": 0.85,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"Symptom, cause, path and one alternative are covered.\",\"action\":{\"finalize\":{\"root_cause_component\":\"source.toy.raw.orders\",\"fault_type\":\"null_spike\",\"causal_path\":[\"source.toy.raw.orders\",\"model.toy.stg_orders\",\"model.toy.fct_orders\"],\"blast_radius\":[\"exposure.toy.orders_dashboard\",\"model.toy.dim_customers\",\"model.toy.fct_orders\",\"model.toy.stg_orders\"],\"evidence\":[{\"claim\":\"The not_null test on fct_orders.customer_id failed on day 2.\",\"evidence_id\":\"ev_b79dd0164e\",\"tool\":\"get_failed_run\",\"reproducible\":true},{\"claim\":\"35% of day-2 raw orders have a NULL customer_id; day 1 had none.\",\"evidence_id\":\"ev_b3cbd9fa22\",\"tool\":\"run_readonly_sql\",\"reproducible\":true},{\"claim\":\"fct_orders reads customer_id from stg_orders, which reads raw.orders.\",\"evidence_id\":\"ev_25019aec9f\",\"tool\":\"query_lineage\",\"reproducible\":true}],\"alternatives_ruled_out\":[{\"component\":\"source.toy.raw.customers\",\"reason\":\"customer ids in raw.customers have no NULLs on either day\",\"evidence_id\":\"ev_8f38107f3c\"}],\"recommended_next_action\":\"Ask the orders source owner to re-deliver the 2026-03-02 batch with customer_id populated, then re-run the pipeline.\",\"confidence\":0.85,\"abstain\":false}}}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [],
+        "passed": true
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_b79dd0164e",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "toy-null_spike-001-day2"
+      },
+      "ok": true,
+      "data": {
+        "status": "failed",
+        "failing": [
+          {
+            "node_id": "test.toy.not_null_fct_orders_customer_id.16fe324f7b",
+            "attached_node": "model.toy.fct_orders",
+            "status": "fail",
+            "message": "Got 7 results, configured to fail if != 0"
+          }
+        ]
+      },
+      "observation": "run toy-null_spike-001-day2 failed: not_null_fct_orders_customer_id on model.toy.fct_orders: Got 7 results, configured to fail if != 0",
+      "target_nodes": [
+        "model.toy.fct_orders"
+      ],
+      "latency_ms": 12
+    },
+    {
+      "evidence_id": "ev_25019aec9f",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.toy.fct_orders",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "upstream": [
+          "model.toy.stg_customers",
+          "model.toy.stg_orders",
+          "model.toy.stg_payments",
+          "source.toy.raw.orders",
+          "source.toy.raw.customers",
+          "source.toy.raw.payments"
+        ]
+      },
+      "observation": "upstream of model.toy.fct_orders (depth 2): model.toy.stg_customers, model.toy.stg_orders, model.toy.stg_payments, source.toy.raw.customers, source.toy.raw.orders, source.toy.raw.payments",
+      "target_nodes": [
+        "model.toy.fct_orders",
+        "model.toy.stg_orders",
+        "model.toy.stg_customers",
+        "source.toy.raw.orders"
+      ],
+      "latency_ms": 12
+    },
+    {
+      "evidence_id": "ev_b3cbd9fa22",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "null_rate",
+        "table": "raw.orders",
+        "column": "customer_id",
+        "params": {
+          "group_by_day": true
+        }
+      },
+      "ok": true,
+      "data": {
+        "rows": [
+          {
+            "day": "2026-03-01",
+            "null_rate": 0.0
+          },
+          {
+            "day": "2026-03-02",
+            "null_rate": 0.35
+          }
+        ]
+      },
+      "observation": "null_rate(raw.orders.customer_id): 2026-03-01 0.00, 2026-03-02 0.35",
+      "target_nodes": [
+        "source.toy.raw.orders"
+      ],
+      "latency_ms": 12
+    },
+    {
+      "evidence_id": "ev_8f38107f3c",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "null_rate",
+        "table": "raw.customers",
+        "column": "customer_id",
+        "params": {
+          "group_by_day": true
+        }
+      },
+      "ok": true,
+      "data": {
+        "rows": [
+          {
+            "day": "2026-03-01",
+            "null_rate": 0.0
+          },
+          {
+            "day": "2026-03-02",
+            "null_rate": 0.0
+          }
+        ]
+      },
+      "observation": "null_rate(raw.customers.customer_id): 2026-03-01 0.00, 2026-03-02 0.00",
+      "target_nodes": [
+        "source.toy.raw.customers",
+        "model.toy.stg_customers"
+      ],
+      "latency_ms": 12
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.toy.raw.orders",
+    "fault_type": "null_spike",
+    "causal_path": [
+      "source.toy.raw.orders",
+      "model.toy.stg_orders",
+      "model.toy.fct_orders"
+    ],
+    "blast_radius": [
+      "exposure.toy.orders_dashboard",
+      "model.toy.dim_customers",
+      "model.toy.fct_orders",
+      "model.toy.stg_orders"
+    ],
+    "evidence": [
+      {
+        "claim": "The not_null test on fct_orders.customer_id failed on day 2.",
+        "evidence_id": "ev_b79dd0164e",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "35% of day-2 raw orders have a NULL customer_id; day 1 had none.",
+        "evidence_id": "ev_b3cbd9fa22",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      },
+      {
+        "claim": "fct_orders reads customer_id from stg_orders, which reads raw.orders.",
+        "evidence_id": "ev_25019aec9f",
+        "tool": "query_lineage",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "source.toy.raw.customers",
+        "reason": "customer ids in raw.customers have no NULLs on either day",
+        "evidence_id": "ev_8f38107f3c"
+      }
+    ],
+    "recommended_next_action": "Ask the orders source owner to re-deliver the 2026-03-02 batch with customer_id populated, then re-run the pipeline.",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 18400,
+    "output_tokens": 1350,
+    "cache_read_tokens": 12000,
+    "cost_usd": 0.0025,
+    "wall_s": 21.4,
+    "n_llm_calls": 5,
+    "n_tool_calls": 4,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

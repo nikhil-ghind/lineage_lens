@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    {
+      "id": "task.toy.extract_orders",
+      "type": "extract_task",
+      "name": "extract_orders"
+    },
+    {
+      "id": "task.toy.extract_customers",
+      "type": "extract_task",
+      "name": "extract_customers"
+    },
+    {
+      "id": "task.toy.extract_payments",
+      "type": "extract_task",
+      "name": "extract_payments"
+    }
+  ],
+  "edges": [
+    {
+      "src": "task.toy.extract_orders",
+      "dst": "source.toy.raw.orders",
+      "type": "produces"
+    },
+    {
+      "src": "task.toy.extract_customers",
+      "dst": "source.toy.raw.customers",
+      "type": "produces"
+    },
+    {
+      "src": "task.toy.extract_payments",
+      "dst": "source.toy.raw.payments",
+      "type": "produces"
+    }
+  ]
+}

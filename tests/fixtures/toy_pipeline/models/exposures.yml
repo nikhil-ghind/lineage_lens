@@ -1,0 +1,9 @@
+version: 2
+
+exposures:
+  - name: orders_dashboard
+    type: dashboard
+    owner: {name: Analytics, email: analytics@example.com}
+    depends_on:
+      - ref('fct_orders')
+      - ref('dim_customers')
