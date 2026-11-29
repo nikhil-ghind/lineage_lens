@@ -1,0 +1,38 @@
+name: shop
+raw_tables:
+  - name: customers
+    rows_per_day: 10
+    columns:
+      - {name: customer_id, type: INTEGER, kind: id}
+      - {name: name, type: VARCHAR, kind: label, params: {prefix: customer}}
+      - {name: signup_date, type: DATE, kind: day_date}
+      - {name: region, type: VARCHAR, kind: choice, params: {values: [north, south, east, west]}}
+  - name: products
+    rows_per_day: 5
+    columns:
+      - {name: product_id, type: INTEGER, kind: id}
+      - {name: product_name, type: VARCHAR, kind: label, params: {prefix: product}}
+      - {name: category, type: VARCHAR, kind: choice, params: {values: [apparel, electronics, home, toys]}}
+      - {name: unit_price, type: DOUBLE, kind: float_range, params: {low: 5, high: 150}}
+  - name: orders
+    rows_per_day: 60
+    columns:
+      - {name: order_id, type: INTEGER, kind: id}
+      - {name: customer_id, type: INTEGER, kind: fk, params: {table: customers}}
+      - {name: product_id, type: INTEGER, kind: fk, params: {table: products}}
+      - {name: order_date, type: DATE, kind: day_date}
+      - {name: quantity, type: INTEGER, kind: int_range, params: {low: 1, high: 5}}
+      - name: status
+        type: VARCHAR
+        kind: choice
+        params:
+          values: [placed, shipped, completed, returned]
+          weights: [0.2, 0.3, 0.4, 0.1]
+  - name: payments
+    rows_per_day: 60
+    columns:
+      - {name: payment_id, type: INTEGER, kind: id}
+      - {name: order_id, type: INTEGER, kind: fk, params: {table: orders}}
+      - {name: payment_date, type: DATE, kind: day_date}
+      - {name: amount, type: DOUBLE, kind: float_range, params: {low: 5, high: 500}}
+      - {name: method, type: VARCHAR, kind: choice, params: {values: [card, paypal, gift_card]}}
