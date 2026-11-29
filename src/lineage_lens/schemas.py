@@ -552,6 +552,8 @@ class RunScores(_Model):
     config: ConfigName
     model: str
     repeat: int
+    pred_root: str | None               # predicted root_cause_component (None if abstained)
+    pred_fault_type: FaultType | None   # predicted fault type (None if abstained); for macro-F1
     joint_correct: bool
     component_correct: bool
     fault_correct: bool

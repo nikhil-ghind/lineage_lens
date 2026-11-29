@@ -182,3 +182,36 @@ be injected:
 | config_error | one model filtering on a list var (e.g. `valid_statuses`) declared in `dbt_project.yml` |
 | upstream_dependency_failure | an intermediate model with at least 2 downstream marts, and 2 exposures |
 | all | 4 raw tables, 10–15 models (staging → intermediate → marts), deterministic SQL |
+
+## 12. Knowledge files (global retrieval corpus)
+
+Runbooks: `knowledge/runbooks/<fault_type>.md`, one per fault class. They are generic and
+**must not mention any pipeline-specific node id or table name**:
+
+```markdown
+---
+id: rb-<fault_type>
+title: <short title>
+fault_types: [<fault_type>]
+---
+<body: symptoms, how to confirm with the tools, usual root component, alternatives to
+rule out, next action. About 150-250 words.>
+```
+
+Case cards: `knowledge/case_cards/<incident_id>.md`, generated from **dev-split incidents
+only** (Wave 2, `sim/cards.py`):
+
+```markdown
+---
+id: cc-<incident_id>
+incident_id: <incident_id>
+pipeline: <pipeline>
+fault_type: <fault_type>
+root_cause_component: <node id>
+---
+<body: 2-4 sentences: what was observed, what the cause was, how it was fixed.>
+```
+
+Retrieval turns each file into one `Chunk` (`source` = `runbook` / `case_card`,
+`chunk_id` = the front-matter `id`). A case card's `nodes` = `[root_cause_component]`;
+a runbook's `nodes` = `[]`.
