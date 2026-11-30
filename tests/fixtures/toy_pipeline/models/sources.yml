@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: orders
+        columns:
+          - name: order_id
+          - name: customer_id
+          - name: order_date
+          - name: status
+          - name: _loaded_at
+      - name: customers
+        columns:
+          - name: customer_id
+          - name: name
+          - name: signup_date
+          - name: _loaded_at
+      - name: payments
+        columns:
+          - name: payment_id
+          - name: order_id
+          - name: amount
+          - name: method
+          - name: _loaded_at

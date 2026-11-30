@@ -1,0 +1,164 @@
+{
+  "run_id": "toy-null_spike-001-day2",
+  "day": 2,
+  "logical_date": "2026-03-02",
+  "started_at": "2026-03-02T06:00:00Z",
+  "finished_at": "2026-03-02T06:30:00Z",
+  "status": "failed",
+  "nodes": [
+    {
+      "node_id": "model.toy.stg_customers",
+      "status": "success",
+      "message": "OK",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": null
+    },
+    {
+      "node_id": "model.toy.stg_orders",
+      "status": "success",
+      "message": "OK",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": null
+    },
+    {
+      "node_id": "model.toy.stg_payments",
+      "status": "success",
+      "message": "OK",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": null
+    },
+    {
+      "node_id": "test.toy.not_null_stg_customers_customer_id.e2cfb1f9aa",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.stg_customers"
+    },
+    {
+      "node_id": "test.toy.unique_stg_customers_customer_id.c7614daada",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.stg_customers"
+    },
+    {
+      "node_id": "test.toy.not_null_stg_orders_order_id.81cfe2fe64",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.stg_orders"
+    },
+    {
+      "node_id": "test.toy.unique_stg_orders_order_id.e3b841c71a",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.stg_orders"
+    },
+    {
+      "node_id": "test.toy.not_null_stg_payments_payment_id.c19cc50075",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.stg_payments"
+    },
+    {
+      "node_id": "test.toy.unique_stg_payments_payment_id.3744510712",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.stg_payments"
+    },
+    {
+      "node_id": "model.toy.dim_customers",
+      "status": "success",
+      "message": "OK",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": null
+    },
+    {
+      "node_id": "model.toy.fct_orders",
+      "status": "success",
+      "message": "OK",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": null
+    },
+    {
+      "node_id": "test.toy.unique_dim_customers_customer_id.15c9f1e2fd",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.dim_customers"
+    },
+    {
+      "node_id": "exposure.toy.orders_dashboard",
+      "status": "no-op",
+      "message": "NO-OP",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": null
+    },
+    {
+      "node_id": "test.toy.not_null_fct_orders_customer_id.16fe324f7b",
+      "status": "fail",
+      "message": "Got 7 results, configured to fail if != 0",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.fct_orders"
+    },
+    {
+      "node_id": "test.toy.unique_fct_orders_order_id.523ddb6ce5",
+      "status": "pass",
+      "message": "",
+      "rows_affected": null,
+      "execution_time_s": 0.0,
+      "attached_node": "model.toy.fct_orders"
+    }
+  ],
+  "monitors": [
+    {
+      "monitor": "freshness",
+      "node_id": "source.toy.raw.orders",
+      "passed": true,
+      "value": 1.5,
+      "threshold": 24.0,
+      "message": "raw.orders last loaded 1.5h ago"
+    },
+    {
+      "monitor": "freshness",
+      "node_id": "source.toy.raw.customers",
+      "passed": true,
+      "value": 1.5,
+      "threshold": 24.0,
+      "message": "raw.customers last loaded 1.5h ago"
+    },
+    {
+      "monitor": "freshness",
+      "node_id": "source.toy.raw.payments",
+      "passed": true,
+      "value": 1.5,
+      "threshold": 24.0,
+      "message": "raw.payments last loaded 1.5h ago"
+    },
+    {
+      "monitor": "row_count",
+      "node_id": "model.toy.fct_orders",
+      "passed": true,
+      "value": 20.0,
+      "threshold": 0.3,
+      "message": "fct_orders has 20 rows for 2026-03-02 (day-1: 20.0, change 0%)"
+    }
+  ]
+}

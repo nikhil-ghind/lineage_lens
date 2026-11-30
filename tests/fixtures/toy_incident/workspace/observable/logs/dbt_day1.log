@@ -1,0 +1,35 @@
+2026-03-01T06:00:00Z INFO [runner] dbt build logical_date=2026-03-01
+2026-03-01T06:00:01Z INFO [model.toy.stg_customers] START model stg_customers
+2026-03-01T06:00:02Z INFO [model.toy.stg_customers] OK OK
+2026-03-01T06:00:03Z INFO [model.toy.stg_orders] START model stg_orders
+2026-03-01T06:00:04Z INFO [model.toy.stg_orders] OK OK
+2026-03-01T06:00:05Z INFO [model.toy.stg_payments] START model stg_payments
+2026-03-01T06:00:06Z INFO [model.toy.stg_payments] OK OK
+2026-03-01T06:00:07Z INFO [test.toy.not_null_stg_customers_customer_id.e2cfb1f9aa] START test not_null_stg_customers_customer_id
+2026-03-01T06:00:08Z INFO [test.toy.not_null_stg_customers_customer_id.e2cfb1f9aa] PASS
+2026-03-01T06:00:09Z INFO [test.toy.unique_stg_customers_customer_id.c7614daada] START test unique_stg_customers_customer_id
+2026-03-01T06:00:10Z INFO [test.toy.unique_stg_customers_customer_id.c7614daada] PASS
+2026-03-01T06:00:11Z INFO [test.toy.not_null_stg_orders_order_id.81cfe2fe64] START test not_null_stg_orders_order_id
+2026-03-01T06:00:12Z INFO [test.toy.not_null_stg_orders_order_id.81cfe2fe64] PASS
+2026-03-01T06:00:13Z INFO [test.toy.unique_stg_orders_order_id.e3b841c71a] START test unique_stg_orders_order_id
+2026-03-01T06:00:14Z INFO [test.toy.unique_stg_orders_order_id.e3b841c71a] PASS
+2026-03-01T06:00:15Z INFO [test.toy.not_null_stg_payments_payment_id.c19cc50075] START test not_null_stg_payments_payment_id
+2026-03-01T06:00:16Z INFO [test.toy.not_null_stg_payments_payment_id.c19cc50075] PASS
+2026-03-01T06:00:17Z INFO [test.toy.unique_stg_payments_payment_id.3744510712] START test unique_stg_payments_payment_id
+2026-03-01T06:00:18Z INFO [test.toy.unique_stg_payments_payment_id.3744510712] PASS
+2026-03-01T06:00:19Z INFO [model.toy.dim_customers] START model dim_customers
+2026-03-01T06:00:20Z INFO [model.toy.dim_customers] OK OK
+2026-03-01T06:00:21Z INFO [model.toy.fct_orders] START model fct_orders
+2026-03-01T06:00:22Z INFO [model.toy.fct_orders] OK OK
+2026-03-01T06:00:23Z INFO [test.toy.unique_dim_customers_customer_id.15c9f1e2fd] START test unique_dim_customers_customer_id
+2026-03-01T06:00:24Z INFO [test.toy.unique_dim_customers_customer_id.15c9f1e2fd] PASS
+2026-03-01T06:00:25Z INFO [exposure.toy.orders_dashboard] START exposure orders_dashboard
+2026-03-01T06:00:26Z INFO [exposure.toy.orders_dashboard] OK no-op
+2026-03-01T06:00:27Z INFO [test.toy.not_null_fct_orders_customer_id.16fe324f7b] START test not_null_fct_orders_customer_id
+2026-03-01T06:00:28Z INFO [test.toy.not_null_fct_orders_customer_id.16fe324f7b] PASS
+2026-03-01T06:00:29Z INFO [test.toy.unique_fct_orders_order_id.523ddb6ce5] START test unique_fct_orders_order_id
+2026-03-01T06:00:30Z INFO [test.toy.unique_fct_orders_order_id.523ddb6ce5] PASS
+2026-03-01T06:00:31Z INFO [source.toy.raw.orders] MONITOR freshness OK: raw.orders last loaded 1.5h ago
+2026-03-01T06:00:32Z INFO [source.toy.raw.customers] MONITOR freshness OK: raw.customers last loaded 1.5h ago
+2026-03-01T06:00:33Z INFO [source.toy.raw.payments] MONITOR freshness OK: raw.payments last loaded 1.5h ago
+2026-03-01T06:00:34Z INFO [model.toy.fct_orders] MONITOR row_count OK: fct_orders has 20 rows for 2026-03-01 (day-1: 20, change 0%)

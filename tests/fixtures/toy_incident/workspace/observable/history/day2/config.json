@@ -1,0 +1,22 @@
+{
+  "dbt_vars": {
+    "logical_date": "2026-03-01",
+    "valid_order_statuses": [
+      "placed",
+      "shipped",
+      "completed",
+      "returned"
+    ]
+  },
+  "extract": {
+    "customers": {
+      "enabled": true
+    },
+    "orders": {
+      "enabled": true
+    },
+    "payments": {
+      "enabled": true
+    }
+  }
+}

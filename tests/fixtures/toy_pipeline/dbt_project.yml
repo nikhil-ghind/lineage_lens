@@ -1,0 +1,19 @@
+name: toy
+version: "1.0.0"
+config-version: 2
+profile: toy
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target"]
+
+vars:
+  logical_date: "2026-03-01"
+  valid_order_statuses: ["placed", "shipped", "completed", "returned"]
+
+models:
+  toy:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
