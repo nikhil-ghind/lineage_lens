@@ -1,0 +1,8 @@
+# Human audit: reviewer instructions
+
+1. Each `pack/<blind_id>/` folder (`A01`, `A02`, ...) is one incident's `observable/` files: alert, run records, logs, `manifest.json`, lineage extras, schema/config history and `warehouse.duckdb`. Use **only** these files. Do not open `incidents/`, `workspaces/`, `audit/key.csv`, run results or the case cards.
+2. Start from `alert.json`, then trace upstream with `manifest.json` + `lineage_extras.json`, the day-2 logs, `history/` (day 1 vs day 2, `changes.jsonl`) and the warehouse (e.g. `duckdb -readonly warehouse.duckdb`). Expect harmless red herrings.
+3. Fault classes: `schema_drift`, `numeric_type_change`, `null_spike`, `join_fanout`, `duplicate_delivery`, `late_partition`, `broken_source_import`, `permission_failure`, `api_timeout`, `incorrect_join_type`, `upstream_dependency_failure`, `stale_incremental`, `config_error`.
+4. Root-cause convention (`docs/workspace_format.md` §8): the **source** node (`source.<p>.raw.<table>`) for schema_drift, numeric_type_change, null_spike, join_fanout; the **extract task** (`task.<p>.extract_<table>`) for late_partition, duplicate_delivery, broken_source_import, permission_failure, api_timeout; the **model** (`model.<p>.<name>`) for incorrect_join_type, upstream_dependency_failure, stale_incremental, config_error.
+5. Fill one row of `answer_sheet.csv` per incident: the exact node id, the fault class, a confidence in [0, 1], and short notes (evidence used, disagreements with the convention). Work independently; don't compare answers until both sheets are done.
+6. Score: `.venv/bin/python scripts/make_audit_pack.py --score audit/answer_sheet.csv` (joint accuracy: node and class both correct).
