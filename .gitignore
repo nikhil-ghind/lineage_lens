@@ -50,3 +50,22 @@ Thumbs.db
 data/
 artifacts/
 outputs/
+
+# LineageLens generated outputs
+workspaces/
+results/
+target/
+dbt_packages/
+logs/
+*.duckdb.wal
+# ...but keep the committed reference fixtures
+!tests/fixtures/**
+tests/fixtures/**/__pycache__/
+tests/fixtures/**/target/
+
+# Human audit (blind key and pack stay local)
+audit/key.csv
+audit/pack/
+
+# LLM response cache
+.cache/

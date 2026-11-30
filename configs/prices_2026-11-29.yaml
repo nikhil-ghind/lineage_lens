@@ -1,0 +1,5 @@
+# USD per 1M tokens, Anthropic first-party API, recorded 2026-11-29 (A20).
+# Haiku 5.5 price is for prompts up to 100K input tokens; above that it is 0.50 / 2.50.
+claude-haiku-5-5:  {input: 0.10, output: 0.50}
+claude-haiku-4-5:  {input: 1.00, output: 5.00}
+claude-sonnet-5-5: {input: 2.00, output: 10.00}

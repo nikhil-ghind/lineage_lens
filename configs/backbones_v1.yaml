@@ -1,0 +1,8 @@
+experiment: backbones_v1
+split: test
+repeats: {default: 1}
+budgets: {max_tool_calls: 15, max_critic_rejections: 2, max_tokens_total: 120000, wall_s: 300}
+retrieval: {k: 8, w_dense: 0.25, w_bm25: 0.25, w_lineage: 0.4, w_incident_day: 0.1, off_graph_share: 0.2}
+llm: {effort: medium, max_tokens: 4000}
+configs: [dense_rag, agent]
+models: [claude-haiku-5-5, claude-haiku-4-5, claude-sonnet-5-5]
