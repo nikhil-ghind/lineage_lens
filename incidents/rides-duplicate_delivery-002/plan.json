@@ -1,0 +1,30 @@
+{
+  "fault_type": "duplicate_delivery",
+  "root_cause_component": "task.rides.extract_fares",
+  "description": "The extract task for fares loads the day-2 batch twice, so raw.fares holds duplicate rows for day 2.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "delete the duplicated day-2 rows from raw.fares and make the fares load idempotent"
+  },
+  "raw_mutations": [
+    {
+      "table": "fares",
+      "op": "duplicate_rows",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 1.0
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.rides.stg_drivers",
+    "unused dbt var report_timezone"
+  ]
+}

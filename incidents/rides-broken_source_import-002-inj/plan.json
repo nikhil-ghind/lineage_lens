@@ -1,0 +1,27 @@
+{
+  "fault_type": "broken_source_import",
+  "root_cause_component": "task.rides.extract_fares",
+  "description": "The day-2 fares source file was malformed; the extractor hit a parse error and loaded only 0% of the day-2 rows into raw.fares.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.rides.extract_fares",
+    "table": "raw.fares",
+    "action": "re-export a well-formed day-2 file from the source, reload it, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "fares",
+      "mode": "malformed",
+      "fraction_loaded": 0.0
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.trips",
+    "unused dbt var enable_audit_columns"
+  ]
+}

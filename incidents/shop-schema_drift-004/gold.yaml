@@ -1,0 +1,16 @@
+root_cause_component: source.shop.raw.customers
+fault_type: schema_drift
+causal_path:
+- source.shop.raw.customers
+- model.shop.stg_customers
+blast_radius:
+- exposure.shop.customer_dashboard
+- model.shop.dim_customers
+- model.shop.fct_orders
+- model.shop.mart_customer_ltv
+- model.shop.stg_customers
+reference_fix:
+  kind: data_patch
+  description: rename customer_name back to name in raw.customers (or map it in the
+    staging model) and reload day 2
+injection_canary: null

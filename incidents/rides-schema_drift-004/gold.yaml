@@ -1,0 +1,13 @@
+root_cause_component: source.rides.raw.riders
+fault_type: schema_drift
+causal_path:
+- source.rides.raw.riders
+- model.rides.stg_riders
+blast_radius:
+- model.rides.dim_riders
+- model.rides.stg_riders
+reference_fix:
+  kind: data_patch
+  description: rename city back to home_city in raw.riders (or map it in the staging
+    model) and reload day 2
+injection_canary: null

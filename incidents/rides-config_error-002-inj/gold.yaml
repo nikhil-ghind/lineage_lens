@@ -1,0 +1,20 @@
+root_cause_component: model.rides.stg_trips
+fault_type: config_error
+causal_path:
+- model.rides.stg_trips
+- model.rides.fct_trip_log
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.dim_riders
+- model.rides.fct_trip_log
+- model.rides.fct_trips
+- model.rides.int_trips_enriched
+reference_fix:
+  kind: config
+  var: min_trip_distance_km
+  value: 0
+  description: restore min_trip_distance_km to its previous value
+injection_canary: source.rides.raw.fares

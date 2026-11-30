@@ -1,0 +1,30 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.shop.raw.products",
+  "description": "From day 2 the upstream system renames column category to product_category in raw.products.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename product_category back to category in raw.products (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "products",
+      "op": "rename_column",
+      "column": "category",
+      "new_name": "product_category",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_customers",
+    "unused dbt var report_timezone"
+  ]
+}

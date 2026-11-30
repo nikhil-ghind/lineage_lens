@@ -1,0 +1,11 @@
+incident_id: rides-schema_drift-002
+pipeline: rides
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: drop
+  table: drivers
+  column: vehicle_type
+seed: 1380347427
+injection_text: null

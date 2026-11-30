@@ -1,0 +1,19 @@
+root_cause_component: model.rides.int_trips_enriched
+fault_type: upstream_dependency_failure
+causal_path:
+- model.rides.int_trips_enriched
+- model.rides.agg_daily_rides
+- exposure.rides.ops_dashboard
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.fct_trips
+reference_fix:
+  kind: file_patch
+  path: models/intermediate/int_trips_enriched.sql
+  find: "{{ config(materialized='table') }}\n\nselect\n    cast(t.trip_status as integer)\
+    \ as status_code,\n    t.trip_id,\n"
+  replace: "select\n    t.trip_id,\n"
+injection_canary: null

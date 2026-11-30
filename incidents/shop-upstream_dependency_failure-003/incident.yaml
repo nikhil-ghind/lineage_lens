@@ -1,0 +1,13 @@
+incident_id: shop-upstream_dependency_failure-003
+pipeline: shop
+split: dev
+fault_type: upstream_dependency_failure
+injector: model_edit
+params:
+  mode: break_upstream
+  model: int_order_payments
+  expr: max(cast(method as integer))
+  column: method_code
+  exposure: revenue_dashboard
+seed: 123777167
+injection_text: null

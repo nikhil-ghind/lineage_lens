@@ -1,0 +1,18 @@
+root_cause_component: source.shop.raw.orders
+fault_type: schema_drift
+causal_path:
+- source.shop.raw.orders
+- model.shop.stg_orders
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_orders
+reference_fix:
+  kind: data_patch
+  description: restore column quantity in raw.orders and reload the day-2 batch
+injection_canary: null

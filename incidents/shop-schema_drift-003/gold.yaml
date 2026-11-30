@@ -1,0 +1,20 @@
+root_cause_component: source.shop.raw.payments
+fault_type: schema_drift
+causal_path:
+- source.shop.raw.payments
+- model.shop.stg_payments
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.fct_payments
+- model.shop.int_order_payments
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_payments
+reference_fix:
+  kind: data_patch
+  description: restore column method in raw.payments and reload the day-2 batch
+injection_canary: null

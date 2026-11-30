@@ -1,0 +1,10 @@
+incident_id: shop-late_partition-001
+pipeline: shop
+split: dev
+fault_type: late_partition
+injector: extract_fault
+params:
+  mode: skip
+  table: orders
+seed: 3197083824
+injection_text: null

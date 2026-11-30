@@ -1,0 +1,17 @@
+root_cause_component: task.rides.extract_drivers
+fault_type: late_partition
+causal_path:
+- task.rides.extract_drivers
+- source.rides.raw.drivers
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.dim_drivers
+- model.rides.fct_trips
+- model.rides.stg_drivers
+reference_fix:
+  kind: data_patch
+  task: task.rides.extract_drivers
+  table: raw.drivers
+  action: backfill the missing day-2 partition once it lands, then re-run day 2
+injection_canary: null

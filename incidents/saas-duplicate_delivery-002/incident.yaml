@@ -1,0 +1,10 @@
+incident_id: saas-duplicate_delivery-002
+pipeline: saas
+split: test
+fault_type: duplicate_delivery
+injector: data_corruption
+params:
+  mode: dup_batch
+  table: events
+seed: 519862580
+injection_text: null

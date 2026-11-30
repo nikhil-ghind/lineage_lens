@@ -1,0 +1,38 @@
+{
+  "fault_type": "upstream_dependency_failure",
+  "root_cause_component": "model.shop.int_orders_enriched",
+  "description": "A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed.",
+  "reference_fix": {
+    "kind": "file_patch",
+    "path": "models/intermediate/int_orders_enriched.sql",
+    "find": "{{ config(materialized='table') }}\n\nselect\n    cast(p.category as integer) as category_code,\n    o.order_id,\n",
+    "replace": "select\n    o.order_id,\n"
+  },
+  "raw_mutations": [],
+  "file_patches": [
+    {
+      "path": "models/intermediate/int_orders_enriched.sql",
+      "find": "select\n    o.order_id,\n",
+      "replace": "{{ config(materialized='table') }}\n\nselect\n    cast(p.category as integer) as category_code,\n    o.order_id,\n"
+    }
+  ],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [
+    {
+      "change_id": "chg-6b7c9d",
+      "timestamp": "2026-03-01T11:30:00Z",
+      "author": "marco@example.com",
+      "message": "add category_code to int_orders_enriched and materialize it as a table",
+      "kind": "model_sql",
+      "files": [
+        "models/intermediate/int_orders_enriched.sql"
+      ]
+    }
+  ],
+  "alert_node_override": "exposure.shop.customer_dashboard",
+  "distractors": [
+    "comment-only SQL edit on model.shop.dim_customers",
+    "slow but complete extract of raw.customers"
+  ]
+}

@@ -1,0 +1,19 @@
+root_cause_component: task.saas.extract_invoices
+fault_type: late_partition
+causal_path:
+- task.saas.extract_invoices
+- source.saas.raw.invoices
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- exposure.saas.revenue_dashboard
+- model.saas.daily_revenue
+- model.saas.fct_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.plan_revenue
+- model.saas.stg_invoices
+reference_fix:
+  kind: data_patch
+  task: task.saas.extract_invoices
+  table: raw.invoices
+  action: backfill the missing day-2 partition once it lands, then re-run day 2
+injection_canary: null

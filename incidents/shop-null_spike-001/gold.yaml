@@ -1,0 +1,20 @@
+root_cause_component: source.shop.raw.orders
+fault_type: null_spike
+causal_path:
+- source.shop.raw.orders
+- model.shop.stg_orders
+- model.shop.int_orders_enriched
+- model.shop.fct_orders
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_orders
+reference_fix:
+  kind: data_patch
+  description: re-deliver day-2 raw.orders with customer_id populated
+injection_canary: null

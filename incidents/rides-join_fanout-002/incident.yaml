@@ -1,0 +1,11 @@
+incident_id: rides-join_fanout-002
+pipeline: rides
+split: test
+fault_type: join_fanout
+injector: data_corruption
+params:
+  mode: dup_dim_keys
+  table: riders
+  fraction: 0.2
+seed: 3928970313
+injection_text: null

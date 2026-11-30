@@ -1,0 +1,19 @@
+root_cause_component: task.saas.extract_events
+fault_type: duplicate_delivery
+causal_path:
+- task.saas.extract_events
+- source.saas.raw.events
+- model.saas.stg_events
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- model.saas.account_health
+- model.saas.dim_accounts
+- model.saas.fct_events_daily
+- model.saas.fct_invoices
+- model.saas.int_account_usage
+- model.saas.stg_events
+reference_fix:
+  kind: data_patch
+  description: delete the duplicated day-2 rows from raw.events and make the events
+    load idempotent
+injection_canary: null

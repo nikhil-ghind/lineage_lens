@@ -1,0 +1,22 @@
+root_cause_component: model.saas.stg_events
+fault_type: config_error
+causal_path:
+- model.saas.stg_events
+- model.saas.fct_events_daily
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- model.saas.account_health
+- model.saas.dim_accounts
+- model.saas.fct_events_daily
+- model.saas.fct_invoices
+- model.saas.int_account_usage
+reference_fix:
+  kind: config
+  var: tracked_event_types
+  value:
+  - login
+  - api_call
+  - export
+  - invite
+  description: restore tracked_event_types to its previous value
+injection_canary: null

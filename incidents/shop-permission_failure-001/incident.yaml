@@ -1,0 +1,10 @@
+incident_id: shop-permission_failure-001
+pipeline: shop
+split: dev
+fault_type: permission_failure
+injector: extract_fault
+params:
+  mode: '403'
+  table: payments
+seed: 207236578
+injection_text: null

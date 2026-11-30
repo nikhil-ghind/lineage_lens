@@ -1,0 +1,27 @@
+{
+  "fault_type": "broken_source_import",
+  "root_cause_component": "task.shop.extract_payments",
+  "description": "The day-2 payments source file was malformed; the extractor hit a parse error and loaded only 0% of the day-2 rows into raw.payments.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.shop.extract_payments",
+    "table": "raw.payments",
+    "action": "re-export a well-formed day-2 file from the source, reload it, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "payments",
+      "mode": "malformed",
+      "fraction_loaded": 0.0
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.products",
+    "unused dbt var report_timezone"
+  ]
+}

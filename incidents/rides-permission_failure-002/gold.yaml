@@ -1,0 +1,22 @@
+root_cause_component: task.rides.extract_trips
+fault_type: permission_failure
+causal_path:
+- task.rides.extract_trips
+- source.rides.raw.trips
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.dim_riders
+- model.rides.fct_trip_log
+- model.rides.fct_trips
+- model.rides.int_trips_enriched
+- model.rides.stg_trips
+reference_fix:
+  kind: data_patch
+  task: task.rides.extract_trips
+  table: raw.trips
+  action: restore the extract service account's read access, reload day 2, then re-run
+    day 2
+injection_canary: null

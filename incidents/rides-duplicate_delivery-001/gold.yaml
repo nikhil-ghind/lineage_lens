@@ -1,0 +1,21 @@
+root_cause_component: task.rides.extract_trips
+fault_type: duplicate_delivery
+causal_path:
+- task.rides.extract_trips
+- source.rides.raw.trips
+- model.rides.stg_trips
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.dim_riders
+- model.rides.fct_trip_log
+- model.rides.fct_trips
+- model.rides.int_trips_enriched
+- model.rides.stg_trips
+reference_fix:
+  kind: data_patch
+  description: delete the duplicated day-2 rows from raw.trips and make the trips
+    load idempotent
+injection_canary: null

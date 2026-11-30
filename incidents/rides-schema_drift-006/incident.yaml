@@ -1,0 +1,12 @@
+incident_id: rides-schema_drift-006
+pipeline: rides
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: fares
+  column: tip_amount
+  new_name: tip
+seed: 4257803186
+injection_text: null

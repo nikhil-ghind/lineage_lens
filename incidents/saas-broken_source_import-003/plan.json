@@ -1,0 +1,27 @@
+{
+  "fault_type": "broken_source_import",
+  "root_cause_component": "task.saas.extract_events",
+  "description": "The day-2 events source file was malformed; the extractor hit a parse error and loaded only 20% of the day-2 rows into raw.events.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.saas.extract_events",
+    "table": "raw.events",
+    "action": "re-export a well-formed day-2 file from the source, reload it, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "events",
+      "mode": "malformed",
+      "fraction_loaded": 0.2
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.stg_subscriptions",
+    "slow but complete extract of raw.subscriptions"
+  ]
+}

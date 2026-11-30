@@ -1,0 +1,12 @@
+incident_id: rides-numeric_type_change-003
+pipeline: rides
+split: test
+fault_type: numeric_type_change
+injector: schema_drift
+params:
+  mode: retype
+  table: trips
+  column: distance_km
+  value_format: '{:.1f} km'
+seed: 3474312238
+injection_text: null

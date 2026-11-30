@@ -1,0 +1,38 @@
+{
+  "fault_type": "incorrect_join_type",
+  "root_cause_component": "model.shop.int_orders_enriched",
+  "description": "A change to models/intermediate/int_orders_enriched.sql turned `left join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id` into `inner join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id`. Day-2 rows with no match on the right side are now dropped, so downstream row counts fall.",
+  "reference_fix": {
+    "kind": "file_patch",
+    "path": "models/intermediate/int_orders_enriched.sql",
+    "find": "inner join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id",
+    "replace": "left join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id"
+  },
+  "raw_mutations": [],
+  "file_patches": [
+    {
+      "path": "models/intermediate/int_orders_enriched.sql",
+      "find": "left join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id",
+      "replace": "inner join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id"
+    }
+  ],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [
+    {
+      "change_id": "chg-bd8e82",
+      "timestamp": "2026-03-01T13:46:00Z",
+      "author": "kim@example.com",
+      "message": "refactor int_orders_enriched: make join semantics explicit",
+      "kind": "model_sql",
+      "files": [
+        "models/intermediate/int_orders_enriched.sql"
+      ]
+    }
+  ],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_customers",
+    "unused dbt var enable_audit_columns"
+  ]
+}

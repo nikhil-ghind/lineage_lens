@@ -1,0 +1,27 @@
+{
+  "fault_type": "late_partition",
+  "root_cause_component": "task.rides.extract_drivers",
+  "description": "The day-2 partition of drivers was not present at the source when the extract ran, so raw.drivers received no rows for 2026-03-02 (no error logged).",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.rides.extract_drivers",
+    "table": "raw.drivers",
+    "action": "backfill the missing day-2 partition once it lands, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "drivers",
+      "mode": "skip",
+      "fraction_loaded": 0.0
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.rides.int_trips_enriched",
+    "slow but complete extract of raw.fares"
+  ]
+}

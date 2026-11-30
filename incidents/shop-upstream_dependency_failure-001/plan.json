@@ -1,0 +1,38 @@
+{
+  "fault_type": "upstream_dependency_failure",
+  "root_cause_component": "model.shop.int_orders_enriched",
+  "description": "A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(o.status as integer) as status_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and revenue_dashboard is not refreshed.",
+  "reference_fix": {
+    "kind": "file_patch",
+    "path": "models/intermediate/int_orders_enriched.sql",
+    "find": "{{ config(materialized='table') }}\n\nselect\n    cast(o.status as integer) as status_code,\n    o.order_id,\n",
+    "replace": "select\n    o.order_id,\n"
+  },
+  "raw_mutations": [],
+  "file_patches": [
+    {
+      "path": "models/intermediate/int_orders_enriched.sql",
+      "find": "select\n    o.order_id,\n",
+      "replace": "{{ config(materialized='table') }}\n\nselect\n    cast(o.status as integer) as status_code,\n    o.order_id,\n"
+    }
+  ],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [
+    {
+      "change_id": "chg-9a3e61",
+      "timestamp": "2026-03-01T17:30:00Z",
+      "author": "priya@example.com",
+      "message": "int_orders_enriched: persist as a table (dashboard latency); expose status_code",
+      "kind": "model_sql",
+      "files": [
+        "models/intermediate/int_orders_enriched.sql"
+      ]
+    }
+  ],
+  "alert_node_override": "exposure.shop.revenue_dashboard",
+  "distractors": [
+    "slow but complete extract of raw.customers",
+    "unused dbt var report_timezone"
+  ]
+}

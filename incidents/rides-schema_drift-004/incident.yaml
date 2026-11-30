@@ -1,0 +1,12 @@
+incident_id: rides-schema_drift-004
+pipeline: rides
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: riders
+  column: home_city
+  new_name: city
+seed: 1494491664
+injection_text: null

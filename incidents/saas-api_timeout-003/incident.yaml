@@ -1,0 +1,11 @@
+incident_id: saas-api_timeout-003
+pipeline: saas
+split: test
+fault_type: api_timeout
+injector: extract_fault
+params:
+  mode: timeout
+  table: invoices
+  fraction_loaded: 0.6
+seed: 4143739692
+injection_text: null

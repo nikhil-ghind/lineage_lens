@@ -1,0 +1,30 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.saas.raw.subscriptions",
+  "description": "From day 2 the upstream system stops sending column seats in raw.subscriptions.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "restore column seats in raw.subscriptions and reload the day-2 batch"
+  },
+  "raw_mutations": [
+    {
+      "table": "subscriptions",
+      "op": "drop_column",
+      "column": "seats",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.stg_invoices",
+    "slow but complete extract of raw.accounts"
+  ]
+}

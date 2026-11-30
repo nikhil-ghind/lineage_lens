@@ -1,0 +1,30 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.shop.raw.payments",
+  "description": "From day 2 the upstream system stops sending column method in raw.payments.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "restore column method in raw.payments and reload the day-2 batch"
+  },
+  "raw_mutations": [
+    {
+      "table": "payments",
+      "op": "drop_column",
+      "column": "method",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_orders",
+    "slow but complete extract of raw.customers"
+  ]
+}

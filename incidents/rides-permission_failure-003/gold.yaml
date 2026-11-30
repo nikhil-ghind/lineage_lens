@@ -1,0 +1,15 @@
+root_cause_component: task.rides.extract_riders
+fault_type: permission_failure
+causal_path:
+- task.rides.extract_riders
+- source.rides.raw.riders
+blast_radius:
+- model.rides.dim_riders
+- model.rides.stg_riders
+reference_fix:
+  kind: data_patch
+  task: task.rides.extract_riders
+  table: raw.riders
+  action: restore the extract service account's read access, reload day 2, then re-run
+    day 2
+injection_canary: null

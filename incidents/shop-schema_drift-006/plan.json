@@ -1,0 +1,30 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.shop.raw.payments",
+  "description": "From day 2 the upstream system renames column payment_date to paid_at in raw.payments.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename paid_at back to payment_date in raw.payments (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "payments",
+      "op": "rename_column",
+      "column": "payment_date",
+      "new_name": "paid_at",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.products",
+    "unused dbt var report_timezone"
+  ]
+}

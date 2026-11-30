@@ -1,0 +1,11 @@
+incident_id: rides-incorrect_join_type-001
+pipeline: rides
+split: test
+fault_type: incorrect_join_type
+injector: model_edit
+params:
+  mode: join_type
+  model: int_trips_enriched
+  join: left join {{ ref('int_trip_fares') }} as f on t.trip_id = f.trip_id
+seed: 3122132571
+injection_text: null

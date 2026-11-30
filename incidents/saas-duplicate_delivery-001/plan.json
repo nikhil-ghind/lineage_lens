@@ -1,0 +1,30 @@
+{
+  "fault_type": "duplicate_delivery",
+  "root_cause_component": "task.saas.extract_invoices",
+  "description": "The extract task for invoices loads the day-2 batch twice, so raw.invoices holds duplicate rows for day 2.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "delete the duplicated day-2 rows from raw.invoices and make the invoices load idempotent"
+  },
+  "raw_mutations": [
+    {
+      "table": "invoices",
+      "op": "duplicate_rows",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 1.0
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.accounts",
+    "unused dbt var report_timezone"
+  ]
+}

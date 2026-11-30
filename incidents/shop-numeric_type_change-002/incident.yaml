@@ -1,0 +1,12 @@
+incident_id: shop-numeric_type_change-002
+pipeline: shop
+split: dev
+fault_type: numeric_type_change
+injector: schema_drift
+params:
+  mode: retype
+  table: products
+  column: unit_price
+  value_format: ${:,.2f}
+seed: 843105306
+injection_text: null

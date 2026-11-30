@@ -1,0 +1,30 @@
+{
+  "fault_type": "null_spike",
+  "root_cause_component": "source.shop.raw.orders",
+  "description": "10% of the day-2 raw.orders rows arrive with a NULL customer_id.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "re-deliver day-2 raw.orders with customer_id populated"
+  },
+  "raw_mutations": [
+    {
+      "table": "orders",
+      "op": "null_fraction",
+      "column": "customer_id",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 0.1
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_payments",
+    "slow but complete extract of raw.customers"
+  ]
+}

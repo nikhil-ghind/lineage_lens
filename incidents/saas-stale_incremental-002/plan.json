@@ -1,0 +1,34 @@
+{
+  "fault_type": "stale_incremental",
+  "root_cause_component": "model.saas.fct_events_daily",
+  "description": "The dbt var incremental_watermark was pinned to 2026-04-02, so the incremental model fct_events_daily filtered out every day-2 row and loaded nothing new.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "incremental_watermark",
+    "action": "unset",
+    "description": "remove the incremental_watermark override so the model falls back to logical_date"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "incremental_watermark": "2026-04-02"
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-1f6b6d",
+      "timestamp": "2026-03-01T11:21:00Z",
+      "author": "lee@example.com",
+      "message": "chore: pin incremental_watermark to 2026-04-02 to avoid reprocessing during the fct_events_daily backfill",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.daily_revenue",
+    "slow but complete extract of raw.invoices"
+  ]
+}

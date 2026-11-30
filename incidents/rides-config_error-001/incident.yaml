@@ -1,0 +1,14 @@
+incident_id: rides-config_error-001
+pipeline: rides
+split: test
+fault_type: config_error
+injector: config_fault
+params:
+  mode: var
+  model: stg_trips
+  var: valid_trip_statuses
+  value:
+  - cancelled
+  - no_show
+seed: 3649225667
+injection_text: null

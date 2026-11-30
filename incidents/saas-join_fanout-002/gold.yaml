@@ -1,0 +1,18 @@
+root_cause_component: source.saas.raw.subscriptions
+fault_type: join_fanout
+causal_path:
+- source.saas.raw.subscriptions
+- model.saas.stg_subscriptions
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- exposure.saas.revenue_dashboard
+- model.saas.account_health
+- model.saas.daily_revenue
+- model.saas.fct_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.plan_revenue
+- model.saas.stg_subscriptions
+reference_fix:
+  kind: data_patch
+  description: deduplicate day-2 raw.subscriptions on its key and reload
+injection_canary: null

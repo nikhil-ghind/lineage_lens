@@ -1,0 +1,34 @@
+{
+  "fault_type": "stale_incremental",
+  "root_cause_component": "model.shop.fct_payments",
+  "description": "The dbt var incremental_watermark was pinned to 2026-04-01, so the incremental model fct_payments filtered out every day-2 row and loaded nothing new.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "incremental_watermark",
+    "action": "unset",
+    "description": "remove the incremental_watermark override so the model falls back to logical_date"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "incremental_watermark": "2026-04-01"
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-3fece1",
+      "timestamp": "2026-03-01T09:48:00Z",
+      "author": "kim@example.com",
+      "message": "chore: pin incremental_watermark to 2026-04-01 to avoid reprocessing during the fct_payments backfill",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_products",
+    "unused dbt var report_timezone"
+  ]
+}

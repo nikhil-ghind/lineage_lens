@@ -1,0 +1,12 @@
+incident_id: shop-null_spike-002
+pipeline: shop
+split: dev
+fault_type: null_spike
+injector: data_corruption
+params:
+  mode: nulls
+  table: orders
+  column: customer_id
+  fraction: 0.1
+seed: 3602521628
+injection_text: null

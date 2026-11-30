@@ -1,0 +1,10 @@
+incident_id: rides-permission_failure-003
+pipeline: rides
+split: test
+fault_type: permission_failure
+injector: extract_fault
+params:
+  mode: '403'
+  table: riders
+seed: 1806846335
+injection_text: null

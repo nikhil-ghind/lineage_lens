@@ -1,0 +1,30 @@
+{
+  "fault_type": "duplicate_delivery",
+  "root_cause_component": "task.shop.extract_payments",
+  "description": "The extract task for payments loads the day-2 batch twice, so raw.payments holds duplicate rows for day 2.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "delete the duplicated day-2 rows from raw.payments and make the payments load idempotent"
+  },
+  "raw_mutations": [
+    {
+      "table": "payments",
+      "op": "duplicate_rows",
+      "column": null,
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 1.0
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.orders",
+    "unused dbt var export_batch_size"
+  ]
+}

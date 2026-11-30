@@ -1,0 +1,30 @@
+{
+  "fault_type": "null_spike",
+  "root_cause_component": "source.saas.raw.subscriptions",
+  "description": "30% of the day-2 raw.subscriptions rows arrive with a NULL account_id.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "re-deliver day-2 raw.subscriptions with account_id populated"
+  },
+  "raw_mutations": [
+    {
+      "table": "subscriptions",
+      "op": "null_fraction",
+      "column": "account_id",
+      "new_name": null,
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": 0.3
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.dim_accounts",
+    "unused dbt var export_batch_size"
+  ]
+}

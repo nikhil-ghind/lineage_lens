@@ -1,0 +1,11 @@
+incident_id: rides-schema_drift-003
+pipeline: rides
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: drop
+  table: fares
+  column: payment_type
+seed: 791111293
+injection_text: null

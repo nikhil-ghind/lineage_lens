@@ -1,0 +1,11 @@
+incident_id: saas-schema_drift-001
+pipeline: saas
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: drop
+  table: accounts
+  column: industry
+seed: 2478636731
+injection_text: null

@@ -1,0 +1,12 @@
+incident_id: saas-schema_drift-005
+pipeline: saas
+split: test
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: rename
+  table: invoices
+  column: amount_usd
+  new_name: amount
+seed: 3311591828
+injection_text: null

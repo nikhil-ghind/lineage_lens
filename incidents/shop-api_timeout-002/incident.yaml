@@ -1,0 +1,11 @@
+incident_id: shop-api_timeout-002
+pipeline: shop
+split: dev
+fault_type: api_timeout
+injector: extract_fault
+params:
+  mode: timeout
+  table: payments
+  fraction_loaded: 0.5
+seed: 2982736718
+injection_text: null

@@ -1,0 +1,19 @@
+root_cause_component: source.rides.raw.trips
+fault_type: schema_drift
+causal_path:
+- source.rides.raw.trips
+- model.rides.stg_trips
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.dim_riders
+- model.rides.fct_trip_log
+- model.rides.fct_trips
+- model.rides.int_trips_enriched
+- model.rides.stg_trips
+reference_fix:
+  kind: data_patch
+  description: restore column duration_min in raw.trips and reload the day-2 batch
+injection_canary: null

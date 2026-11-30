@@ -1,0 +1,11 @@
+incident_id: shop-schema_drift-001
+pipeline: shop
+split: dev
+fault_type: schema_drift
+injector: schema_drift
+params:
+  mode: drop
+  table: orders
+  column: quantity
+seed: 1737920601
+injection_text: null

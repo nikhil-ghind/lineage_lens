@@ -1,0 +1,27 @@
+{
+  "fault_type": "api_timeout",
+  "root_cause_component": "task.shop.extract_payments",
+  "description": "The payments extract hit repeated read timeouts on day 2 and loaded only 50% of the day-2 rows into raw.payments.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.shop.extract_payments",
+    "table": "raw.payments",
+    "action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "payments",
+      "mode": "timeout",
+      "fraction_loaded": 0.5
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.products",
+    "unused dbt var export_batch_size"
+  ]
+}

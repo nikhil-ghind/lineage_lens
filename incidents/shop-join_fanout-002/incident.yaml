@@ -1,0 +1,11 @@
+incident_id: shop-join_fanout-002
+pipeline: shop
+split: dev
+fault_type: join_fanout
+injector: data_corruption
+params:
+  mode: dup_dim_keys
+  table: products
+  fraction: 0.4
+seed: 2777853011
+injection_text: null

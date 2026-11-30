@@ -1,0 +1,30 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.rides.raw.riders",
+  "description": "From day 2 the upstream system renames column home_city to city in raw.riders.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename city back to home_city in raw.riders (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "riders",
+      "op": "rename_column",
+      "column": "home_city",
+      "new_name": "city",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.rides.stg_trips",
+    "slow but complete extract of raw.trips"
+  ]
+}

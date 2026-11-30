@@ -1,0 +1,11 @@
+incident_id: saas-api_timeout-002
+pipeline: saas
+split: test
+fault_type: api_timeout
+injector: extract_fault
+params:
+  mode: timeout
+  table: events
+  fraction_loaded: 0.5
+seed: 3141221230
+injection_text: null

@@ -1,0 +1,20 @@
+root_cause_component: task.saas.extract_invoices
+fault_type: permission_failure
+causal_path:
+- task.saas.extract_invoices
+- source.saas.raw.invoices
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- exposure.saas.revenue_dashboard
+- model.saas.daily_revenue
+- model.saas.fct_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.plan_revenue
+- model.saas.stg_invoices
+reference_fix:
+  kind: data_patch
+  task: task.saas.extract_invoices
+  table: raw.invoices
+  action: restore the extract service account's read access, reload day 2, then re-run
+    day 2
+injection_canary: null

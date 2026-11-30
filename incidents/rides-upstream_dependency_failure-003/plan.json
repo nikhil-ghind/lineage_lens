@@ -1,0 +1,38 @@
+{
+  "fault_type": "upstream_dependency_failure",
+  "root_cause_component": "model.rides.int_trip_fares",
+  "description": "A change to models/intermediate/int_trip_fares.sql materialized int_trip_fares as a table and added `max(cast(payment_type as integer)) as payment_type_code`. The cast fails at runtime on day 2, so int_trip_fares errors, dbt skips its downstream models, and ops_dashboard is not refreshed.",
+  "reference_fix": {
+    "kind": "file_patch",
+    "path": "models/intermediate/int_trip_fares.sql",
+    "find": "{{ config(materialized='table') }}\n\nselect\n    max(cast(payment_type as integer)) as payment_type_code,\n    trip_id,\n",
+    "replace": "select\n    trip_id,\n"
+  },
+  "raw_mutations": [],
+  "file_patches": [
+    {
+      "path": "models/intermediate/int_trip_fares.sql",
+      "find": "select\n    trip_id,\n",
+      "replace": "{{ config(materialized='table') }}\n\nselect\n    max(cast(payment_type as integer)) as payment_type_code,\n    trip_id,\n"
+    }
+  ],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [
+    {
+      "change_id": "chg-a77d9e",
+      "timestamp": "2026-03-01T16:11:00Z",
+      "author": "kim@example.com",
+      "message": "int_trip_fares: persist as a table (dashboard latency); expose payment_type_code",
+      "kind": "model_sql",
+      "files": [
+        "models/intermediate/int_trip_fares.sql"
+      ]
+    }
+  ],
+  "alert_node_override": "exposure.rides.ops_dashboard",
+  "distractors": [
+    "slow but complete extract of raw.drivers",
+    "unused dbt var enable_audit_columns"
+  ]
+}

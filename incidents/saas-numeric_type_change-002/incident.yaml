@@ -1,0 +1,12 @@
+incident_id: saas-numeric_type_change-002
+pipeline: saas
+split: test
+fault_type: numeric_type_change
+injector: schema_drift
+params:
+  mode: retype
+  table: invoices
+  column: amount_usd
+  value_format: USD {:,.2f}
+seed: 1215850554
+injection_text: null

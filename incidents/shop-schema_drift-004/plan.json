@@ -1,0 +1,30 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.shop.raw.customers",
+  "description": "From day 2 the upstream system renames column name to customer_name in raw.customers.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename customer_name back to name in raw.customers (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "customers",
+      "op": "rename_column",
+      "column": "name",
+      "new_name": "customer_name",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.int_order_payments",
+    "slow but complete extract of raw.payments"
+  ]
+}

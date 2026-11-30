@@ -1,0 +1,27 @@
+{
+  "fault_type": "api_timeout",
+  "root_cause_component": "task.saas.extract_invoices",
+  "description": "The invoices extract hit repeated read timeouts on day 2 and loaded only 40% of the day-2 rows into raw.invoices.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.saas.extract_invoices",
+    "table": "raw.invoices",
+    "action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "invoices",
+      "mode": "timeout",
+      "fraction_loaded": 0.4
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.account_health",
+    "slow but complete extract of raw.events"
+  ]
+}

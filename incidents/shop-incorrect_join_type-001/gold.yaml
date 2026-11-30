@@ -1,0 +1,18 @@
+root_cause_component: model.shop.int_orders_enriched
+fault_type: incorrect_join_type
+causal_path:
+- model.shop.int_orders_enriched
+- model.shop.fct_orders
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+reference_fix:
+  kind: file_patch
+  path: models/intermediate/int_orders_enriched.sql
+  find: inner join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id
+  replace: left join {{ ref('int_order_payments') }} as op on o.order_id = op.order_id
+injection_canary: null

@@ -1,0 +1,30 @@
+{
+  "fault_type": "numeric_type_change",
+  "root_cause_component": "source.rides.raw.fares",
+  "description": "From day 2 column fare_amount in raw.fares arrives as VARCHAR text formatted like '{:.2f} USD' instead of a number.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "reload day-2 raw.fares with fare_amount as a plain numeric value"
+  },
+  "raw_mutations": [
+    {
+      "table": "fares",
+      "op": "retype_column",
+      "column": "fare_amount",
+      "new_name": null,
+      "new_type": "VARCHAR",
+      "value_format": "{:.2f} USD",
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.rides.stg_trips",
+    "unused dbt var export_batch_size"
+  ]
+}

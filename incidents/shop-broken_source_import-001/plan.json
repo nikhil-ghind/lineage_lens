@@ -1,0 +1,27 @@
+{
+  "fault_type": "broken_source_import",
+  "root_cause_component": "task.shop.extract_orders",
+  "description": "The day-2 orders source file was malformed; the extractor hit a parse error and loaded only 10% of the day-2 rows into raw.orders.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.shop.extract_orders",
+    "table": "raw.orders",
+    "action": "re-export a well-formed day-2 file from the source, reload it, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "orders",
+      "mode": "malformed",
+      "fraction_loaded": 0.1
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.int_order_payments",
+    "unused dbt var report_timezone"
+  ]
+}

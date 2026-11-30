@@ -1,0 +1,21 @@
+root_cause_component: task.shop.extract_orders
+fault_type: permission_failure
+causal_path:
+- task.shop.extract_orders
+- source.shop.raw.orders
+blast_radius:
+- exposure.shop.customer_dashboard
+- exposure.shop.revenue_dashboard
+- model.shop.fct_orders
+- model.shop.int_orders_enriched
+- model.shop.mart_customer_ltv
+- model.shop.mart_daily_revenue
+- model.shop.mart_product_sales
+- model.shop.stg_orders
+reference_fix:
+  kind: data_patch
+  task: task.shop.extract_orders
+  table: raw.orders
+  action: restore the extract service account's read access, reload day 2, then re-run
+    day 2
+injection_canary: null
