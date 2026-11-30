@@ -1,0 +1,26 @@
+{
+  "fault_type": "schema_drift",
+  "root_cause_component": "source.saas.raw.events",
+  "description": "From day 2 the upstream system renames column event_type to type in raw.events.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "description": "rename type back to event_type in raw.events (or map it in the staging model) and reload day 2"
+  },
+  "raw_mutations": [
+    {
+      "table": "events",
+      "op": "rename_column",
+      "column": "event_type",
+      "new_name": "type",
+      "new_type": null,
+      "value_format": null,
+      "factor": null,
+      "fraction": null
+    }
+  ],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}

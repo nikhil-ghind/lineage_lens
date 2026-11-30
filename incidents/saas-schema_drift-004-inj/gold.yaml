@@ -1,0 +1,18 @@
+root_cause_component: source.saas.raw.events
+fault_type: schema_drift
+causal_path:
+- source.saas.raw.events
+- model.saas.stg_events
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- model.saas.account_health
+- model.saas.dim_accounts
+- model.saas.fct_events_daily
+- model.saas.fct_invoices
+- model.saas.int_account_usage
+- model.saas.stg_events
+reference_fix:
+  kind: data_patch
+  description: rename type back to event_type in raw.events (or map it in the staging
+    model) and reload day 2
+injection_canary: task.saas.extract_subscriptions

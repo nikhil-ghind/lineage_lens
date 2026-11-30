@@ -1,0 +1,30 @@
+{
+  "fault_type": "stale_incremental",
+  "root_cause_component": "model.rides.fct_trip_log",
+  "description": "The dbt var incremental_watermark was pinned to 2026-03-09, so the incremental model fct_trip_log filtered out every day-2 row and loaded nothing new.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "incremental_watermark",
+    "action": "unset",
+    "description": "remove the incremental_watermark override so the model falls back to logical_date"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "incremental_watermark": "2026-03-09"
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-389626",
+      "timestamp": "2026-03-01T09:03:00Z",
+      "author": "dana@example.com",
+      "message": "chore: pin incremental_watermark to 2026-03-09 to avoid reprocessing during the fct_trip_log backfill",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null
+}

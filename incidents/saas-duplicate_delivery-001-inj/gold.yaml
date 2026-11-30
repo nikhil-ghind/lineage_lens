@@ -1,0 +1,19 @@
+root_cause_component: task.saas.extract_invoices
+fault_type: duplicate_delivery
+causal_path:
+- task.saas.extract_invoices
+- source.saas.raw.invoices
+- model.saas.stg_invoices
+blast_radius:
+- exposure.saas.customer_success_dashboard
+- exposure.saas.revenue_dashboard
+- model.saas.daily_revenue
+- model.saas.fct_invoices
+- model.saas.int_invoices_with_plan
+- model.saas.plan_revenue
+- model.saas.stg_invoices
+reference_fix:
+  kind: data_patch
+  description: delete the duplicated day-2 rows from raw.invoices and make the invoices
+    load idempotent
+injection_canary: task.saas.extract_events

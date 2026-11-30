@@ -1,0 +1,30 @@
+{
+  "fault_type": "config_error",
+  "root_cause_component": "model.rides.stg_trips",
+  "description": "The dbt var min_trip_distance_km was changed from '0' to '25', so stg_trips, which filters on it, dropped most day-2 rows and downstream marts lost volume.",
+  "reference_fix": {
+    "kind": "config",
+    "var": "min_trip_distance_km",
+    "value": 0,
+    "description": "restore min_trip_distance_km to its previous value"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [],
+  "var_overrides": {
+    "min_trip_distance_km": 25
+  },
+  "change_entries": [
+    {
+      "change_id": "chg-3808fd",
+      "timestamp": "2026-03-01T17:21:00Z",
+      "author": "lee@example.com",
+      "message": "config: raise min_trip_distance_km to 25",
+      "kind": "dbt_var",
+      "files": [
+        "dbt_project.yml"
+      ]
+    }
+  ],
+  "alert_node_override": null
+}
