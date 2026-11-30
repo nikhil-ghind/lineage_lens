@@ -1,0 +1,21 @@
+root_cause_component: source.rides.raw.fares
+fault_type: numeric_type_change
+causal_path:
+- source.rides.raw.fares
+- model.rides.stg_fares
+- model.rides.int_trip_fares
+- model.rides.int_trips_enriched
+- model.rides.agg_driver_daily
+blast_radius:
+- exposure.rides.driver_payouts_report
+- exposure.rides.ops_dashboard
+- model.rides.agg_daily_rides
+- model.rides.agg_driver_daily
+- model.rides.fct_trips
+- model.rides.int_trip_fares
+- model.rides.int_trips_enriched
+- model.rides.stg_fares
+reference_fix:
+  kind: data_patch
+  description: reload day-2 raw.fares with tip_amount as a plain numeric value
+injection_canary: source.rides.raw.riders

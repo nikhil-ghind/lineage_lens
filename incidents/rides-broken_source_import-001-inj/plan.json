@@ -1,0 +1,23 @@
+{
+  "fault_type": "broken_source_import",
+  "root_cause_component": "task.rides.extract_trips",
+  "description": "The day-2 trips source file was malformed; the extractor hit a parse error and loaded only 10% of the day-2 rows into raw.trips.",
+  "reference_fix": {
+    "kind": "data_patch",
+    "task": "task.rides.extract_trips",
+    "table": "raw.trips",
+    "action": "re-export a well-formed day-2 file from the source, reload it, then re-run day 2"
+  },
+  "raw_mutations": [],
+  "file_patches": [],
+  "extract_faults": [
+    {
+      "table": "trips",
+      "mode": "malformed",
+      "fraction_loaded": 0.1
+    }
+  ],
+  "var_overrides": {},
+  "change_entries": [],
+  "alert_node_override": null
+}
