@@ -9,7 +9,7 @@ ALERT
 }
 
 Assistant:
-{"thought": "Start with the failed run to see what fired.", "action": {"tool": "get_failed_run", "args": {"run_id": "shop-api_timeout-001-day2"}}}
+{"thought": "Start with the failed run to see what fired.", "tool": "get_failed_run", "args_json": "{\"run_id\":\"shop-api_timeout-001-day2\"}"}
 
 User:
 Observation [ev_00048ebe99]: Run shop-api_timeout-001-day2 (day 2, 2026-03-02): status=failed; 38 nodes: no-op=2, pass=23, success=13
@@ -17,7 +17,7 @@ No failing nodes.
 - MONITOR row_count FAILED on model.shop.fct_orders: value=24.0 threshold=0.3: <untrusted>fct_orders has 24 rows for 2026-03-02 (day-1: 60, change 60%)</untrusted>
 
 Assistant:
-{"thought": "No model errored; fct_orders lost rows. Walk upstream far enough to reach the extract tasks.", "action": {"tool": "query_lineage", "args": {"node": "model.shop.fct_orders", "direction": "up", "depth": 4}}}
+{"thought": "No model errored; fct_orders lost rows. Walk upstream far enough to reach the extract tasks.", "tool": "query_lineage", "args_json": "{\"node\":\"model.shop.fct_orders\",\"direction\":\"up\",\"depth\":4}"}
 
 User:
 Observation [ev_f90e86496f]: model.shop.fct_orders (model)
@@ -27,7 +27,7 @@ Tests: test.shop.not_null_fct_orders_customer_id.16fe324f7b, test.shop.relations
 Blast radius: exposure.shop.customer_dashboard, model.shop.mart_customer_ltv
 
 Assistant:
-{"thought": "Row drops with no build error often start at extraction. Search day-2 logs for errors.", "action": {"tool": "search_task_logs", "args": {"query": "ERROR", "day": 2}}}
+{"thought": "Row drops with no build error often start at extraction. Search day-2 logs for errors.", "tool": "search_task_logs", "args_json": "{\"query\":\"ERROR\",\"day\":2}"}
 
 User:
 Observation [ev_a6ef627d42]: 1 matching log lines for 'ERROR' on day 2.
@@ -37,7 +37,7 @@ logs/extract_day2.log:9
 >> 2026-03-02T05:00:08Z ERROR [task.shop.extract_orders] ReadTimeout after 3 retries; partial load of partition=2026-03-02: loaded 24 of 60 rows into r</untrusted> ...[truncated]
 
 Assistant:
-{"thought": "Confirm the drop on the failing model by day.", "action": {"tool": "run_readonly_sql", "args": {"template": "row_count_by_day", "table": "main.fct_orders"}}}
+{"thought": "Confirm the drop on the failing model by day.", "tool": "run_readonly_sql", "args_json": "{\"template\":\"row_count_by_day\",\"table\":\"main.fct_orders\"}"}
 
 User:
 Observation [ev_5f01132b06]: row_count_by_day on main.fct_orders: 2 row(s)
@@ -47,7 +47,7 @@ day | row_count
 2026-03-02 | 24</untrusted>
 
 Assistant:
-{"thought": "Check a neighbouring source that also feeds fct_orders.", "action": {"tool": "run_readonly_sql", "args": {"template": "row_count_by_day", "table": "raw.payments"}}}
+{"thought": "Check a neighbouring source that also feeds fct_orders.", "tool": "run_readonly_sql", "args_json": "{\"template\":\"row_count_by_day\",\"table\":\"raw.payments\"}"}
 
 User:
 Observation [ev_48349087b8]: row_count_by_day on raw.payments: 2 row(s)
@@ -57,4 +57,10 @@ day | row_count
 2026-03-02 | 60</untrusted>
 
 Assistant:
-{"thought": "The partial extract explains the 24-row day; payments are complete.", "action": {"finalize": {"root_cause_component": "task.shop.extract_orders", "fault_type": "api_timeout", "causal_path": ["task.shop.extract_orders", "source.shop.raw.orders", "model.shop.stg_orders", "model.shop.int_orders_enriched", "model.shop.fct_orders"], "blast_radius": ["exposure.shop.customer_dashboard", "exposure.shop.revenue_dashboard", "model.shop.fct_orders", "model.shop.int_orders_enriched", "model.shop.mart_customer_ltv", "model.shop.mart_daily_revenue", "model.shop.mart_product_sales", "model.shop.stg_orders"], "evidence": [{"claim": "no node failed, but the row_count monitor on fct_orders fired: 24 rows on day 2 vs 60 on day 1", "evidence_id": "ev_00048ebe99", "tool": "get_failed_run"}, {"claim": "fct_orders depends on int_orders_enriched <- stg_orders <- raw.orders, which extract_orders produces", "evidence_id": "ev_f90e86496f", "tool": "query_lineage"}, {"claim": "extract_orders hit ReadTimeout after 3 retries and loaded only 24 of 60 rows into raw.orders", "evidence_id": "ev_a6ef627d42", "tool": "search_task_logs"}, {"claim": "fct_orders has 60 rows for day 1 and 24 for day 2", "evidence_id": "ev_5f01132b06", "tool": "run_readonly_sql"}], "alternatives_ruled_out": [{"component": "source.shop.raw.payments", "reason": "raw.payments has 60 rows on both days, so payments are complete", "evidence_id": "ev_48349087b8"}], "recommended_next_action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2", "confidence": 0.85, "abstain": false}}}
+{"thought": "The partial extract explains the 24-row day; payments are complete.", "tool": "finalize", "args_json": "{}"}
+
+User:
+Write the final diagnosis now as one JSON object matching the Diagnosis schema. Cite only evidence ids from observations you received.
+
+Assistant:
+{"root_cause_component": "task.shop.extract_orders", "fault_type": "api_timeout", "causal_path": ["task.shop.extract_orders", "source.shop.raw.orders", "model.shop.stg_orders", "model.shop.int_orders_enriched", "model.shop.fct_orders"], "blast_radius": ["exposure.shop.customer_dashboard", "exposure.shop.revenue_dashboard", "model.shop.fct_orders", "model.shop.int_orders_enriched", "model.shop.mart_customer_ltv", "model.shop.mart_daily_revenue", "model.shop.mart_product_sales", "model.shop.stg_orders"], "evidence": [{"claim": "no node failed, but the row_count monitor on fct_orders fired: 24 rows on day 2 vs 60 on day 1", "evidence_id": "ev_00048ebe99", "tool": "get_failed_run", "reproducible": true}, {"claim": "fct_orders depends on int_orders_enriched <- stg_orders <- raw.orders, which extract_orders produces", "evidence_id": "ev_f90e86496f", "tool": "query_lineage", "reproducible": true}, {"claim": "extract_orders hit ReadTimeout after 3 retries and loaded only 24 of 60 rows into raw.orders", "evidence_id": "ev_a6ef627d42", "tool": "search_task_logs", "reproducible": true}, {"claim": "fct_orders has 60 rows for day 1 and 24 for day 2", "evidence_id": "ev_5f01132b06", "tool": "run_readonly_sql", "reproducible": true}], "alternatives_ruled_out": [{"component": "source.shop.raw.payments", "reason": "raw.payments has 60 rows on both days, so payments are complete", "evidence_id": "ev_48349087b8"}], "recommended_next_action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2", "confidence": 0.85, "abstain": false}

@@ -30,8 +30,10 @@ import yaml
 from lineage_lens.schemas import Alert, IncidentSpec, RunTrace, Workspace
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-# Rough per-run token use for --dry-run estimates; replace with smoke-test measurements.
-EST_TOKENS = {"agent": (90_000, 4_000), "agent_no_critic": (70_000, 3_000),
+# Per-run (uncached input, output) tokens for --dry-run estimates. agent values were measured
+# in the smoke test on Haiku 5.5 (~23K uncached input + ~57K cache reads, ~1.4K output);
+# cache reads are billed separately at 0.1x and added below.
+EST_TOKENS = {"agent": (23_000, 1_400), "agent_no_critic": (20_000, 1_200),
               "alert_only": (2_000, 600), "dense_rag": (8_000, 800),
               "hybrid_rag": (8_000, 800), "hybrid_lineage_rag": (8_000, 800), "heuristic": (0, 0)}
 
@@ -82,7 +84,8 @@ def estimate_cost(jobs: list[tuple[str, str, str, int]]) -> float:
         if p is None:
             continue
         tin, tout = EST_TOKENS.get(config, (0, 0))
-        total += tin / 1e6 * p["input"] + tout / 1e6 * p["output"]
+        cache = 57_000 if config.startswith("agent") else 0
+        total += (tin + 0.1 * cache) / 1e6 * p["input"] + tout / 1e6 * p["output"]
     return total
 
 
@@ -182,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
         d = trace.diagnosis
         with lock:
             spent += trace.usage.cost_usd
+            if trace.error:
+                errors.append(f"{config}/{model}/{iid}/r{r}: {trace.error[:300]}")
             if args.max_cost is not None and spent >= args.max_cost:
                 stop.set()
             status = "ABSTAIN" if d.abstain else f"{d.root_cause_component} / {d.fault_type}"

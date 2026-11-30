@@ -13,9 +13,11 @@ import time
 from collections.abc import Callable
 from typing import Any, Literal
 
-from pydantic import BaseModel, ValidationError, create_model
+from pydantic import ValidationError
 
 from lineage_lens.agents.common import (
+    FINALIZE,
+    FINALIZE_REQUEST,
     Budgets,
     add_usage,
     default_graph_loader,
@@ -28,6 +30,7 @@ from lineage_lens.agents.common import (
     now,
     render_alert,
     response_problem,
+    step_schema,
 )
 from lineage_lens.schemas import (
     Alert,
@@ -50,29 +53,6 @@ from lineage_lens.schemas import (
 Critic = Callable[[Diagnosis, list[ToolResult], Any, Alert], ClosureReport]
 
 MAX_PARSE_FAILURES = 2
-
-
-def planner_schema(tools: dict[str, Tool]) -> dict[str, Any]:
-    """PlannerTurn schema with `action` narrowed to the given tools' real input schemas.
-
-    The contract's ToolCall.args is a free-form dict, which structured outputs can't
-    constrain; a per-tool union lets the API enforce argument shapes. The response is
-    still validated with the contract's PlannerTurn.
-    """
-    variants: list[type[BaseModel]] = []
-    for name, tool in tools.items():
-        variants.append(
-            create_model(f"Call_{name}", tool=(Literal[name], ...), args=(tool.Input, ...))
-        )
-    variants.append(Finalize)
-    if len(variants) == 1:
-        action_type: Any = Finalize
-    else:
-        action_type = variants[0]
-        for v in variants[1:]:
-            action_type = action_type | v
-    model = create_model("PlannerTurnSchema", thought=(str, ...), action=(action_type, ...))
-    return model.model_json_schema()
 
 
 def render_tool_specs(tools: dict[str, Tool]) -> str:
@@ -121,7 +101,8 @@ class AgentDiagnoser:
         self.graph_loader = graph_loader
         self.budgets = budgets if isinstance(budgets, Budgets) else Budgets.from_config(budgets)
         self.system = build_system_prompt(tools, fewshot)
-        self.schema = planner_schema(tools)
+        self.schema = step_schema(list(tools))  # small wire schema (see agents/common.py)
+        self.diag_schema = diagnosis_schema()
 
     # ------------------------------------------------------------------ main loop
     def diagnose(self, workspace: Workspace, alert: Alert, llm: LLMClient | None) -> RunTrace:
@@ -168,21 +149,35 @@ class AgentDiagnoser:
                 # ---- parse the planner turn
                 problem = response_problem(resp)
                 turn: PlannerTurn | None = None
+                raw = resp.text
                 if problem is None:
-                    try:
-                        turn = PlannerTurn.model_validate_json(resp.text)
-                    except ValidationError as e:
-                        problem = f"invalid PlannerTurn: {_short_error(e)}"
+                    turn, problem, finalize = parse_step(resp.text)
+                    if turn is None and finalize is not None and problem is None:
+                        # second call: the Diagnosis under its own schema
+                        messages.append({"role": "user", "content": FINALIZE_REQUEST})
+                        dresp = llm.complete(self.system, list(messages),
+                                             max_tokens=b.max_tokens, json_schema=self.diag_schema)
+                        add_usage(usage, dresp)
+                        messages.append({"role": "assistant",
+                                         "content": dresp.text or "(empty reply)"})
+                        raw = resp.text + "\n" + (dresp.text or "")
+                        problem = response_problem(dresp)
+                        if problem is None:
+                            try:
+                                turn = PlannerTurn(thought=finalize, action=Finalize(
+                                    finalize=Diagnosis.model_validate_json(dresp.text)))
+                            except ValidationError as e:
+                                problem = f"invalid Diagnosis: {_short_error(e)}"
                 if turn is None:
                     parse_failures += 1
-                    add_step(raw_llm_text=resp.text, error=problem)
+                    add_step(raw_llm_text=raw, error=problem)
                     if parse_failures >= MAX_PARSE_FAILURES:
                         diagnosis = Diagnosis.abstention(
                             f"planner output invalid {parse_failures} times in a row"
                         )
                         break
-                    say(f"Your last reply was rejected: {problem}. "
-                        "Reply with one JSON object in the PlannerTurn format.")
+                    say(f"Your last reply was rejected: {problem}. Reply with one JSON object "
+                        '{"thought": ..., "tool": ..., "args_json": ...}.')
                     continue
                 parse_failures = 0
 
@@ -190,13 +185,13 @@ class AgentDiagnoser:
                 if isinstance(turn.action, Finalize):
                     draft = turn.action.finalize
                     if draft.abstain or self.critic is None:
-                        add_step(planner=turn, raw_llm_text=resp.text)
+                        add_step(planner=turn, raw_llm_text=raw)
                         diagnosis = draft
                         break
                     if graph is None:
                         graph = self.graph_loader(workspace)
                     report = self.critic(draft, list(ledger), graph, alert)
-                    add_step(planner=turn, raw_llm_text=resp.text, critic=report)
+                    add_step(planner=turn, raw_llm_text=raw, critic=report)
                     if report.passed:
                         diagnosis = draft
                         break
@@ -213,7 +208,7 @@ class AgentDiagnoser:
 
                 # ---- tool call
                 if asked_to_finalize:
-                    add_step(planner=turn, raw_llm_text=resp.text,
+                    add_step(planner=turn, raw_llm_text=raw,
                              error="tool-call budget exhausted; call refused")
                     diagnosis = Diagnosis.abstention(
                         f"tool-call budget of {b.max_tool_calls} exhausted without finalizing"
@@ -229,7 +224,7 @@ class AgentDiagnoser:
                     obs = f"Observation [{result.evidence_id}]: {result.observation}"
                 else:
                     obs = f"Error: {step_error}"
-                add_step(planner=turn, raw_llm_text=resp.text, tool_result=result,
+                add_step(planner=turn, raw_llm_text=raw, tool_result=result,
                          error=step_error)
                 if usage.n_tool_calls >= b.max_tool_calls:
                     asked_to_finalize = True
@@ -281,6 +276,39 @@ class AgentDiagnoser:
         if _is_guard_block(result):
             usage.n_guard_blocks += 1
         return result, None
+
+
+def parse_step(text: str) -> tuple[PlannerTurn | None, str | None, str | None]:
+    """Parse one planner reply. Returns (turn, problem, finalize_thought).
+
+    Wire format: {"thought", "tool", "args_json"}; tool == "finalize" returns
+    finalize_thought so the caller can request the Diagnosis. The full contract
+    PlannerTurn JSON ({"thought", "action": ...}) is also accepted (scripted tests).
+    """
+    try:
+        obj = json.loads(text)
+    except (json.JSONDecodeError, TypeError) as e:
+        return None, f"not valid JSON: {e}", None
+    if isinstance(obj, dict) and "action" in obj:
+        try:
+            return PlannerTurn.model_validate(obj), None, None
+        except ValidationError as e:
+            return None, f"invalid PlannerTurn: {_short_error(e)}", None
+    if not isinstance(obj, dict) or not isinstance(obj.get("tool"), str):
+        return None, "expected an object with thought, tool and args_json", None
+    thought = str(obj.get("thought", ""))
+    if obj["tool"] == FINALIZE:
+        return None, None, thought
+    try:
+        args = json.loads(obj.get("args_json") or "{}")
+    except json.JSONDecodeError as e:
+        return None, f"args_json is not valid JSON: {e}", None
+    if not isinstance(args, dict):
+        return None, "args_json must encode a JSON object", None
+    try:
+        return PlannerTurn(thought=thought, action=ToolCall(tool=obj["tool"], args=args)), None, None
+    except ValidationError as e:
+        return None, f"invalid tool call: {_short_error(e)}", None
 
 
 def _short_error(e: ValidationError, limit: int = 600) -> str:

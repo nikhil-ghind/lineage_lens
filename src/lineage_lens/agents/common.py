@@ -87,6 +87,41 @@ def diagnosis_schema() -> dict[str, Any]:
     return Diagnosis.model_json_schema()
 
 
+# ---------------------------------------------------------------------------
+# Planner wire format (what the LLM emits each turn)
+# ---------------------------------------------------------------------------
+# One combined PlannerTurn schema (per-tool argument unions + the full Diagnosis) compiles
+# to a structured-output grammar the API rejects as too large. So each turn uses a small
+# schema: {thought, tool, args_json}. `tool` is a tool name or "finalize"; tool args travel
+# as a JSON string and are validated with the tool's pydantic Input by the executor. On
+# "finalize" a second call returns the Diagnosis under its own schema. Traces still record
+# the contract's PlannerTurn.
+
+FINALIZE = "finalize"
+FINALIZE_REQUEST = ("Write the final diagnosis now as one JSON object matching the Diagnosis "
+                    "schema. Cite only evidence ids from observations you received.")
+
+
+def step_schema(tool_names: list[str]) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "properties": {
+            "thought": {"type": "string"},
+            "tool": {"type": "string", "enum": sorted(tool_names) + [FINALIZE]},
+            "args_json": {"type": "string"},
+        },
+        "required": ["thought", "tool", "args_json"],
+        "additionalProperties": False,
+    }
+
+
+def step_json(thought: str, tool: str, args: dict[str, Any] | None = None) -> str:
+    """Render one planner step in the wire format (used by few-shot traces too)."""
+    return json.dumps({"thought": thought, "tool": tool,
+                       "args_json": json.dumps(args or {}, separators=(",", ":"))},
+                      separators=(", ", ": "))
+
+
 def add_usage(usage: Usage, resp: LLMResponse) -> None:
     usage.input_tokens += resp.input_tokens
     usage.output_tokens += resp.output_tokens

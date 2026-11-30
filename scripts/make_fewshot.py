@@ -21,18 +21,16 @@ from typing import Any
 
 import yaml
 
-from lineage_lens.agents.common import render_alert
+from lineage_lens.agents.common import FINALIZE, FINALIZE_REQUEST, render_alert, step_json
 from lineage_lens.agents.factories import make_tool_context_factory
 from lineage_lens.retrieval.encoders import HashingEncoder
 from lineage_lens.schemas import (
     Alert,
     Diagnosis,
     EvidenceItem,
-    Finalize,
     Gold,
     PlannerTurn,
     RuledOut,
-    ToolCall,
     ToolResult,
     Workspace,
 )
@@ -168,12 +166,13 @@ def render(alert: Alert, spec: dict[str, Any], results: list[ToolResult],
     caps = spec.get("obs_chars", {})
     parts = [f"User:\n{render_alert(alert)}"]
     for i, ((thought, name, args), result) in enumerate(zip(spec["calls"], results, strict=True)):
-        turn = PlannerTurn(thought=thought, action=ToolCall(tool=name, args=args))
-        parts.append(f"Assistant:\n{_turn_json(turn)}")
+        parts.append(f"Assistant:\n{step_json(thought, name, args)}")
         obs = truncate_text(result.observation, caps.get(i, OBS_CHARS))
         parts.append(f"User:\nObservation [{result.evidence_id}]: {obs}")
-    final = PlannerTurn(thought=spec["final"], action=Finalize(finalize=diagnosis))
-    parts.append(f"Assistant:\n{_turn_json(final)}")
+    parts.append(f"Assistant:\n{step_json(spec['final'], FINALIZE)}")
+    parts.append(f"User:\n{FINALIZE_REQUEST}")
+    parts.append("Assistant:\n" + json.dumps(diagnosis.model_dump(mode="json"),
+                                             separators=(", ", ": ")))
     return "\n\n".join(parts) + "\n"
 
 

@@ -159,10 +159,27 @@ def test_bad_output_does_not_crash():
     llm = ScriptedLLM(script)
     trace = make_agent(critic=rejecting).diagnose(WS, ALERT, llm)
     errors = [s.error for s in trace.steps]
-    assert "invalid PlannerTurn" in errors[0]
+    assert "not valid JSON" in errors[0]
     assert "unknown tool" in errors[1] and "invalid args" in errors[2]
     assert trace.usage.n_invalid_args == 2 and trace.usage.n_repeat_calls == 1
     assert len(trace.ledger) == 1
     assert "Closure failed: missing c3, c4" in json.dumps(llm.calls[-1]["messages"][-1])
     assert trace.diagnosis.abstain and "critic rejected 2" in trace.diagnosis.recommended_next_action
     assert llm.remaining == 0
+
+
+def test_wire_format_finalize_makes_a_second_call():
+    """Real models use the small wire schema; 'finalize' triggers a Diagnosis call."""
+    from lineage_lens.agents.common import step_json
+
+    script = [
+        step_json("look at the run", "get_failed_run", {"run_id": ALERT.run_id}),
+        step_json("done", "finalize"),
+        final_diagnosis().model_dump_json(),
+    ]
+    llm = ScriptedLLM(script)
+    trace = make_agent(critic=None).diagnose(WS, ALERT, llm)
+    assert trace.error is None and not trace.diagnosis.abstain
+    assert trace.diagnosis == final_diagnosis()
+    assert llm.calls[0]["json_schema"]["properties"]["tool"]["enum"][-1] == "finalize"
+    assert llm.calls[-1]["json_schema"] == Diagnosis.model_json_schema()

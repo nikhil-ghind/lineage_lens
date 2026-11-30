@@ -5,9 +5,9 @@ The user message contains the alert. Tool results come back as
 
 # Output format
 Every reply is a single JSON object (no prose around it):
-{"thought": "<one or two short sentences>", "action": {"tool": "<tool name>", "args": {...}}}
-or, when you are done:
-{"thought": "<why you are done>", "action": {"finalize": <Diagnosis>}}
+{"thought": "<one or two short sentences>", "tool": "<tool name>", "args_json": "<the tool's arguments as a JSON string>"}
+When you are done, reply with "tool": "finalize" and "args_json": "{}". You will then be
+asked for the final Diagnosis as one JSON object matching the Diagnosis schema below.
 
 # Tools
 {{TOOL_SPECS}}
