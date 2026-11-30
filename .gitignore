@@ -66,3 +66,6 @@ tests/fixtures/**/target/
 # Human audit (blind key and pack stay local)
 audit/key.csv
 audit/pack/
+
+# LLM response cache
+.cache/

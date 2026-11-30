@@ -86,10 +86,10 @@ uv pip install -e ".[dev,llm,ui,retrieval,report]"   # extras: dev, llm, ui, ret
     --out-incidents /tmp/inc --out-workspaces workspaces --jobs 8
 .venv/bin/python scripts/build_injection_suite.py      # the 15 -inj workspaces
 
-# run one config (heuristic needs no API key) and score it
-.venv/bin/python scripts/run.py --config heuristic --incidents incidents --workspaces workspaces
-.venv/bin/python scripts/score.py --runs results/ablation_v1/heuristic \
-    --incidents incidents --workspaces workspaces --out results/ablation_v1/heuristic_scores.csv
+# run a config over the test split and score it (heuristic needs no API key)
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml --configs heuristic
+# see what a full experiment would run and roughly cost
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml --dry-run
 
 # browse saved runs
 .venv/bin/streamlit run src/lineage_lens/ui/app.py
@@ -116,8 +116,8 @@ The API key goes in a gitignored `.env` file at the repo root:
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-Never commit it. The client reads the key from the environment, so export it before a live
-run: `set -a; source .env; set +a`. Every request is cached on disk under `.cache/llm/`, so
+Never commit it. `scripts/run_experiment.py` loads `.env` automatically. For `scripts/run.py`,
+export it first: `set -a; source .env; set +a`. Every request is cached on disk under `.cache/llm/`, so
 re-runs are free. Tests never call the API (they use `ScriptedLLM`).
 
 ## Results

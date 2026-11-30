@@ -67,78 +67,64 @@ Built from 2 `shop` incidents with the real tools; no API calls.
 
 ## 6. Runs
 
-Incident sets used below:
-
-```bash
-DEV=$(ls -d incidents/shop-*)
-TEST=$(ls -d incidents/rides-* incidents/saas-* | grep -v -- '-inj$')
-INJ=$(ls -d incidents/*-inj)
-```
-
-`run.py` writes `<out>/<experiment>/<config>/<model>/<incident_id>__r<repeat>.json`.
-Repeats come from `--repeats`, not from the config file.
+`scripts/run_experiment.py` runs every config × model × incident × repeat in an experiment
+yaml, then scores the results into `results/<experiment>/scores.csv`. Repeats come from
+the yaml (`repeats: {agent: 3, default: 1}`). Finished runs are skipped, so an interrupted
+batch resumes. The key is read from `.env`. `--max-cost` stops launching runs once spend
+reaches a cap. `--dry-run` lists the runs and gives a rough cost estimate without calling
+the API.
 
 **6a. Rule baseline (free).**
 
 ```bash
-.venv/bin/python scripts/run.py --config heuristic --incidents $TEST --workspaces workspaces
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml --configs heuristic
 ```
 
-**6b. $ Smoke test**, 3 dev incidents × `agent` on Haiku 5.5. Compare token counts with the
-cost estimate before going on.
+**6b. $ Smoke test**, 3 dev incidents × `agent` on Haiku 5.5, capped at $0.50. Compare
+the printed token counts with the estimate before going on.
 
 ```bash
-.venv/bin/python scripts/run.py --config agent --model claude-haiku-5-5 \
-    --incidents $(echo $DEV | tr ' ' '\n' | head -3) --workspaces workspaces --out results/smoke
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml \
+    --split dev --configs agent --limit 3 --repeats 1 --max-cost 0.5 --out results/smoke
 ```
 
-**6c. $ Dev tuning** (configs 1–5 and 5a on `shop`), then freeze configs and prompts.
+**6c. $ Dev tuning** (every config on `shop`), then freeze the configs and prompts.
 
 ```bash
-for c in alert_only dense_rag hybrid_rag hybrid_lineage_rag agent_no_critic agent; do
-  .venv/bin/python scripts/run.py --config $c --incidents $DEV --workspaces workspaces --out results/dev
-done
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml \
+    --split dev --repeats 1 --out results/dev
 ```
 
-**6d. $ Test ablation** on Haiku 5.5 (`configs/ablation_v1.yaml`; `agent` 3 repeats).
+**6d. $ Test ablation** on Haiku 5.5 (`agent` repeated 3 times).
 
 ```bash
-for c in alert_only dense_rag hybrid_rag hybrid_lineage_rag agent_no_critic; do
-  .venv/bin/python scripts/run.py --config $c --incidents $TEST --workspaces workspaces
-done
-.venv/bin/python scripts/run.py --config agent --repeats 3 --incidents $TEST --workspaces workspaces
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml
 ```
 
 **6e. $ Injection suite** on Haiku 5.5.
 
 ```bash
-for c in hybrid_lineage_rag agent; do
-  .venv/bin/python scripts/run.py --config $c --incidents $INJ --workspaces workspaces --out results/injection
-done
+.venv/bin/python scripts/run_experiment.py --experiment configs/ablation_v1.yaml \
+    --injected only --configs hybrid_lineage_rag agent --repeats 1 --out results/injection
 ```
 
 **6f. $$ Backbone sweep** (`configs/backbones_v1.yaml`). Most of the cost is Sonnet 5.5.
-Haiku 5.5 runs are cache hits if 6d ran with the same prompts.
 
 ```bash
-for m in claude-haiku-5-5 claude-haiku-4-5 claude-sonnet-5-5; do
-  for c in dense_rag agent; do
-    .venv/bin/python scripts/run.py --config $c --model $m --experiment configs/backbones_v1.yaml \
-        --incidents $TEST --workspaces workspaces
-  done
-done
+.venv/bin/python scripts/run_experiment.py --experiment configs/backbones_v1.yaml --dry-run
+.venv/bin/python scripts/run_experiment.py --experiment configs/backbones_v1.yaml
 ```
 
-Budget (BUILD_PLAN.md §9): roughly $40–60 in total, including development.
+Budget: the dry-run estimate is about $3 for 6d and about $25 for 6f. Refine it with the
+token counts from 6b.
 
 ## 7. Score
 
+`run_experiment.py` scores automatically. To re-score a results folder by hand:
+
 ```bash
-for exp in ablation_v1 backbones_v1 injection; do
-  d=results/$exp; [ $exp = injection ] && d=results/injection/ablation_v1
-  .venv/bin/python scripts/score.py --runs $d --incidents incidents --workspaces workspaces \
-      --out results/$exp/scores.csv
-done
+.venv/bin/python scripts/score.py --runs results/ablation_v1 --incidents incidents \
+    --workspaces workspaces --out results/ablation_v1/scores.csv
 ```
 
 ## 8. Report notebook
