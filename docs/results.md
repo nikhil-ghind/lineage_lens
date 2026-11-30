@@ -61,11 +61,21 @@ incidents the interval is wide.
 |---|---|---|---|---|
 | Claude Haiku 4.5 | 0.394 | 0.818 | 0.754 | 0.037 |
 | Claude Haiku 5.5 | 0.379 | 0.864 | 0.843 | **0.004** |
-| Claude Sonnet 5.5 | 0.485 | **0.955** | **0.950** | 0.065 |
+| Claude Sonnet 5.5 | 0.485 | 0.955 | 0.950 | 0.065 |
+| Gemini 3.8 Flash | 0.439 | **1.000** | **1.000** | 0.037 |
+
+Gemini 3.8 Flash (added after the freeze; same frozen agent, prompts, critic and budgets, run once
+with no tuning) diagnosed all 66 test incidents correctly, including the two classes every Claude
+backbone found hard (join fan-out, upstream dependency failure). It investigated more (8.0 tool
+calls vs 6.5 for Haiku 5.5; evidence precision 0.96) and was the slowest (about 81 s per incident vs
+about 24 s for Sonnet 5.5). We checked its traces for leakage: it used only the six read-only tools,
+and no call touched gold labels or fault plans. Its cost uses third-party listed launch pricing
+($0.75 / $3.75 per 1M tokens, rising to $1.50 / $7.50 on 2027-01-01), not Google's own page, so treat
+it as approximate. It was not run on the prompt-injection suite.
 
 ## Cost
 
-All test-split runs: about $10.80 (including config 5b, $0.40). Dev tuning: about $0.70. The Haiku 5.5 agent costs
+All Claude test-split runs: about $10.80 (including config 5b, $0.40). Gemini 3.8 Flash backbone run: $3.26. Dev tuning: about $0.70. The Haiku 5.5 agent costs
 about $0.004 and 17 s per incident.
 
 ## Demo runs (`scripts/demo_ui.sh`)
