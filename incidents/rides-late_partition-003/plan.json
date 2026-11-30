@@ -19,5 +19,9 @@
   ],
   "var_overrides": {},
   "change_entries": [],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.rides.int_trips_enriched",
+    "slow but complete extract of raw.fares"
+  ]
 }

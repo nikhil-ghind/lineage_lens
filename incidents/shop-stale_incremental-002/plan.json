@@ -26,5 +26,9 @@
       ]
     }
   ],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_products",
+    "unused dbt var report_timezone"
+  ]
 }

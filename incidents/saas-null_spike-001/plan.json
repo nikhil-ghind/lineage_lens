@@ -22,5 +22,9 @@
   "extract_faults": [],
   "var_overrides": {},
   "change_entries": [],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.dim_accounts",
+    "unused dbt var export_batch_size"
+  ]
 }

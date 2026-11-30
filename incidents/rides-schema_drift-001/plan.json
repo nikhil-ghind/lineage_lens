@@ -22,5 +22,9 @@
   "extract_faults": [],
   "var_overrides": {},
   "change_entries": [],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.rides.dim_drivers",
+    "slow but complete extract of raw.drivers"
+  ]
 }

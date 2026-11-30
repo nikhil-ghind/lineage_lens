@@ -156,6 +156,9 @@ def _fault_lines(
                               f"(read timeout=30s), retry {i}/3")
         log("ERROR", task, f"ReadTimeout after 3 retries; partial load of partition={date}: "
                            f"loaded {m} of {n} rows into raw.{table}")
+    elif fault.mode == "slow":  # harmless: retries, then a complete load
+        log("WARN", task, f"slow response from {url} (8.4s); retry 1/3")
+        log("INFO", task, f"retry succeeded after 2.1s; loaded {n} rows into raw.{table}")
     elif fault.mode == "malformed":
         log("ERROR", task, f"parse error in {table}_{date}.csv line {m + 2}: "
                            f"unterminated quoted field, expected delimiter")
@@ -196,7 +199,7 @@ def load_day(
             keep = rows
             log("INFO", task, f"loaded {len(keep)} rows into raw.{t.name}")
         else:
-            m = 0
+            m = len(rows) if fault.mode == "slow" else 0
             if fault.mode in ("timeout", "malformed"):
                 m = int(round(len(rows) * fault.fraction_loaded))
             keep = rows[:m]

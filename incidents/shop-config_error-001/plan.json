@@ -34,5 +34,9 @@
       ]
     }
   ],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "slow but complete extract of raw.products",
+    "unused dbt var export_batch_size"
+  ]
 }

@@ -26,5 +26,9 @@
       ]
     }
   ],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.saas.daily_revenue",
+    "slow but complete extract of raw.invoices"
+  ]
 }

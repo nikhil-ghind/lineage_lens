@@ -23,7 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
     from lineage_lens.lineage.graph import LineageGraph
 
-CONTRACT_VERSION = "1.3"
+CONTRACT_VERSION = "1.4"
 
 # ---------------------------------------------------------------------------
 # Enumerations
@@ -138,7 +138,7 @@ class ExtractFault(_Model):
     """Changes how the fake extractor behaves for one raw table on day 2."""
 
     table: str
-    mode: Literal["skip", "malformed", "403", "timeout"]
+    mode: Literal["skip", "malformed", "403", "timeout", "slow"]  # slow: harmless distractor
     fraction_loaded: float = 0.0        # timeout / malformed: share of rows that still load
 
 
@@ -159,6 +159,8 @@ class FaultPlan(_Model):
     var_overrides: dict[str, Any] = {}
     change_entries: list["ChangeEntry"] = []   # change-log lines describing code/config edits
     alert_node_override: str | None = None     # e.g. dashboard node for upstream_dependency_failure
+    distractors: list[str] = []                # descriptions of harmless red herrings (v1.4),
+                                               # filled in by the runner; never observable
 
 
 class ValidationReport(_Model):

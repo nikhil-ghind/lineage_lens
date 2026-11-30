@@ -30,5 +30,9 @@
       ]
     }
   ],
-  "alert_node_override": "exposure.shop.revenue_dashboard"
+  "alert_node_override": "exposure.shop.revenue_dashboard",
+  "distractors": [
+    "comment-only SQL edit on model.shop.stg_customers",
+    "slow but complete extract of raw.orders"
+  ]
 }

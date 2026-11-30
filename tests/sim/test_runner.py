@@ -62,7 +62,10 @@ def test_clean_run_has_no_alert(clean_build):
     assert {n["id"] for n in extras["nodes"]} == {
         "task.toy.extract_customers", "task.toy.extract_orders", "task.toy.extract_payments"}
     LineageGraph.from_manifest(ws.manifest_path, ws.lineage_extras_path)  # parses
-    assert len(ws.changes_path.read_text().splitlines()) == 1  # the docs distractor
+    # docs change + up to 2 harmless distractors (v1.4); the run above stayed clean with them
+    kinds = [json.loads(line)["kind"] for line in ws.changes_path.read_text().splitlines()]
+    assert kinds.count("docs") == 1 and 1 <= len(kinds) <= 3
+    assert len(json.loads((ws.root / "state_day1/distractors.json").read_text())["distractors"]) == 2
     schema1 = json.loads((ws.snapshot_dir(1) / "schema.json").read_text())
     assert {"raw.orders", "main.fct_orders"} <= set(schema1)  # taken after day 1's run (v1.2)
     assert ws.log_path("extract", 2).read_text().startswith(

@@ -30,5 +30,9 @@
       ]
     }
   ],
-  "alert_node_override": "exposure.shop.customer_dashboard"
+  "alert_node_override": "exposure.shop.customer_dashboard",
+  "distractors": [
+    "comment-only SQL edit on model.shop.dim_customers",
+    "slow but complete extract of raw.customers"
+  ]
 }

@@ -28,7 +28,9 @@ from lineage_lens.lineage.graph import LineageGraph
 from lineage_lens.schemas import (
     Alert,
     ChangeEntry,
+    ExtractFault,
     FaultPlan,
+    FilePatch,
     Gold,
     IncidentSpec,
     Injector,
@@ -118,6 +120,9 @@ def apply_project_changes(project: Path, plan: FaultPlan) -> None:
     for p in plan.file_patches:
         path = project / p.path
         text = path.read_text()
+        if p.find == "":  # prepend (used by comment-only distractor edits)
+            path.write_text(p.replace + text)
+            continue
         if p.find not in text:
             raise ValueError(f"FilePatch: {p.find!r} not found in {p.path}")
         path.write_text(text.replace(p.find, p.replace))
@@ -145,6 +150,104 @@ def distractor_change(incident_id: str, seed: int, manifest: dict[str, Any]) -> 
         kind="docs",
         files=[yml],
     )
+
+
+# --------------------------------------------------------------------------- distractors
+_SQL_MESSAGES = [
+    "refactor({m}): tidy column aliases",
+    "chore({m}): reformat SQL, no logic change",
+    "perf({m}): reorder CTEs for readability",
+]
+_VAR_DISTRACTORS = [
+    ("report_timezone", "America/Los_Angeles", "config: set report_timezone for finance exports"),
+    ("export_batch_size", 5000, "config: raise export_batch_size for the BI sync"),
+    ("enable_audit_columns", True, "config: turn on audit columns for downstream exports"),
+]
+
+
+def _sibling_candidates(graph: LineageGraph, root: str | None) -> tuple[list[str], list[str]]:
+    """(models, raw tables) that feed the same downstream nodes as `root` but are off its path.
+
+    These are red herrings an agent must rule out: upstream of the likely alert, yet not
+    the cause. Falls back to every model/table when there is no root (healthy runs).
+    """
+    models = [n for n in graph.nodes if graph.node(n).type == "model"]
+    sources = [n for n in graph.nodes if graph.node(n).type == "source"]
+    if root is None or root not in graph:
+        return models, [s.split(".")[-1] for s in sources]
+    down = set(graph.downstream(root))
+    near = set(graph.upstream(root)) | {root} | down
+    fed = set()
+    for d in down:
+        fed.update(graph.upstream(d))
+    siblings = sorted(fed - near)
+    sib_models = [n for n in siblings if graph.node(n).type == "model"] or \
+        [m for m in models if m not in near]
+    sib_sources = [n for n in siblings if graph.node(n).type == "source"] or \
+        [s for s in sources if s not in near]
+    return sib_models, [s.split(".")[-1] for s in sib_sources]
+
+
+def make_distractors(
+    incident_id: str, seed: int, graph: LineageGraph, plan: FaultPlan | None,
+) -> FaultPlan:
+    """Two harmless red herrings per incident (v1.4), packaged as a FaultPlan to apply.
+
+    Kinds: a comment-only SQL edit on a sibling model (plus a model_sql change entry), a
+    slow-but-complete extract of a sibling raw table, and an unused dbt var (plus a
+    dbt_var change entry). None of them changes any data, test or monitor result.
+    """
+    rng = np.random.default_rng([seed, 4])
+    root = plan.root_cause_component if plan else None
+    models, tables = _sibling_candidates(graph, root)
+    patched = {p.path for p in (plan.file_patches if plan else [])}
+    models = [m for m in models if graph.node(m).path and graph.node(m).path not in patched]
+    root_table = root.split(".")[-1] if root and root.startswith(("source.", "task.")) else None
+    if root and root.startswith("task."):
+        root_table = root.split(".")[-1].removeprefix("extract_")
+    tables = [t for t in tables if t != root_table and not any(
+        f.table == t for f in (plan.extract_faults if plan else []))]
+    kinds = [k for k, ok in (("sql", bool(models)), ("slow", bool(tables)), ("var", True)) if ok]
+    chosen = sorted(rng.choice(len(kinds), size=min(2, len(kinds)), replace=False))
+    out = FaultPlan(fault_type="schema_drift", root_cause_component="distractors",
+                    description="harmless red herrings", reference_fix={})
+    for i in chosen:
+        kind = kinds[int(i)]
+        when = ts(1, int(rng.integers(9, 18)), int(rng.integers(0, 60)))
+        cid = "chg-" + hashlib.sha1(f"{incident_id}/{kind}".encode()).hexdigest()[:6]
+        author = ["dana@example.com", "lee@example.com", "sam@example.com"][int(rng.integers(0, 3))]
+        if kind == "sql":
+            m = models[int(rng.integers(0, len(models)))]
+            info = graph.node(m)
+            msg = _SQL_MESSAGES[int(rng.integers(0, len(_SQL_MESSAGES)))].format(m=info.name)
+            out.file_patches.append(FilePatch(path=info.path, find="", replace=f"-- {msg}\n"))
+            out.change_entries.append(ChangeEntry(change_id=cid, timestamp=when, author=author,
+                                                  message=msg, kind="model_sql", files=[info.path]))
+            out.distractors.append(f"comment-only SQL edit on {m}")
+        elif kind == "slow":
+            t = tables[int(rng.integers(0, len(tables)))]
+            out.extract_faults.append(ExtractFault(table=t, mode="slow"))
+            out.distractors.append(f"slow but complete extract of raw.{t}")
+        else:
+            name, value, msg = _VAR_DISTRACTORS[int(rng.integers(0, len(_VAR_DISTRACTORS)))]
+            out.var_overrides[name] = value
+            out.change_entries.append(ChangeEntry(change_id=cid, timestamp=when, author=author,
+                                                  message=msg, kind="dbt_var",
+                                                  files=["dbt_project.yml"]))
+            out.distractors.append(f"unused dbt var {name}")
+    return out
+
+
+def _combine(plan: FaultPlan | None, extra: FaultPlan | None) -> FaultPlan | None:
+    if extra is None:
+        return plan
+    if plan is None:
+        return extra
+    return plan.model_copy(update={
+        "file_patches": plan.file_patches + extra.file_patches,
+        "extract_faults": plan.extract_faults + extra.extract_faults,
+        "var_overrides": {**extra.var_overrides, **plan.var_overrides},
+    })
 
 
 # --------------------------------------------------------------------------- one day
@@ -230,15 +333,20 @@ def build_workspace(
 
     # Fault injection between the runs.
     plan = injector(ws, spec.params, np.random.default_rng(spec.seed)) if injector else None
-    changes = [distractor_change(spec.incident_id, spec.seed, d1.manifest)]
+    graph1 = LineageGraph.from_manifest(ws.manifest_path, ws.lineage_extras_path)
+    extra = make_distractors(spec.incident_id, spec.seed, graph1, plan)
+    if plan is not None:
+        plan = plan.model_copy(update={"distractors": extra.distractors})
+    changes = [distractor_change(spec.incident_id, spec.seed, d1.manifest)] + extra.change_entries
     if plan is not None:
         changes += plan.change_entries
+    _write_json(state / "distractors.json", extra.model_dump(mode="json"))
     changes.sort(key=lambda c: (c.timestamp, c.change_id))
     ws.changes_path.parent.mkdir(parents=True, exist_ok=True)
     ws.changes_path.write_text("".join(c.model_dump_json() + "\n" for c in changes))
 
     # Day 2 (incident day).
-    d2 = _run_day(ws, pspec, spec.incident_id, spec.seed, 2, gen, plan,
+    d2 = _run_day(ws, pspec, spec.incident_id, spec.seed, 2, gen, _combine(plan, extra),
                   _row_counts(d1.run), _exposure_ok(d1.run))
     _write_json(ws.manifest_path, normalize_manifest(d2.manifest, d2.run.run_id, ws.project_dir),
                 indent=None)
@@ -268,7 +376,10 @@ def rerun_day2(ws: Workspace, plan: FaultPlan | None, scratch: Path) -> RunRecor
     shutil.copytree(state_dir / "project", sws.project_dir)
     shutil.copyfile(state_dir / "warehouse.duckdb", sws.warehouse_path)
     gen = GeneratorState.from_dict(state["generator"])
-    out = _run_day(sws, pspec, state["incident_id"], state["seed"], 2, gen, plan,
+    extra = None  # distractors always run, so a clean rerun also proves they are harmless
+    if (state_dir / "distractors.json").exists():
+        extra = FaultPlan.model_validate_json((state_dir / "distractors.json").read_text())
+    out = _run_day(sws, pspec, state["incident_id"], state["seed"], 2, gen, _combine(plan, extra),
                    state["day1_row_counts"], state["day1_exposure_ok"])
     return out.run
 

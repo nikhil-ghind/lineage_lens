@@ -219,3 +219,20 @@ root_cause_component: <node id>
 Retrieval turns each file into one `Chunk` (`source` = `runbook` / `case_card`,
 `chunk_id` = the front-matter `id`). A case card's `nodes` = `[root_cause_component]`;
 a runbook's `nodes` = `[]`.
+
+## 13. Distractors (v1.4)
+
+Besides the docs change, the runner adds **2 harmless red herrings** to every incident,
+chosen with `default_rng([seed, 4])` from three kinds:
+
+| Kind | What is observable | Effect on data |
+|---|---|---|
+| `sql` | a comment line prepended to a model's SQL + a `model_sql` change entry ("refactor: tidy column aliases") | none |
+| `slow` | `WARN slow response … retry 1/3` then `INFO retry succeeded … loaded N rows` in the extract log | none (full load) |
+| `var` | an unused dbt var added to `dbt_project.yml` + a `dbt_var` change entry | none |
+
+Targets are **siblings of the root cause**: models or raw tables that feed the same
+downstream nodes as the root but are not on its path. They sit upstream of the likely
+alert, so an agent has to rule them out. They are recorded in `plan.json` `distractors`
+(never observable) and saved to `state_day1/distractors.json`. `rerun_day2` always
+applies them, so a clean validation rerun also proves they are harmless.

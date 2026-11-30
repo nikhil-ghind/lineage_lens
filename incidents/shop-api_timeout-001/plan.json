@@ -19,5 +19,9 @@
   ],
   "var_overrides": {},
   "change_entries": [],
-  "alert_node_override": null
+  "alert_node_override": null,
+  "distractors": [
+    "comment-only SQL edit on model.shop.dim_customers",
+    "slow but complete extract of raw.payments"
+  ]
 }
