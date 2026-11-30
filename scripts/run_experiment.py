@@ -8,7 +8,7 @@
 
 - Repeats come from the yaml (`repeats: {agent: 3, default: 1}`) unless --repeats is given.
 - Finished runs (an existing trace file) are skipped, so an interrupted run resumes.
-- `ANTHROPIC_API_KEY` is read from the environment or from a gitignored `.env` file.
+- `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` are read from the environment or from a gitignored `.env` file.
 - Output: <out>/<experiment>/<config>/<model>/<incident_id>__r<repeat>.json, then
   <out>/<experiment>/scores.csv (via scripts/score.py).
 """
@@ -151,9 +151,11 @@ def main(argv: list[str] | None = None) -> int:
           f"rough estimate ${est:.2f} (EST_TOKENS guesses; refine after the smoke test)")
     if args.dry_run or not jobs:
         return 0
-    if any(c != "heuristic" for c, *_ in jobs) and not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ANTHROPIC_API_KEY is not set (env or .env)", file=sys.stderr)
-        return 2
+    for prefix, var in (("claude", "ANTHROPIC_API_KEY"), ("gemini", "GEMINI_API_KEY")):
+        if any(c != "heuristic" and m.startswith(prefix) for c, m, *_ in jobs) \
+                and not os.environ.get(var):
+            print(f"{var} is not set (env or .env)", file=sys.stderr)
+            return 2
 
     run = _load_script("run")
     local = threading.local()  # diagnosers hold DuckDB connections: one set per thread

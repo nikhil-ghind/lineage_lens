@@ -3,3 +3,6 @@
 claude-haiku-5-5:  {input: 0.10, output: 0.50}
 claude-haiku-4-5:  {input: 1.00, output: 5.00}
 claude-sonnet-5-5: {input: 2.00, output: 10.00}
+# Google Gemini API (paid tier), launch price recorded 2026-11-30; list price from
+# 2027-01-01 is 1.50 / 7.50. Thinking tokens bill as output; cached input at ~0.1x.
+gemini-3.8-flash:  {input: 0.75, output: 3.75}

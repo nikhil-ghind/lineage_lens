@@ -74,6 +74,12 @@ def make_llm(model: str, exp: dict[str, Any], scripted: list[Any] | None,
              repeat: int = 0) -> LLMClient:
     if scripted is not None:
         return ScriptedLLM(list(scripted), model=model)
+    effort = exp.get("llm", {}).get("effort", "medium")
+    salt = f"r{repeat}" if repeat else ""
+    if model.startswith("gemini"):
+        from lineage_lens.llm.gemini import GeminiClient
+
+        return GeminiClient(model, effort=effort, cache_salt=salt)
     from lineage_lens.llm.claude import ClaudeClient
 
     return ClaudeClient(model, effort=exp.get("llm", {}).get("effort", "medium"),
