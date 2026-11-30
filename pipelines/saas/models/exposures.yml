@@ -1,0 +1,15 @@
+version: 2
+
+exposures:
+  - name: revenue_dashboard
+    type: dashboard
+    owner: {name: Finance, email: finance@example.com}
+    depends_on:
+      - ref('daily_revenue')
+      - ref('plan_revenue')
+  - name: customer_success_dashboard
+    type: dashboard
+    owner: {name: Customer Success, email: cs@example.com}
+    depends_on:
+      - ref('account_health')
+      - ref('fct_invoices')

@@ -1,0 +1,22 @@
+name: shop
+version: "1.0.0"
+config-version: 2
+profile: shop
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target"]
+
+vars:
+  logical_date: "2026-03-01"
+  valid_order_statuses: ["placed", "shipped", "completed", "returned"]
+  currency: "USD"
+
+models:
+  shop:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

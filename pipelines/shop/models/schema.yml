@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  # ---------------------------------------------------------------- staging
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: stg_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [placed, shipped, completed, returned]
+  - name: stg_payments
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+      - name: amount
+        data_tests: [not_null]
+
+  # ---------------------------------------------------------------- intermediate
+  - name: int_order_payments
+    columns:
+      - name: order_id
+        data_tests: [unique]
+  - name: int_orders_enriched
+    description: One row per valid order with product price and payment totals.
+    columns:
+      - name: order_id
+        data_tests: [unique]
+
+  # ---------------------------------------------------------------- marts
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique]
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests: [unique]
+  - name: fct_orders
+    description: One row per order with customer attributes.
+    meta:
+      ll_monitor: {date_column: order_date}
+    columns:
+      - name: order_id
+        data_tests: [unique]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+  - name: fct_payments
+    description: Incremental payments fact, loaded from the watermark onward.
+    meta:
+      ll_monitor: {date_column: payment_date}
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+  - name: mart_daily_revenue
+    columns:
+      - name: order_date
+        data_tests: [unique, not_null]
+  - name: mart_product_sales
+    columns:
+      - name: product_id
+        data_tests: [unique]
+  - name: mart_customer_ltv
+    columns:
+      - name: customer_id
+        data_tests: [unique]

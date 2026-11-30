@@ -1,0 +1,23 @@
+name: saas
+version: "1.0.0"
+config-version: 2
+profile: saas
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target"]
+
+vars:
+  logical_date: "2026-03-01"
+  billable_statuses: ["active", "trialing", "past_due", "canceled"]
+  tracked_event_types: ["login", "api_call", "export", "invite"]
+  churn_status: "canceled"
+
+models:
+  saas:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
