@@ -43,7 +43,7 @@ from lineage_lens.schemas import (
     Workspace,
 )
 from lineage_lens.tools import TOOLS, EvidenceLedger, make_context, node_to_table, table_to_node
-from lineage_lens.tools.diff import _model_sql, _uses_var
+from lineage_lens.tools.diff import model_sql, uses_var
 
 # Anomaly kind -> fault type.
 KIND_TO_FAULT: dict[str, FaultType] = {
@@ -205,12 +205,12 @@ class HeuristicDiagnoser:
             if node:
                 kind = "model_sql_error" if node in self._errored else "model_sql"
                 out.append(Anomaly(node, kind, ev, f"SQL changed: {path}"))
-        sql2 = _model_sql(self._ctx, 2)
+        sql2 = model_sql(self._ctx, 2)
         for var in d["var_changes"]:
             kind = "dbt_var_watermark" if "watermark" in var.lower() else "dbt_var"
             for path, sql in sql2.items():
                 node = path_to_node.get(path)
-                if node and _uses_var(sql, var):
+                if node and uses_var(sql, var):
                     out.append(Anomaly(node, kind, ev, f"dbt var {var} changed"))
         for t in d["extract_config_changes"]:
             for node in g.nodes:

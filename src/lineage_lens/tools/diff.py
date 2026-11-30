@@ -29,7 +29,7 @@ def _read_json(ctx: ToolContext, rel: str, default: Any) -> Any:
     return json.loads(p.read_text()) if p.is_file() else default
 
 
-def _model_sql(ctx: ToolContext, day: int) -> dict[str, str]:
+def model_sql(ctx: ToolContext, day: int) -> dict[str, str]:
     """{"models/marts/fct_orders.sql": text}"""
     root = safe_path(ctx.observable_dir, f"history/day{day}/models")
     if not root.is_dir():
@@ -70,7 +70,7 @@ def _dict_changes(before: dict[str, Any], after: dict[str, Any]) -> dict[str, An
             for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)}
 
 
-def _uses_var(sql: str, var: str) -> bool:
+def uses_var(sql: str, var: str) -> bool:
     return re.search(r"var\(\s*['\"]" + re.escape(var) + r"['\"]", sql) is not None
 
 
@@ -94,7 +94,7 @@ class InspectSchemaConfigDiff(BaseTool):
         cols = column_changes(_read_json(ctx, "history/day1/schema.json", {}),
                               _read_json(ctx, "history/day2/schema.json", {}))
 
-        sql1, sql2 = _model_sql(ctx, 1), _model_sql(ctx, 2)
+        sql1, sql2 = model_sql(ctx, 1), model_sql(ctx, 2)
         sql_diffs = {}
         for path in sorted(set(sql1) | set(sql2)):
             if sql1.get(path) != sql2.get(path):
@@ -127,8 +127,8 @@ class InspectSchemaConfigDiff(BaseTool):
                     "tables_added": [t for t in cols["tables_added"] if t == table],
                     "tables_removed": [t for t in cols["tables_removed"] if t == table]}
             sql_diffs = {p: d for p, d in sql_diffs.items() if p == info.path}
-            model_sql = sql1.get(info.path or "", "") + sql2.get(info.path or "", "")
-            var_changes = {v: c for v, c in var_changes.items() if _uses_var(model_sql, v)}
+            node_sql = sql1.get(info.path or "", "") + sql2.get(info.path or "", "")
+            var_changes = {v: c for v, c in var_changes.items() if uses_var(node_sql, v)}
             tname = table.split(".", 1)[1] if table and table.startswith("raw.") else None
             extract_changes = {t: c for t, c in extract_changes.items() if t == tname}
             entries = [e for e in entries
@@ -140,7 +140,7 @@ class InspectSchemaConfigDiff(BaseTool):
         targets += [table_to_node(g, t) for t in cols["tables"]]
         targets += [path_to_node.get(p) for p in sql_diffs]
         for v in var_changes:
-            targets += [path_to_node.get(p) for p, s in sql2.items() if _uses_var(s, v)]
+            targets += [path_to_node.get(p) for p, s in sql2.items() if uses_var(s, v)]
         for t in extract_changes:
             targets += [n for n in g.nodes if n.startswith("task.") and n.endswith(f".extract_{t}")]
         for e in entries:
