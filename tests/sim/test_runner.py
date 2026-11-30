@@ -75,6 +75,9 @@ def test_clean_run_has_no_alert(clean_build):
 @pytest.mark.slow
 def test_null_spike_incident(tmp_path):
     res = build_workspace(_spec(), TOY, tmp_path / "ws", null_spike_injector)
+    # a failing build (with skipped nodes) is also deterministic, in a different folder
+    again = build_workspace(_spec(), TOY, tmp_path / "other" / "ws", null_spike_injector)
+    assert _observable_hash(res.workspace) == _observable_hash(again.workspace)
     alert = Alert.model_validate_json(res.workspace.alert_path.read_text())
     assert alert == res.alert
     assert alert.signal == "test_failure"

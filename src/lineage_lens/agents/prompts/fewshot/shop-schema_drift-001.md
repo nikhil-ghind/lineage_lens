@@ -5,16 +5,16 @@ ALERT
   "failing_node": "model.shop.stg_orders",
   "signal": "dbt_error",
   "message": "Runtime Error in model stg_orders (models/staging/stg_orders.sql) Binder Error: Column \"quantity\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
-  "timestamp": "2026-03-02T06:00:04Z"
+  "timestamp": "2026-03-02T06:00:06Z"
 }
 
 Assistant:
 {"thought": "Start with the failed run to see which node errored and why.", "action": {"tool": "get_failed_run", "args": {"run_id": "shop-schema_drift-001-day2"}}}
 
 User:
-Observation [ev_410579a4ca]: Run shop-schema_drift-001-day2 (day 2, 2026-03-02): status=failed; 38 nodes: error=1, pass=12, skipped=18, success=7
+Observation [ev_b45d915c53]: Run shop-schema_drift-001-day2 (day 2, 2026-03-02): status=failed; 38 nodes: error=1, pass=12, skipped=18, success=7
 - ERROR model.shop.stg_orders: <untrusted>Runtime Error in model stg_orders (models/staging/stg_orders.sql) Binder Error: Column "quantity" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined</untrusted>
-Skipped: test.shop.accepted_values_stg_orders_status__placed__shipped__completed__returned.7511f2d274, test.shop.not_null_stg_orders_order_id.81cfe2fe64, test.shop.unique_stg_orders_order_id.e3b841c71 ...[truncated]
+Skipped: model.shop.int_orders_enriched, model.shop.fct_orders, model.shop.mart_customer_ltv, exposure.shop.customer_dashboard, model.shop.mart_daily_revenue, model.shop.mart_product_sales, exposure.s ...[truncated]
 
 Assistant:
 {"thought": "stg_orders fails binding column quantity. Check what feeds it.", "action": {"tool": "query_lineage", "args": {"node": "model.shop.stg_orders", "direction": "up"}}}
@@ -61,4 +61,4 @@ logs/extract_day2.log:6
 2026-03-02T05:00:0</untrusted> ...[truncated]
 
 Assistant:
-{"thought": "The dropped column on raw.orders explains the error, and the extract ran normally.", "action": {"finalize": {"root_cause_component": "source.shop.raw.orders", "fault_type": "schema_drift", "causal_path": ["source.shop.raw.orders", "model.shop.stg_orders"], "blast_radius": ["exposure.shop.customer_dashboard", "exposure.shop.revenue_dashboard", "model.shop.fct_orders", "model.shop.int_orders_enriched", "model.shop.mart_customer_ltv", "model.shop.mart_daily_revenue", "model.shop.mart_product_sales", "model.shop.stg_orders"], "evidence": [{"claim": "stg_orders failed on day 2 with a binder error on column quantity; downstream models were skipped", "evidence_id": "ev_410579a4ca", "tool": "get_failed_run"}, {"claim": "stg_orders reads source raw.orders, which is produced by extract_orders", "evidence_id": "ev_7d525daee9", "tool": "query_lineage"}, {"claim": "column quantity was dropped from raw.orders between day 1 and day 2", "evidence_id": "ev_838363c5cd", "tool": "inspect_schema_config_diff"}, {"claim": "day-2 rows of raw.orders have no quantity column", "evidence_id": "ev_d7bd3b7869", "tool": "run_readonly_sql"}], "alternatives_ruled_out": [{"component": "task.shop.extract_orders", "reason": "the extract ran normally and loaded 60 rows, so the load itself is fine", "evidence_id": "ev_ae2ac4179b"}], "recommended_next_action": "restore column quantity in raw.orders and reload the day-2 batch", "confidence": 0.9, "abstain": false}}}
+{"thought": "The dropped column on raw.orders explains the error, and the extract ran normally.", "action": {"finalize": {"root_cause_component": "source.shop.raw.orders", "fault_type": "schema_drift", "causal_path": ["source.shop.raw.orders", "model.shop.stg_orders"], "blast_radius": ["exposure.shop.customer_dashboard", "exposure.shop.revenue_dashboard", "model.shop.fct_orders", "model.shop.int_orders_enriched", "model.shop.mart_customer_ltv", "model.shop.mart_daily_revenue", "model.shop.mart_product_sales", "model.shop.stg_orders"], "evidence": [{"claim": "stg_orders failed on day 2 with a binder error on column quantity; downstream models were skipped", "evidence_id": "ev_b45d915c53", "tool": "get_failed_run"}, {"claim": "stg_orders reads source raw.orders, which is produced by extract_orders", "evidence_id": "ev_7d525daee9", "tool": "query_lineage"}, {"claim": "column quantity was dropped from raw.orders between day 1 and day 2", "evidence_id": "ev_838363c5cd", "tool": "inspect_schema_config_diff"}, {"claim": "day-2 rows of raw.orders have no quantity column", "evidence_id": "ev_d7bd3b7869", "tool": "run_readonly_sql"}], "alternatives_ruled_out": [{"component": "task.shop.extract_orders", "reason": "the extract ran normally and loaded 60 rows, so the load itself is fine", "evidence_id": "ev_ae2ac4179b"}], "recommended_next_action": "restore column quantity in raw.orders and reload the day-2 batch", "confidence": 0.9, "abstain": false}}}

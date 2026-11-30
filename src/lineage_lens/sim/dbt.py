@@ -46,12 +46,31 @@ def _clean(msg: str | None, project: Path) -> str:
     return " ".join(msg.split())
 
 
+def _stable_order(results: list[dict[str, Any]], manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    """Topological order of the manifest (lexicographic tie-break); unknown ids last."""
+    import networkx as nx
+
+    g = nx.DiGraph()
+    for section in ("nodes", "exposures", "sources"):
+        for uid, node in manifest.get(section, {}).items():
+            g.add_node(uid)
+            for dep in (node.get("depends_on") or {}).get("nodes", []):
+                g.add_edge(dep, uid)
+    rank = {uid: i for i, uid in enumerate(nx.lexicographical_topological_sort(g))}
+    return sorted(results, key=lambda r: (rank.get(r["unique_id"], len(rank)), r["unique_id"]))
+
+
 def node_results(
     run_results: dict[str, Any], manifest: dict[str, Any], log: LogWriter, project: Path,
 ) -> list[NodeResult]:
-    """One NodeResult per run_results entry; writes the dbt log lines (§3) in run order."""
+    """One NodeResult per run_results entry; writes the dbt log lines (§3).
+
+    Results are put in a fixed order first: dbt reports skipped nodes in a
+    nondeterministic order after an upstream failure, which would otherwise change the
+    logs, run records and evidence ids between identical builds.
+    """
     out = []
-    for r in run_results["results"]:
+    for r in _stable_order(run_results["results"], manifest):
         uid = r["unique_id"]
         node = (manifest.get("nodes", {}).get(uid)
                 or manifest.get("exposures", {}).get(uid)
