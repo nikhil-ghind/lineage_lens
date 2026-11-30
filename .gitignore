@@ -62,3 +62,7 @@ logs/
 !tests/fixtures/**
 tests/fixtures/**/__pycache__/
 tests/fixtures/**/target/
+
+# Human audit (blind key and pack stay local)
+audit/key.csv
+audit/pack/
