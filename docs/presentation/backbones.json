@@ -1,0 +1,34 @@
+[
+ {
+  "label": "Haiku 4.5",
+  "agent": 81.8,
+  "rag": 39.4,
+  "cost": 0.037,
+  "color": "8A9A9E",
+  "secs": 24
+ },
+ {
+  "label": "Haiku 5.5",
+  "agent": 86.4,
+  "rag": 37.9,
+  "cost": 0.004,
+  "color": "0F766E",
+  "secs": 17
+ },
+ {
+  "label": "Sonnet 5.5",
+  "agent": 95.5,
+  "rag": 48.5,
+  "cost": 0.065,
+  "color": "D97706",
+  "secs": 24
+ },
+ {
+  "label": "Gemini 3.8 Flash",
+  "agent": 100.0,
+  "rag": 43.9,
+  "cost": 0.037,
+  "color": "5EB8A8",
+  "secs": 81
+ }
+]
