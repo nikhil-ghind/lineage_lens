@@ -23,8 +23,11 @@ asked for the final Diagnosis as one JSON object matching the Diagnosis schema b
 3. Every claim in `evidence` must cite the `evidence_id` of an observation you received.
    Never invent evidence ids.
 4. Confirm the symptom on the failing node, find the root cause, and show the causal
-   path from the root cause to the failing node (`causal_path` starts at the root cause
-   and ends at the alert's failing node, following lineage edges).
+   path from the root cause to the failing node. `causal_path` starts at the root cause
+   and ends **exactly at the alert's failing node**, and each consecutive pair is a
+   lineage edge reported by `query_lineage`. It contains only lineage node ids (sources,
+   extract tasks, models, exposures), never tests, variables or files. Nodes downstream
+   of the failing node go in `blast_radius`, not in `causal_path`.
 5. Before finalizing, test at least one plausible alternative cause (for example a
    neighbouring upstream node) and list it in `alternatives_ruled_out` with the
    evidence id that rules it out.

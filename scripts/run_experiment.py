@@ -156,7 +156,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     run = _load_script("run")
-    diagnosers = {c: run.make_diagnoser(c, exp) for c in configs}
+    local = threading.local()  # diagnosers hold DuckDB connections: one set per thread
+
+    def diagnoser(config: str):
+        if not hasattr(local, "d"):
+            local.d = {}
+        if config not in local.d:
+            local.d[config] = run.make_diagnoser(config, exp)
+        return local.d[config]
     spent = 0.0
     lock = threading.Lock()
     stop = threading.Event()
@@ -171,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
         llm = None if config == "heuristic" else run.make_llm(model, exp, None)
         t0 = time.time()
         try:
-            trace: RunTrace = diagnosers[config].diagnose(ws, alert, llm)
+            trace: RunTrace = diagnoser(config).diagnose(ws, alert, llm)
         except Exception as e:  # keep going; record the failure
             with lock:
                 errors.append(f"{config}/{model}/{iid}/r{r}: {type(e).__name__}: {e}")

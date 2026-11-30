@@ -202,8 +202,7 @@ class AgentDiagnoser:
                             f"critic rejected {rejections} drafts; last missing: {missing}"
                         )
                         break
-                    say(f"Closure failed: missing {missing}. Gather the missing evidence, "
-                        "then finalize again.")
+                    say(closure_feedback(report, alert))
                     continue
 
                 # ---- tool call
@@ -276,6 +275,30 @@ class AgentDiagnoser:
         if _is_guard_block(result):
             usage.n_guard_blocks += 1
         return result, None
+
+
+CONDITION_HELP = {
+    "c1": "confirm the symptom on the failing node {failing} with a tool observation "
+          "(get_failed_run, search_task_logs or run_readonly_sql) and cite it",
+    "c2": "root_cause_component must be a lineage node id exactly as tools report it, and "
+          "you must have an observation about that node",
+    "c3": "causal_path must be a directed lineage path that STARTS at root_cause_component "
+          "and ENDS exactly at the alert's failing node {failing}, each step following a "
+          "lineage edge (check with query_lineage). Use only lineage node ids: no tests, "
+          "variables or files. Nodes downstream of {failing} belong in blast_radius, not "
+          "in causal_path",
+    "c4": "list at least one alternative in alternatives_ruled_out (a component other than "
+          "the root cause) with the evidence id of an observation that rules it out",
+    "c5": "every evidence item must cite an evidence_id from an observation you received",
+}
+
+
+def closure_feedback(report: ClosureReport, alert: Alert) -> str:
+    """Actionable critic feedback: what each failed condition requires (dev tuning)."""
+    lines = [f"- {c}: " + CONDITION_HELP.get(c, "condition not met").format(
+        failing=alert.failing_node) for c in report.missing]
+    return ("Closure check failed. Fix these, gathering more evidence if needed, then "
+            "finalize again:\n" + "\n".join(lines))
 
 
 def parse_step(text: str) -> tuple[PlannerTurn | None, str | None, str | None]:

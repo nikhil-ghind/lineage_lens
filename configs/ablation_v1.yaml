@@ -2,7 +2,7 @@ experiment: ablation_v1
 split: test
 repeats: {agent: 3, default: 1}   # cut 16: repeats only for config 5
 budgets: {max_tool_calls: 15, max_critic_rejections: 2, max_tokens_total: 120000, wall_s: 300}
-retrieval: {k: 8, w_dense: 0.35, w_bm25: 0.35, w_lineage: 0.2, w_incident_day: 0.1, off_graph_share: 0.2}  # set by hand
+retrieval: {k: 8, w_dense: 0.25, w_bm25: 0.25, w_lineage: 0.4, w_incident_day: 0.1, off_graph_share: 0.2}  # set by hand
 llm: {effort: medium, max_tokens: 4000}
 configs: [alert_only, dense_rag, hybrid_rag, hybrid_lineage_rag, agent_no_critic, agent, heuristic]
 models: [claude-haiku-5-5]

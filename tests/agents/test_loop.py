@@ -163,7 +163,8 @@ def test_bad_output_does_not_crash():
     assert "unknown tool" in errors[1] and "invalid args" in errors[2]
     assert trace.usage.n_invalid_args == 2 and trace.usage.n_repeat_calls == 1
     assert len(trace.ledger) == 1
-    assert "Closure failed: missing c3, c4" in json.dumps(llm.calls[-1]["messages"][-1])
+    fb = json.dumps(llm.calls[-1]["messages"][-1])
+    assert "Closure check failed" in fb and "- c3:" in fb and "- c4:" in fb
     assert trace.diagnosis.abstain and "critic rejected 2" in trace.diagnosis.recommended_next_action
     assert llm.remaining == 0
 
