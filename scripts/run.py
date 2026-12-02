@@ -80,6 +80,10 @@ def make_llm(model: str, exp: dict[str, Any], scripted: list[Any] | None,
         from lineage_lens.llm.gemini import GeminiClient
 
         return GeminiClient(model, effort=effort, cache_salt=salt)
+    if model.startswith("qwen"):  # local open-weight backbone via Ollama (added after frozen-v1)
+        from lineage_lens.llm.ollama import OllamaClient
+
+        return OllamaClient(model, effort=effort, cache_salt=salt)
     from lineage_lens.llm.claude import ClaudeClient
 
     return ClaudeClient(model, effort=exp.get("llm", {}).get("effort", "medium"),

@@ -63,6 +63,7 @@ incidents the interval is wide.
 | Claude Haiku 5.5 | 0.379 | 0.864 | 0.843 | **0.004** |
 | Claude Sonnet 5.5 | 0.485 | 0.955 | 0.950 | 0.065 |
 | Gemini 3.8 Flash | 0.439 | **1.000** | **1.000** | 0.037 |
+| Qwen3.5-9B (local) | 0.258 | 0.697 | 0.670 | 0 (local) |
 
 Gemini 3.8 Flash (added after the freeze; same frozen agent, prompts, critic and budgets, run once
 with no tuning) diagnosed all 66 test incidents correctly, including the two classes every Claude
@@ -72,6 +73,17 @@ about 24 s for Sonnet 5.5). We checked its traces for leakage: it used only the 
 and no call touched gold labels or fault plans. Its cost uses third-party listed launch pricing
 ($0.75 / $3.75 per 1M tokens, rising to $1.50 / $7.50 on 2027-01-01), not Google's own page, so treat
 it as approximate. It was not run on the prompt-injection suite.
+
+Qwen3.5-9B (open-weight, run locally through Ollama, Q4_K_M quantization; added after the freeze;
+same frozen agent, prompts, critic and budgets, run once with no tuning; config
+`configs/backbones_qwen.yaml`) reached 0.697 agent joint accuracy (46/66) and 0.258 with dense RAG.
+It abstained on 11 of 66 incidents (coverage 0.833) and was correct on 46 of the 55 it answered
+(0.836); every answered diagnosis passed closure. It failed every join fan-out case (4/4 called
+duplicate delivery) and every upstream dependency failure case (6/6 wrong or abstained), and it
+abstained on all 4 stale incremental cases. 8 of its 11 abstentions came from running into the token
+or tool-call budget, 3 from the critic rejecting the final draft. It made 7.0 tool calls per incident
+(evidence precision 0.93) and took about 82 s per incident on a local Mac. No run hit the 300 s
+wall-time limit or the output token limit. It was not run on the prompt-injection suite.
 
 ## Cost
 
