@@ -1,0 +1,314 @@
+% LineageLens final report, IEEE conference format (IEEEtran).
+% Every result number in this file comes from results/tables.md (eval/report_tables.py,
+% freeze sha a4ffb8fe4f244ea1). Benchmark and corpus counts come from the repository data.
+% Citations are checked in docs/VERIFICATION_LOG.md.
+% House style: no em or en dashes anywhere, so never type two or three hyphens in a row.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\newcommand{\tool}[1]{\nolinkurl{#1}}
+
+\begin{document}
+
+\title{LineageLens: Lineage-Constrained Retrieval and an Evidence-Closure Gate for Diagnosing Failed Data Pipelines}
+
+\author{\IEEEauthorblockN{Anurag Bodapally and Nikhil Hiro Ghind}
+\IEEEauthorblockA{Department of Computer Engineering, San Jos\'e State University\\
+CMPE 258 Deep Learning, Fall 2026}}
+
+\maketitle
+
+\begin{abstract}
+When a data pipeline fails, the failing test is rarely the cause. An engineer has to walk the lineage graph back to a source table, a changed model or a configuration edit, and rule out the other changes that happened in the same window. We study whether a large language model (LLM) agent can do this read-only investigation reliably, and whether two design choices help: (1) a retrieval reranker that adds lineage proximity and temporal overlap to lexical and dense scores, and (2) an evidence-closure gate that withholds a diagnosis until five conditions hold against a tool-observation ledger. We build an executable benchmark of 30 incidents over three dbt and DuckDB pipelines and six fault types, each validated by running the broken pipeline, applying a hidden fix and re-running, and we hold out whole topologies for testing. On 20 held-out cases with Gemini 3.8 Flash, the lineage reranker raises the rate at which the root cause's own document reaches the top five from 0.35 to 0.60, but single-call diagnosis accuracy does not change (0.45 in both cases). A tool-using agent reaches 0.95 joint top-1 accuracy against 0.45 for the best single-call configuration (exact McNemar $p=0.002$). The gates never released a wrong answer with Gemini, but the agent without a gate was already right whenever it answered, so the gates lowered coverage, to 0.70 with a rule-based checker and to 0.85 with an LLM critic. In exchange, the agent observed more of each case's curated evidence: recall rose from 0.49 to 0.74 with the checker and to 0.71 with the critic. With the open-weight Qwen3.5-9B, accuracy falls to between 0.10 and 0.30, and the LLM critic blocked four answers, all of which would have been wrong. No configuration attempted a write.
+\end{abstract}
+
+\begin{IEEEkeywords}
+root cause analysis, LLM agents, retrieval-augmented generation, data lineage, data pipelines, abstention
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Modern analytics pipelines are graphs of tables, transformation models and tests. When a test fails, the visible symptom is usually several hops away from its cause: a source delivered duplicate rows, a column changed type, a join was edited, or an orchestrator setting moved the run date. Diagnosis means connecting the symptom to a cause and excluding the other changes that happened at the same time.
+
+LLM agents are a natural fit for this, and prior work on cloud incidents supports the idea. Roy et al.\ found that a ReAct agent that can fetch logs, metrics and database records performs competitively with retrieval baselines while giving highly increased factual accuracy \cite{roy2024}. The same literature also shows how hard the task is. On OpenRCA the best model with a purpose-built agent solved only 11.34\% of failure cases \cite{openrca}. On ELT-Bench the best agent correctly generated only 3.9\% of data models, at \$4.30 and 89.3 steps per pipeline \cite{eltbench}. Telemetry can also be manipulated to mislead AIOps agents \cite{pasquini}.
+
+Data pipelines have one property that cloud incidents lack: the causal skeleton is published. A dbt project's \texttt{manifest.json} lists every dependency exactly, so the graph does not have to be inferred. We ask whether that skeleton can be used in two places:
+
+\begin{itemize}
+\item \textbf{Contribution 1, lineage-aware reranking.} Retrieval candidates are scored by a weighted sum of dense similarity, BM25, lineage proximity to the failing node and temporal overlap with the failure window.
+\item \textbf{Contribution 2, an evidence-closure gate.} No diagnosis is released until five conditions hold against an append-only ledger of tool observations. We compare a deterministic checker with an LLM critic that judges the same five conditions.
+\end{itemize}
+
+We also contribute an executable benchmark with topology-level holdout, and we report results for one fixed API model and one open-weight transfer model. Several results are negative or mixed, and we report them as measured.
+
+\section{Related Work}
+
+\textbf{LLM root cause analysis.} RCACopilot diagnoses cloud incidents with retrieved, summarized diagnostic information and reports a micro-F1 of 0.766 against a macro-F1 of 0.533, which shows that accuracy drops on rare categories \cite{rcacopilot}. It also found that summarized diagnostic information (0.766 micro-F1) beat raw information (0.689), and that adding further sources lowered accuracy. We follow both lessons: we report macro-F1, and we index short documents while fetching raw data only through tools. OpenRCA \cite{openrca} and Roy et al.\ \cite{roy2024} evaluate agents on multi-source software telemetry. RCAEval provides 735 microservice failure cases and fifteen reproducible classical baselines \cite{rcaeval}. Our classical baseline is a rule-based heuristic built for our setting, not one of the RCAEval baselines.
+
+\textbf{Evidence closure.} Cloud-OpsBench, a 2026 preprint with 754 runtime-verified cases across 57 fault types on microservice workloads, reports Joint RCA Accuracy and finds that models often name the right root cause without achieving evidence closure \cite{cloudopsbench}. It measures closure as an evaluation metric. LineageLens enforces closure as a release gate on data pipeline diagnoses, and we measure what the gate costs and what it catches.
+
+\textbf{Data pipeline benchmarks.} ELT-Bench evaluates agents that build ELT pipelines \cite{eltbench}. ELT-Bench-Verified found that most failed transformation tasks in ELT-Bench contained benchmark-attributable errors, such as rigid evaluation scripts, ambiguous specifications and incorrect ground truth \cite{eltverified}. This is why every one of our cases is validated by execution. Flow-Bench provides 6,352 workflow executions with graph representations, but its anomalies are CPU and disk throttling rather than data faults, and it has no diagnosis labels \cite{flowbench}.
+
+\textbf{Evaluation methodology.} AgentDojo scores utility and attack success separately \cite{agentdojo}. RAGChecker provides separate diagnostic metrics for the retrieval and generation modules \cite{ragchecker}. Our retriever and generator attribution follows that separation, with a simpler rule of our own (Section~\ref{sec:metrics}).
+
+\section{Benchmark}
+\label{sec:benchmark}
+
+\textbf{Pipelines.} We wrote three dbt projects on DuckDB: \emph{orders} (9 models), \emph{subscriptions} (10 models) and \emph{ad\_events} (10 models). Each has staging, intermediate and fact layers, dbt tests and a downstream exposure. A seeded generator produces the raw source data. A small simulated orchestrator writes task logs and a run configuration. We chose it over Airflow because a real scheduler adds setup cost and nondeterminism without adding anything we measure.
+
+\textbf{Faults.} Each case injects one of six fault types: schema drift, null rate spike, duplicate delivery, late or missing partition, join fan-out, and configuration error. The last is off-graph: its cause is the orchestrator configuration, which lineage cannot reach. Each topology has 10 cases, and every fault type appears in every topology.
+
+\textbf{Distractors.} In early runs every case contained exactly one change, and a rule that blames the nearest changed component was enough to solve them. Real incidents contain several concurrent and mostly harmless changes, so every case also carries exactly two distractors. Each is one of a benign configuration change, a comment-only model edit, a new constant column on a raw extract, or nulls in a raw column that no tested output uses. In 24 of the 30 cases one distractor sits upstream of the failing node, so lineage alone cannot rule it out.
+
+\textbf{Validation by execution.} A case is accepted only after the following steps: the broken pipeline fails in the intended way; the distractors alone build and pass; a hidden reference fix is applied with the distractors kept; and the hidden data assertions then pass. Each case's hidden label records the root cause component, fault type, gold causal path, blast radius and expected evidence. Every expected evidence query must return its stated result on the broken data, and, where the label states one, its stated result on the fixed data. The gold causal path must be a real path in the lineage graph, and the stored label must equal the label regenerated from a fresh run. We chose this automated validation over the sampled blinded human audit planned in the proposal, because it checks every case rather than a sample and targets the label errors that ELT-Bench-Verified found, such as incorrect ground truth \cite{eltverified}. Root causes follow a fixed naming convention that is stated in the task prompt for every configuration: data faults are attributed to the raw source table, join fan-out to the changed model, and configuration faults to the orchestrator configuration.
+
+\textbf{Split and leakage control.} The development split is the 10 \emph{orders} cases. The test split is the 20 cases on the other two topologies, so no test pipeline is seen during tuning. Each label carries a canary string. Automated tests check that no canary, fix description or hidden hypothesis appears in any visible case file or in the retrieval corpus, that case cards come only from development cases, and that the evaluated code never opens a hidden file.
+
+\textbf{Retrieval corpus.} The corpus has 73 documents: 7 fault-type runbooks, 55 component documents describing models and sources across the three pipelines, 1 reference document, and 10 past-incident case cards. The case cards are written from development labels only. A case's own card is excluded when that case is evaluated, and at most one case card can appear in any top-five list.
+
+\section{System}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, minimum height=6mm, inner sep=3pt, align=center},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (alert) {Failed\\run};
+\node[box, right=of alert] (plan) {Planner};
+\node[box, right=of plan] (exec) {Executor};
+\node[box, right=of exec] (ledger) {Evidence\\ledger};
+\node[box, right=of ledger] (gate) {Gate};
+\node[box, below=6mm of exec] (tools) {6 read-only\\tools};
+\node[box, below=6mm of gate, align=center] (out) {Diagnosis\\or abstain};
+\draw[arr] (alert) -- (plan);
+\draw[arr] (plan) -- (exec);
+\draw[arr] (exec) -- (ledger);
+\draw[arr] (ledger) -- (gate);
+\draw[arr] (exec) -- (tools);
+\draw[arr] (tools) -| (ledger);
+\draw[arr] (gate) -- (out);
+\draw[arr] (gate.north) -- ++(0,4mm) -| node[pos=0.25, above] {closure incomplete: probe again} (plan.north);
+\end{tikzpicture}
+\caption{The agent loop (configurations 5a to 5c). The planner chooses what to examine, the executor issues one typed tool call, every observation is appended to the ledger, and the gate checks closure against the ledger before release.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Tools and guardrails.} The agent has six typed, read-only tools: \tool{get_failed_run}, \tool{search_task_logs}, \tool{query_lineage}, \tool{inspect_schema_config_diff}, \tool{run_readonly_sql} and \tool{retrieve_runbook_or_incident}. Inputs and outputs are schema validated, and results are bounded in size. SQL runs only through 11 parameterized SELECT templates, each of which can also be run under EXPLAIN, with a 50 row limit, on a DuckDB connection opened read-only. Identifiers are validated against the catalog, and any statement that contains a write keyword is rejected. The agent has no shell access. Logs, table values and documents are treated as untrusted data: they are cleaned, length bounded, flagged when they match instruction-like patterns, and fenced in the prompt. Every call is appended to a hash-chained ledger with its arguments, latency and a result hash, and every ledger entry has an evidence identifier that can be replayed.
+
+\textbf{Lineage.} The dbt manifest is loaded into a directed graph (networkx). It supports upstream and downstream queries, shortest paths and blast radius.
+
+\textbf{Retrieval and the reranker.} BM25 uses \texttt{rank\_bm25}. Dense retrieval uses BAAI/bge-small-en-v1.5, a 33.4M parameter model with 384-dimensional embeddings \cite{bge}, ranked by cosine similarity. Both scores are min-max normalized per query. The reranker scores a document $x$ for a case as
+\begin{equation}
+s(x) = a\,\mathrm{dense}(x) + b\,\mathrm{bm25}(x) + c\,\mathrm{lin}(x) + d\,\mathrm{temp}(x).
+\end{equation}
+Here $\mathrm{lin}(x) = 1/(1+h)$, where $h$ is the number of hops that the document's component sits upstream of the nearest failing node. Documents about downstream or unrelated components, tests, and documents with no component score 0. $\mathrm{temp}(x)$ is 1 if the document's component changed between the last successful run and the failed run (model SQL, raw schema or orchestrator configuration), and 0 otherwise. Both signals use only the case's visible files. Two of the five slots are always reserved for off-graph documents, so infrastructure and configuration causes can still surface.
+
+\textbf{Weight tuning.} Weights were chosen on the development split only, by the end-task accuracy of the open-weight model, with a fixed tie-break order. Stage one compared five dense and BM25 balances, and BM25 alone ($a=0$, $b=1$) won. Our ``hybrid'' configuration is therefore BM25-only after tuning, and the comparison between configurations 2 and 3 is effectively dense against lexical retrieval. Stage two searched $c, d \in \{0, 0.25, 0.5, 1\}$ and selected $c=0.25$, $d=1$. On 10 development cases one case is worth 0.1, so the tuned weights are a reasonable setting rather than a precise optimum.
+
+\textbf{Agent loop.} The planner and the executor are separate LLM calls (Fig.~\ref{fig:arch}). The planner keeps a list of hypotheses and names the next tool and its purpose, but never its arguments. The executor turns that into exactly one schema-constrained call, and a separate call writes the final diagnosis from the ledger. Every agent run first records one seed retrieval with configuration 4's reranker. Separately from the seed, the budget is 10 tool calls and 3 release attempts. If the planner has not asked to diagnose after 6 calls, a diagnosis is forced once, so a gate has budget left to act on its own feedback.
+
+\textbf{The five closure conditions.} C1: an observation from \texttt{get\_failed\_run} lists a failing node. C2: the named root cause resolves to a component of the pipeline or to the orchestrator configuration. C3: a lineage observation connects the root cause to a failing node. For a configuration cause, an observed configuration change plus matching log hits are required instead. C4: a SQL or diff observation examined some component other than the root cause; lineage walks and retrieval do not count. C5: the diagnosis cites at least one ledger entry, every cited identifier exists and succeeded, every cited document was actually retrieved, and at least one cited entry examined the root cause. Configuration 5b checks these rules in code. Configuration 5c asks an LLM critic to judge the same five conditions from the ledger, and the code releases the diagnosis only if all five are judged met. When closure fails, the failed conditions are fed back to the planner. When the budget runs out, the agent abstains, which counts as a valid output.
+
+\section{Experimental Setup}
+\label{sec:metrics}
+
+\textbf{Configurations.} Configuration 0 is a rule-based heuristic baseline with no LLM. It uses the same tools to blame the nearest upstream component that shows a change or an anomaly, in a fixed rule order. Configuration 1 sees only the alert. Configurations 2, 3 and 4 each make one LLM call with the top five documents from dense retrieval, from the tuned hybrid and from the lineage reranker. Configuration 5a is the agent without a gate, 5b adds the rule checker and 5c adds the LLM critic. All LLM configurations share one system prompt and one output schema.
+
+\textbf{Models.} The fixed model is Gemini 3.8 Flash, run on the Standard tier with thinking set to low, temperature 0 and seed 0, on all seven LLM configurations. The transfer model is Qwen3.5-9B, served locally by Ollama with Q4\_K\_M quantization, thinking off and a 16,384 token context window, on configurations 4, 5b and 5c. We found that Ollama's default context window silently drops the start of longer prompts. Our client therefore sets the context size on every request and raises an error if the server reports a token count that implies truncation. All Qwen numbers come from runs made after this fix.
+
+\textbf{Freeze.} Prompts, schema, weights, budgets, model settings, splits, the price manifest and a hash of every source file in the evaluated packages are recorded in a freeze manifest (sha a4ffb8fe4f244ea1). The test runner refuses to start if any of them differ.
+
+\textbf{Metrics.} The primary metric is joint top-1 accuracy: the root cause component and the fault type must both be right. An abstention counts as wrong for top-1. We also report coverage (the share of cases answered), accuracy when answering, macro-F1 over fault types, and the root document hit rate, which is the share of cases where the root cause's own component document is in the top five. A miss by a single-call configuration is attributed to the retriever when that document was not in the top five, and to the generator otherwise. For the gates, every blocked diagnosis is also scored as if it had been released. Intervals are 95\% percentile bootstrap intervals over cases (10,000 resamples, seed 0). Paired comparisons use an exact McNemar test. Costs are priced from the tokens of each call as if nothing had been cached.
+
+\textbf{Process and grounding metrics.} These were defined after the final runs and are computed from the saved ledgers without any new model call. They apply to the configurations that leave a ledger (0, 5a, 5b and 5c). Process metrics count valid calls, exact repeats (same tool and arguments as an earlier call), near repeats (same tool, probe and examined components), and useful calls (calls the final diagnosis cites). Evidence recall is the share of a label's curated root-cause evidence items that some successful observation covered. Cited precision is the share of ledger entries cited by released diagnoses that match curated evidence: a root-cause item, a distractor item, the gold causal path, or a retrieval that returned a relevant document. Matching is at the level of what was examined (tool, table, model, configuration key or log), not the exact predicate, so it is lenient. Verification re-runs every cited entry against the read-only warehouse and compares result hashes. The blast radius of each answered diagnosis is computed from its root cause through the lineage graph, with the same function that produced the labels, rather than generated by the model: lineage gives it exactly, so asking a model to enumerate it would add nothing.
+
+\textbf{Changes from the proposal.} After instructor feedback, the benchmark has 30 incidents over 6 fault types instead of at least 60 over 14, and we use two models instead of three: one fixed API model and one open-weight transfer model. We split the proposal's fifth configuration into 5a, 5b and 5c to compare a rule checker with an LLM critic. The classical baseline is our own heuristic rather than RCAEval methods, which target microservice telemetry \cite{rcaeval}. We wrote three dbt projects instead of injecting faults into ELT-Bench schemas. Splits hold out whole topologies, and every fault type appears in both splits. The web application became a static trace viewer. The prompt injection suite was not run. Label quality rests on automated validation instead of a human audit (Section~\ref{sec:benchmark}). The output drops the proposed recommended next action, because it cannot be scored reproducibly without a human judge. The blast radius is derived from the diagnosis as described above.
+
+\section{Results}
+
+All numbers are on the 20 held-out test cases unless stated otherwise. With $n=20$, one case is worth 0.05, and most intervals are wide.
+
+\begin{table}[t]
+\caption{Ablation on the test split (20 cases). Cov.: coverage. Acc.ans.: accuracy when answering. Doc: root document hit rate. Cost and latency are per case.}
+\label{tab:ablation}
+\centering
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{llccccccc}
+\toprule
+Cfg & Model & Top-1 [95\% CI] & Cov. & Acc.ans. & F1$_M$ & Doc & \$ & s \\
+\midrule
+0 & none & 0.35 [0.15, 0.55] & 1.00 & 0.35 & 0.24 & & & \\
+1 & Gemini & 0.00 [0.00, 0.00] & 0.15 & 0.00 & 0.06 & & 0.0019 & 4.6 \\
+2 & Gemini & 0.25 [0.10, 0.45] & 0.30 & 0.83 & 0.28 & 0.30 & 0.0026 & 4.8 \\
+3 & Gemini & 0.45 [0.25, 0.65] & 0.55 & 0.82 & 0.59 & 0.35 & 0.0024 & 4.2 \\
+4 & Gemini & 0.45 [0.25, 0.65] & 0.60 & 0.75 & 0.47 & 0.60 & 0.0027 & 5.0 \\
+5a & Gemini & 0.95 [0.85, 1.00] & 0.95 & 1.00 & 0.97 & & 0.0168 & 35.0 \\
+5b & Gemini & 0.70 [0.50, 0.90] & 0.70 & 1.00 & 0.80 & & 0.0375 & 65.8 \\
+5c & Gemini & 0.85 [0.70, 1.00] & 0.85 & 1.00 & 0.88 & & 0.0334 & 60.2 \\
+\midrule
+4 & Qwen & 0.25 [0.05, 0.45] & 0.50 & 0.50 & 0.23 & 0.60 & 0 & 14.2 \\
+5b & Qwen & 0.10 [0.00, 0.25] & 0.30 & 0.33 & 0.13 & & 0 & 126.0 \\
+5c & Qwen & 0.30 [0.10, 0.50] & 0.50 & 0.60 & 0.32 & & 0 & 133.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Paired differences in joint top-1 (test). ``A only'' and ``B only'' count cases that only the first or only the second configuration got right.}
+\label{tab:paired}
+\centering
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Model & A vs B & Diff. [95\% CI] & A only & B only & $p$ \\
+\midrule
+Gemini & 3 vs 2 & 0.20 [0.05, 0.40] & 4 & 0 & 0.125 \\
+Gemini & 4 vs 3 & 0.00 [$-$0.15, 0.15] & 1 & 1 & 1.000 \\
+Gemini & 5a vs 4 & 0.50 [0.30, 0.70] & 10 & 0 & 0.002 \\
+Gemini & 5a vs 0 & 0.60 [0.40, 0.80] & 12 & 0 & $<$0.001 \\
+Gemini & 5b vs 5a & $-$0.25 [$-$0.45, $-$0.10] & 0 & 5 & 0.062 \\
+Gemini & 5c vs 5a & $-$0.10 [$-$0.25, 0.00] & 0 & 2 & 0.500 \\
+Gemini & 5c vs 5b & 0.15 [$-$0.10, 0.40] & 5 & 2 & 0.453 \\
+Qwen & 5c vs 5b & 0.20 [0.05, 0.40] & 4 & 0 & 0.125 \\
+\midrule
+Gem. vs Qwen & cfg 4 & 0.20 [0.05, 0.40] & 4 & 0 & 0.125 \\
+Gem. vs Qwen & cfg 5b & 0.60 [0.35, 0.85] & 13 & 1 & 0.002 \\
+Gem. vs Qwen & cfg 5c & 0.55 [0.35, 0.75] & 11 & 0 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Retrieval and the lineage reranker (contribution 1)}
+
+Table~\ref{tab:ablation} shows that lexical retrieval matters: configuration 3 answers 0.45 against 0.25 for dense retrieval. Configuration 3 got four cases right that configuration 2 missed, and the reverse never happened, but with only four discordant cases the McNemar test is not significant ($p=0.125$). The lineage reranker does what it was built for at the retrieval level: the root document hit rate rises from 0.35 to 0.60. This did not turn into more correct diagnoses. Joint top-1 is 0.45 for both configurations, the two configurations disagree on one case each ($p=1.000$), and macro-F1 drops from 0.59 to 0.47. Table~\ref{tab:attr} shows why. With the reranker, the number of misses blamed on the retriever falls from 6 to 5, while the number blamed on the generator rises from 5 to 6. A single call that sees the right document but no data still has to tell apart look-alike faults, and the reranker cannot do that for it. On the development split the reranker was ahead by 0.20 (2 cases to 0, $p=0.500$), but that is the split the weights were tuned on. The held-out result does not support an end-task gain from contribution 1 at this sample size.
+
+\begin{table}[t]
+\caption{Why single-call configurations missed (test). A miss is blamed on the retriever when the root cause's own document was not in the top five.}
+\label{tab:attr}
+\centering
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Config & Model & Misses & Retriever & Generator \\
+\midrule
+2 dense & Gemini & 15 & 10 & 5 \\
+3 hybrid & Gemini & 11 & 6 & 5 \\
+4 rerank & Gemini & 11 & 5 & 6 \\
+4 rerank & Qwen & 15 & 6 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tools and the agent}
+
+The largest effect in the study comes from letting the model investigate. The agent without a gate (5a) reaches 0.95 joint top-1 against 0.45 for configuration 4. It got 10 cases right that configuration 4 missed, and none the other way ($p=0.002$). It also beats the heuristic baseline by 0.60 ($p<0.001$). The baseline lists the right answer in its top three in 0.95 of cases, but it ranks another component first in most of them. On the development split, adding distractors was what pulled the baseline below a perfect score. The agent costs \$0.0168 and 35.0 s per case, against \$0.0027 and 5.0 s for configuration 4.
+
+\subsection{The evidence-closure gate (contribution 2)}
+
+\begin{table}[t]
+\caption{What the gates held back (test). Blocked answers are scored as if released (Right, Wrong). A withheld abstention is the model giving up, not a block.}
+\label{tab:gate}
+\centering
+\setlength{\tabcolsep}{2.2pt}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+Cfg & Model & Blocked & Right & Wrong & Failed conditions \\
+\midrule
+5b & Gemini & 5 & 5 & 0 & C3: 2, C4: 3 \\
+5c & Gemini & 2 & 2 & 0 & C3: 1, C5: 1 \\
+5b & Qwen & 8 & 4 & 4 & C1: 1, C3: 7, C4: 4, C5: 2 \\
+5c & Qwen & 4 & 0 & 4 & C3: 4, C4: 1, C5: 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With Gemini, both gates kept accuracy when answering at 1.00, but configuration 5a was already at 1.00, answering 19 of 20 cases and getting all 19 right. Every Gemini answer that either gate blocked would have been correct (Table~\ref{tab:gate}). The rule checker lowered coverage to 0.70 and the LLM critic to 0.85, and both roughly doubled cost per case (\$0.0375 and \$0.0334 against \$0.0168). Measured by accuracy, the gate caught nothing in this setting, because the agent produced no wrong answer for it to catch. The checker's blocks came from conditions C3 and C4: the agent named the right cause without tracing it through lineage or testing an alternative. This is the gap between correctness and closure that Cloud-OpsBench reports \cite{cloudopsbench}. The checker enforces it, at a price in coverage, and Section~\ref{sec:grounding} shows what it buys in grounding.
+
+With Qwen, the gate filtered both right and wrong answers. The rule checker blocked 8 diagnoses: 4 would have been right and 4 wrong. The LLM critic blocked 4, and all 4 would have been wrong. Configuration 5c reached 0.30 joint top-1 against 0.10 for 5b, with accuracy when answering at 0.60 against 0.33. We did not run 5a with Qwen, so the gate's effect for this model comes only from the counterfactual counts in Table~\ref{tab:gate}, not from a direct ablation. With both models the LLM critic blocked fewer answers than the rule checker.
+
+\subsection{Process and evidence grounding}
+\label{sec:grounding}
+
+\begin{table}[t]
+\caption{Process and grounding (test), computed from the saved ledgers after the runs. Calls: tool calls per case, seed retrieval included. Rep.: exact repeat rate. Use.: share of calls the final diagnosis cites. Rec.: evidence recall. Prec.: cited precision. Ver.: cited entries that reproduce their result hash.}
+\label{tab:grounding}
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{llccccccc}
+\toprule
+Cfg & Model & Calls & Valid & Rep. & Use. & Rec. & Prec. & Ver. \\
+\midrule
+0 & none & 14.8 & 1.00 & 0.00 & 0.15 & 0.78 & 1.00 & 1.00 \\
+5a & Gemini & 4.2 & 1.00 & 0.00 & 0.81 & 0.49 & 0.77 & 1.00 \\
+5b & Gemini & 6.3 & 1.00 & 0.00 & 0.76 & 0.74 & 0.89 & 1.00 \\
+5c & Gemini & 5.3 & 1.00 & 0.00 & 0.72 & 0.71 & 0.81 & 1.00 \\
+5b & Qwen & 10.8 & 1.00 & 0.31 & 0.40 & 0.43 & 0.65 & 1.00 \\
+5c & Qwen & 9.6 & 1.00 & 0.27 & 0.43 & 0.38 & 0.70 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:grounding} shows the benefit of the gate that accuracy does not capture. With Gemini, the rule checker raised evidence recall from 0.49 to 0.74, a paired difference of 0.25 [0.19, 0.32] (95\% paired bootstrap): recall was higher in 19 of 20 cases and lower in none. The LLM critic raised it by 0.22 [0.14, 0.30], higher in 15 cases and lower in none. Cited precision rose from 0.77 to 0.89 with the checker and to 0.81 with the critic. The proposal's target of 0.70 cited precision is met by all three Gemini agent configurations. Part of the recall gain comes from extra probing that the gate itself causes: the gated configurations make 6.3 and 5.3 calls per case against 4.2. This is how the gate is designed to work, but it means the gain is not free. Every cited observation, across all configurations, reproduced its recorded result when re-run. The heuristic baseline has the highest recall (0.78) because it runs a fixed list of 14.8 probes per case, but only 0.15 of its calls end up cited. The blast radius derived from each answered diagnosis matched the label exactly in every answered case of the three Gemini agent configurations, and in 0.33 to 0.70 of answered cases for the Qwen configurations. Because it follows from the root cause, it tracks component accuracy rather than adding an independent signal.
+
+\subsection{Transfer to an open-weight model}
+
+On the same frozen scaffold, Qwen3.5-9B trails Gemini by 0.20 on configuration 4 and by 0.60 and 0.55 on configurations 5b and 5c (Table~\ref{tab:paired}). Its own retrieval was the same: the root document hit rate is 0.60 for both models, because retrieval does not depend on the model. Table~\ref{tab:attr} confirms the gap is in the generator: 9 of Qwen's 15 configuration 4 misses had the right document in the top five. In the agent configurations, Qwen used more of the budget than Gemini (10.8 and 9.6 tool calls per case, against 6.3 and 5.3, counting the seed retrieval). Its calls were also less productive (Table~\ref{tab:grounding}): 0.31 and 0.27 of them exactly repeated an earlier call, although the executor is shown every earlier call and told not to repeat one, and only about 0.4 were cited. Its evidence recall (0.43 and 0.38) and cited precision (0.65 and 0.70) are below Gemini's. We report the repeats as a measured limitation rather than adding a guard that would change the scaffold for both models.
+
+\subsection{Stability, safety and cost}
+
+With the cache bypassed, three repeats of configurations 4, 5b and 5c with Qwen on a six-case stratified subset gave identical outcomes in every repeat, and those outcomes matched the final test run in every case. No configuration and model attempted a write, and every output was valid against the schema. The total Gemini spend for the project to date, including development, was \$2.381. In the final test run, actual Gemini spend per configuration ranged from \$0.038 (configuration 1) to \$0.413 (configuration 5b).
+
+\section{Discussion and Limitations}
+
+\textbf{What the evidence supports.} Tool access is what drives accuracy in this benchmark. The lineage reranker improves retrieval but not single-call accuracy on held-out topologies. A gate built on evidence closure keeps precision at 1.00 with a strong model, but it costs coverage, and there was no wrong answer for it to catch because the agent without a gate was already precise. What the gate did change is grounding: the gated agents observed substantially more of the curated evidence and cited it more precisely, partly through the extra probing the gate requests. With a weak model the LLM critic blocked only wrong answers, while the rule checker also blocked correct ones. Whether a gate is worth its cost depends on how often the model behind it is wrong. A deployment that cannot afford a single wrong diagnosis might still accept the coverage cost.
+
+\textbf{Threats to validity.} The test set has 20 cases, so one case moves accuracy by 0.05, and few comparisons reach significance. The pipelines and faults are synthetic and small, and we wrote both the benchmark and the system, although every case is validated by execution and the test topologies were held out from tuning. No human audited the labels: automated validation shows that each fault is real and that its fix repairs it, but not that a person reading the same evidence would name the same root cause. The reranker weights were tuned with the open-weight model, which may not suit the Gemini model. The tuned hybrid gives zero weight to dense similarity, so configuration 3 is lexical retrieval in practice. Configuration 5a was not run with Qwen. The prompt injection suite was not run, so we report no attack success rate. The guardrails and the zero write attempts are the only safety evidence. Our retriever and generator attribution is a simple rule of our own, not the RAGChecker metrics. The process and grounding metrics were defined after the runs, and their matching rules are lenient (Section~\ref{sec:metrics}). Finally, we discovered silent context truncation in local serving during development. All results shown come from runs after the fix, but it is a general hazard for open-weight comparisons.
+
+\section{Conclusion}
+
+LineageLens is a read-only diagnostic agent for failed data pipelines, evaluated on an executable benchmark with topology-level holdout. Tool use raised joint top-1 accuracy from 0.45 to 0.95. Lineage-aware reranking raised the root document hit rate from 0.35 to 0.60 without improving single-call accuracy. An evidence-closure gate never released a wrong Gemini answer. It reduced coverage, because the agent without a gate made no errors for it to catch, but it raised the share of curated evidence the agent observed from 0.49 to 0.74 and improved cited precision. With a 9B open-weight model, accuracy fell sharply, and the LLM critic's blocks were all of answers that would have been wrong. Next steps are a larger test set, the injection suite, and a Qwen run without a gate to measure the gate's effect on a weaker model directly.
+
+\section*{Reproducibility}
+
+Code, benchmark cases (including an archive of the exact case files used in the runs), frozen configuration, run outputs and a static HTML trace viewer for every test case and configuration are in the project repository (\url{https://github.com/nikhil-ghind/lineage_lens}). The results tables are generated from run outputs by \texttt{eval/report\_tables.py}, and the citation checks are recorded in \texttt{docs/VERIFICATION\_LOG.md}.
+
+\begin{thebibliography}{99}
+
+\bibitem{roy2024} D.~Roy, X.~Zhang, R.~Bhave, C.~Bansal, P.~Las-Casas, R.~Fonseca, and S.~Rajmohan, ``Exploring LLM-based agents for root cause analysis,'' in \emph{Companion Proc. 32nd ACM Int. Conf. Found. Softw. Eng. (FSE Companion)}, 2024, pp. 208-219, doi: 10.1145/3663529.3663841.
+
+\bibitem{openrca} J.~Xu \emph{et al.}, ``OpenRCA: Can large language models locate the root cause of software failures?'' in \emph{Proc. Int. Conf. Learn. Representations (ICLR)}, 2025.
+
+\bibitem{eltbench} T.~Jin, Y.~Zhu, and D.~Kang, ``ELT-Bench: An end-to-end benchmark for evaluating AI agents on ELT pipelines,'' arXiv:2504.04808, 2025.
+
+\bibitem{pasquini} D.~Pasquini, E.~M.~Kornaropoulos, G.~Ateniese, O.~Akgul, A.~Theocharis, and P.~Efstathopoulos, ``When AIOps become `AI Oops': Subverting LLM-driven IT operations via telemetry manipulation,'' in \emph{Proc. 35th USENIX Security Symp.}, 2026.
+
+\bibitem{rcacopilot} Y.~Chen \emph{et al.}, ``Automatic root cause analysis via large language models for cloud incidents,'' in \emph{Proc. 19th Eur. Conf. Comput. Syst. (EuroSys)}, 2024, pp. 674-688, doi: 10.1145/3627703.3629553.
+
+\bibitem{flowbench} G.~Papadimitriou \emph{et al.}, ``Flow-Bench: A dataset for computational workflow anomaly detection,'' arXiv:2306.09930, 2023.
+
+\bibitem{rcaeval} L.~Pham, H.~Zhang, H.~Ha, F.~Salim, and X.~Zhang, ``RCAEval: A benchmark for root cause analysis of microservice systems with telemetry data,'' in \emph{Companion Proc. ACM Web Conf. (WWW Companion)}, 2025, pp. 777-780, doi: 10.1145/3701716.3715290.
+
+\bibitem{eltverified} C.~Zanoli, A.~Giovannini, T.~Jin, A.~Klimovic, and Y.~Perlitz, ``ELT-Bench-Verified: Benchmark quality issues underestimate AI agent capabilities,'' arXiv:2603.29399, 2026.
+
+\bibitem{agentdojo} E.~Debenedetti, J.~Zhang, M.~Balunovic, L.~Beurer-Kellner, M.~Fischer, and F.~Tramer, ``AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track}, 2024.
+
+\bibitem{ragchecker} D.~Ru \emph{et al.}, ``RAGChecker: A fine-grained framework for diagnosing retrieval-augmented generation,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track}, 2024.
+
+\bibitem{cloudopsbench} Y.~Wang, G.~Yu, H.~Huang, Y.~Huang, Z.~Wang, P.~Chen, and M.~R.~Lyu, ``Cloud-OpsBench: A reproducible benchmark for agentic root cause analysis in cloud systems,'' arXiv:2603.00468, 2026.
+
+\bibitem{bge} S.~Xiao, Z.~Liu, P.~Zhang, and N.~Muennighoff, ``C-Pack: Packaged resources to advance general Chinese embedding,'' arXiv:2309.07597, 2023.
+
+\end{thebibliography}
+
+\end{document}
