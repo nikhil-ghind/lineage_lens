@@ -1,0 +1,351 @@
+{
+  "run_uid": "dense_rag-saas-permission_failure-003-qwen3.5:9b-r0",
+  "incident_id": "saas-permission_failure-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:09:35.797221Z",
+  "alert": {
+    "run_id": "saas-permission_failure-003-day2",
+    "failing_node": "source.saas.raw.invoices",
+    "signal": "freshness",
+    "message": "raw.invoices last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"task.saas.extract_invoices\",\n  \"fault_type\": \"permission_failure\",\n  \"causal_path\": [\n    \"task.saas.extract_invoices\",\n    \"source.saas.raw.invoices\"\n  ],\n  \"blast_radius\": [\n    \"model.saas.daily_revenue\",\n    \"model.saas.fct_invoices\"\n  ],\n  \"evidence\": [\n    {\n      \"claim\": \"The extraction task failed to load invoice data because the API call returned an HTTP 403 Forbidden error.\",\n      \"evidence_id\": \"log-saas-day2-extract-0005\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Downstream model monitors report 0 rows for the current day, confirming data loss propagation from source to models.\",\n      \"evidence_id\": \"run-saas-day2\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"Downstream not_null tests passed on stg_invoices, indicating the schema definition is stable and the lack of rows is due to import failure.\",\n      \"evidence_id\": \"test-saas-day2-not_null_stg_invoices_invoice_id\"\n    },\n    {\n      \"component\": \"late_partition\",\n      \"reason\": \"The error log shows a 403 Forbidden response indicating an authentication/authorization issue rather than simply missing data in the next partition.\",\n      \"evidence_id\": \"log-saas-day2-extract-0005\"\n    }\n  ],\n  \"recommended_next_action\": \"Regenerate or update the credentials or permissions for the service account used by task.saas.extract_invoices to access the invoices API endpoint.\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0075",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0075",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:13Z INFO [source.saas.raw.accounts] MONITOR freshness OK: raw.accounts last loaded 1.5h ago\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "source.saas.raw.invoices"
+          ],
+          "timestamp": "2026-03-02T06:01:15Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:13Z INFO [source.saas.raw.accounts] MONITOR freshness OK: raw.accounts last loaded 1.5h ago\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago",
+      "target_nodes": [
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0005",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0005",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:03Z INFO [task.saas.extract_subscriptions] loaded 25 rows into raw.subscriptions\n2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:05Z ERROR [task.saas.extract_invoices] GET https://api.example.com/v1/invoices?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to invoices\n2026-03-02T05:00:06Z ERROR [task.saas.extract_invoices] extract failed for raw.invoices partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_invoices"
+          ],
+          "timestamp": "2026-03-02T05:00:05Z"
+        },
+        "scores": {
+          "dense": 0.9154783492707218,
+          "bm25": 0.39199729119491095,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.22886958731768045
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:03Z INFO [task.saas.extract_subscriptions] loaded 25 rows into raw.subscriptions\n2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:05Z ERROR [task.saas.extract_invoices] GET https://api.example.com/v1/invoices?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to invoices\n2026-03-02T05:00:06Z ERROR [task.saas.extract_invoices] extract failed for raw.invoices partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.saas.extract_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0006",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:05Z ERROR [task.saas.extract_invoices] GET https://api.example.com/v1/invoices?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to invoices\n2026-03-02T05:00:06Z ERROR [task.saas.extract_invoices] extract failed for raw.invoices partition=2026-03-02; loaded 0 rows\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_invoices"
+          ],
+          "timestamp": "2026-03-02T05:00:06Z"
+        },
+        "scores": {
+          "dense": 0.7804337168814311,
+          "bm25": 0.3036828195851934,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.1951084292203578
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:05Z ERROR [task.saas.extract_invoices] GET https://api.example.com/v1/invoices?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to invoices\n2026-03-02T05:00:06Z ERROR [task.saas.extract_invoices] extract failed for raw.invoices partition=2026-03-02; loaded 0 rows\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+      "target_nodes": [
+        "task.saas.extract_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-permission_failure-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.invoices: raw.invoices last loaded 25.5h ago; row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)",
+          "source": "run_summary",
+          "nodes": [
+            "source.saas.raw.invoices",
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.646644981661385,
+          "bm25": 0.7646038681722612,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.16166124541534624
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-permission_failure-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.invoices: raw.invoices last loaded 25.5h ago; row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)",
+      "target_nodes": [
+        "source.saas.raw.invoices",
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0077",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0077",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [model.saas.daily_revenue] MONITOR row_count FAILED: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)",
+          "source": "log",
+          "nodes": [
+            "model.saas.daily_revenue"
+          ],
+          "timestamp": "2026-03-02T06:01:17Z"
+        },
+        "scores": {
+          "dense": 0.6277095295143842,
+          "bm25": 0.7946612387941302,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.15692738237859605
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [model.saas.daily_revenue] MONITOR row_count FAILED: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)",
+      "target_nodes": [
+        "model.saas.daily_revenue"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+          "text": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.5800623007349858,
+          "bm25": 0.1341143478102975,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.14501557518374644
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.5780471462424769,
+          "bm25": 0.1341143478102975,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.14451178656061922
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_int_invoices_with_plan_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_int_invoices_with_plan_invoice_id",
+          "text": "test not_null_int_invoices_with_plan_invoice_id on model.saas.int_invoices_with_plan: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.int_invoices_with_plan"
+          ],
+          "timestamp": "2026-03-02T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.5750451173623323,
+          "bm25": 0.13116633628491278,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.14376127934058308
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_invoices_with_plan_invoice_id on model.saas.int_invoices_with_plan: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.int_invoices_with_plan"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.saas.extract_invoices",
+    "fault_type": "permission_failure",
+    "causal_path": [
+      "task.saas.extract_invoices",
+      "source.saas.raw.invoices"
+    ],
+    "blast_radius": [
+      "model.saas.daily_revenue",
+      "model.saas.fct_invoices"
+    ],
+    "evidence": [
+      {
+        "claim": "The extraction task failed to load invoice data because the API call returned an HTTP 403 Forbidden error.",
+        "evidence_id": "log-saas-day2-extract-0005",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Downstream model monitors report 0 rows for the current day, confirming data loss propagation from source to models.",
+        "evidence_id": "run-saas-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Downstream not_null tests passed on stg_invoices, indicating the schema definition is stable and the lack of rows is due to import failure.",
+        "evidence_id": "test-saas-day2-not_null_stg_invoices_invoice_id"
+      },
+      {
+        "component": "late_partition",
+        "reason": "The error log shows a 403 Forbidden response indicating an authentication/authorization issue rather than simply missing data in the next partition.",
+        "evidence_id": "log-saas-day2-extract-0005"
+      }
+    ],
+    "recommended_next_action": "Regenerate or update the credentials or permissions for the service account used by task.saas.extract_invoices to access the invoices API endpoint.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2385,
+    "output_tokens": 7251,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 218.302,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

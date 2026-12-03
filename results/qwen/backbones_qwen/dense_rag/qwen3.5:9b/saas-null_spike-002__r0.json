@@ -1,0 +1,352 @@
+{
+  "run_uid": "dense_rag-saas-null_spike-002-qwen3.5:9b-r0",
+  "incident_id": "saas-null_spike-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:04:14.253755Z",
+  "alert": {
+    "run_id": "saas-null_spike-002-day2",
+    "failing_node": "model.saas.fct_invoices",
+    "signal": "test_failure",
+    "message": "not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:00:36Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.saas.fct_invoices\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.<project>.raw.invoices\", \"model.saas.fct_invoices\"], \"blast_radius\": [\"model.saas.fct_invoices\", \"exposure.saas.invoices_dashboard\"], \"evidence\": [{\"claim\": \"not_null test failure on day 2 with 8 NULL values in account_id column\", \"evidence_id\": \"[test-saas-day2-not_null_fct_invoices_account_id]\", \"tool\": \"retrieve\"}, {\"claim\": \"test passed on day 1, indicating data quality was previously acceptable\", \"evidence_id\": \"[test-saas-day1-not_null_fct_invoices_account_id]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"unique constraint violation\", \"reason\": \"unique_fct_invoices_invoice_id test passes on both days\", \"evidence_id\": \"[test-saas-day2-unique_fct_invoices_invoice_id]\"}, {\"component\": \"upstream dependency failure causing errors\", \"reason\": \"run_summary shows 0 node(s) errored, only test failed\", \"evidence_id\": \"[run-saas-day2]\"}, {\"component\": \"config_error in dbt project\", \"reason\": \"model builds successfully before test phase\", \"evidence_id\": \"[log-saas-day2-dbt-0036]\"}], \"recommended_next_action\": \"Investigate upstream source for account_id field - check if source schema changed, data feed became unreliable, or if there's a filtering/merging logic change in the materialization that introduced NULL values for accounts that were previously populated\", \"confidence\": 0.85, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-saas-day2-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: fail (Got 8 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: fail (Got 8 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.760180920254935,
+          "bm25": 0.41655206745549084,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.19004523006373375
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0036",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0036",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:34Z INFO [test.saas.not_null_fct_events_daily_event_id.3d5e16e57b] PASS\n2026-03-02T06:00:35Z INFO [test.saas.not_null_fct_invoices_account_id.edb1de1fb6] START test not_null_fct_invoices_account_id\n2026-03-02T06:00:36Z ERROR [test.saas.not_null_fct_invoices_account_id.edb1de1fb6] FAIL Got 8 results, configured to fail if != 0\n2026-03-02T06:00:37Z INFO [test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f] START test not_null_int_invoices_with_plan_invoice_id",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.6726393589642741,
+          "bm25": 0.6838125855272987,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.16815983974106852
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:34Z INFO [test.saas.not_null_fct_events_daily_event_id.3d5e16e57b] PASS\n2026-03-02T06:00:35Z INFO [test.saas.not_null_fct_invoices_account_id.edb1de1fb6] START test not_null_fct_invoices_account_id\n2026-03-02T06:00:36Z ERROR [test.saas.not_null_fct_invoices_account_id.edb1de1fb6] FAIL Got 8 results, configured to fail if != 0\n2026-03-02T06:00:37Z INFO [test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f] START test not_null_int_invoices_with_plan_invoice_id",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_fct_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_fct_invoices_invoice_id",
+          "text": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:58Z"
+        },
+        "scores": {
+          "dense": 0.5839531073418249,
+          "bm25": 0.2631679656737099,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.14598827683545623
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_fct_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_fct_invoices_invoice_id",
+          "text": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:58Z"
+        },
+        "scores": {
+          "dense": 0.576703820830999,
+          "bm25": 0.2631679656737099,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.14417595520774976
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-null_spike-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failed tests: not_null_fct_invoices_account_id on model.saas.fct_invoices; all monitors passed",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.558423622368499,
+          "bm25": 0.45340290303848463,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.13960590559212474
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-null_spike-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failed tests: not_null_fct_invoices_account_id on model.saas.fct_invoices; all monitors passed",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+          "text": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.5054829227318031,
+          "bm25": 0.15221528935891127,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.12637073068295077
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_int_invoices_with_plan_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices test_failure not_null_fct_invoices_account_id: Got 8 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_int_invoices_with_plan_invoice_id",
+          "text": "test not_null_int_invoices_with_plan_invoice_id on model.saas.int_invoices_with_plan: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.int_invoices_with_plan"
+          ],
+          "timestamp": "2026-03-02T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.498435405172563,
+          "bm25": 0.146754066968335,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.12460885129314075
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_invoices_with_plan_invoice_id on model.saas.int_invoices_with_plan: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.int_invoices_with_plan"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.fct_invoices",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.<project>.raw.invoices",
+      "model.saas.fct_invoices"
+    ],
+    "blast_radius": [
+      "model.saas.fct_invoices",
+      "exposure.saas.invoices_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "not_null test failure on day 2 with 8 NULL values in account_id column",
+        "evidence_id": "[test-saas-day2-not_null_fct_invoices_account_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "test passed on day 1, indicating data quality was previously acceptable",
+        "evidence_id": "[test-saas-day1-not_null_fct_invoices_account_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "unique constraint violation",
+        "reason": "unique_fct_invoices_invoice_id test passes on both days",
+        "evidence_id": "[test-saas-day2-unique_fct_invoices_invoice_id]"
+      },
+      {
+        "component": "upstream dependency failure causing errors",
+        "reason": "run_summary shows 0 node(s) errored, only test failed",
+        "evidence_id": "[run-saas-day2]"
+      },
+      {
+        "component": "config_error in dbt project",
+        "reason": "model builds successfully before test phase",
+        "evidence_id": "[log-saas-day2-dbt-0036]"
+      }
+    ],
+    "recommended_next_action": "Investigate upstream source for account_id field - check if source schema changed, data feed became unreliable, or if there's a filtering/merging logic change in the materialization that introduced NULL values for accounts that were previously populated",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1768,
+    "output_tokens": 1226,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 42.787,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

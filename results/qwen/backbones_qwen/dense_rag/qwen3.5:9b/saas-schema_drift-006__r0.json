@@ -1,0 +1,353 @@
+{
+  "run_uid": "dense_rag-saas-schema_drift-006-qwen3.5:9b-r0",
+  "incident_id": "saas-schema_drift-006",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:19:48.452403Z",
+  "alert": {
+    "run_id": "saas-schema_drift-006-day2",
+    "failing_node": "model.saas.stg_accounts",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+    "timestamp": "2026-03-02T06:00:02Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"source.schema_change\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"model.saas.stg_accounts\"], \"blast_radius\": [\"model.saas.dim_accounts\", \"model.saas.account_health\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\"], \"evidence\": [{\"claim\": \"Column 'region' not found, only 'geo' available in candidate bindings\", \"evidence_id\": \"log-saas-day2-dbt-0002\", \"tool\": \"retrieve\"}, {\"claim\": \"Upstream data source or previous model changed schema replacing region with geo between day 1 and day 2\", \"evidence_id\": \"run-saas-day2\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"stale_incremental\", \"reason\": \"Error is Binder Error about missing column, not about old partition data\", \"evidence_id\": \"log-saas-day2-dbt-0002\"}, {\"component\": \"duplicate_delivery\", \"reason\": \"Column mismatch suggests schema drift, not duplicate records\", \"evidence_id\": \"run-saas-day2\"}, {\"component\": \"upstream_dependency_failure\", \"reason\": \"Error is about column name change, not upstream model failure\", \"evidence_id\": \"log-saas-day2-dbt-0002\"}], \"recommended_next_action\": \"Update model.stg_accounts.sql to reference 'geo' instead of 'region', and verify the source schema change in upstream system.\", \"confidence\": 0.92, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0002",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0002",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:00Z INFO [runner] dbt build logical_date=2026-03-02\n2026-03-02T06:00:01Z INFO [model.saas.stg_accounts] START model stg_accounts\n2026-03-02T06:00:02Z ERROR [model.saas.stg_accounts] ERROR Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^\n2026-03-02T06:00:03Z INFO [model.saas.stg_events] START model stg_events",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:02Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:00Z INFO [runner] dbt build logical_date=2026-03-02\n2026-03-02T06:00:01Z INFO [model.saas.stg_accounts] START model stg_accounts\n2026-03-02T06:00:02Z ERROR [model.saas.stg_accounts] ERROR Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^\n2026-03-02T06:00:03Z INFO [model.saas.stg_events] START model stg_events",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-schema_drift-006-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 11 skipped; errored: model.saas.stg_accounts (Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^); skipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_stg_accounts_account_id.182dfbc108, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_stg_accounts_account_id.cdf6252c79; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_accounts",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9273847288287649,
+          "bm25": 0.6931968703182795,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.23184618220719122
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-schema_drift-006-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 11 skipped; errored: model.saas.stg_accounts (Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^); skipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_stg_accounts_account_id.182dfbc108, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_stg_accounts_account_id.cdf6252c79; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.saas.stg_accounts",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_accounts_account_id",
+          "text": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.27331598040196464,
+          "bm25": 0.22385885897761162,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.06832899510049116
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_stg_accounts_account_id",
+          "text": "test unique_stg_accounts_account_id on model.saas.stg_accounts: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.2552859512453288,
+          "bm25": 0.21640392642744827,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.0638214878113322
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_accounts_account_id on model.saas.stg_accounts: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_accounts_account_id",
+          "text": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-01T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.2518329290075449,
+          "bm25": 0.22385885897761162,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.06295823225188622
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-saas-chg-64a2c7",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-saas-chg-64a2c7",
+          "text": "change chg-64a2c7 (model_sql) by sam@example.com: chore(int_account_usage): reformat SQL, no logic change; files: models/intermediate/int_account_usage.sql",
+          "source": "schema_diff",
+          "nodes": [
+            "model.saas.int_account_usage"
+          ],
+          "timestamp": "2026-03-01T12:43:00Z"
+        },
+        "scores": {
+          "dense": 0.24987918632494077,
+          "bm25": 0.09467244728681579,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.06246979658123519
+        },
+        "on_graph": true
+      },
+      "observation": "change chg-64a2c7 (model_sql) by sam@example.com: chore(int_account_usage): reformat SQL, no logic change; files: models/intermediate/int_account_usage.sql",
+      "target_nodes": [
+        "model.saas.int_account_usage"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-saas-chg-8e2323",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-saas-chg-8e2323",
+          "text": "change chg-8e2323 (docs) by dana@example.com: docs: clarify int_account_usage description; files: models/schema.yml",
+          "source": "schema_diff",
+          "nodes": [],
+          "timestamp": "2026-03-01T09:55:00Z"
+        },
+        "scores": {
+          "dense": 0.22530842783288907,
+          "bm25": 0.04068167538638309,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.05632710695822227
+        },
+        "on_graph": false
+      },
+      "observation": "change chg-8e2323 (docs) by dana@example.com: docs: clarify int_account_usage description; files: models/schema.yml",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"region\" not found in FROM clause! Candidate bindings: \"geo\", \"account_id\", \"account_name\", \"created_date\" LINE 9: region, ^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_stg_accounts_account_id",
+          "text": "test unique_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-01T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.2102322325237674,
+          "bm25": 0.21640392642744827,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.05255805813094185
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.schema_change",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "model.saas.stg_accounts"
+    ],
+    "blast_radius": [
+      "model.saas.dim_accounts",
+      "model.saas.account_health",
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Column 'region' not found, only 'geo' available in candidate bindings",
+        "evidence_id": "log-saas-day2-dbt-0002",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Upstream data source or previous model changed schema replacing region with geo between day 1 and day 2",
+        "evidence_id": "run-saas-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "stale_incremental",
+        "reason": "Error is Binder Error about missing column, not about old partition data",
+        "evidence_id": "log-saas-day2-dbt-0002"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "Column mismatch suggests schema drift, not duplicate records",
+        "evidence_id": "run-saas-day2"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Error is about column name change, not upstream model failure",
+        "evidence_id": "log-saas-day2-dbt-0002"
+      }
+    ],
+    "recommended_next_action": "Update model.stg_accounts.sql to reference 'geo' instead of 'region', and verify the source schema change in upstream system.",
+    "confidence": 0.92,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2064,
+    "output_tokens": 704,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 27.053,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

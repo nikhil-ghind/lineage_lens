@@ -1,0 +1,361 @@
+{
+  "run_uid": "dense_rag-rides-schema_drift-003-qwen3.5:9b-r0",
+  "incident_id": "rides-schema_drift-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:41:24.357706Z",
+  "alert": {
+    "run_id": "rides-schema_drift-003-day2",
+    "failing_node": "model.rides.stg_fares",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:06Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.rides.stg_fares\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.fares (payment_type removed)\", \"model.rides.stg_fares\"], \"blast_radius\": [\"model.rides.int_trip_fares\", \"model.rides.int_trips_enriched\", \"model.rides.agg_daily_rides\", \"model.rides.agg_driver_daily\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"Column payment_type was removed from source.rides.raw.fares between day 1 and day 2, causing schema drift\", \"evidence_id\": \"[diff-rides-schema-raw.fares]\", \"tool\": \"retrieve\"}, {\"claim\": \"model.rides.stg_fares fails with Binder Error referencing non-existent column payment_type\", \"evidence_id\": \"[log-rides-day2-dbt-0008]\", \"tool\": \"retrieve\"}, {\"claim\": \"Downstream models were skipped due to stg_fares upstream failure\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"upstream_dependency_failure\", \"reason\": \"The error is specifically about a missing column in source, not an upstream model failing; the root cause is schema drift from source change\", \"evidence_id\": \"[diff-rides-schema-raw.fares]\"}], \"recommended_next_action\": \"Update model.rides.stg_fares SQL query to remove or handle references to removed payment_type column from source.rides.raw.fares, considering whether this field should be added back via a different data transformation approach\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0008",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0008",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares\n2026-03-02T06:00:08Z WARN [model.rides.int_trip_fares] SKIP upstream failure\n2026-03-02T06:00:09Z INFO [model.rides.stg_riders] START model stg_riders",
+          "source": "log",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:08Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.9650422770073085,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares\n2026-03-02T06:00:08Z WARN [model.rides.int_trip_fares] SKIP upstream failure\n2026-03-02T06:00:09Z INFO [model.rides.stg_riders] START model stg_riders",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0006",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:04Z INFO [model.rides.dim_drivers] OK OK\n2026-03-02T06:00:05Z INFO [model.rides.stg_fares] START model stg_fares\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:06Z"
+        },
+        "scores": {
+          "dense": 0.9973004232633665,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.24932510581584164
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:04Z INFO [model.rides.dim_drivers] OK OK\n2026-03-02T06:00:05Z INFO [model.rides.stg_fares] START model stg_fares\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-schema_drift-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 17 skipped; errored: model.rides.stg_fares (Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^); skipped: model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_fares_fare_id.3d21f9cf5d, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trip_fares_trip_id.e90d7e528b, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_fares_fare_id.c1eb7cd3ba; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_fares",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.886681326315895,
+          "bm25": 0.5661221162401517,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22167033157897376
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-schema_drift-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 17 skipped; errored: model.rides.stg_fares (Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^); skipped: model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_fares_fare_id.3d21f9cf5d, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trip_fares_trip_id.e90d7e528b, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_fares_fare_id.c1eb7cd3ba; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models di",
+      "target_nodes": [
+        "model.rides.stg_fares",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.3941670044671161,
+          "bm25": 0.22755214532060272,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.09854175111677903
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.34135493068147543,
+          "bm25": 0.2241875858524879,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.08533873267036886
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.3403749284864379,
+          "bm25": 0.22755214532060272,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.08509373212160948
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.30768263678522717,
+          "bm25": 0.2241875858524879,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.07692065919630679
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-rides-schema-raw.fares",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Referenced column \"payment_type\" not found in FROM clause! Candidate bindings: \"fare_date\", \"tip_amount\", \"fare_amount\", \"fare_id\" LINE 10: payment_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-rides-schema-raw.fares",
+          "text": "schema diff day1 -> day2 for raw.fares: column payment_type removed (was VARCHAR)",
+          "source": "schema_diff",
+          "nodes": [
+            "source.rides.raw.fares"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.29216890907241605,
+          "bm25": 0.2763025564404672,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.07304222726810401
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.fares: column payment_type removed (was VARCHAR)",
+      "target_nodes": [
+        "source.rides.raw.fares"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.stg_fares",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.fares (payment_type removed)",
+      "model.rides.stg_fares"
+    ],
+    "blast_radius": [
+      "model.rides.int_trip_fares",
+      "model.rides.int_trips_enriched",
+      "model.rides.agg_daily_rides",
+      "model.rides.agg_driver_daily",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Column payment_type was removed from source.rides.raw.fares between day 1 and day 2, causing schema drift",
+        "evidence_id": "[diff-rides-schema-raw.fares]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "model.rides.stg_fares fails with Binder Error referencing non-existent column payment_type",
+        "evidence_id": "[log-rides-day2-dbt-0008]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Downstream models were skipped due to stg_fares upstream failure",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "The error is specifically about a missing column in source, not an upstream model failing; the root cause is schema drift from source change",
+        "evidence_id": "[diff-rides-schema-raw.fares]"
+      }
+    ],
+    "recommended_next_action": "Update model.rides.stg_fares SQL query to remove or handle references to removed payment_type column from source.rides.raw.fares, considering whether this field should be added back via a different data transformation approach",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2444,
+    "output_tokens": 1007,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 37.37,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

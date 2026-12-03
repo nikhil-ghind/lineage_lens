@@ -1,0 +1,343 @@
+{
+  "run_uid": "dense_rag-rides-schema_drift-004-qwen3.5:9b-r0",
+  "incident_id": "rides-schema_drift-004",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:42:01.737133Z",
+  "alert": {
+    "run_id": "rides-schema_drift-004-day2",
+    "failing_node": "model.rides.stg_riders",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:10Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"source.rides.raw.riders\",\n  \"fault_type\": \"schema_drift\",\n  \"causal_path\": [\"source.rides.raw.riders\", \"model.rides.stg_riders\"],\n  \"blast_radius\": [\"model.rides.stg_riders\", \"model.rides.dim_riders\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Column home_city was removed from source table raw.riders between day1 and day2\",\n      \"evidence_id\": \"diff-rides-schema-raw.riders\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"model.rides.stg_riders failed with Binder Error referencing home_city column\",\n      \"evidence_id\": \"log-rides-day2-dbt-0010\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"late_partition\",\n      \"reason\": \"Error indicates missing column reference, not partition timing issue\",\n      \"evidence_id\": \"log-rides-day2-dbt-0010\"\n    },\n    {\n      \"component\": \"duplicate_delivery\",\n      \"reason\": \"No evidence of duplicate data causing errors\",\n      \"evidence_id\": \"diff-rides-schema-raw.riders\"\n    }\n  ],\n  \"recommended_next_action\": \"Update model.stg_riders SQL to reference new 'city' column instead of removed 'home_city', or update source import mapping\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0010",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0010",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:08Z INFO [model.rides.int_trip_fares] OK OK\n2026-03-02T06:00:09Z INFO [model.rides.stg_riders] START model stg_riders\n2026-03-02T06:00:10Z ERROR [model.rides.stg_riders] ERROR Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^\n2026-03-02T06:00:11Z INFO [model.rides.stg_trips] START model stg_trips",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:10Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:08Z INFO [model.rides.int_trip_fares] OK OK\n2026-03-02T06:00:09Z INFO [model.rides.stg_riders] START model stg_riders\n2026-03-02T06:00:10Z ERROR [model.rides.stg_riders] ERROR Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^\n2026-03-02T06:00:11Z INFO [model.rides.stg_trips] START model stg_trips",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-schema_drift-004-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 5 skipped; errored: model.rides.stg_riders (Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^); skipped: model.rides.dim_riders, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_stg_riders_rider_id.8c49fc8818, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_stg_riders_rider_id.b919c634e2; all monitors passed",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8451879547509042,
+          "bm25": 0.9244603387615887,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.21129698868772606
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-schema_drift-004-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 5 skipped; errored: model.rides.stg_riders (Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^); skipped: model.rides.dim_riders, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_stg_riders_rider_id.8c49fc8818, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_stg_riders_rider_id.b919c634e2; all monitors passed",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-rides-chg-687b7b",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-rides-chg-687b7b",
+          "text": "change chg-687b7b (model_sql) by sam@example.com: chore(stg_trips): reformat SQL, no logic change; files: models/staging/stg_trips.sql",
+          "source": "schema_diff",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-01T09:33:00Z"
+        },
+        "scores": {
+          "dense": 0.28352584090819527,
+          "bm25": 0.1003767710987638,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.07088146022704882
+        },
+        "on_graph": true
+      },
+      "observation": "change chg-687b7b (model_sql) by sam@example.com: chore(stg_trips): reformat SQL, no logic change; files: models/staging/stg_trips.sql",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-rides-schema-raw.riders",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-rides-schema-raw.riders",
+          "text": "schema diff day1 -> day2 for raw.riders: column city added (VARCHAR); column home_city removed (was VARCHAR)",
+          "source": "schema_diff",
+          "nodes": [
+            "source.rides.raw.riders"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.23352811523944147,
+          "bm25": 0.39656034856471634,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.05838202880986037
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.riders: column city added (VARCHAR); column home_city removed (was VARCHAR)",
+      "target_nodes": [
+        "source.rides.raw.riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_riders_rider_id",
+          "text": "test not_null_stg_riders_rider_id on model.rides.stg_riders: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.23054684150755486,
+          "bm25": 0.1938601194673143,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.057636710376888715
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_riders_rider_id on model.rides.stg_riders: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_riders_rider_id",
+          "text": "test not_null_stg_riders_rider_id on model.rides.stg_riders: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-01T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.22859124231571865,
+          "bm25": 0.1938601194673143,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.05714781057892966
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_riders_rider_id on model.rides.stg_riders: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-rides-chg-e6c69b",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-rides-chg-e6c69b",
+          "text": "change chg-e6c69b (docs) by sam@example.com: docs: clarify agg_daily_rides description; files: models/schema.yml",
+          "source": "schema_diff",
+          "nodes": [],
+          "timestamp": "2026-03-01T17:33:00Z"
+        },
+        "scores": {
+          "dense": 0.20340804466243767,
+          "bm25": 0.021325457582741063,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.05085201116560942
+        },
+        "on_graph": false
+      },
+      "observation": "change chg-e6c69b (docs) by sam@example.com: docs: clarify agg_daily_rides description; files: models/schema.yml",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders dbt_error Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_riders_rider_id",
+          "text": "test unique_stg_riders_rider_id on model.rides.stg_riders: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:01:12Z"
+        },
+        "scores": {
+          "dense": 0.19622202640417158,
+          "bm25": 0.18837295846129956,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.049055506601042895
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_riders_rider_id on model.rides.stg_riders: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.riders",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.riders",
+      "model.rides.stg_riders"
+    ],
+    "blast_radius": [
+      "model.rides.stg_riders",
+      "model.rides.dim_riders"
+    ],
+    "evidence": [
+      {
+        "claim": "Column home_city was removed from source table raw.riders between day1 and day2",
+        "evidence_id": "diff-rides-schema-raw.riders",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "model.rides.stg_riders failed with Binder Error referencing home_city column",
+        "evidence_id": "log-rides-day2-dbt-0010",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "late_partition",
+        "reason": "Error indicates missing column reference, not partition timing issue",
+        "evidence_id": "log-rides-day2-dbt-0010"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "No evidence of duplicate data causing errors",
+        "evidence_id": "diff-rides-schema-raw.riders"
+      }
+    ],
+    "recommended_next_action": "Update model.stg_riders SQL to reference new 'city' column instead of removed 'home_city', or update source import mapping",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1897,
+    "output_tokens": 978,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 34.894,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

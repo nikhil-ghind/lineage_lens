@@ -1,0 +1,349 @@
+{
+  "run_uid": "dense_rag-rides-config_error-001-qwen3.5:9b-r0",
+  "incident_id": "rides-config_error-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:22:06.115369Z",
+  "alert": {
+    "run_id": "rides-config_error-001-day2",
+    "failing_node": "model.rides.fct_trip_log",
+    "signal": "row_count",
+    "message": "fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.rides.fct_trip_log\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"model.rides.fct_trips\", \"model.rides.fct_trip_log\"], \"blast_radius\": [\"model.rides.fct_trip_log\", \"model.rides.fct_trips\"], \"evidence\": [{\"claim\": \"fct_trips shows same 16 row drop as fct_trip_log (120→16)\", \"evidence_id\": \"[log-rides-day2-dbt-0080]\", \"tool\": \"retrieve\"}, {\"claim\": \"Both models have identical row count failure pattern\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"upstream_dependency_failure\", \"reason\": \"agg_daily_rides and raw.fares show OK status and expected values\", \"evidence_id\": \"[log-rides-day2-dbt-0080]\"}, {\"component\": \"null_spike\", \"reason\": \"unique tests pass on day 2, so nulls aren't causing row loss\", \"evidence_id\": \"[test-rides-day2-not_null_fct_trip_log_trip_id]\"}], \"recommended_next_action\": \"Inspect the fct_trips model SQL to check for recent schema changes (e.g., changed join type from inner to left/left anti, added WHERE filter that excludes data)\", \"confidence\": 0.85, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0080",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0080",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago\n2026-03-02T06:01:19Z INFO [model.rides.agg_daily_rides] MONITOR row_count OK: agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:20Z WARN [model.rides.fct_trip_log] MONITOR row_count FAILED: fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+          "source": "log",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-02T06:01:20Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.9109522691742499,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago\n2026-03-02T06:01:19Z INFO [model.rides.agg_daily_rides] MONITOR row_count OK: agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:20Z WARN [model.rides.fct_trip_log] MONITOR row_count FAILED: fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0081",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0081",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:19Z INFO [model.rides.agg_daily_rides] MONITOR row_count OK: agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:20Z WARN [model.rides.fct_trip_log] MONITOR row_count FAILED: fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 16 rows for 2026-03-02 (day-1: 120, change 87%)\n2026-03-02T06:01:22Z INFO [exposure.rides.driver_payouts_report] MONITOR freshness OK: driver_payouts_report refreshed 0.5h ago",
+          "source": "log",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:01:21Z"
+        },
+        "scores": {
+          "dense": 0.9610504618347215,
+          "bm25": 0.9062962311992071,
+          "lineage": 0.1,
+          "incident_day": 1.0,
+          "final": 0.24026261545868038
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:19Z INFO [model.rides.agg_daily_rides] MONITOR row_count OK: agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:20Z WARN [model.rides.fct_trip_log] MONITOR row_count FAILED: fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 16 rows for 2026-03-02 (day-1: 120, change 87%)\n2026-03-02T06:01:22Z INFO [exposure.rides.driver_payouts_report] MONITOR freshness OK: driver_payouts_report refreshed 0.5h ago",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_fct_trip_log_trip_id",
+          "text": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-01T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.8836537301706755,
+          "bm25": 0.3861958211872291,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.22091343254266887
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-config_error-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: row_count on model.rides.fct_trip_log: fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%); row_count on model.rides.fct_trips: fct_trips has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.fct_trip_log",
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8741550821033575,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.21853877052583937
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-config_error-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: row_count on model.rides.fct_trip_log: fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%); row_count on model.rides.fct_trips: fct_trips has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+      "target_nodes": [
+        "model.rides.fct_trip_log",
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_fct_trip_log_trip_id",
+          "text": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.8739655019657198,
+          "bm25": 0.3889395677319028,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.21849137549142994
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_fct_trip_log_trip_id",
+          "text": "test unique_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-02T06:01:00Z"
+        },
+        "scores": {
+          "dense": 0.8700633107993428,
+          "bm25": 0.3922442584205873,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.2175158276998357
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_fct_trip_log_trip_id",
+          "text": "test unique_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-01T06:01:00Z"
+        },
+        "scores": {
+          "dense": 0.8686815961025056,
+          "bm25": 0.3894758998784014,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.2171703990256264
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_fct_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trip_log row_count fct_trip_log has 16 rows for 2026-03-02 (day-1: 120, change 87%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_fct_trips_trip_id",
+          "text": "test unique_fct_trips_trip_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-01T06:01:02Z"
+        },
+        "scores": {
+          "dense": 0.6419661680580953,
+          "bm25": 0.17358551814589987,
+          "lineage": 0.1,
+          "incident_day": 0.0,
+          "final": 0.1604915420145238
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_trips_trip_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.fct_trip_log",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "model.rides.fct_trips",
+      "model.rides.fct_trip_log"
+    ],
+    "blast_radius": [
+      "model.rides.fct_trip_log",
+      "model.rides.fct_trips"
+    ],
+    "evidence": [
+      {
+        "claim": "fct_trips shows same 16 row drop as fct_trip_log (120→16)",
+        "evidence_id": "[log-rides-day2-dbt-0080]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Both models have identical row count failure pattern",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "agg_daily_rides and raw.fares show OK status and expected values",
+        "evidence_id": "[log-rides-day2-dbt-0080]"
+      },
+      {
+        "component": "null_spike",
+        "reason": "unique tests pass on day 2, so nulls aren't causing row loss",
+        "evidence_id": "[test-rides-day2-not_null_fct_trip_log_trip_id]"
+      }
+    ],
+    "recommended_next_action": "Inspect the fct_trips model SQL to check for recent schema changes (e.g., changed join type from inner to left/left anti, added WHERE filter that excludes data)",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2123,
+    "output_tokens": 830,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 31.499,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

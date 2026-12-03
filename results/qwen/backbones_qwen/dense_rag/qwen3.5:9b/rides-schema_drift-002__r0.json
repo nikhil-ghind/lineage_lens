@@ -1,0 +1,355 @@
+{
+  "run_uid": "dense_rag-rides-schema_drift-002-qwen3.5:9b-r0",
+  "incident_id": "rides-schema_drift-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:40:54.986102Z",
+  "alert": {
+    "run_id": "rides-schema_drift-002-day2",
+    "failing_node": "model.rides.stg_drivers",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:02Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"source.rides.raw.drivers\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.drivers\"], \"blast_radius\": [\"model.rides.stg_drivers\", \"model.rides.dim_drivers\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"Source column vehicle_type was removed between day1 and day2\", \"evidence_id\": \"[diff-rides-schema-raw.drivers]\", \"tool\": \"retrieve\"}, {\"claim\": \"stg_drivers model references non-existent column vehicle_type causing binder error\", \"evidence_id\": \"[log-rides-day2-dbt-0002]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"late_partition\", \"reason\": \"Error is about missing column not partition timing\", \"evidence_id\": \"[log-rides-day2-dbt-0002]\"}, {\"component\": \"duplicate_delivery\", \"reason\": \"Schema change, not duplicate data delivery\", \"evidence_id\": \"[diff-rides-schema-raw.drivers]\"}], \"recommended_next_action\": \"Update stg_drivers.sql to remove references to vehicle_type or add a default column value since the upstream source no longer provides this attribute\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0002",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0002",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:00Z INFO [runner] dbt build logical_date=2026-03-02\n2026-03-02T06:00:01Z INFO [model.rides.stg_drivers] START model stg_drivers\n2026-03-02T06:00:02Z ERROR [model.rides.stg_drivers] ERROR Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^\n2026-03-02T06:00:03Z INFO [model.rides.dim_drivers] START model dim_drivers",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:02Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:00Z INFO [runner] dbt build logical_date=2026-03-02\n2026-03-02T06:00:01Z INFO [model.rides.stg_drivers] START model stg_drivers\n2026-03-02T06:00:02Z ERROR [model.rides.stg_drivers] ERROR Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^\n2026-03-02T06:00:03Z INFO [model.rides.dim_drivers] START model dim_drivers",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0004",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0004",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:02Z ERROR [model.rides.stg_drivers] ERROR Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^\n2026-03-02T06:00:03Z INFO [model.rides.dim_drivers] START model dim_drivers\n2026-03-02T06:00:04Z WARN [model.rides.dim_drivers] SKIP upstream failure\n2026-03-02T06:00:05Z INFO [model.rides.stg_fares] START model stg_fares",
+          "source": "log",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:04Z"
+        },
+        "scores": {
+          "dense": 0.991753332219582,
+          "bm25": 0.9663846848690497,
+          "lineage": 0.41666666666666663,
+          "incident_day": 1.0,
+          "final": 0.2479383330548955
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:02Z ERROR [model.rides.stg_drivers] ERROR Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^\n2026-03-02T06:00:03Z INFO [model.rides.dim_drivers] START model dim_drivers\n2026-03-02T06:00:04Z WARN [model.rides.dim_drivers] SKIP upstream failure\n2026-03-02T06:00:05Z INFO [model.rides.stg_fares] START model stg_fares",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-schema_drift-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 12 skipped; errored: model.rides.stg_drivers (Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^); skipped: model.rides.dim_drivers, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_dim_drivers_driver_id.97f1aba254, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_stg_drivers_driver_id.a38f982d3a, test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03, test.rides.unique_dim_drivers_driver_id.f1c8ecd994, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_stg_drivers_driver_id.4bdb9070a4; failing monitors: row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_drivers",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8754664949234474,
+          "bm25": 0.6220597352016649,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.21886662373086185
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-schema_drift-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 12 skipped; errored: model.rides.stg_drivers (Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^); skipped: model.rides.dim_drivers, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_dim_drivers_driver_id.97f1aba254, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_stg_drivers_driver_id.a38f982d3a, test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03, test.rides.unique_dim_drivers_driver_id.f1c8ecd994, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_stg_drivers_driver_id.4bdb9070a4; failing monitors: row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.rides.stg_drivers",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_drivers_driver_id",
+          "text": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-01T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.35757782682447864,
+          "bm25": 0.17829344182864415,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.08939445670611966
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_drivers_driver_id",
+          "text": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.3521702516197964,
+          "bm25": 0.17829344182864415,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.0880425629049491
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_drivers_driver_id",
+          "text": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:01:08Z"
+        },
+        "scores": {
+          "dense": 0.3037436038893366,
+          "bm25": 0.17470716521481588,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.07593590097233414
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-rides-schema-raw.drivers",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-rides-schema-raw.drivers",
+          "text": "schema diff day1 -> day2 for raw.drivers: column vehicle_type removed (was VARCHAR)",
+          "source": "schema_diff",
+          "nodes": [
+            "source.rides.raw.drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.30069303645410445,
+          "bm25": 0.33077761593508415,
+          "lineage": 0.41666666666666663,
+          "incident_day": 1.0,
+          "final": 0.07517325911352611
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.drivers: column vehicle_type removed (was VARCHAR)",
+      "target_nodes": [
+        "source.rides.raw.drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers dbt_error Runtime Error in model stg_drivers (models/staging/stg_drivers.sql) Binder Error: Referenced column \"vehicle_type\" not found in FROM clause! Candidate bindings: \"onboarded_date\", \"driver_id\" LINE 9: vehicle_type, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_drivers_driver_id",
+          "text": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-01T06:01:08Z"
+        },
+        "scores": {
+          "dense": 0.2851587600661972,
+          "bm25": 0.17470716521481588,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.0712896900165493
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.drivers",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.drivers"
+    ],
+    "blast_radius": [
+      "model.rides.stg_drivers",
+      "model.rides.dim_drivers",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Source column vehicle_type was removed between day1 and day2",
+        "evidence_id": "[diff-rides-schema-raw.drivers]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "stg_drivers model references non-existent column vehicle_type causing binder error",
+        "evidence_id": "[log-rides-day2-dbt-0002]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "late_partition",
+        "reason": "Error is about missing column not partition timing",
+        "evidence_id": "[log-rides-day2-dbt-0002]"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "Schema change, not duplicate data delivery",
+        "evidence_id": "[diff-rides-schema-raw.drivers]"
+      }
+    ],
+    "recommended_next_action": "Update stg_drivers.sql to remove references to vehicle_type or add a default column value since the upstream source no longer provides this attribute",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2325,
+    "output_tokens": 748,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 29.369,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

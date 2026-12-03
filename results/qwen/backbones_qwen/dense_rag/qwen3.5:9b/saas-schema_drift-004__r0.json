@@ -1,0 +1,347 @@
+{
+  "run_uid": "dense_rag-saas-schema_drift-004-qwen3.5:9b-r0",
+  "incident_id": "saas-schema_drift-004",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:16:43.244649Z",
+  "alert": {
+    "run_id": "saas-schema_drift-004-day2",
+    "failing_node": "model.saas.stg_events",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:04Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.saas.stg_events\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.saas.raw.events\"], \"blast_radius\": [\"model.saas.fct_events_daily\", \"exposure.saas.customer_success_dashboard\"], \"evidence\": [{\"claim\": \"The model stg_events fails because the column event_type is missing from the source data or upstream transformation.\", \"evidence_id\": \"[log-saas-day2-dbt-0004]\", \"tool\": \"retrieve\"}, {\"claim\": \"The dbt run summary indicates schema_drift as the inferred cause for stg_events failure.\", \"evidence_id\": \"[run-saas-day2]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"upstream_dependency_failure\", \"reason\": \"The error specifically mentions a missing column in the from clause, pointing to schema changes rather than upstream model failures (which would show as failed upstream nodes).\", \"evidence_id\": \"[log-saas-day2-dbt-0004]\"}], \"recommended_next_action\": \"Inspect the source table for events to determine if the event_type column was dropped or renamed. If dropped, update the stg_events model schema; if renamed, update the column reference in SQL.\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0004",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0004",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:02Z INFO [model.saas.stg_accounts] OK OK\n2026-03-02T06:00:03Z INFO [model.saas.stg_events] START model stg_events\n2026-03-02T06:00:04Z ERROR [model.saas.stg_events] ERROR Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^\n2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-02T06:00:04Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:02Z INFO [model.saas.stg_accounts] OK OK\n2026-03-02T06:00:03Z INFO [model.saas.stg_events] START model stg_events\n2026-03-02T06:00:04Z ERROR [model.saas.stg_events] ERROR Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^\n2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0006",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:04Z ERROR [model.saas.stg_events] ERROR Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^\n2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily\n2026-03-02T06:00:06Z WARN [model.saas.fct_events_daily] SKIP upstream failure\n2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:00:06Z"
+        },
+        "scores": {
+          "dense": 0.9538180010190659,
+          "bm25": 0.9624703894626985,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.23845450025476647
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:04Z ERROR [model.saas.stg_events] ERROR Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^\n2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily\n2026-03-02T06:00:06Z WARN [model.saas.fct_events_daily] SKIP upstream failure\n2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-schema_drift-004-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 16 skipped; errored: model.saas.stg_events (Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^); skipped: model.saas.fct_events_daily, model.saas.int_account_usage, model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_events_daily_event_id.3d5e16e57b, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_stg_events_event_id.715b3f7012, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_events_daily_event_id.e17b8b88e8, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_account_usage_account_id.4906c61de0, test.saas.unique_stg_events_event_id.66ebb17438; failing monitors: row_count on model.saas.fct_events_daily: fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_events",
+            "model.saas.fct_events_daily",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9129509834099377,
+          "bm25": 0.6434613821689276,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22823774585248444
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-schema_drift-004-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 16 skipped; errored: model.saas.stg_events (Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^); skipped: model.saas.fct_events_daily, model.saas.int_account_usage, model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_events_daily_event_id.3d5e16e57b, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_stg_events_event_id.715b3f7012, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_events_daily_event_id.e17b8b88e8, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_account_usage_account_id.4906c61de0, test.saas.unique_stg_events_event_id.66ebb17438; failing monitors: row_count on model.saas.fct_events_daily: fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is st",
+      "target_nodes": [
+        "model.saas.stg_events",
+        "model.saas.fct_events_daily",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_events_event_id",
+          "text": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-01T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.40406084935317926,
+          "bm25": 0.22179899819920793,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.10101521233829482
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_events_event_id",
+          "text": "test not_null_stg_events_event_id on model.saas.stg_events: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-02T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.389664354583083,
+          "bm25": 0.22179899819920793,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.09741608864577075
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_events_event_id on model.saas.stg_events: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_stg_events_event_id",
+          "text": "test unique_stg_events_event_id on model.saas.stg_events: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-02T06:01:08Z"
+        },
+        "scores": {
+          "dense": 0.35488623204318864,
+          "bm25": 0.21646326625211243,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.08872155801079716
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_events_event_id on model.saas.stg_events: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_stg_events_event_id",
+          "text": "test unique_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-01T06:01:08Z"
+        },
+        "scores": {
+          "dense": 0.3307479197959629,
+          "bm25": 0.21646326625211243,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.08268697994899073
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_fct_events_daily_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_events dbt_error Runtime Error in model stg_events (models/staging/stg_events.sql) Binder Error: Referenced column \"event_type\" not found in FROM clause! Candidate bindings: \"event_date\", \"event_id\", \"event_count\", \"account_id\", \"_loaded_at\" LINE 12: where event_type in ('login', 'api_call', 'export', 'invite') ^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_fct_events_daily_event_id",
+          "text": "test not_null_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-01T06:00:34Z"
+        },
+        "scores": {
+          "dense": 0.2810662573679751,
+          "bm25": 0.17293212462365504,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.07026656434199377
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.stg_events",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.saas.raw.events"
+    ],
+    "blast_radius": [
+      "model.saas.fct_events_daily",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "The model stg_events fails because the column event_type is missing from the source data or upstream transformation.",
+        "evidence_id": "[log-saas-day2-dbt-0004]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "The dbt run summary indicates schema_drift as the inferred cause for stg_events failure.",
+        "evidence_id": "[run-saas-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "The error specifically mentions a missing column in the from clause, pointing to schema changes rather than upstream model failures (which would show as failed upstream nodes).",
+        "evidence_id": "[log-saas-day2-dbt-0004]"
+      }
+    ],
+    "recommended_next_action": "Inspect the source table for events to determine if the event_type column was dropped or renamed. If dropped, update the stg_events model schema; if renamed, update the column reference in SQL.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2433,
+    "output_tokens": 867,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 33.227,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

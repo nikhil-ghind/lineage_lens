@@ -1,0 +1,354 @@
+{
+  "run_uid": "dense_rag-rides-permission_failure-001-qwen3.5:9b-r0",
+  "incident_id": "rides-permission_failure-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:38:34.818926Z",
+  "alert": {
+    "run_id": "rides-permission_failure-001-day2",
+    "failing_node": "source.rides.raw.fares",
+    "signal": "freshness",
+    "message": "raw.fares last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"task.rides.extract_fares\",\n  \"fault_type\": \"permission_failure\",\n  \"causal_path\": [\"task.rides.extract_fares\", \"source.rides.raw.fares\"],\n  \"blast_radius\": [\"source.rides.raw.fares\", \"model.rides.stg_fares\", \"model.rides.int_trip_fares\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Extraction task failed with HTTP 403 Forbidden due to service account lacking read access\",\n      \"evidence_id\": \"[log-rides-day2-extract-0008]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Second extraction log confirms same permission error pattern\",\n      \"evidence_id\": \"[log-rides-day2-extract-0009]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Freshness monitor reports raw.fares was not loaded in the expected timeframe\",\n      \"evidence_id\": \"[run-rides-day2]\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"Downstream tests pass and no schema change detected\",\n      \"evidence_id\": \"[test-rides-day2-unique_stg_fares_fare_id]\"\n    },\n    {\n      \"component\": \"late_partition\",\n      \"reason\": \"Extraction started but failed immediately due to permission error, not partition delay\",\n      \"evidence_id\": \"[log-rides-day2-extract-0008]\"\n    }\n  ],\n  \"recommended_next_action\": \"Regenerate or refresh the service account credentials used by task.rides.extract_fares and ensure it has read access to https://api.example.com/v1/fares\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-permission_failure-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.rides.raw.fares: raw.fares last loaded 25.5h ago",
+          "source": "run_summary",
+          "nodes": [
+            "source.rides.raw.fares"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-permission_failure-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.rides.raw.fares: raw.fares last loaded 25.5h ago",
+      "target_nodes": [
+        "source.rides.raw.fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0008",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0008",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.rides.extract_fares] GET https://api.example.com/v1/fares?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to fares\n2026-03-02T05:00:09Z ERROR [task.rides.extract_fares] extract failed for raw.fares partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_fares"
+          ],
+          "timestamp": "2026-03-02T05:00:08Z"
+        },
+        "scores": {
+          "dense": 0.7645041211151636,
+          "bm25": 0.35603055563710695,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.1911260302787909
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.rides.extract_fares] GET https://api.example.com/v1/fares?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to fares\n2026-03-02T05:00:09Z ERROR [task.rides.extract_fares] extract failed for raw.fares partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.rides.extract_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0009",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0009",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.rides.extract_fares] GET https://api.example.com/v1/fares?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to fares\n2026-03-02T05:00:09Z ERROR [task.rides.extract_fares] extract failed for raw.fares partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_fares"
+          ],
+          "timestamp": "2026-03-02T05:00:09Z"
+        },
+        "scores": {
+          "dense": 0.7450263078490826,
+          "bm25": 0.35243350984524324,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.18625657696227066
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.rides.extract_fares] GET https://api.example.com/v1/fares?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to fares\n2026-03-02T05:00:09Z ERROR [task.rides.extract_fares] extract failed for raw.fares partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.rides.extract_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.7133191598265665,
+          "bm25": 0.1826093808877724,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.17832978995664162
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.7090660170690906,
+          "bm25": 0.1826093808877724,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.17726650426727264
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.6737447933879709,
+          "bm25": 0.18133556698054434,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.16843619834699272
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.6712926398805832,
+          "bm25": 0.18133556698054434,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.1678231599701458
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_int_trip_fares_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_int_trip_fares_trip_id",
+          "text": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:04Z"
+        },
+        "scores": {
+          "dense": 0.6460194944716482,
+          "bm25": 0.1800777313942812,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.16150487361791205
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.rides.extract_fares",
+    "fault_type": "permission_failure",
+    "causal_path": [
+      "task.rides.extract_fares",
+      "source.rides.raw.fares"
+    ],
+    "blast_radius": [
+      "source.rides.raw.fares",
+      "model.rides.stg_fares",
+      "model.rides.int_trip_fares"
+    ],
+    "evidence": [
+      {
+        "claim": "Extraction task failed with HTTP 403 Forbidden due to service account lacking read access",
+        "evidence_id": "[log-rides-day2-extract-0008]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Second extraction log confirms same permission error pattern",
+        "evidence_id": "[log-rides-day2-extract-0009]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Freshness monitor reports raw.fares was not loaded in the expected timeframe",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Downstream tests pass and no schema change detected",
+        "evidence_id": "[test-rides-day2-unique_stg_fares_fare_id]"
+      },
+      {
+        "component": "late_partition",
+        "reason": "Extraction started but failed immediately due to permission error, not partition delay",
+        "evidence_id": "[log-rides-day2-extract-0008]"
+      }
+    ],
+    "recommended_next_action": "Regenerate or refresh the service account credentials used by task.rides.extract_fares and ensure it has read access to https://api.example.com/v1/fares",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1872,
+    "output_tokens": 759,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 27.549,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

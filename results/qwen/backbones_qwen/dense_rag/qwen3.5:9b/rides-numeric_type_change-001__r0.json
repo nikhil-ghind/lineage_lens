@@ -1,0 +1,358 @@
+{
+  "run_uid": "dense_rag-rides-numeric_type_change-001-qwen3.5:9b-r0",
+  "incident_id": "rides-numeric_type_change-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:34:02.899874Z",
+  "alert": {
+    "run_id": "rides-numeric_type_change-001-day2",
+    "failing_node": "model.rides.agg_daily_rides",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+    "timestamp": "2026-03-02T06:01:19Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"source.rides.raw.fares\",\n  \"fault_type\": \"schema_drift\",\n  \"causal_path\": [\n    \"source.rides.raw.fares\",\n    \"model.rides.agg_daily_rides\"\n  ],\n  \"blast_radius\": [\n    \"model.rides.agg_daily_rides\",\n    \"model.rides.agg_driver_daily\",\n    \"model.rides.fct_trips\",\n    \"exposure.rides.driver_payouts_report\",\n    \"exposure.rides.ops_dashboard\"\n  ],\n  \"evidence\": [\n    {\n      \"claim\": \"Schema diff indicates fare_amount column in raw.fares changed type from DOUBLE to VARCHAR on day 2.\",\n      \"evidence_id\": \"diff-rides-schema-raw.fares\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Run summary confirms conversion errors in agg_daily_rides and downstream models due to the schema change.\",\n      \"evidence_id\": \"run-rides-day2\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"upstream_dependency_failure\",\n      \"reason\": \"The failure is a data type mismatch, not a missing upstream node or reference resolution issue.\",\n      \"evidence_id\": \"run-rides-day2\"\n    },\n    {\n      \"component\": \"late_partition\",\n      \"reason\": \"Data was received but had incorrect schema; partition timing is not the cause of conversion error.\",\n      \"evidence_id\": \"diff-rides-schema-raw.fares\"\n    }\n  ],\n  \"recommended_next_action\": \"Contact upstream data provider to fix ingestion pipeline for source.rides.raw.fares to emit numeric fare_amount values. Alternatively, update dbt models to handle the VARCHAR format (clean currency string) before casting.\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0022",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0022",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:20Z ERROR [model.rides.agg_daily_rides] ERROR Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily\n2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report",
+          "source": "log",
+          "nodes": [
+            "model.rides.agg_driver_daily"
+          ],
+          "timestamp": "2026-03-02T06:00:22Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:20Z ERROR [model.rides.agg_daily_rides] ERROR Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily\n2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report",
+      "target_nodes": [
+        "model.rides.agg_driver_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0020",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0020",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:18Z INFO [model.rides.int_trips_enriched] OK OK\n2026-03-02T06:00:19Z INFO [model.rides.agg_daily_rides] START model agg_daily_rides\n2026-03-02T06:00:20Z ERROR [model.rides.agg_daily_rides] ERROR Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily",
+          "source": "log",
+          "nodes": [
+            "model.rides.agg_daily_rides"
+          ],
+          "timestamp": "2026-03-02T06:00:20Z"
+        },
+        "scores": {
+          "dense": 0.9877759105536614,
+          "bm25": 0.9012686839814417,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.24694397763841536
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:18Z INFO [model.rides.int_trips_enriched] OK OK\n2026-03-02T06:00:19Z INFO [model.rides.agg_daily_rides] START model agg_daily_rides\n2026-03-02T06:00:20Z ERROR [model.rides.agg_daily_rides] ERROR Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily",
+      "target_nodes": [
+        "model.rides.agg_daily_rides"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0024",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0024",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips",
+          "source": "log",
+          "nodes": [
+            "exposure.rides.driver_payouts_report"
+          ],
+          "timestamp": "2026-03-02T06:00:24Z"
+        },
+        "scores": {
+          "dense": 0.9473791063858217,
+          "bm25": 0.7544519125398902,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.23684477659645542
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips",
+      "target_nodes": [
+        "exposure.rides.driver_payouts_report"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-numeric_type_change-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 3 node(s) errored, 7 skipped; errored: model.rides.agg_daily_rides (Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^), model.rides.agg_driver_daily (Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^), model.rides.fct_trips (Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 11: t.trip_id, ^); skipped: exposure.rides.driver_payouts_report, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.agg_daily_rides",
+            "model.rides.agg_driver_daily",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9217548108047263,
+          "bm25": 0.8356273728040131,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.23043870270118158
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-numeric_type_change-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 3 node(s) errored, 7 skipped; errored: model.rides.agg_daily_rides (Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^), model.rides.agg_driver_daily (Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^), model.rides.fct_trips (Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 11: t.trip_id, ^); skipped: exposure.rides.driver_payouts_report, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 2",
+      "target_nodes": [
+        "model.rides.agg_daily_rides",
+        "model.rides.agg_driver_daily",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0028",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0028",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 11: t.trip_id, ^\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] START test not_null_agg_daily_rides_trip_date",
+          "source": "log",
+          "nodes": [
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:28Z"
+        },
+        "scores": {
+          "dense": 0.8532245091102392,
+          "bm25": 0.667745037670817,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.2133061272775598
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 11: t.trip_id, ^\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] START test not_null_agg_daily_rides_trip_date",
+      "target_nodes": [
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0026",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0026",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips\n2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 11: t.trip_id, ^\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:26Z"
+        },
+        "scores": {
+          "dense": 0.8354316777839431,
+          "bm25": 0.5654068442312434,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.20885791944598578
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips\n2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 11: t.trip_id, ^\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-numeric_type_change-002",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-numeric_type_change-002",
+          "text": "Past incident (numeric_type_change): Observed: the day-2 run raised a dbt error on `model.shop.dim_products`. Cause (numeric_type_change, root `source.shop.raw.products`): From day 2 column unit_price in raw.products arrives as VARCHAR text formatted like '${:,.2f}' instead of a number. It propagated along source.shop.raw.products -> model.shop.stg_products -> model.shop.dim_products. Fix: reload day-2 raw.products with unit_price as a plain numeric value; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "source.shop.raw.products"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.3905095086978599,
+          "bm25": 0.08528763789658458,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.09762737717446497
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (numeric_type_change): Observed: the day-2 run raised a dbt error on `model.shop.dim_products`. Cause (numeric_type_change, root `source.shop.raw.products`): From day 2 column unit_price in raw.products arrives as VARCHAR text formatted like '${:,.2f}' instead of a number. It propagated along source.shop.raw.products -> model.shop.stg_products -> model.shop.dim_products. Fix: reload day-2 raw.products with unit_price as a plain numeric value; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "source.shop.raw.products"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-rides-schema-raw.fares",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.agg_daily_rides dbt_error Runtime Error in model agg_daily_rides (models/marts/agg_daily_rides.sql) Conversion Error: Could not convert string \"83.16 USD\" to DECIMAL(10,2) when casting from source column fare_amount LINE 10: select ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-rides-schema-raw.fares",
+          "text": "schema diff day1 -> day2 for raw.fares: column fare_amount type changed DOUBLE -> VARCHAR",
+          "source": "schema_diff",
+          "nodes": [
+            "source.rides.raw.fares"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.35015052467467567,
+          "bm25": 0.10365023559479301,
+          "lineage": 0.2,
+          "incident_day": 1.0,
+          "final": 0.08753763116866892
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.fares: column fare_amount type changed DOUBLE -> VARCHAR",
+      "target_nodes": [
+        "source.rides.raw.fares"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.fares",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.fares",
+      "model.rides.agg_daily_rides"
+    ],
+    "blast_radius": [
+      "model.rides.agg_daily_rides",
+      "model.rides.agg_driver_daily",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Schema diff indicates fare_amount column in raw.fares changed type from DOUBLE to VARCHAR on day 2.",
+        "evidence_id": "diff-rides-schema-raw.fares",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Run summary confirms conversion errors in agg_daily_rides and downstream models due to the schema change.",
+        "evidence_id": "run-rides-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "The failure is a data type mismatch, not a missing upstream node or reference resolution issue.",
+        "evidence_id": "run-rides-day2"
+      },
+      {
+        "component": "late_partition",
+        "reason": "Data was received but had incorrect schema; partition timing is not the cause of conversion error.",
+        "evidence_id": "diff-rides-schema-raw.fares"
+      }
+    ],
+    "recommended_next_action": "Contact upstream data provider to fix ingestion pipeline for source.rides.raw.fares to emit numeric fare_amount values. Alternatively, update dbt models to handle the VARCHAR format (clean currency string) before casting.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 3038,
+    "output_tokens": 6642,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 201.526,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

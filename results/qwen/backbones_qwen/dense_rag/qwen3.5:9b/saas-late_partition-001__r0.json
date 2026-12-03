@@ -1,0 +1,374 @@
+{
+  "run_uid": "dense_rag-saas-late_partition-001-qwen3.5:9b-r0",
+  "incident_id": "saas-late_partition-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:01:46.349870Z",
+  "alert": {
+    "run_id": "saas-late_partition-001-day2",
+    "failing_node": "source.saas.raw.invoices",
+    "signal": "freshness",
+    "message": "raw.invoices last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"source.saas.raw.invoices\",\n  \"fault_type\": \"late_partition\",\n  \"causal_path\": [\"upstream source did not emit invoice files for partition 2026-03-02\", \"task.saas.extract_invoices found no files and loaded 0 rows\", \"source.saas.raw.invoices freshness monitor failed (25.5h stale)\", \"model.saas.stg_invoices received empty data\", \"model.saas.fct_invoices propagated zero rows\", \"model.saas.daily_revenue derived from fct_invoices now has 0 rows\"],\n  \"blast_radius\": [\"source.saas.raw.invoices\", \"model.saas.stg_invoices\", \"model.saas.int_invoices_with_plan\", \"model.saas.fct_invoices\", \"model.saas.daily_revenue\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Extraction task for raw.invoices found no files for partition 2026-03-02 and loaded 0 rows\",\n      \"evidence_id\": \"[log-saas-day2-extract-0006]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Freshness monitor on source.saas.raw.invoices failed showing last loaded 25.5h ago while other sources (accounts, subscriptions, events) are fresh at 1.5h\",\n      \"evidence_id\": \"[log-saas-day2-dbt-0075]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Downstream row_count monitors show daily_revenue and fct_invoices have 0 rows for 2026-03-02 with 100% change from day-1\",\n      \"evidence_id\": \"[run-saas-day2]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"not_null tests pass on stg_invoices, int_invoices_with_plan, and fct_invoices indicating schema integrity is maintained\",\n      \"evidence_id\": \"[test-saas-day2-not_null_stg_invoices_invoice_id], [test-saas-day2-not_null_fct_invoices_account_id], [test-saas-day2-not_null_int_invoices_with_plan_invoice_id]\"\n    },\n    {\n      \"component\": \"broken_source_import\",\n      \"reason\": \"extraction task executed successfully but found no files from upstream, indicating upstream emission issue rather than import/config problem\",\n      \"evidence_id\": \"[log-saas-day2-extract-0006]\"\n    },\n    {\n      \"component\": \"permission_failure\",\n      \"reason\": \"no permission-related errors in extraction logs, task executed but discovered missing source files\",\n      \"evidence_id\": \"[log-saas-day2-extract-0006]\"\n    },\n    {\n      \"component\": \"stale_incremental\",\n      \"reason\": \"while using incremental strategy, root cause is upstream not emitting the partition rather than dbt's incremental logic failing\",\n      \"evidence_id\": \"[log-saas-day2-extract-0006]\"\n    }\n  ],\n  \"recommended_next_action\": \"Contact upstream system owners to investigate why invoice data files for 2026-03-02 were not emitted. If this is a temporary delay, configure backfill logic once files arrive. If permanent, update SLA expectations or add retry logic for late partitions.\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0075",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0075",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:13Z INFO [source.saas.raw.accounts] MONITOR freshness OK: raw.accounts last loaded 1.5h ago\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "source.saas.raw.invoices"
+          ],
+          "timestamp": "2026-03-02T06:01:15Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:13Z INFO [source.saas.raw.accounts] MONITOR freshness OK: raw.accounts last loaded 1.5h ago\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago",
+      "target_nodes": [
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0006",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:04Z INFO [task.saas.extract_subscriptions] loaded 25 rows into raw.subscriptions\n2026-03-02T05:00:05Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:06Z WARN [task.saas.extract_invoices] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.invoices\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_invoices"
+          ],
+          "timestamp": "2026-03-02T05:00:06Z"
+        },
+        "scores": {
+          "dense": 0.7863606822289636,
+          "bm25": 0.4119151742276272,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.1965901705572409
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:04Z INFO [task.saas.extract_subscriptions] loaded 25 rows into raw.subscriptions\n2026-03-02T05:00:05Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:06Z WARN [task.saas.extract_invoices] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.invoices\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+      "target_nodes": [
+        "task.saas.extract_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-late_partition-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.invoices: raw.invoices last loaded 25.5h ago; row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)",
+          "source": "run_summary",
+          "nodes": [
+            "source.saas.raw.invoices",
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.719845714519704,
+          "bm25": 0.7723650394535047,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.179961428629926
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-late_partition-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.invoices: raw.invoices last loaded 25.5h ago; row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)",
+      "target_nodes": [
+        "source.saas.raw.invoices",
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0077",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0077",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [model.saas.daily_revenue] MONITOR row_count FAILED: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)",
+          "source": "log",
+          "nodes": [
+            "model.saas.daily_revenue"
+          ],
+          "timestamp": "2026-03-02T06:01:17Z"
+        },
+        "scores": {
+          "dense": 0.6277095295143842,
+          "bm25": 0.7970091065064748,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.15692738237859605
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z WARN [source.saas.raw.invoices] MONITOR freshness FAILED: raw.invoices last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [model.saas.daily_revenue] MONITOR row_count FAILED: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)",
+      "target_nodes": [
+        "model.saas.daily_revenue"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+          "text": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.5800623007349858,
+          "bm25": 0.14024154798203134,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.14501557518374644
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.5780471462424769,
+          "bm25": 0.14024154798203134,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.14451178656061922
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_int_invoices_with_plan_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_int_invoices_with_plan_invoice_id",
+          "text": "test not_null_int_invoices_with_plan_invoice_id on model.saas.int_invoices_with_plan: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.int_invoices_with_plan"
+          ],
+          "timestamp": "2026-03-02T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.5750451173623323,
+          "bm25": 0.13621625731587905,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.14376127934058308
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_invoices_with_plan_invoice_id on model.saas.int_invoices_with_plan: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.int_invoices_with_plan"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.invoices freshness raw.invoices last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.5590201897479902,
+          "bm25": 0.14024154798203134,
+          "lineage": 0.25,
+          "incident_day": 0.0,
+          "final": 0.13975504743699754
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.saas.raw.invoices",
+    "fault_type": "late_partition",
+    "causal_path": [
+      "upstream source did not emit invoice files for partition 2026-03-02",
+      "task.saas.extract_invoices found no files and loaded 0 rows",
+      "source.saas.raw.invoices freshness monitor failed (25.5h stale)",
+      "model.saas.stg_invoices received empty data",
+      "model.saas.fct_invoices propagated zero rows",
+      "model.saas.daily_revenue derived from fct_invoices now has 0 rows"
+    ],
+    "blast_radius": [
+      "source.saas.raw.invoices",
+      "model.saas.stg_invoices",
+      "model.saas.int_invoices_with_plan",
+      "model.saas.fct_invoices",
+      "model.saas.daily_revenue"
+    ],
+    "evidence": [
+      {
+        "claim": "Extraction task for raw.invoices found no files for partition 2026-03-02 and loaded 0 rows",
+        "evidence_id": "[log-saas-day2-extract-0006]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Freshness monitor on source.saas.raw.invoices failed showing last loaded 25.5h ago while other sources (accounts, subscriptions, events) are fresh at 1.5h",
+        "evidence_id": "[log-saas-day2-dbt-0075]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Downstream row_count monitors show daily_revenue and fct_invoices have 0 rows for 2026-03-02 with 100% change from day-1",
+        "evidence_id": "[run-saas-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "not_null tests pass on stg_invoices, int_invoices_with_plan, and fct_invoices indicating schema integrity is maintained",
+        "evidence_id": "[test-saas-day2-not_null_stg_invoices_invoice_id], [test-saas-day2-not_null_fct_invoices_account_id], [test-saas-day2-not_null_int_invoices_with_plan_invoice_id]"
+      },
+      {
+        "component": "broken_source_import",
+        "reason": "extraction task executed successfully but found no files from upstream, indicating upstream emission issue rather than import/config problem",
+        "evidence_id": "[log-saas-day2-extract-0006]"
+      },
+      {
+        "component": "permission_failure",
+        "reason": "no permission-related errors in extraction logs, task executed but discovered missing source files",
+        "evidence_id": "[log-saas-day2-extract-0006]"
+      },
+      {
+        "component": "stale_incremental",
+        "reason": "while using incremental strategy, root cause is upstream not emitting the partition rather than dbt's incremental logic failing",
+        "evidence_id": "[log-saas-day2-extract-0006]"
+      }
+    ],
+    "recommended_next_action": "Contact upstream system owners to investigate why invoice data files for 2026-03-02 were not emitted. If this is a temporary delay, configure backfill logic once files arrive. If permanent, update SLA expectations or add retry logic for late partitions.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2182,
+    "output_tokens": 2160,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 71.811,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

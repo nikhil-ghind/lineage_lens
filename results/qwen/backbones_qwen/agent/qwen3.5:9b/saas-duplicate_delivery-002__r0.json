@@ -1,0 +1,1730 @@
+{
+  "run_uid": "agent-saas-duplicate_delivery-002-qwen3.5:9b-r0",
+  "incident_id": "saas-duplicate_delivery-002",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T09:21:45.741781Z",
+  "alert": {
+    "run_id": "saas-duplicate_delivery-002-day2",
+    "failing_node": "model.saas.stg_events",
+    "signal": "test_failure",
+    "message": "unique_stg_events_event_id: Got 300 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:08Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start with the failed run to see what fired.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "saas-duplicate_delivery-002-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start with the failed run to see what fired.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"saas-duplicate_delivery-002-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_6b1da11042",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "saas-duplicate_delivery-002-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "saas-duplicate_delivery-002-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [
+            {
+              "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+              "status": "fail",
+              "message": "Got 300 results, configured to fail if != 0",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": "model.saas.stg_events"
+            }
+          ],
+          "skipped_nodes": [
+            "model.saas.fct_events_daily",
+            "model.saas.int_account_usage",
+            "model.saas.dim_accounts",
+            "model.saas.account_health",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard",
+            "test.saas.not_null_dim_accounts_account_id.cc26245841",
+            "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+            "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "test.saas.unique_account_health_account_id.48efed53ba",
+            "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+            "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+            "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "test.saas.unique_int_account_usage_account_id.4906c61de0"
+          ],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_events_daily",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.saas.stg_accounts",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_events",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_events_daily",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_account_usage",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.dim_accounts",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_invoices",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.account_health",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.daily_revenue",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_invoices",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.plan_revenue",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.revenue_dashboard",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            },
+            {
+              "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.account_health"
+            },
+            {
+              "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_account_usage"
+            },
+            {
+              "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.plan_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+              "status": "fail",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.accounts",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.accounts last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.subscriptions",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.subscriptions last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.invoices",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.invoices last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.events",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.events last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.daily_revenue",
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.3,
+              "message": "daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_events_daily",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.revenue_dashboard",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "revenue_dashboard refreshed 0.5h ago"
+            }
+          ]
+        },
+        "observation": "Run saas-duplicate_delivery-002-day2 (day 2, 2026-03-02): status=failed; 36 nodes: fail=1, no-op=1, pass=13, skipped=14, success=7\n- FAIL test.saas.unique_stg_events_event_id.66ebb17438 (attached to model.saas.stg_events): <untrusted>Got 300 results, configured to fail if != 0</untrusted>\nSkipped: model.saas.fct_events_daily, model.saas.int_account_usage, model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_events_daily_event_id.3d5e16e57b, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_events_daily_event_id.e17b8b88e8, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_account_usage_account_id.4906c61de0\n- MONITOR row_count FAILED on model.saas.fct_events_daily: value=0.0 threshold=0.3: <untrusted>fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)</untrusted>\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=0.0 threshold=0.3: <untrusted>fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.saas.customer_success_dashboard: value=24.5 threshold=24.0: <untrusted>customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+        "target_nodes": [
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.account_health",
+          "model.saas.dim_accounts",
+          "model.saas.fct_events_daily",
+          "model.saas.fct_invoices",
+          "model.saas.int_account_usage",
+          "model.saas.stg_events",
+          "test.saas.not_null_dim_accounts_account_id.cc26245841",
+          "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.unique_account_health_account_id.48efed53ba",
+          "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+          "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+          "test.saas.unique_int_account_usage_account_id.4906c61de0",
+          "test.saas.unique_stg_events_event_id.66ebb17438"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "Test unique_stg_events_event_id failed on stg_events with 300 duplicates. Walk upstream to find the source of duplicates.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.saas.stg_events",
+            "direction": "up",
+            "depth": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Test unique_stg_events_event_id failed on stg_events with 300 duplicates. Walk upstream to find the source of duplicates.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.saas.stg_events\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_cccbf6d79b",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.saas.stg_events",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.saas.stg_events",
+            "type": "model",
+            "name": "stg_events",
+            "columns": [
+              "event_id"
+            ],
+            "tests": [
+              "test.saas.not_null_stg_events_event_id.715b3f7012",
+              "test.saas.unique_stg_events_event_id.66ebb17438"
+            ],
+            "materialized": "view",
+            "path": "models/staging/stg_events.sql"
+          },
+          "direction": "up",
+          "depth": 2,
+          "upstream": [
+            {
+              "node_id": "source.saas.raw.events",
+              "type": "source"
+            },
+            {
+              "node_id": "task.saas.extract_events",
+              "type": "extract_task"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "source.saas.raw.events",
+              "dst": "model.saas.stg_events",
+              "type": "depends_on"
+            },
+            {
+              "src": "task.saas.extract_events",
+              "dst": "source.saas.raw.events",
+              "type": "produces"
+            }
+          ],
+          "tests": [
+            "test.saas.not_null_stg_events_event_id.715b3f7012",
+            "test.saas.unique_stg_events_event_id.66ebb17438"
+          ],
+          "blast_radius": [
+            "exposure.saas.customer_success_dashboard",
+            "model.saas.account_health",
+            "model.saas.dim_accounts",
+            "model.saas.fct_events_daily",
+            "model.saas.fct_invoices",
+            "model.saas.int_account_usage"
+          ]
+        },
+        "observation": "model.saas.stg_events (model)\nUpstream (depth 2): source.saas.raw.events, task.saas.extract_events\nEdges: source.saas.raw.events -depends_on-> model.saas.stg_events; task.saas.extract_events -produces-> source.saas.raw.events\nTests: test.saas.not_null_stg_events_event_id.715b3f7012, test.saas.unique_stg_events_event_id.66ebb17438\nBlast radius: exposure.saas.customer_success_dashboard, model.saas.account_health, model.saas.dim_accounts, model.saas.fct_events_daily, model.saas.fct_invoices, model.saas.int_account_usage",
+        "target_nodes": [
+          "model.saas.stg_events",
+          "source.saas.raw.events",
+          "task.saas.extract_events"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Check raw.events for duplicate event_id on day-2.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "duplicate_keys",
+            "table": "raw.events",
+            "column": "event_id",
+            "day": "2026-03-02"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check raw.events for duplicate event_id on day-2.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"duplicate_keys\\\",\\\"table\\\":\\\"raw.events\\\",\\\"column\\\":\\\"event_id\\\",\\\"day\\\":\\\"2026-03-02\\\"}\"}",
+      "tool_result": null,
+      "critic": null,
+      "error": "invalid args for run_readonly_sql: day: Extra inputs are not permitted"
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Check raw.events for duplicate event_id (skip day filter).",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "duplicate_keys",
+            "table": "raw.events",
+            "column": "event_id"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check raw.events for duplicate event_id (skip day filter).\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"duplicate_keys\\\",\\\"table\\\":\\\"raw.events\\\",\\\"column\\\":\\\"event_id\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_3de1752fd0",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "duplicate_keys",
+          "table": "raw.events",
+          "column": "event_id",
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "duplicate_keys",
+          "table": "raw.events",
+          "column": "event_id",
+          "day_column": null,
+          "sql": "SELECT \"event_id\" AS key, COUNT(*) AS n FROM \"raw\".\"events\" WHERE \"event_id\" IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1 ORDER BY n DESC, key LIMIT ?",
+          "binds": [
+            20
+          ],
+          "columns": [
+            "key",
+            "n"
+          ],
+          "rows": [
+            {
+              "key": 301,
+              "n": 2
+            },
+            {
+              "key": 302,
+              "n": 2
+            },
+            {
+              "key": 303,
+              "n": 2
+            },
+            {
+              "key": 304,
+              "n": 2
+            },
+            {
+              "key": 305,
+              "n": 2
+            },
+            {
+              "key": 306,
+              "n": 2
+            },
+            {
+              "key": 307,
+              "n": 2
+            },
+            {
+              "key": 308,
+              "n": 2
+            },
+            {
+              "key": 309,
+              "n": 2
+            },
+            {
+              "key": 310,
+              "n": 2
+            },
+            {
+              "key": 311,
+              "n": 2
+            },
+            {
+              "key": 312,
+              "n": 2
+            },
+            {
+              "key": 313,
+              "n": 2
+            },
+            {
+              "key": 314,
+              "n": 2
+            },
+            {
+              "key": 315,
+              "n": 2
+            },
+            {
+              "key": 316,
+              "n": 2
+            },
+            {
+              "key": 317,
+              "n": 2
+            },
+            {
+              "key": 318,
+              "n": 2
+            },
+            {
+              "key": 319,
+              "n": 2
+            },
+            {
+              "key": 320,
+              "n": 2
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "duplicate_keys on raw.events.event_id: 20 row(s)\nSQL: SELECT \"event_id\" AS key, COUNT(*) AS n FROM \"raw\".\"events\" WHERE \"event_id\" IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1 ORDER BY n DESC, key LIMIT ?  binds=[20]\nkey | n\n<untrusted>301 | 2\n302 | 2\n303 | 2\n304 | 2\n305 | 2\n306 | 2\n307 | 2\n308 | 2\n309 | 2\n310 | 2\n311 | 2\n312 | 2\n313 | 2\n314 | 2\n315 | 2</untrusted>\n... 5 more row(s) in the evidence data",
+        "target_nodes": [
+          "source.saas.raw.events"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Check row counts by day for raw.events to see if duplicates are from day-2.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.events"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check row counts by day for raw.events to see if duplicates are from day-2.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.events\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_00d9f16377",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.events",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.events",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"events\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 300
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 600
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.events: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"events\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 300\n2026-03-02 | 600</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.events"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "The extract ran with some retries. Search extract_logs for any retry or error.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "extract_events",
+            "day": 2,
+            "max_hits": 1
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The extract ran with some retries. Search extract_logs for any retry or error.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"extract_events\\\",\\\"day\\\":2,\\\"max_hits\\\":1}\"}",
+      "tool_result": {
+        "evidence_id": "ev_6d7f18e5cc",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "extract_events",
+          "node": null,
+          "day": 2,
+          "max_hits": 1
+        },
+        "ok": true,
+        "data": {
+          "query": "extract_events",
+          "total_matches": 2,
+          "returned": 1,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/extract_day2.log",
+              "day": 2,
+              "line_no": 7,
+              "line": "2026-03-02T05:00:06Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+              "node": "task.saas.extract_events",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02",
+                "2026-03-02T05:00:05Z INFO [task.saas.extract_invoices] loaded 80 rows into raw.invoices"
+              ],
+              "context_after": [
+                "2026-03-02T05:00:07Z INFO [task.saas.extract_events] loaded 600 rows into raw.events"
+              ]
+            }
+          ]
+        },
+        "observation": "2 matching log lines for 'extract_events' on day 2 (showing first 1).\nlogs/extract_day2.log:7\n<untrusted>2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:05Z INFO [task.saas.extract_invoices] loaded 80 rows into raw.invoices\n>> 2026-03-02T05:00:06Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] loaded 600 rows into raw.events</untrusted>",
+        "target_nodes": [
+          "task.saas.extract_events"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "day-2 has twice as many rows as day-1 and duplicates exist, so duplicate_delivery is correct. Rule out an upstream schema change on raw.events.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.saas.raw.events"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"day-2 has twice as many rows as day-1 and duplicates exist, so duplicate_delivery is correct. Rule out an upstream schema change on raw.events.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.saas.raw.events\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_7aa41aa913",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.saas.raw.events"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.saas.raw.events",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": []
+        },
+        "observation": "Day 1 -> day 2 changes for source.saas.raw.events:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+        "target_nodes": [
+          "source.saas.raw.events"
+        ],
+        "latency_ms": 14
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "The root cause is duplicate delivery in extract_events. The day-2 row count doubled and duplicates exist; schema unchanged.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "task.saas.extract_events",
+            "fault_type": "duplicate_delivery",
+            "causal_path": [
+              "task.saas.extract_events",
+              "source.saas.raw.events",
+              "model.saas.stg_events"
+            ],
+            "blast_radius": [
+              "exposure.saas.customer_success_dashboard",
+              "model.saas.account_health",
+              "model.saas.dim_accounts",
+              "model.saas.fct_events_daily",
+              "model.saas.fct_invoices",
+              "model.saas.int_account_usage"
+            ],
+            "evidence": [
+              {
+                "claim": "unique_stg_events_event_id test failed with 300 duplicates (test expects unique event_id)",
+                "evidence_id": "ev_6b1da11042",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.events has duplicate event_id keys on day-2 (each duplicated key appears 2+ times)",
+                "evidence_id": "ev_3de1752fd0",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "day-2 row count for raw.events is 600 vs 300 on day-1, indicating double delivery",
+                "evidence_id": "ev_00d9f16377",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "extract_events loaded 600 rows into raw.events for day-2 (no error logged)",
+                "evidence_id": "ev_6d7f18e5cc",
+                "tool": "search_task_logs",
+                "reproducible": true
+              },
+              {
+                "claim": "schema unchanged between days, so duplicate delivery is not from schema drift",
+                "evidence_id": "ev_7aa41aa913",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "source.saas.raw.events",
+                "reason": "no schema changes detected between days, and duplicates originate from extraction not upstream schema",
+                "evidence_id": "ev_7aa41aa913"
+              }
+            ],
+            "recommended_next_action": "increase dedup logic in the extract task (or add idempotency keys on target), then re-run day-2 to deduplicate and rebuild downstream models",
+            "confidence": 0.9,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The root cause is duplicate delivery in extract_events. The day-2 row count doubled and duplicates exist; schema unchanged.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"task.saas.extract_events\", \"fault_type\": \"duplicate_delivery\", \"causal_path\": [\"task.saas.extract_events\", \"source.saas.raw.events\", \"model.saas.stg_events\"], \"blast_radius\": [\"exposure.saas.customer_success_dashboard\", \"model.saas.account_health\", \"model.saas.dim_accounts\", \"model.saas.fct_events_daily\", \"model.saas.fct_invoices\", \"model.saas.int_account_usage\"], \"evidence\": [{\"claim\": \"unique_stg_events_event_id test failed with 300 duplicates (test expects unique event_id)\", \"evidence_id\": \"ev_6b1da11042\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"raw.events has duplicate event_id keys on day-2 (each duplicated key appears 2+ times)\", \"evidence_id\": \"ev_3de1752fd0\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"day-2 row count for raw.events is 600 vs 300 on day-1, indicating double delivery\", \"evidence_id\": \"ev_00d9f16377\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"extract_events loaded 600 rows into raw.events for day-2 (no error logged)\", \"evidence_id\": \"ev_6d7f18e5cc\", \"tool\": \"search_task_logs\", \"reproducible\": true}, {\"claim\": \"schema unchanged between days, so duplicate delivery is not from schema drift\", \"evidence_id\": \"ev_7aa41aa913\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"source.saas.raw.events\", \"reason\": \"no schema changes detected between days, and duplicates originate from extraction not upstream schema\", \"evidence_id\": \"ev_7aa41aa913\"}], \"recommended_next_action\": \"increase dedup logic in the extract task (or add idempotency keys on target), then re-run day-2 to deduplicate and rebuild downstream models\", \"confidence\": 0.9, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [],
+        "passed": true
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_6b1da11042",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "saas-duplicate_delivery-002-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "saas-duplicate_delivery-002-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [
+          {
+            "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+            "status": "fail",
+            "message": "Got 300 results, configured to fail if != 0",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": "model.saas.stg_events"
+          }
+        ],
+        "skipped_nodes": [
+          "model.saas.fct_events_daily",
+          "model.saas.int_account_usage",
+          "model.saas.dim_accounts",
+          "model.saas.account_health",
+          "model.saas.fct_invoices",
+          "exposure.saas.customer_success_dashboard",
+          "test.saas.not_null_dim_accounts_account_id.cc26245841",
+          "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.unique_account_health_account_id.48efed53ba",
+          "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+          "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+          "test.saas.unique_int_account_usage_account_id.4906c61de0"
+        ],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_events_daily",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.saas.stg_accounts",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_events",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_events_daily",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_account_usage",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.dim_accounts",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_invoices",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.account_health",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.daily_revenue",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_invoices",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.plan_revenue",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.revenue_dashboard",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          },
+          {
+            "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.account_health"
+          },
+          {
+            "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_account_usage"
+          },
+          {
+            "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.plan_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+            "status": "fail",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.accounts",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.accounts last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.subscriptions",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.subscriptions last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.invoices",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.invoices last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.events",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.events last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.daily_revenue",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 0.3,
+            "message": "daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_events_daily",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.revenue_dashboard",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "revenue_dashboard refreshed 0.5h ago"
+          }
+        ]
+      },
+      "observation": "Run saas-duplicate_delivery-002-day2 (day 2, 2026-03-02): status=failed; 36 nodes: fail=1, no-op=1, pass=13, skipped=14, success=7\n- FAIL test.saas.unique_stg_events_event_id.66ebb17438 (attached to model.saas.stg_events): <untrusted>Got 300 results, configured to fail if != 0</untrusted>\nSkipped: model.saas.fct_events_daily, model.saas.int_account_usage, model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_events_daily_event_id.3d5e16e57b, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_events_daily_event_id.e17b8b88e8, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_account_usage_account_id.4906c61de0\n- MONITOR row_count FAILED on model.saas.fct_events_daily: value=0.0 threshold=0.3: <untrusted>fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)</untrusted>\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=0.0 threshold=0.3: <untrusted>fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.saas.customer_success_dashboard: value=24.5 threshold=24.0: <untrusted>customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard",
+        "model.saas.account_health",
+        "model.saas.dim_accounts",
+        "model.saas.fct_events_daily",
+        "model.saas.fct_invoices",
+        "model.saas.int_account_usage",
+        "model.saas.stg_events",
+        "test.saas.not_null_dim_accounts_account_id.cc26245841",
+        "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+        "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+        "test.saas.unique_account_health_account_id.48efed53ba",
+        "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+        "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+        "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+        "test.saas.unique_int_account_usage_account_id.4906c61de0",
+        "test.saas.unique_stg_events_event_id.66ebb17438"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_cccbf6d79b",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.saas.stg_events",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.saas.stg_events",
+          "type": "model",
+          "name": "stg_events",
+          "columns": [
+            "event_id"
+          ],
+          "tests": [
+            "test.saas.not_null_stg_events_event_id.715b3f7012",
+            "test.saas.unique_stg_events_event_id.66ebb17438"
+          ],
+          "materialized": "view",
+          "path": "models/staging/stg_events.sql"
+        },
+        "direction": "up",
+        "depth": 2,
+        "upstream": [
+          {
+            "node_id": "source.saas.raw.events",
+            "type": "source"
+          },
+          {
+            "node_id": "task.saas.extract_events",
+            "type": "extract_task"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "source.saas.raw.events",
+            "dst": "model.saas.stg_events",
+            "type": "depends_on"
+          },
+          {
+            "src": "task.saas.extract_events",
+            "dst": "source.saas.raw.events",
+            "type": "produces"
+          }
+        ],
+        "tests": [
+          "test.saas.not_null_stg_events_event_id.715b3f7012",
+          "test.saas.unique_stg_events_event_id.66ebb17438"
+        ],
+        "blast_radius": [
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.account_health",
+          "model.saas.dim_accounts",
+          "model.saas.fct_events_daily",
+          "model.saas.fct_invoices",
+          "model.saas.int_account_usage"
+        ]
+      },
+      "observation": "model.saas.stg_events (model)\nUpstream (depth 2): source.saas.raw.events, task.saas.extract_events\nEdges: source.saas.raw.events -depends_on-> model.saas.stg_events; task.saas.extract_events -produces-> source.saas.raw.events\nTests: test.saas.not_null_stg_events_event_id.715b3f7012, test.saas.unique_stg_events_event_id.66ebb17438\nBlast radius: exposure.saas.customer_success_dashboard, model.saas.account_health, model.saas.dim_accounts, model.saas.fct_events_daily, model.saas.fct_invoices, model.saas.int_account_usage",
+      "target_nodes": [
+        "model.saas.stg_events",
+        "source.saas.raw.events",
+        "task.saas.extract_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_3de1752fd0",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "duplicate_keys",
+        "table": "raw.events",
+        "column": "event_id",
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "duplicate_keys",
+        "table": "raw.events",
+        "column": "event_id",
+        "day_column": null,
+        "sql": "SELECT \"event_id\" AS key, COUNT(*) AS n FROM \"raw\".\"events\" WHERE \"event_id\" IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1 ORDER BY n DESC, key LIMIT ?",
+        "binds": [
+          20
+        ],
+        "columns": [
+          "key",
+          "n"
+        ],
+        "rows": [
+          {
+            "key": 301,
+            "n": 2
+          },
+          {
+            "key": 302,
+            "n": 2
+          },
+          {
+            "key": 303,
+            "n": 2
+          },
+          {
+            "key": 304,
+            "n": 2
+          },
+          {
+            "key": 305,
+            "n": 2
+          },
+          {
+            "key": 306,
+            "n": 2
+          },
+          {
+            "key": 307,
+            "n": 2
+          },
+          {
+            "key": 308,
+            "n": 2
+          },
+          {
+            "key": 309,
+            "n": 2
+          },
+          {
+            "key": 310,
+            "n": 2
+          },
+          {
+            "key": 311,
+            "n": 2
+          },
+          {
+            "key": 312,
+            "n": 2
+          },
+          {
+            "key": 313,
+            "n": 2
+          },
+          {
+            "key": 314,
+            "n": 2
+          },
+          {
+            "key": 315,
+            "n": 2
+          },
+          {
+            "key": 316,
+            "n": 2
+          },
+          {
+            "key": 317,
+            "n": 2
+          },
+          {
+            "key": 318,
+            "n": 2
+          },
+          {
+            "key": 319,
+            "n": 2
+          },
+          {
+            "key": 320,
+            "n": 2
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "duplicate_keys on raw.events.event_id: 20 row(s)\nSQL: SELECT \"event_id\" AS key, COUNT(*) AS n FROM \"raw\".\"events\" WHERE \"event_id\" IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1 ORDER BY n DESC, key LIMIT ?  binds=[20]\nkey | n\n<untrusted>301 | 2\n302 | 2\n303 | 2\n304 | 2\n305 | 2\n306 | 2\n307 | 2\n308 | 2\n309 | 2\n310 | 2\n311 | 2\n312 | 2\n313 | 2\n314 | 2\n315 | 2</untrusted>\n... 5 more row(s) in the evidence data",
+      "target_nodes": [
+        "source.saas.raw.events"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_00d9f16377",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "row_count_by_day",
+        "table": "raw.events",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "row_count_by_day",
+        "table": "raw.events",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"events\" GROUP BY 1 ORDER BY 1",
+        "binds": [],
+        "columns": [
+          "day",
+          "row_count"
+        ],
+        "rows": [
+          {
+            "day": "2026-03-01",
+            "row_count": 300
+          },
+          {
+            "day": "2026-03-02",
+            "row_count": 600
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "row_count_by_day on raw.events: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"events\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 300\n2026-03-02 | 600</untrusted>",
+      "target_nodes": [
+        "source.saas.raw.events"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "evidence_id": "ev_6d7f18e5cc",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "extract_events",
+        "node": null,
+        "day": 2,
+        "max_hits": 1
+      },
+      "ok": true,
+      "data": {
+        "query": "extract_events",
+        "total_matches": 2,
+        "returned": 1,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/extract_day2.log",
+            "day": 2,
+            "line_no": 7,
+            "line": "2026-03-02T05:00:06Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+            "node": "task.saas.extract_events",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02",
+              "2026-03-02T05:00:05Z INFO [task.saas.extract_invoices] loaded 80 rows into raw.invoices"
+            ],
+            "context_after": [
+              "2026-03-02T05:00:07Z INFO [task.saas.extract_events] loaded 600 rows into raw.events"
+            ]
+          }
+        ]
+      },
+      "observation": "2 matching log lines for 'extract_events' on day 2 (showing first 1).\nlogs/extract_day2.log:7\n<untrusted>2026-03-02T05:00:04Z INFO [task.saas.extract_invoices] START extract raw.invoices partition=2026-03-02\n2026-03-02T05:00:05Z INFO [task.saas.extract_invoices] loaded 80 rows into raw.invoices\n>> 2026-03-02T05:00:06Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] loaded 600 rows into raw.events</untrusted>",
+      "target_nodes": [
+        "task.saas.extract_events"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_7aa41aa913",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.saas.raw.events"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.saas.raw.events",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": []
+      },
+      "observation": "Day 1 -> day 2 changes for source.saas.raw.events:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+      "target_nodes": [
+        "source.saas.raw.events"
+      ],
+      "latency_ms": 14
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.saas.extract_events",
+    "fault_type": "duplicate_delivery",
+    "causal_path": [
+      "task.saas.extract_events",
+      "source.saas.raw.events",
+      "model.saas.stg_events"
+    ],
+    "blast_radius": [
+      "exposure.saas.customer_success_dashboard",
+      "model.saas.account_health",
+      "model.saas.dim_accounts",
+      "model.saas.fct_events_daily",
+      "model.saas.fct_invoices",
+      "model.saas.int_account_usage"
+    ],
+    "evidence": [
+      {
+        "claim": "unique_stg_events_event_id test failed with 300 duplicates (test expects unique event_id)",
+        "evidence_id": "ev_6b1da11042",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "raw.events has duplicate event_id keys on day-2 (each duplicated key appears 2+ times)",
+        "evidence_id": "ev_3de1752fd0",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      },
+      {
+        "claim": "day-2 row count for raw.events is 600 vs 300 on day-1, indicating double delivery",
+        "evidence_id": "ev_00d9f16377",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      },
+      {
+        "claim": "extract_events loaded 600 rows into raw.events for day-2 (no error logged)",
+        "evidence_id": "ev_6d7f18e5cc",
+        "tool": "search_task_logs",
+        "reproducible": true
+      },
+      {
+        "claim": "schema unchanged between days, so duplicate delivery is not from schema drift",
+        "evidence_id": "ev_7aa41aa913",
+        "tool": "inspect_schema_config_diff",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "source.saas.raw.events",
+        "reason": "no schema changes detected between days, and duplicates originate from extraction not upstream schema",
+        "evidence_id": "ev_7aa41aa913"
+      }
+    ],
+    "recommended_next_action": "increase dedup logic in the extract task (or add idempotency keys on target), then re-run day-2 to deduplicate and rebuild downstream models",
+    "confidence": 0.9,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 68769,
+    "output_tokens": 2513,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 82.626,
+    "n_llm_calls": 9,
+    "n_tool_calls": 7,
+    "n_invalid_args": 1,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

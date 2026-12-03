@@ -1,0 +1,364 @@
+{
+  "run_uid": "dense_rag-rides-late_partition-003-qwen3.5:9b-r0",
+  "incident_id": "rides-late_partition-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:31:37.679410Z",
+  "alert": {
+    "run_id": "rides-late_partition-003-day2",
+    "failing_node": "source.rides.raw.drivers",
+    "signal": "freshness",
+    "message": "raw.drivers last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"task.rides.extract_drivers\", \"fault_type\": \"late_partition\", \"causal_path\": [\"task.rides.extract_drivers\", \"source.rides.raw.drivers\", \"model.rides.stg_trips\", \"model.rides.fct_trips\", \"exposure.rides.ops_dashboard\"], \"blast_radius\": [\"source.rides.raw.drivers\", \"model.rides.stg_trips\", \"model.rides.fct_trips\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"Extract task found no files for partition 2026-03-02, loading 0 rows into raw.drivers\", \"evidence_id\": \"[log-rides-day2-extract-0001]\", \"tool\": \"retrieve\", \"reproducible\": true}, {\"claim\": \"Freshness monitor failed on source.rides.raw.drivers: last loaded 25.5h ago\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\", \"reproducible\": true}, {\"claim\": \"All downstream tests pass on stg_drivers and dim_drivers despite late partition\", \"evidence_id\": \"[log-rides-day2-dbt-0075]\", \"tool\": \"retrieve\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"Schema tests pass on stg_drivers, dim_drivers, and fct_trips\", \"evidence_id\": \"[test-rides-day2-not_null_stg_drivers_driver_id],[test-rides-day2-unique_stg_drivers_driver_id],[test-rides-day2-not_null_dim_drivers_driver_id]\"}, {\"component\": \"broken_source_import\", \"reason\": \"No import errors shown, only missing files at extraction time\", \"evidence_id\": \"[log-rides-day2-extract-0001]\"}], \"recommended_next_action\": \"Check data provider for partition 2026-03-02 driver files availability; adjust incremental extraction strategy if source doesn't provide daily partitions consistently\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0075",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0075",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:13Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] START test unique_stg_trips_trip_id\n2026-03-02T06:01:14Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] PASS\n2026-03-02T06:01:15Z WARN [source.rides.raw.drivers] MONITOR freshness FAILED: raw.drivers last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.rides.raw.riders] MONITOR freshness OK: raw.riders last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "source.rides.raw.drivers"
+          ],
+          "timestamp": "2026-03-02T06:01:15Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:13Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] START test unique_stg_trips_trip_id\n2026-03-02T06:01:14Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] PASS\n2026-03-02T06:01:15Z WARN [source.rides.raw.drivers] MONITOR freshness FAILED: raw.drivers last loaded 25.5h ago\n2026-03-02T06:01:16Z INFO [source.rides.raw.riders] MONITOR freshness OK: raw.riders last loaded 1.5h ago",
+      "target_nodes": [
+        "source.rides.raw.drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-late_partition-003-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 5 skipped; failed tests: relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_ on model.rides.stg_trips; skipped: model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.unique_fct_trips_trip_id.9b74cb6aab; failing monitors: freshness on source.rides.raw.drivers: raw.drivers last loaded 25.5h ago; row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_trips",
+            "source.rides.raw.drivers",
+            "model.rides.fct_trips",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9101084677372716,
+          "bm25": 0.7840655371397689,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.2275271169343179
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-late_partition-003-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 5 skipped; failed tests: relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_ on model.rides.stg_trips; skipped: model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.unique_fct_trips_trip_id.9b74cb6aab; failing monitors: freshness on source.rides.raw.drivers: raw.drivers last loaded 25.5h ago; row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.rides.stg_trips",
+        "source.rides.raw.drivers",
+        "model.rides.fct_trips",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0001",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0001",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02\n2026-03-02T05:00:01Z WARN [task.rides.extract_drivers] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.drivers\n2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_drivers"
+          ],
+          "timestamp": "2026-03-02T05:00:01Z"
+        },
+        "scores": {
+          "dense": 0.8010378335864164,
+          "bm25": 0.415238877315367,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.2002594583966041
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02\n2026-03-02T05:00:01Z WARN [task.rides.extract_drivers] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.drivers\n2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02",
+      "target_nodes": [
+        "task.rides.extract_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_drivers_driver_id",
+          "text": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.7584143254412156,
+          "bm25": 0.18142201772561364,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.1896035813603039
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_drivers_driver_id",
+          "text": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-01T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.732230962173023,
+          "bm25": 0.18142201772561364,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.18305774054325574
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_dim_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_dim_drivers_driver_id",
+          "text": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.7049936137130847,
+          "bm25": 0.18142201772561364,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.17624840342827117
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_dim_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_dim_drivers_driver_id",
+          "text": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-01T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.6832300484300309,
+          "bm25": 0.18142201772561364,
+          "lineage": 0.3333333333333333,
+          "incident_day": 0.0,
+          "final": 0.17080751210750772
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.drivers freshness raw.drivers last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_drivers_driver_id",
+          "text": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:01:08Z"
+        },
+        "scores": {
+          "dense": 0.6652060341736574,
+          "bm25": 0.1827047034030792,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.16630150854341436
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.rides.extract_drivers",
+    "fault_type": "late_partition",
+    "causal_path": [
+      "task.rides.extract_drivers",
+      "source.rides.raw.drivers",
+      "model.rides.stg_trips",
+      "model.rides.fct_trips",
+      "exposure.rides.ops_dashboard"
+    ],
+    "blast_radius": [
+      "source.rides.raw.drivers",
+      "model.rides.stg_trips",
+      "model.rides.fct_trips",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Extract task found no files for partition 2026-03-02, loading 0 rows into raw.drivers",
+        "evidence_id": "[log-rides-day2-extract-0001]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Freshness monitor failed on source.rides.raw.drivers: last loaded 25.5h ago",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "All downstream tests pass on stg_drivers and dim_drivers despite late partition",
+        "evidence_id": "[log-rides-day2-dbt-0075]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Schema tests pass on stg_drivers, dim_drivers, and fct_trips",
+        "evidence_id": "[test-rides-day2-not_null_stg_drivers_driver_id],[test-rides-day2-unique_stg_drivers_driver_id],[test-rides-day2-not_null_dim_drivers_driver_id]"
+      },
+      {
+        "component": "broken_source_import",
+        "reason": "No import errors shown, only missing files at extraction time",
+        "evidence_id": "[log-rides-day2-extract-0001]"
+      }
+    ],
+    "recommended_next_action": "Check data provider for partition 2026-03-02 driver files availability; adjust incremental extraction strategy if source doesn't provide daily partitions consistently",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2039,
+    "output_tokens": 834,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 30.305,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

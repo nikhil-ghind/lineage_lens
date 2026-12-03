@@ -1,0 +1,2438 @@
+{
+  "run_uid": "agent-rides-numeric_type_change-002-qwen3.5:9b-r0",
+  "incident_id": "rides-numeric_type_change-002",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:48:19.096989Z",
+  "alert": {
+    "run_id": "rides-numeric_type_change-002-day2",
+    "failing_node": "model.rides.agg_driver_daily",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^",
+    "timestamp": "2026-03-02T06:00:22Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start with the failed run to see which node errored and why.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "rides-numeric_type_change-002-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start with the failed run to see which node errored and why.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"rides-numeric_type_change-002-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_9e95ed9a5c",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "rides-numeric_type_change-002-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "rides-numeric_type_change-002-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [
+            {
+              "node_id": "model.rides.agg_driver_daily",
+              "status": "error",
+              "message": "Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trips",
+              "status": "error",
+              "message": "Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": null
+            }
+          ],
+          "skipped_nodes": [
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard",
+            "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+            "test.rides.not_null_fct_trips_rider_id.055b132598",
+            "test.rides.unique_fct_trips_trip_id.9b74cb6aab"
+          ],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trips",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.driver_payouts_report",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.ops_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.rides.stg_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_riders",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_riders",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trip_log",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_daily_rides",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_driver_daily",
+              "status": "error",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.driver_payouts_report",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trips",
+              "status": "error",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.ops_dashboard",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trip_fares"
+            },
+            {
+              "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.drivers",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.drivers last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.riders",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.riders last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.trips",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.trips last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.fares",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.fares last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.agg_daily_rides",
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.3,
+              "message": "agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trip_log",
+              "passed": true,
+              "value": 120.0,
+              "threshold": 0.3,
+              "message": "fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trips",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.driver_payouts_report",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.ops_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            }
+          ]
+        },
+        "observation": "Run rides-numeric_type_change-002-day2 (day 2, 2026-03-02): status=failed; 37 nodes: error=2, pass=20, skipped=5, success=10\n- ERROR model.rides.agg_driver_daily: <untrusted>Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^</untrusted>\n- ERROR model.rides.fct_trips: <untrusted>Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^</untrusted>\nSkipped: exposure.rides.driver_payouts_report, exposure.rides.ops_dashboard, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.unique_fct_trips_trip_id.9b74cb6aab\n- MONITOR row_count FAILED on model.rides.fct_trips: value=0.0 threshold=0.3: <untrusted>fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.rides.driver_payouts_report: value=24.5 threshold=24.0: <untrusted>driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>\n- MONITOR freshness FAILED on exposure.rides.ops_dashboard: value=24.5 threshold=24.0: <untrusted>ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>",
+        "target_nodes": [
+          "exposure.rides.driver_payouts_report",
+          "exposure.rides.ops_dashboard",
+          "model.rides.agg_driver_daily",
+          "model.rides.fct_trips",
+          "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+          "test.rides.not_null_fct_trips_rider_id.055b132598",
+          "test.rides.unique_fct_trips_trip_id.9b74cb6aab"
+        ],
+        "latency_ms": 4
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "Walk upstream from the failing model to find the source of tip_amount.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.rides.agg_driver_daily",
+            "direction": "up",
+            "depth": 3
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Walk upstream from the failing model to find the source of tip_amount.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.agg_driver_daily\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":3}\"}",
+      "tool_result": {
+        "evidence_id": "ev_3e362a733e",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.rides.agg_driver_daily",
+          "direction": "up",
+          "depth": 3
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.rides.agg_driver_daily",
+            "type": "model",
+            "name": "agg_driver_daily",
+            "columns": [],
+            "tests": [],
+            "materialized": "table",
+            "path": "models/marts/agg_driver_daily.sql"
+          },
+          "direction": "up",
+          "depth": 3,
+          "upstream": [
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.stg_fares",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "type": "model"
+            },
+            {
+              "node_id": "source.rides.raw.trips",
+              "type": "source"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.rides.int_trip_fares",
+              "dst": "model.rides.int_trips_enriched",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.int_trips_enriched",
+              "dst": "model.rides.agg_driver_daily",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.stg_fares",
+              "dst": "model.rides.int_trip_fares",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.stg_trips",
+              "dst": "model.rides.int_trips_enriched",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.rides.raw.trips",
+              "dst": "model.rides.stg_trips",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [],
+          "blast_radius": [
+            "exposure.rides.driver_payouts_report"
+          ]
+        },
+        "observation": "model.rides.agg_driver_daily (model)\nUpstream (depth 3): model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.stg_fares, model.rides.stg_trips, source.rides.raw.trips\nEdges: model.rides.int_trip_fares -depends_on-> model.rides.int_trips_enriched; model.rides.int_trips_enriched -depends_on-> model.rides.agg_driver_daily; model.rides.stg_fares -depends_on-> model.rides.int_trip_fares; model.rides.stg_trips -depends_on-> model.rides.int_trips_enriched; source.rides.raw.trips -depends_on-> model.rides.stg_trips\nBlast radius: exposure.rides.driver_payouts_report",
+        "target_nodes": [
+          "model.rides.agg_driver_daily",
+          "model.rides.int_trip_fares",
+          "model.rides.int_trips_enriched",
+          "model.rides.stg_fares",
+          "model.rides.stg_trips",
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Check the schema diff for raw.trips between day 1 and day 2 to see why tip_amount is a string now.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.rides.raw.trips"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check the schema diff for raw.trips between day 1 and day 2 to see why tip_amount is a string now.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.rides.raw.trips\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_d372867fe7",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.rides.raw.trips"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.rides.raw.trips",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-0a4012",
+              "timestamp": "2026-03-01T09:13:00Z",
+              "author": "sam@example.com",
+              "message": "chore(stg_trips): reformat SQL, no logic change",
+              "kind": "model_sql",
+              "files": [
+                "models/staging/stg_trips.sql"
+              ]
+            },
+            {
+              "change_id": "chg-9d08d1",
+              "timestamp": "2026-03-01T13:58:00Z",
+              "author": "dana@example.com",
+              "message": "docs: clarify int_trips_enriched description",
+              "kind": "docs",
+              "files": [
+                "models/schema.yml"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for source.rides.raw.trips:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-0a4012 2026-03-01T09:13:00Z model_sql files=models/staging/stg_trips.sql: <untrusted>chore(stg_trips): reformat SQL, no logic change</untrusted>\n- chg-9d08d1 2026-03-01T13:58:00Z docs files=models/schema.yml: <untrusted>docs: clarify int_trips_enriched description</untrusted>",
+        "target_nodes": [
+          "model.rides.stg_trips",
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 12
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Check the actual data in raw.trips for day 2 to see why tip_amount became a string.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.trips",
+            "params": {
+              "day": "2026-03-02",
+              "limit": 3
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check the actual data in raw.trips for day 2 to see why tip_amount became a string.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.trips\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-02\\\",\\\"limit\\\":3}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_6a87051e7b",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-02",
+            "value": null,
+            "is_null": false,
+            "limit": 3
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-02",
+            3
+          ],
+          "columns": [
+            "trip_id",
+            "driver_id",
+            "rider_id",
+            "trip_date",
+            "distance_km",
+            "duration_min",
+            "trip_status",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "trip_id": 121,
+              "driver_id": 6,
+              "rider_id": 23,
+              "trip_date": "2026-03-02",
+              "distance_km": 14.22,
+              "duration_min": 10,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "trip_id": 122,
+              "driver_id": 14,
+              "rider_id": 9,
+              "trip_date": "2026-03-02",
+              "distance_km": 1.49,
+              "duration_min": 48,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "trip_id": 123,
+              "driver_id": 16,
+              "rider_id": 28,
+              "trip_date": "2026-03-02",
+              "distance_km": 13.28,
+              "duration_min": 26,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.trips: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 3]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>121 | 6 | 23 | 2026-03-02 | 14.22 | 10 | completed | 2026-03-02 05:00:00\n122 | 14 | 9 | 2026-03-02 | 1.49 | 48 | completed | 2026-03-02 05:00:00\n123 | 16 | 28 | 2026-03-02 | 13.28 | 26 | completed | 2026-03-02 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 47
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "The sample_rows query didn't return tip_amount column; let's check distinct_values or try another query to see why tip_amount is a string.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "distinct_values",
+            "table": "raw.trips",
+            "column": "tip_amount"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The sample_rows query didn't return tip_amount column; let's check distinct_values or try another query to see why tip_amount is a string.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"distinct_values\\\",\\\"table\\\":\\\"raw.trips\\\",\\\"column\\\":\\\"tip_amount\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_c893b00d5c",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "distinct_values",
+          "table": "raw.trips",
+          "column": "tip_amount",
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": false,
+        "data": {
+          "error": "blocked by guard: column 'tip_amount' is not a column of raw.trips; allowed: _loaded_at, distance_km, driver_id, duration_min, rider_id, trip_date, trip_id, trip_status",
+          "guard_block": true
+        },
+        "observation": "ERROR (run_readonly_sql): blocked by guard: column 'tip_amount' is not a column of raw.trips; allowed: _loaded_at, distance_km, driver_id, duration_min, rider_id, trip_date, trip_id, trip_status",
+        "target_nodes": [],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "tip_amount is not a column in raw.trips. Check day-1 data to see if it existed before.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.trips",
+            "params": {
+              "day": "2026-03-01",
+              "limit": 3
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"tip_amount is not a column in raw.trips. Check day-1 data to see if it existed before.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.trips\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-01\\\",\\\"limit\\\":3}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_c3bc148777",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-01",
+            "value": null,
+            "is_null": false,
+            "limit": 3
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-01",
+            3
+          ],
+          "columns": [
+            "trip_id",
+            "driver_id",
+            "rider_id",
+            "trip_date",
+            "distance_km",
+            "duration_min",
+            "trip_status",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "trip_id": 1,
+              "driver_id": 1,
+              "rider_id": 24,
+              "trip_date": "2026-03-01",
+              "distance_km": 32.07,
+              "duration_min": 17,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 2,
+              "driver_id": 10,
+              "rider_id": 21,
+              "trip_date": "2026-03-01",
+              "distance_km": 15.47,
+              "duration_min": 81,
+              "trip_status": "cancelled",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 3,
+              "driver_id": 9,
+              "rider_id": 1,
+              "trip_date": "2026-03-01",
+              "distance_km": 29.66,
+              "duration_min": 30,
+              "trip_status": "cancelled",
+              "_loaded_at": "2026-03-01T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.trips: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-01', 3]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>1 | 1 | 24 | 2026-03-01 | 32.07 | 17 | completed | 2026-03-01 05:00:00\n2 | 10 | 21 | 2026-03-01 | 15.47 | 81 | cancelled | 2026-03-01 05:00:00\n3 | 9 | 1 | 2026-03-01 | 29.66 | 30 | cancelled | 2026-03-01 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 4
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "tip_amount is not in raw.trips; it must be added by an enrichment model (int_trips_enriched or int_trip_fares). Check their schema/SQL for recent changes.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "model.rides.int_trips_enriched"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"tip_amount is not in raw.trips; it must be added by an enrichment model (int_trips_enriched or int_trip_fares). Check their schema/SQL for recent changes.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.int_trips_enriched\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_dcf7ddcda5",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "model.rides.int_trips_enriched"
+        },
+        "ok": true,
+        "data": {
+          "node": "model.rides.int_trips_enriched",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-9d08d1",
+              "timestamp": "2026-03-01T13:58:00Z",
+              "author": "dana@example.com",
+              "message": "docs: clarify int_trips_enriched description",
+              "kind": "docs",
+              "files": [
+                "models/schema.yml"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for model.rides.int_trips_enriched:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-9d08d1 2026-03-01T13:58:00Z docs files=models/schema.yml: <untrusted>docs: clarify int_trips_enriched description</untrusted>",
+        "target_nodes": [
+          "model.rides.int_trips_enriched"
+        ],
+        "latency_ms": 14
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "Check int_trip_fares model changes since it likely adds tip_amount.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "model.rides.int_trip_fares"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check int_trip_fares model changes since it likely adds tip_amount.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.int_trip_fares\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_48fb488689",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "model.rides.int_trip_fares"
+        },
+        "ok": true,
+        "data": {
+          "node": "model.rides.int_trip_fares",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": []
+        },
+        "observation": "Day 1 -> day 2 changes for model.rides.int_trip_fares:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+        "target_nodes": [
+          "model.rides.int_trip_fares"
+        ],
+        "latency_ms": 10
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 8,
+      "planner": {
+        "thought": "Search day-2 logs for any extraction or processing changes that might have introduced tip_amount as string.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "tip_amount",
+            "day": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Search day-2 logs for any extraction or processing changes that might have introduced tip_amount as string.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"tip_amount\\\",\\\"day\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_6854740209",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "tip_amount",
+          "node": null,
+          "day": 2,
+          "max_hits": 20
+        },
+        "ok": true,
+        "data": {
+          "query": "tip_amount",
+          "total_matches": 2,
+          "returned": 2,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 23,
+              "line": "2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^",
+              "node": "model.rides.agg_driver_daily",
+              "level": "ERROR",
+              "context_before": [
+                "2026-03-02T06:00:20Z INFO [model.rides.agg_daily_rides] OK OK",
+                "2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report",
+                "2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 27,
+              "line": "2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^",
+              "node": "model.rides.fct_trips",
+              "level": "ERROR",
+              "context_before": [
+                "2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure",
+                "2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard",
+                "2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure"
+              ]
+            }
+          ]
+        },
+        "observation": "2 matching log lines for 'tip_amount' on day 2.\nlogs/dbt_day2.log:23\n<untrusted>2026-03-02T06:00:20Z INFO [model.rides.agg_daily_rides] OK OK\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily\n>> 2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure</untrusted>\nlogs/dbt_day2.log:27\n<untrusted>2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips\n>> 2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure</untrusted>",
+        "target_nodes": [
+          "model.rides.agg_driver_daily",
+          "model.rides.fct_trips"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 9,
+      "planner": {
+        "thought": "The error shows tip_amount contains '$8.04' - a currency-formatted string. Check if the extract task or upstream source added this column as string today.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "extract_trips",
+            "day": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The error shows tip_amount contains '$8.04' - a currency-formatted string. Check if the extract task or upstream source added this column as string today.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"extract_trips\\\",\\\"day\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_bc759c7118",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "extract_trips",
+          "node": null,
+          "day": 2,
+          "max_hits": 20
+        },
+        "ok": true,
+        "data": {
+          "query": "extract_trips",
+          "total_matches": 2,
+          "returned": 2,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/extract_day2.log",
+              "day": 2,
+              "line_no": 6,
+              "line": "2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02",
+              "node": "task.rides.extract_trips",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T05:00:03Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02",
+                "2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders"
+              ],
+              "context_after": [
+                "2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips",
+                "2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02"
+              ]
+            },
+            {
+              "file": "logs/extract_day2.log",
+              "day": 2,
+              "line_no": 7,
+              "line": "2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips",
+              "node": "task.rides.extract_trips",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders",
+                "2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02"
+              ],
+              "context_after": [
+                "2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02",
+                "2026-03-02T05:00:08Z INFO [task.rides.extract_fares] loaded 120 rows into raw.fares"
+              ]
+            }
+          ]
+        },
+        "observation": "2 matching log lines for 'extract_trips' on day 2.\nlogs/extract_day2.log:6\n<untrusted>2026-03-02T05:00:03Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n>> 2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02</untrusted>\nlogs/extract_day2.log:7\n<untrusted>2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n>> 2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z INFO [task.rides.extract_fares] loaded 120 rows into raw.fares</untrusted>",
+        "target_nodes": [
+          "task.rides.extract_trips"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 10,
+      "planner": {
+        "thought": "Check raw.fares schema and day-2 data to see where tip_amount might be coming from as a string.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.fares",
+            "params": {
+              "day": "2026-03-02",
+              "limit": 3
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check raw.fares schema and day-2 data to see where tip_amount might be coming from as a string.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.fares\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-02\\\",\\\"limit\\\":3}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_2d7866d953",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.fares",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-02",
+            "value": null,
+            "is_null": false,
+            "limit": 3
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.fares",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-02",
+            3
+          ],
+          "columns": [
+            "fare_id",
+            "trip_id",
+            "fare_amount",
+            "tip_amount",
+            "payment_type",
+            "fare_date",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "fare_id": 121,
+              "trip_id": 91,
+              "fare_amount": 78.83,
+              "tip_amount": "$8.04",
+              "payment_type": "card",
+              "fare_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "fare_id": 122,
+              "trip_id": 227,
+              "fare_amount": 24.3,
+              "tip_amount": "$18.77",
+              "payment_type": "cash",
+              "fare_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "fare_id": 123,
+              "trip_id": 84,
+              "fare_amount": 46.83,
+              "tip_amount": "$7.12",
+              "payment_type": "cash",
+              "fare_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.fares: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 3]\nfare_id | trip_id | fare_amount | tip_amount | payment_type | fare_date | _loaded_at\n<untrusted>121 | 91 | 78.83 | $8.04 | card | 2026-03-02 | 2026-03-02 05:00:00\n122 | 227 | 24.3 | $18.77 | cash | 2026-03-02 | 2026-03-02 05:00:00\n123 | 84 | 46.83 | $7.12 | cash | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.fares"
+        ],
+        "latency_ms": 4
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 11,
+      "planner": {
+        "thought": "Check day-1 data for raw.fares to see if tip_amount was numeric before.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.fares",
+            "params": {
+              "day": "2026-03-01",
+              "limit": 3
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"Check day-1 data for raw.fares to see if tip_amount was numeric before.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.fares\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-01\\\",\\\"limit\\\":3}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_08d6c097a7",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.fares",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-01",
+            "value": null,
+            "is_null": false,
+            "limit": 3
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.fares",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-01",
+            3
+          ],
+          "columns": [
+            "fare_id",
+            "trip_id",
+            "fare_amount",
+            "tip_amount",
+            "payment_type",
+            "fare_date",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "fare_id": 1,
+              "trip_id": 25,
+              "fare_amount": 38.17,
+              "tip_amount": "2.81",
+              "payment_type": "cash",
+              "fare_date": "2026-03-01",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "fare_id": 2,
+              "trip_id": 46,
+              "fare_amount": 59.23,
+              "tip_amount": "8.29",
+              "payment_type": "card",
+              "fare_date": "2026-03-01",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "fare_id": 3,
+              "trip_id": 86,
+              "fare_amount": 105.42,
+              "tip_amount": "19.03",
+              "payment_type": "cash",
+              "fare_date": "2026-03-01",
+              "_loaded_at": "2026-03-01T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.fares: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-01', 3]\nfare_id | trip_id | fare_amount | tip_amount | payment_type | fare_date | _loaded_at\n<untrusted>1 | 25 | 38.17 | 2.81 | cash | 2026-03-01 | 2026-03-01 05:00:00\n2 | 46 | 59.23 | 8.29 | card | 2026-03-01 | 2026-03-01 05:00:00\n3 | 86 | 105.42 | 19.03 | cash | 2026-03-01 | 2026-03-01 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.fares"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 12,
+      "planner": {
+        "thought": "tip_amount changed from numeric on day 1 to a currency-formatted string '$8.04' on day 2 in source.raw.fares. This schema drift is the root cause of the conversion error.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "source.rides.raw.fares",
+            "fault_type": "schema_drift",
+            "causal_path": [
+              "source.rides.raw.fares",
+              "model.rides.stg_fares",
+              "model.rides.int_trip_fares",
+              "model.rides.agg_driver_daily"
+            ],
+            "blast_radius": [
+              "exposure.rides.driver_payouts_report",
+              "exposure.rides.ops_dashboard",
+              "model.rides.fct_trips",
+              "model.rides.int_trips_enriched",
+              "model.rides.agg_driver_daily"
+            ],
+            "evidence": [
+              {
+                "claim": "run status=failed with 2 errors on agg_driver_daily and fct_trips; monitors show row_count=0 and freshness failures downstream",
+                "evidence_id": "ev_9e95ed9a5c",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "lineage from agg_driver_daily goes up through int_trip_fares <- stg_fares <- raw.fares",
+                "evidence_id": "ev_3e362a733e",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.fares tip_amount on day 2 is a currency-formatted string like $8.04, while day 1 was numeric like 2.81",
+                "evidence_id": "ev_2d7866d953",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.fares tip_amount on day 1 shows numeric values (2.81, 8.29, 19.03)",
+                "evidence_id": "ev_08d6c097a7",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "source.rides.raw.trips",
+                "reason": "raw.trips does not have tip_amount column, so it cannot be the source of the conversion error",
+                "evidence_id": "ev_c893b00d5c"
+              }
+            ],
+            "recommended_next_action": "fix the tip_amount format in raw.fares (remove currency formatting) and backfill the day 2 data to ensure downstream models have consistent numeric types",
+            "confidence": 0.9,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\":\"tip_amount changed from numeric on day 1 to a currency-formatted string '$8.04' on day 2 in source.raw.fares. This schema drift is the root cause of the conversion error.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"source.rides.raw.fares\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.fares\", \"model.rides.stg_fares\", \"model.rides.int_trip_fares\", \"model.rides.agg_driver_daily\"], \"blast_radius\": [\"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\", \"model.rides.fct_trips\", \"model.rides.int_trips_enriched\", \"model.rides.agg_driver_daily\"], \"evidence\": [{\"claim\": \"run status=failed with 2 errors on agg_driver_daily and fct_trips; monitors show row_count=0 and freshness failures downstream\", \"evidence_id\": \"ev_9e95ed9a5c\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"lineage from agg_driver_daily goes up through int_trip_fares <- stg_fares <- raw.fares\", \"evidence_id\": \"ev_3e362a733e\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"raw.fares tip_amount on day 2 is a currency-formatted string like $8.04, while day 1 was numeric like 2.81\", \"evidence_id\": \"ev_2d7866d953\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"raw.fares tip_amount on day 1 shows numeric values (2.81, 8.29, 19.03)\", \"evidence_id\": \"ev_08d6c097a7\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"source.rides.raw.trips\", \"reason\": \"raw.trips does not have tip_amount column, so it cannot be the source of the conversion error\", \"evidence_id\": \"ev_c893b00d5c\"}], \"recommended_next_action\": \"fix the tip_amount format in raw.fares (remove currency formatting) and backfill the day 2 data to ensure downstream models have consistent numeric types\", \"confidence\": 0.9, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [
+          "c3"
+        ],
+        "passed": false
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_9e95ed9a5c",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "rides-numeric_type_change-002-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "rides-numeric_type_change-002-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [
+          {
+            "node_id": "model.rides.agg_driver_daily",
+            "status": "error",
+            "message": "Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trips",
+            "status": "error",
+            "message": "Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": null
+          }
+        ],
+        "skipped_nodes": [
+          "exposure.rides.driver_payouts_report",
+          "exposure.rides.ops_dashboard",
+          "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+          "test.rides.not_null_fct_trips_rider_id.055b132598",
+          "test.rides.unique_fct_trips_trip_id.9b74cb6aab"
+        ],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trips",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.driver_payouts_report",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.ops_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.rides.stg_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_riders",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_riders",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trip_log",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_daily_rides",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_driver_daily",
+            "status": "error",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.driver_payouts_report",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trips",
+            "status": "error",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.ops_dashboard",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trip_fares"
+          },
+          {
+            "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.drivers",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.drivers last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.riders",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.riders last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.trips",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.trips last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.fares",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.fares last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.agg_daily_rides",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 0.3,
+            "message": "agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trip_log",
+            "passed": true,
+            "value": 120.0,
+            "threshold": 0.3,
+            "message": "fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trips",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.driver_payouts_report",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.ops_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          }
+        ]
+      },
+      "observation": "Run rides-numeric_type_change-002-day2 (day 2, 2026-03-02): status=failed; 37 nodes: error=2, pass=20, skipped=5, success=10\n- ERROR model.rides.agg_driver_daily: <untrusted>Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^</untrusted>\n- ERROR model.rides.fct_trips: <untrusted>Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^</untrusted>\nSkipped: exposure.rides.driver_payouts_report, exposure.rides.ops_dashboard, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.unique_fct_trips_trip_id.9b74cb6aab\n- MONITOR row_count FAILED on model.rides.fct_trips: value=0.0 threshold=0.3: <untrusted>fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.rides.driver_payouts_report: value=24.5 threshold=24.0: <untrusted>driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>\n- MONITOR freshness FAILED on exposure.rides.ops_dashboard: value=24.5 threshold=24.0: <untrusted>ops_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>",
+      "target_nodes": [
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard",
+        "model.rides.agg_driver_daily",
+        "model.rides.fct_trips",
+        "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+        "test.rides.not_null_fct_trips_rider_id.055b132598",
+        "test.rides.unique_fct_trips_trip_id.9b74cb6aab"
+      ],
+      "latency_ms": 4
+    },
+    {
+      "evidence_id": "ev_3e362a733e",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.rides.agg_driver_daily",
+        "direction": "up",
+        "depth": 3
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.rides.agg_driver_daily",
+          "type": "model",
+          "name": "agg_driver_daily",
+          "columns": [],
+          "tests": [],
+          "materialized": "table",
+          "path": "models/marts/agg_driver_daily.sql"
+        },
+        "direction": "up",
+        "depth": 3,
+        "upstream": [
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.stg_fares",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "type": "model"
+          },
+          {
+            "node_id": "source.rides.raw.trips",
+            "type": "source"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.rides.int_trip_fares",
+            "dst": "model.rides.int_trips_enriched",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.int_trips_enriched",
+            "dst": "model.rides.agg_driver_daily",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.stg_fares",
+            "dst": "model.rides.int_trip_fares",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.stg_trips",
+            "dst": "model.rides.int_trips_enriched",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.rides.raw.trips",
+            "dst": "model.rides.stg_trips",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [],
+        "blast_radius": [
+          "exposure.rides.driver_payouts_report"
+        ]
+      },
+      "observation": "model.rides.agg_driver_daily (model)\nUpstream (depth 3): model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.stg_fares, model.rides.stg_trips, source.rides.raw.trips\nEdges: model.rides.int_trip_fares -depends_on-> model.rides.int_trips_enriched; model.rides.int_trips_enriched -depends_on-> model.rides.agg_driver_daily; model.rides.stg_fares -depends_on-> model.rides.int_trip_fares; model.rides.stg_trips -depends_on-> model.rides.int_trips_enriched; source.rides.raw.trips -depends_on-> model.rides.stg_trips\nBlast radius: exposure.rides.driver_payouts_report",
+      "target_nodes": [
+        "model.rides.agg_driver_daily",
+        "model.rides.int_trip_fares",
+        "model.rides.int_trips_enriched",
+        "model.rides.stg_fares",
+        "model.rides.stg_trips",
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_d372867fe7",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.rides.raw.trips"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.rides.raw.trips",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-0a4012",
+            "timestamp": "2026-03-01T09:13:00Z",
+            "author": "sam@example.com",
+            "message": "chore(stg_trips): reformat SQL, no logic change",
+            "kind": "model_sql",
+            "files": [
+              "models/staging/stg_trips.sql"
+            ]
+          },
+          {
+            "change_id": "chg-9d08d1",
+            "timestamp": "2026-03-01T13:58:00Z",
+            "author": "dana@example.com",
+            "message": "docs: clarify int_trips_enriched description",
+            "kind": "docs",
+            "files": [
+              "models/schema.yml"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for source.rides.raw.trips:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-0a4012 2026-03-01T09:13:00Z model_sql files=models/staging/stg_trips.sql: <untrusted>chore(stg_trips): reformat SQL, no logic change</untrusted>\n- chg-9d08d1 2026-03-01T13:58:00Z docs files=models/schema.yml: <untrusted>docs: clarify int_trips_enriched description</untrusted>",
+      "target_nodes": [
+        "model.rides.stg_trips",
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 12
+    },
+    {
+      "evidence_id": "ev_6a87051e7b",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-02",
+          "value": null,
+          "is_null": false,
+          "limit": 3
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-02",
+          3
+        ],
+        "columns": [
+          "trip_id",
+          "driver_id",
+          "rider_id",
+          "trip_date",
+          "distance_km",
+          "duration_min",
+          "trip_status",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "trip_id": 121,
+            "driver_id": 6,
+            "rider_id": 23,
+            "trip_date": "2026-03-02",
+            "distance_km": 14.22,
+            "duration_min": 10,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "trip_id": 122,
+            "driver_id": 14,
+            "rider_id": 9,
+            "trip_date": "2026-03-02",
+            "distance_km": 1.49,
+            "duration_min": 48,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "trip_id": 123,
+            "driver_id": 16,
+            "rider_id": 28,
+            "trip_date": "2026-03-02",
+            "distance_km": 13.28,
+            "duration_min": 26,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.trips: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 3]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>121 | 6 | 23 | 2026-03-02 | 14.22 | 10 | completed | 2026-03-02 05:00:00\n122 | 14 | 9 | 2026-03-02 | 1.49 | 48 | completed | 2026-03-02 05:00:00\n123 | 16 | 28 | 2026-03-02 | 13.28 | 26 | completed | 2026-03-02 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 47
+    },
+    {
+      "evidence_id": "ev_c893b00d5c",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "distinct_values",
+        "table": "raw.trips",
+        "column": "tip_amount",
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": false,
+      "data": {
+        "error": "blocked by guard: column 'tip_amount' is not a column of raw.trips; allowed: _loaded_at, distance_km, driver_id, duration_min, rider_id, trip_date, trip_id, trip_status",
+        "guard_block": true
+      },
+      "observation": "ERROR (run_readonly_sql): blocked by guard: column 'tip_amount' is not a column of raw.trips; allowed: _loaded_at, distance_km, driver_id, duration_min, rider_id, trip_date, trip_id, trip_status",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_c3bc148777",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-01",
+          "value": null,
+          "is_null": false,
+          "limit": 3
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-01",
+          3
+        ],
+        "columns": [
+          "trip_id",
+          "driver_id",
+          "rider_id",
+          "trip_date",
+          "distance_km",
+          "duration_min",
+          "trip_status",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "trip_id": 1,
+            "driver_id": 1,
+            "rider_id": 24,
+            "trip_date": "2026-03-01",
+            "distance_km": 32.07,
+            "duration_min": 17,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 2,
+            "driver_id": 10,
+            "rider_id": 21,
+            "trip_date": "2026-03-01",
+            "distance_km": 15.47,
+            "duration_min": 81,
+            "trip_status": "cancelled",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 3,
+            "driver_id": 9,
+            "rider_id": 1,
+            "trip_date": "2026-03-01",
+            "distance_km": 29.66,
+            "duration_min": 30,
+            "trip_status": "cancelled",
+            "_loaded_at": "2026-03-01T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.trips: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-01', 3]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>1 | 1 | 24 | 2026-03-01 | 32.07 | 17 | completed | 2026-03-01 05:00:00\n2 | 10 | 21 | 2026-03-01 | 15.47 | 81 | cancelled | 2026-03-01 05:00:00\n3 | 9 | 1 | 2026-03-01 | 29.66 | 30 | cancelled | 2026-03-01 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 4
+    },
+    {
+      "evidence_id": "ev_dcf7ddcda5",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "model.rides.int_trips_enriched"
+      },
+      "ok": true,
+      "data": {
+        "node": "model.rides.int_trips_enriched",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-9d08d1",
+            "timestamp": "2026-03-01T13:58:00Z",
+            "author": "dana@example.com",
+            "message": "docs: clarify int_trips_enriched description",
+            "kind": "docs",
+            "files": [
+              "models/schema.yml"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for model.rides.int_trips_enriched:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-9d08d1 2026-03-01T13:58:00Z docs files=models/schema.yml: <untrusted>docs: clarify int_trips_enriched description</untrusted>",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 14
+    },
+    {
+      "evidence_id": "ev_48fb488689",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "model.rides.int_trip_fares"
+      },
+      "ok": true,
+      "data": {
+        "node": "model.rides.int_trip_fares",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": []
+      },
+      "observation": "Day 1 -> day 2 changes for model.rides.int_trip_fares:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 10
+    },
+    {
+      "evidence_id": "ev_6854740209",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "tip_amount",
+        "node": null,
+        "day": 2,
+        "max_hits": 20
+      },
+      "ok": true,
+      "data": {
+        "query": "tip_amount",
+        "total_matches": 2,
+        "returned": 2,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 23,
+            "line": "2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^",
+            "node": "model.rides.agg_driver_daily",
+            "level": "ERROR",
+            "context_before": [
+              "2026-03-02T06:00:20Z INFO [model.rides.agg_daily_rides] OK OK",
+              "2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report",
+              "2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 27,
+            "line": "2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^",
+            "node": "model.rides.fct_trips",
+            "level": "ERROR",
+            "context_before": [
+              "2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure",
+              "2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard",
+              "2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure"
+            ]
+          }
+        ]
+      },
+      "observation": "2 matching log lines for 'tip_amount' on day 2.\nlogs/dbt_day2.log:23\n<untrusted>2026-03-02T06:00:20Z INFO [model.rides.agg_daily_rides] OK OK\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily\n>> 2026-03-02T06:00:22Z ERROR [model.rides.agg_driver_daily] ERROR Runtime Error in model agg_driver_daily (models/marts/agg_driver_daily.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 13: count(trip_id) as trip_count, ^\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure</untrusted>\nlogs/dbt_day2.log:27\n<untrusted>2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips\n>> 2026-03-02T06:00:26Z ERROR [model.rides.fct_trips] ERROR Runtime Error in model fct_trips (models/marts/fct_trips.sql) Conversion Error: Could not convert string \"$8.04\" to DECIMAL(10,2) when casting from source column tip_amount LINE 14: d.driver_name, ^\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure</untrusted>",
+      "target_nodes": [
+        "model.rides.agg_driver_daily",
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "evidence_id": "ev_bc759c7118",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "extract_trips",
+        "node": null,
+        "day": 2,
+        "max_hits": 20
+      },
+      "ok": true,
+      "data": {
+        "query": "extract_trips",
+        "total_matches": 2,
+        "returned": 2,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/extract_day2.log",
+            "day": 2,
+            "line_no": 6,
+            "line": "2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02",
+            "node": "task.rides.extract_trips",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T05:00:03Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02",
+              "2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders"
+            ],
+            "context_after": [
+              "2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips",
+              "2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02"
+            ]
+          },
+          {
+            "file": "logs/extract_day2.log",
+            "day": 2,
+            "line_no": 7,
+            "line": "2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips",
+            "node": "task.rides.extract_trips",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders",
+              "2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02"
+            ],
+            "context_after": [
+              "2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02",
+              "2026-03-02T05:00:08Z INFO [task.rides.extract_fares] loaded 120 rows into raw.fares"
+            ]
+          }
+        ]
+      },
+      "observation": "2 matching log lines for 'extract_trips' on day 2.\nlogs/extract_day2.log:6\n<untrusted>2026-03-02T05:00:03Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n>> 2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02</untrusted>\nlogs/extract_day2.log:7\n<untrusted>2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n>> 2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z INFO [task.rides.extract_fares] loaded 120 rows into raw.fares</untrusted>",
+      "target_nodes": [
+        "task.rides.extract_trips"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "evidence_id": "ev_2d7866d953",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.fares",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-02",
+          "value": null,
+          "is_null": false,
+          "limit": 3
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.fares",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-02",
+          3
+        ],
+        "columns": [
+          "fare_id",
+          "trip_id",
+          "fare_amount",
+          "tip_amount",
+          "payment_type",
+          "fare_date",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "fare_id": 121,
+            "trip_id": 91,
+            "fare_amount": 78.83,
+            "tip_amount": "$8.04",
+            "payment_type": "card",
+            "fare_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "fare_id": 122,
+            "trip_id": 227,
+            "fare_amount": 24.3,
+            "tip_amount": "$18.77",
+            "payment_type": "cash",
+            "fare_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "fare_id": 123,
+            "trip_id": 84,
+            "fare_amount": 46.83,
+            "tip_amount": "$7.12",
+            "payment_type": "cash",
+            "fare_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.fares: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 3]\nfare_id | trip_id | fare_amount | tip_amount | payment_type | fare_date | _loaded_at\n<untrusted>121 | 91 | 78.83 | $8.04 | card | 2026-03-02 | 2026-03-02 05:00:00\n122 | 227 | 24.3 | $18.77 | cash | 2026-03-02 | 2026-03-02 05:00:00\n123 | 84 | 46.83 | $7.12 | cash | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.fares"
+      ],
+      "latency_ms": 4
+    },
+    {
+      "evidence_id": "ev_08d6c097a7",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.fares",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-01",
+          "value": null,
+          "is_null": false,
+          "limit": 3
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.fares",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-01",
+          3
+        ],
+        "columns": [
+          "fare_id",
+          "trip_id",
+          "fare_amount",
+          "tip_amount",
+          "payment_type",
+          "fare_date",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "fare_id": 1,
+            "trip_id": 25,
+            "fare_amount": 38.17,
+            "tip_amount": "2.81",
+            "payment_type": "cash",
+            "fare_date": "2026-03-01",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "fare_id": 2,
+            "trip_id": 46,
+            "fare_amount": 59.23,
+            "tip_amount": "8.29",
+            "payment_type": "card",
+            "fare_date": "2026-03-01",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "fare_id": 3,
+            "trip_id": 86,
+            "fare_amount": 105.42,
+            "tip_amount": "19.03",
+            "payment_type": "cash",
+            "fare_date": "2026-03-01",
+            "_loaded_at": "2026-03-01T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.fares: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"fares\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-01', 3]\nfare_id | trip_id | fare_amount | tip_amount | payment_type | fare_date | _loaded_at\n<untrusted>1 | 25 | 38.17 | 2.81 | cash | 2026-03-01 | 2026-03-01 05:00:00\n2 | 46 | 59.23 | 8.29 | card | 2026-03-01 | 2026-03-01 05:00:00\n3 | 86 | 105.42 | 19.03 | cash | 2026-03-01 | 2026-03-01 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.fares"
+      ],
+      "latency_ms": 3
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": null,
+    "fault_type": null,
+    "causal_path": [],
+    "blast_radius": [],
+    "evidence": [],
+    "alternatives_ruled_out": [],
+    "recommended_next_action": "token budget exhausted",
+    "confidence": 0.0,
+    "abstain": true
+  },
+  "usage": {
+    "input_tokens": 121783,
+    "output_tokens": 3139,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 113.998,
+    "n_llm_calls": 14,
+    "n_tool_calls": 12,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 1
+  },
+  "error": null
+}

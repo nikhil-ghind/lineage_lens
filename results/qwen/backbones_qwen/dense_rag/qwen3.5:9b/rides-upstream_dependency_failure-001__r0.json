@@ -1,0 +1,359 @@
+{
+  "run_uid": "dense_rag-rides-upstream_dependency_failure-001-qwen3.5:9b-r0",
+  "incident_id": "rides-upstream_dependency_failure-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:45:25.238176Z",
+  "alert": {
+    "run_id": "rides-upstream_dependency_failure-001-day2",
+    "failing_node": "exposure.rides.ops_dashboard",
+    "signal": "freshness",
+    "message": "ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.rides.fct_trips\",\n  \"fault_type\": \"upstream_dependency_failure\",\n  \"causal_path\": [\n    \"model.rides.fct_trips\",\n    \"exposure.rides.ops_dashboard\"\n  ],\n  \"blast_radius\": [\n    \"exposure.rides.ops_dashboard\",\n    \"exposure.rides.driver_payouts_report\"\n  ],\n  \"evidence\": [\n    {\n      \"claim\": \"model.rides.fct_trips failed to build on 2026-03-02 with 0 rows, triggering freshness failures in downstream nodes.\",\n      \"evidence_id\": \"[log-rides-day2-dbt-0083]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"ops_dashboard freshness failure indicates both parent models (including fct_trips) did not build today.\",\n      \"evidence_id\": \"[log-rides-day2-dbt-0083]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"model.rides.agg_daily_rides also shows row_count failure, suggesting a shared upstream issue affecting fct_trips.\",\n      \"evidence_id\": \"[log-rides-day2-dbt-0081]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Logs show explicit 'SKIP upstream failure' messages for fct_trips and its dependents.\",\n      \"evidence_id\": \"[log-rides-day2-dbt-0026]\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"No schema change logs or type mismatch errors reported.\",\n      \"evidence_id\": \"[log-rides-day2-dbt-0083]\"\n    },\n    {\n      \"component\": \"broken_source_import\",\n      \"reason\": \"Failure pattern matches upstream dependency failure (skip) rather than direct source import error logs. Fault type aligns with dbt skip behavior.\",\n      \"evidence_id\": \"[log-rides-day2-dbt-0083]\"\n    }\n  ],\n  \"recommended_next_action\": \"Identify the root upstream model that failed to build for `model.rides.fct_trips` (check source availability or previous dbt models). Fix the upstream error and re-run `dbt run --full-refresh` on the affected branch.\",\n  \"confidence\": 0.85,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0083",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0083",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)\n2026-03-02T06:01:22Z WARN [exposure.rides.driver_payouts_report] MONITOR freshness FAILED: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:23Z WARN [exposure.rides.ops_dashboard] MONITOR freshness FAILED: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:01:23Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)\n2026-03-02T06:01:22Z WARN [exposure.rides.driver_payouts_report] MONITOR freshness FAILED: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:23Z WARN [exposure.rides.ops_dashboard] MONITOR freshness FAILED: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0082",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0082",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:20Z INFO [model.rides.fct_trip_log] MONITOR row_count OK: fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)\n2026-03-02T06:01:22Z WARN [exposure.rides.driver_payouts_report] MONITOR freshness FAILED: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:23Z WARN [exposure.rides.ops_dashboard] MONITOR freshness FAILED: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "exposure.rides.driver_payouts_report"
+          ],
+          "timestamp": "2026-03-02T06:01:22Z"
+        },
+        "scores": {
+          "dense": 0.7710056982763674,
+          "bm25": 0.891233514860808,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.19275142456909186
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:20Z INFO [model.rides.fct_trip_log] MONITOR row_count OK: fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)\n2026-03-02T06:01:22Z WARN [exposure.rides.driver_payouts_report] MONITOR freshness FAILED: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:23Z WARN [exposure.rides.ops_dashboard] MONITOR freshness FAILED: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "exposure.rides.driver_payouts_report"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0028",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0028",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z WARN [model.rides.fct_trips] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] START test not_null_agg_daily_rides_trip_date",
+          "source": "log",
+          "nodes": [
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:28Z"
+        },
+        "scores": {
+          "dense": 0.6770114268734675,
+          "bm25": 0.41894829798140215,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.16925285671836687
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z WARN [model.rides.fct_trips] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] START test not_null_agg_daily_rides_trip_date",
+      "target_nodes": [
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0026",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0026",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips\n2026-03-02T06:00:26Z WARN [model.rides.fct_trips] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:26Z"
+        },
+        "scores": {
+          "dense": 0.6018668330745482,
+          "bm25": 0.3762885288516148,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.15046670826863706
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:24Z WARN [exposure.rides.driver_payouts_report] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.rides.fct_trips] START model fct_trips\n2026-03-02T06:00:26Z WARN [model.rides.fct_trips] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.rides.ops_dashboard] START exposure ops_dashboard",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0030",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0030",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] START test not_null_agg_daily_rides_trip_date\n2026-03-02T06:00:30Z WARN [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] SKIP upstream failure\n2026-03-02T06:00:31Z INFO [test.rides.not_null_dim_drivers_driver_id.97f1aba254] START test not_null_dim_drivers_driver_id",
+          "source": "log",
+          "nodes": [
+            "model.rides.agg_daily_rides"
+          ],
+          "timestamp": "2026-03-02T06:00:30Z"
+        },
+        "scores": {
+          "dense": 0.5098282970596301,
+          "bm25": 0.23212545294283815,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.12745707426490752
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:28Z WARN [exposure.rides.ops_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] START test not_null_agg_daily_rides_trip_date\n2026-03-02T06:00:30Z WARN [test.rides.not_null_agg_daily_rides_trip_date.da5518c990] SKIP upstream failure\n2026-03-02T06:00:31Z INFO [test.rides.not_null_dim_drivers_driver_id.97f1aba254] START test not_null_dim_drivers_driver_id",
+      "target_nodes": [
+        "model.rides.agg_daily_rides"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0081",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0081",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:19Z WARN [model.rides.agg_daily_rides] MONITOR row_count FAILED: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:20Z INFO [model.rides.fct_trip_log] MONITOR row_count OK: fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)\n2026-03-02T06:01:22Z WARN [exposure.rides.driver_payouts_report] MONITOR freshness FAILED: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:01:21Z"
+        },
+        "scores": {
+          "dense": 0.4911264691237241,
+          "bm25": 0.44304183285838383,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.12278161728093102
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:19Z WARN [model.rides.agg_daily_rides] MONITOR row_count FAILED: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:20Z INFO [model.rides.fct_trip_log] MONITOR row_count OK: fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)\n2026-03-02T06:01:21Z WARN [model.rides.fct_trips] MONITOR row_count FAILED: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)\n2026-03-02T06:01:22Z WARN [exposure.rides.driver_payouts_report] MONITOR freshness FAILED: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-upstream_dependency_failure-002",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-upstream_dependency_failure-002",
+          "text": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.customer_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.fct_orders -> exposure.shop.customer_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "model.shop.int_orders_enriched"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.4018293123710226,
+          "bm25": 0.23329629067922653,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.10045732809275565
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.customer_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.fct_orders -> exposure.shop.customer_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "model.shop.int_orders_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0022",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.rides.ops_dashboard freshness ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0022",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:20Z WARN [model.rides.agg_daily_rides] SKIP upstream failure\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily\n2026-03-02T06:00:22Z WARN [model.rides.agg_driver_daily] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report",
+          "source": "log",
+          "nodes": [
+            "model.rides.agg_driver_daily"
+          ],
+          "timestamp": "2026-03-02T06:00:22Z"
+        },
+        "scores": {
+          "dense": 0.3896601103616917,
+          "bm25": 0.07147859643288558,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.09741502759042292
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:20Z WARN [model.rides.agg_daily_rides] SKIP upstream failure\n2026-03-02T06:00:21Z INFO [model.rides.agg_driver_daily] START model agg_driver_daily\n2026-03-02T06:00:22Z WARN [model.rides.agg_driver_daily] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.rides.driver_payouts_report] START exposure driver_payouts_report",
+      "target_nodes": [
+        "model.rides.agg_driver_daily"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.fct_trips",
+    "fault_type": "upstream_dependency_failure",
+    "causal_path": [
+      "model.rides.fct_trips",
+      "exposure.rides.ops_dashboard"
+    ],
+    "blast_radius": [
+      "exposure.rides.ops_dashboard",
+      "exposure.rides.driver_payouts_report"
+    ],
+    "evidence": [
+      {
+        "claim": "model.rides.fct_trips failed to build on 2026-03-02 with 0 rows, triggering freshness failures in downstream nodes.",
+        "evidence_id": "[log-rides-day2-dbt-0083]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "ops_dashboard freshness failure indicates both parent models (including fct_trips) did not build today.",
+        "evidence_id": "[log-rides-day2-dbt-0083]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "model.rides.agg_daily_rides also shows row_count failure, suggesting a shared upstream issue affecting fct_trips.",
+        "evidence_id": "[log-rides-day2-dbt-0081]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Logs show explicit 'SKIP upstream failure' messages for fct_trips and its dependents.",
+        "evidence_id": "[log-rides-day2-dbt-0026]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "No schema change logs or type mismatch errors reported.",
+        "evidence_id": "[log-rides-day2-dbt-0083]"
+      },
+      {
+        "component": "broken_source_import",
+        "reason": "Failure pattern matches upstream dependency failure (skip) rather than direct source import error logs. Fault type aligns with dbt skip behavior.",
+        "evidence_id": "[log-rides-day2-dbt-0083]"
+      }
+    ],
+    "recommended_next_action": "Identify the root upstream model that failed to build for `model.rides.fct_trips` (check source availability or previous dbt models). Fix the upstream error and re-run `dbt run --full-refresh` on the affected branch.",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2846,
+    "output_tokens": 11147,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 344.731,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

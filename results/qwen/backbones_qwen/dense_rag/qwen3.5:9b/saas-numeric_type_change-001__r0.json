@@ -1,0 +1,362 @@
+{
+  "run_uid": "dense_rag-saas-numeric_type_change-001-qwen3.5:9b-r0",
+  "incident_id": "saas-numeric_type_change-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:04:57.045873Z",
+  "alert": {
+    "run_id": "saas-numeric_type_change-001-day2",
+    "failing_node": "model.saas.daily_revenue",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+    "timestamp": "2026-03-02T06:01:17Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"source.saas.raw.invoices\",\n  \"fault_type\": \"schema_drift\",\n  \"causal_path\": [\"source.saas.raw.invoices\", \"model.saas.daily_revenue\"],\n  \"blast_radius\": [\"model.saas.daily_revenue\", \"model.saas.fct_invoices\", \"model.saas.plan_revenue\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Source column amount_usd changed type from DOUBLE to VARCHAR causing conversion errors\",\n      \"evidence_id\": \"diff-saas-schema-raw.invoices\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Conversion error when casting string \\\"1722.65 USD\\\" to DECIMAL(12,2)\",\n      \"evidence_id\": \"log-saas-day2-dbt-0020\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Multiple models fail with same conversion error pattern\",\n      \"evidence_id\": \"run-saas-day2\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"upstream_dependency_failure\",\n      \"reason\": \"The error is caused by schema change in source table, not upstream model failure\",\n      \"evidence_id\": \"diff-saas-schema-raw.invoices\"\n    },\n    {\n      \"component\": \"api_timeout\",\n      \"reason\": \"Error is conversion-related, not connectivity issue\",\n      \"evidence_id\": \"log-saas-day2-dbt-0020\"\n    }\n  ],\n  \"recommended_next_action\": \"Update source saas.raw.invoices schema to handle VARCHAR amount_usd values, add validation/cleaning logic to strip currency symbols before numeric casting\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0020",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0020",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:18Z INFO [model.saas.int_invoices_with_plan] OK OK\n2026-03-02T06:00:19Z INFO [model.saas.daily_revenue] START model daily_revenue\n2026-03-02T06:00:20Z ERROR [model.saas.daily_revenue] ERROR Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices",
+          "source": "log",
+          "nodes": [
+            "model.saas.daily_revenue"
+          ],
+          "timestamp": "2026-03-02T06:00:20Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.9288827700046103,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:18Z INFO [model.saas.int_invoices_with_plan] OK OK\n2026-03-02T06:00:19Z INFO [model.saas.daily_revenue] START model daily_revenue\n2026-03-02T06:00:20Z ERROR [model.saas.daily_revenue] ERROR Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices",
+      "target_nodes": [
+        "model.saas.daily_revenue"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0022",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0022",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:20Z ERROR [model.saas.daily_revenue] ERROR Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices\n2026-03-02T06:00:22Z ERROR [model.saas.fct_invoices] ERROR Runtime Error in model fct_invoices (models/marts/fct_invoices.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: i.invoice_id, ^\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:22Z"
+        },
+        "scores": {
+          "dense": 0.9476280924325782,
+          "bm25": 1.0,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.23690702310814454
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:20Z ERROR [model.saas.daily_revenue] ERROR Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices\n2026-03-02T06:00:22Z ERROR [model.saas.fct_invoices] ERROR Runtime Error in model fct_invoices (models/marts/fct_invoices.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: i.invoice_id, ^\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-numeric_type_change-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 3 node(s) errored, 7 skipped; errored: model.saas.daily_revenue (Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^), model.saas.fct_invoices (Runtime Error in model fct_invoices (models/marts/fct_invoices.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: i.invoice_id, ^), model.saas.plan_revenue (Runtime Error in model plan_revenue (models/marts/plan_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 12: count(distinct subscription_id) as subscriptions_billed, ^); skipped: exposure.saas.customer_success_dashboard, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_plan_revenue_plan.07213363a5; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.saas.revenue_dashboard: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices",
+            "model.saas.plan_revenue",
+            "exposure.saas.customer_success_dashboard",
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9079717980547694,
+          "bm25": 0.8695529910336365,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22699294951369234
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-numeric_type_change-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 3 node(s) errored, 7 skipped; errored: model.saas.daily_revenue (Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^), model.saas.fct_invoices (Runtime Error in model fct_invoices (models/marts/fct_invoices.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: i.invoice_id, ^), model.saas.plan_revenue (Runtime Error in model plan_revenue (models/marts/plan_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 12: count(distinct subscription_id) as subscriptions_billed, ^); skipped: exposure.saas.customer_success_dashboard, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_plan_revenue_plan.07213363a5; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_suc",
+      "target_nodes": [
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices",
+        "model.saas.plan_revenue",
+        "exposure.saas.customer_success_dashboard",
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0028",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0028",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z ERROR [model.saas.plan_revenue] ERROR Runtime Error in model plan_revenue (models/marts/plan_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 12: count(distinct subscription_id) as subscriptions_billed, ^\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard\n2026-03-02T06:00:28Z WARN [exposure.saas.revenue_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.saas.not_null_daily_revenue_invoice_date.60e371e997] START test not_null_daily_revenue_invoice_date",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:28Z"
+        },
+        "scores": {
+          "dense": 0.8758673475190673,
+          "bm25": 0.7309054480098749,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.2189668368797668
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z ERROR [model.saas.plan_revenue] ERROR Runtime Error in model plan_revenue (models/marts/plan_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 12: count(distinct subscription_id) as subscriptions_billed, ^\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard\n2026-03-02T06:00:28Z WARN [exposure.saas.revenue_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.saas.not_null_daily_revenue_invoice_date.60e371e997] START test not_null_daily_revenue_invoice_date",
+      "target_nodes": [
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0026",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0026",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue\n2026-03-02T06:00:26Z ERROR [model.saas.plan_revenue] ERROR Runtime Error in model plan_revenue (models/marts/plan_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 12: count(distinct subscription_id) as subscriptions_billed, ^\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.saas.plan_revenue"
+          ],
+          "timestamp": "2026-03-02T06:00:26Z"
+        },
+        "scores": {
+          "dense": 0.8477457291690362,
+          "bm25": 0.6691540354978769,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.21193643229225906
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue\n2026-03-02T06:00:26Z ERROR [model.saas.plan_revenue] ERROR Runtime Error in model plan_revenue (models/marts/plan_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 12: count(distinct subscription_id) as subscriptions_billed, ^\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard",
+      "target_nodes": [
+        "model.saas.plan_revenue"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0024",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0024",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z ERROR [model.saas.fct_invoices] ERROR Runtime Error in model fct_invoices (models/marts/fct_invoices.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: i.invoice_id, ^\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:24Z"
+        },
+        "scores": {
+          "dense": 0.845404977463791,
+          "bm25": 0.6715556858449239,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.21135124436594774
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z ERROR [model.saas.fct_invoices] ERROR Runtime Error in model fct_invoices (models/marts/fct_invoices.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: i.invoice_id, ^\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-saas-schema-raw.invoices",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-saas-schema-raw.invoices",
+          "text": "schema diff day1 -> day2 for raw.invoices: column amount_usd type changed DOUBLE -> VARCHAR",
+          "source": "schema_diff",
+          "nodes": [
+            "source.saas.raw.invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.4229515934578376,
+          "bm25": 0.15711222823263044,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.1057378983644594
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.invoices: column amount_usd type changed DOUBLE -> VARCHAR",
+      "target_nodes": [
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_daily_revenue_invoice_date",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.daily_revenue dbt_error Runtime Error in model daily_revenue (models/marts/daily_revenue.sql) Conversion Error: Could not convert string \"1722.65 USD\" to DECIMAL(12,2) when casting from source column amount_usd LINE 11: invoice_date, ^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_daily_revenue_invoice_date",
+          "text": "test not_null_daily_revenue_invoice_date on model.saas.daily_revenue: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.daily_revenue"
+          ],
+          "timestamp": "2026-03-01T06:00:30Z"
+        },
+        "scores": {
+          "dense": 0.39596023829563215,
+          "bm25": 0.26135931553177505,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.09899005957390804
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_daily_revenue_invoice_date on model.saas.daily_revenue: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.daily_revenue"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.saas.raw.invoices",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.saas.raw.invoices",
+      "model.saas.daily_revenue"
+    ],
+    "blast_radius": [
+      "model.saas.daily_revenue",
+      "model.saas.fct_invoices",
+      "model.saas.plan_revenue"
+    ],
+    "evidence": [
+      {
+        "claim": "Source column amount_usd changed type from DOUBLE to VARCHAR causing conversion errors",
+        "evidence_id": "diff-saas-schema-raw.invoices",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Conversion error when casting string \"1722.65 USD\" to DECIMAL(12,2)",
+        "evidence_id": "log-saas-day2-dbt-0020",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Multiple models fail with same conversion error pattern",
+        "evidence_id": "run-saas-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "The error is caused by schema change in source table, not upstream model failure",
+        "evidence_id": "diff-saas-schema-raw.invoices"
+      },
+      {
+        "component": "api_timeout",
+        "reason": "Error is conversion-related, not connectivity issue",
+        "evidence_id": "log-saas-day2-dbt-0020"
+      }
+    ],
+    "recommended_next_action": "Update source saas.raw.invoices schema to handle VARCHAR amount_usd values, add validation/cleaning logic to strip currency symbols before numeric casting",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2970,
+    "output_tokens": 917,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 38.082,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

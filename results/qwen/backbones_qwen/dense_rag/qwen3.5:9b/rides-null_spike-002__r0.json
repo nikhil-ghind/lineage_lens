@@ -1,0 +1,352 @@
+{
+  "run_uid": "dense_rag-rides-null_spike-002-qwen3.5:9b-r0",
+  "incident_id": "rides-null_spike-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:32:44.119165Z",
+  "alert": {
+    "run_id": "rides-null_spike-002-day2",
+    "failing_node": "model.rides.fct_trips",
+    "signal": "test_failure",
+    "message": "not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:00:40Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.rides.fct_trips\", \"fault_type\": \"null_spike\", \"causal_path\": [\"source.*.raw.trips\", \"model.rides.fct_trips\"], \"blast_radius\": [\"model.rides.fct_trips\"], \"evidence\": [{\"claim\": \"not_null_fct_trips_rider_id test failed on day 2 with 12 null values detected\", \"evidence_id\": \"[test-rides-day2-not_null_fct_trips_rider_id]\", \"tool\": \"retrieve\", \"reproducible\": true}, {\"claim\": \"not_null_fct_trips_rider_id test passed on day 1\", \"evidence_id\": \"[test-rides-day1-not_null_fct_trips_rider_id]\", \"tool\": \"retrieve\", \"reproducible\": true}, {\"claim\": \"not_null_fct_trips_driver_id test passed on both days, indicating issue is isolated to rider_id column\", \"evidence_id\": \"[test-rides-day2-not_null_fct_trips_driver_id]\", \"tool\": \"retrieve\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"broken_source_import\", \"reason\": \"This is a sudden null appearance on day 2 only, not a complete import failure. The driver_id column in the same model has clean data both days, suggesting the source import itself worked.\", \"evidence_id\": \"[test-rides-day1-not_null_fct_trips_driver_id]\"}, {\"component\": \"upstream_dependency_failure\", \"reason\": \"driver_id test passes on day 2, indicating upstream dependencies are delivering data. The issue is specific to rider_id column quality, not pipeline interruption.\", \"evidence_id\": \"[test-rides-day2-not_null_fct_trips_driver_id]\"}], \"recommended_next_action\": \"Investigate the trips source table for data quality issues around rider_id that only appeared on 2026-03-02. Check for ETL transformations that may have introduced nulls, and validate the raw source against yesterday's ingestion.\", \"confidence\": 0.85, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-rides-day2-not_null_fct_trips_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_fct_trips_rider_id",
+          "text": "test not_null_fct_trips_rider_id on model.rides.fct_trips: fail (Got 12 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:40Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trips_rider_id on model.rides.fct_trips: fail (Got 12 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_fct_trips_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_fct_trips_rider_id",
+          "text": "test not_null_fct_trips_rider_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-01T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.7555133449195828,
+          "bm25": 0.42752892329551945,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.1888783362298957
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trips_rider_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_fct_trips_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_fct_trips_driver_id",
+          "text": "test not_null_fct_trips_driver_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-01T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.7531300444044547,
+          "bm25": 0.30187770199070263,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.1882825111011137
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trips_driver_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_fct_trips_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_fct_trips_driver_id",
+          "text": "test not_null_fct_trips_driver_id on model.rides.fct_trips: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.7425541066137157,
+          "bm25": 0.30187770199070263,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.18563852665342892
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trips_driver_id on model.rides.fct_trips: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0040",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0040",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:38Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] PASS\n2026-03-02T06:00:39Z INFO [test.rides.not_null_fct_trips_rider_id.055b132598] START test not_null_fct_trips_rider_id\n2026-03-02T06:00:40Z ERROR [test.rides.not_null_fct_trips_rider_id.055b132598] FAIL Got 12 results, configured to fail if != 0\n2026-03-02T06:00:41Z INFO [test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57] START test not_null_int_trips_enriched_trip_id",
+          "source": "log",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.6357306144885484,
+          "bm25": 0.708043441421345,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.1589326536221371
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:38Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] PASS\n2026-03-02T06:00:39Z INFO [test.rides.not_null_fct_trips_rider_id.055b132598] START test not_null_fct_trips_rider_id\n2026-03-02T06:00:40Z ERROR [test.rides.not_null_fct_trips_rider_id.055b132598] FAIL Got 12 results, configured to fail if != 0\n2026-03-02T06:00:41Z INFO [test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57] START test not_null_int_trips_enriched_trip_id",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_fct_trip_log_trip_id",
+          "text": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-01T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.6293053100555454,
+          "bm25": 0.14285116222132435,
+          "lineage": 0.062499999999999986,
+          "incident_day": 0.0,
+          "final": 0.15732632751388634
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_fct_trip_log_trip_id",
+          "text": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.6273343471190284,
+          "bm25": 0.14285116222132435,
+          "lineage": 0.062499999999999986,
+          "incident_day": 1.0,
+          "final": 0.1568335867797571
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.fct_trips test_failure not_null_fct_trips_rider_id: Got 12 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-null_spike-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failed tests: not_null_fct_trips_rider_id on model.rides.fct_trips; all monitors passed",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.561840415202296,
+          "bm25": 0.4635944993544096,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.140460103800574
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-null_spike-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failed tests: not_null_fct_trips_rider_id on model.rides.fct_trips; all monitors passed",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.fct_trips",
+    "fault_type": "null_spike",
+    "causal_path": [
+      "source.*.raw.trips",
+      "model.rides.fct_trips"
+    ],
+    "blast_radius": [
+      "model.rides.fct_trips"
+    ],
+    "evidence": [
+      {
+        "claim": "not_null_fct_trips_rider_id test failed on day 2 with 12 null values detected",
+        "evidence_id": "[test-rides-day2-not_null_fct_trips_rider_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "not_null_fct_trips_rider_id test passed on day 1",
+        "evidence_id": "[test-rides-day1-not_null_fct_trips_rider_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "not_null_fct_trips_driver_id test passed on both days, indicating issue is isolated to rider_id column",
+        "evidence_id": "[test-rides-day2-not_null_fct_trips_driver_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "broken_source_import",
+        "reason": "This is a sudden null appearance on day 2 only, not a complete import failure. The driver_id column in the same model has clean data both days, suggesting the source import itself worked.",
+        "evidence_id": "[test-rides-day1-not_null_fct_trips_driver_id]"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "driver_id test passes on day 2, indicating upstream dependencies are delivering data. The issue is specific to rider_id column quality, not pipeline interruption.",
+        "evidence_id": "[test-rides-day2-not_null_fct_trips_driver_id]"
+      }
+    ],
+    "recommended_next_action": "Investigate the trips source table for data quality issues around rider_id that only appeared on 2026-03-02. Check for ETL transformations that may have introduced nulls, and validate the raw source against yesterday's ingestion.",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1775,
+    "output_tokens": 1132,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 38.183,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

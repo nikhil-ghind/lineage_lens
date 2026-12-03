@@ -1,0 +1,359 @@
+{
+  "run_uid": "dense_rag-saas-schema_drift-005-qwen3.5:9b-r0",
+  "incident_id": "saas-schema_drift-005",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:17:16.474065Z",
+  "alert": {
+    "run_id": "saas-schema_drift-005-day2",
+    "failing_node": "model.saas.stg_invoices",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+    "timestamp": "2026-03-02T06:00:12Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"source.saas.raw.invoices\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.saas.raw.invoices\", \"model.saas.stg_invoices\"], \"blast_radius\": [\"model.saas.daily_revenue\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\", \"exposure.saas.revenue_dashboard\"], \"evidence\": [{\"claim\": \"Source schema changed: amount_usd column removed, amount column added in raw.invoices.\", \"evidence_id\": \"diff-saas-schema-raw.invoices\", \"tool\": \"retrieve\"}, {\"claim\": \"Runtime error reported in stg_invoices referencing amount_usd before definition.\", \"evidence_id\": \"log-saas-day2-dbt-0012\", \"tool\": \"retrieve\"}, {\"claim\": \"Downstream nodes skipped due to failure of model.saas.stg_invoices.\", \"evidence_id\": \"run-saas-day2\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"numeric_type_change\", \"reason\": \"Schema diff shows column removal/addition, not type change; numeric_type_change case card (cc-shop-numeric_type_change-001) involves VARCHAR to number conversion, not column removal.\", \"evidence_id\": \"diff-saas-schema-raw.invoices\"}, {\"component\": \"upstream_dependency_failure\", \"reason\": \"Root cause is schema drift from source upstream, which is a specific type of upstream dependency failure, but fault_type field is set to schema_drift for specificity.\", \"evidence_id\": \"run-saas-day2\"}], \"recommended_next_action\": \"Update model.saas.stg_invoices SQL to reference the new 'amount' column from source.saas.raw.invoices instead of deprecated 'amount_usd', and resolve any column definition order issues in CTEs or subqueries that may have caused the reference error.\", \"confidence\": 0.92, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0012",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0012",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:10Z INFO [model.saas.dim_accounts] OK OK\n2026-03-02T06:00:11Z INFO [model.saas.stg_invoices] START model stg_invoices\n2026-03-02T06:00:12Z ERROR [model.saas.stg_invoices] ERROR Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined\n2026-03-02T06:00:13Z INFO [model.saas.stg_subscriptions] START model stg_subscriptions",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:12Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:10Z INFO [model.saas.dim_accounts] OK OK\n2026-03-02T06:00:11Z INFO [model.saas.stg_invoices] START model stg_invoices\n2026-03-02T06:00:12Z ERROR [model.saas.stg_invoices] ERROR Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined\n2026-03-02T06:00:13Z INFO [model.saas.stg_subscriptions] START model stg_subscriptions",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-schema_drift-005-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 16 skipped; errored: model.saas.stg_invoices (Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined); skipped: model.saas.int_invoices_with_plan, model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe, test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5, test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.saas.revenue_dashboard: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_invoices",
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard",
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9312993424167862,
+          "bm25": 0.5365620505570307,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.23282483560419656
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-schema_drift-005-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 16 skipped; errored: model.saas.stg_invoices (Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined); skipped: model.saas.int_invoices_with_plan, model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe, test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5, test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h a",
+      "target_nodes": [
+        "model.saas.stg_invoices",
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard",
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-saas-chg-80cf76",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-saas-chg-80cf76",
+          "text": "change chg-80cf76 (docs) by lee@example.com: docs: clarify int_invoices_with_plan description; files: models/schema.yml",
+          "source": "schema_diff",
+          "nodes": [],
+          "timestamp": "2026-03-01T17:38:00Z"
+        },
+        "scores": {
+          "dense": 0.3522886272024905,
+          "bm25": 0.04486242436345248,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.08807215680062262
+        },
+        "on_graph": false
+      },
+      "observation": "change chg-80cf76 (docs) by lee@example.com: docs: clarify int_invoices_with_plan description; files: models/schema.yml",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-saas-schema-raw.invoices",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-saas-schema-raw.invoices",
+          "text": "schema diff day1 -> day2 for raw.invoices: column amount added (DOUBLE); column amount_usd removed (was DOUBLE)",
+          "source": "schema_diff",
+          "nodes": [
+            "source.saas.raw.invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.2690582331633845,
+          "bm25": 0.2483655299836591,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.06726455829084613
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.invoices: column amount added (DOUBLE); column amount_usd removed (was DOUBLE)",
+      "target_nodes": [
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-saas-chg-b4e538",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-saas-chg-b4e538",
+          "text": "change chg-b4e538 (model_sql) by dana@example.com: refactor(int_account_usage): tidy column aliases; files: models/intermediate/int_account_usage.sql",
+          "source": "schema_diff",
+          "nodes": [
+            "model.saas.int_account_usage"
+          ],
+          "timestamp": "2026-03-01T12:44:00Z"
+        },
+        "scores": {
+          "dense": 0.22803094090590023,
+          "bm25": 0.10043271860134415,
+          "lineage": 0.2,
+          "incident_day": 1.0,
+          "final": 0.05700773522647506
+        },
+        "on_graph": true
+      },
+      "observation": "change chg-b4e538 (model_sql) by dana@example.com: refactor(int_account_usage): tidy column aliases; files: models/intermediate/int_account_usage.sql",
+      "target_nodes": [
+        "model.saas.int_account_usage"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-numeric_type_change-001",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-numeric_type_change-001",
+          "text": "Past incident (numeric_type_change): Observed: the day-2 run raised a failing dbt test on `model.shop.stg_payments`. Cause (numeric_type_change, root `source.shop.raw.payments`): From day 2 column amount in raw.payments arrives as VARCHAR text formatted like '{:.2f} USD' instead of a number. It propagated along source.shop.raw.payments -> model.shop.stg_payments. Fix: reload day-2 raw.payments with amount as a plain numeric value; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "source.shop.raw.payments"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.2241248151139105,
+          "bm25": 0.17568984863411113,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.056031203778477624
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (numeric_type_change): Observed: the day-2 run raised a failing dbt test on `model.shop.stg_payments`. Cause (numeric_type_change, root `source.shop.raw.payments`): From day 2 column amount in raw.payments arrives as VARCHAR text formatted like '{:.2f} USD' instead of a number. It propagated along source.shop.raw.payments -> model.shop.stg_payments. Fix: reload day-2 raw.payments with amount as a plain numeric value; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "source.shop.raw.payments"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_invoices_invoice_id",
+          "text": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.21650839786051568,
+          "bm25": 0.13829038569129498,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.05412709946512892
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_invoices dbt_error Runtime Error in model stg_invoices (models/staging/stg_invoices.sql) Binder Error: Column \"amount_usd\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_invoices_invoice_id",
+          "text": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.19047861749686762,
+          "bm25": 0.13829038569129498,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.047619654374216905
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_invoices_invoice_id on model.saas.stg_invoices: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.saas.raw.invoices",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.saas.raw.invoices",
+      "model.saas.stg_invoices"
+    ],
+    "blast_radius": [
+      "model.saas.daily_revenue",
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard",
+      "exposure.saas.revenue_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Source schema changed: amount_usd column removed, amount column added in raw.invoices.",
+        "evidence_id": "diff-saas-schema-raw.invoices",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Runtime error reported in stg_invoices referencing amount_usd before definition.",
+        "evidence_id": "log-saas-day2-dbt-0012",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Downstream nodes skipped due to failure of model.saas.stg_invoices.",
+        "evidence_id": "run-saas-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "numeric_type_change",
+        "reason": "Schema diff shows column removal/addition, not type change; numeric_type_change case card (cc-shop-numeric_type_change-001) involves VARCHAR to number conversion, not column removal.",
+        "evidence_id": "diff-saas-schema-raw.invoices"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Root cause is schema drift from source upstream, which is a specific type of upstream dependency failure, but fault_type field is set to schema_drift for specificity.",
+        "evidence_id": "run-saas-day2"
+      }
+    ],
+    "recommended_next_action": "Update model.saas.stg_invoices SQL to reference the new 'amount' column from source.saas.raw.invoices instead of deprecated 'amount_usd', and resolve any column definition order issues in CTEs or subqueries that may have caused the reference error.",
+    "confidence": 0.92,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2250,
+    "output_tokens": 5008,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 151.974,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

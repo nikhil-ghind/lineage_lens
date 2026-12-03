@@ -1,0 +1,358 @@
+{
+  "run_uid": "dense_rag-saas-schema_drift-002-qwen3.5:9b-r0",
+  "incident_id": "saas-schema_drift-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:15:34.068120Z",
+  "alert": {
+    "run_id": "saas-schema_drift-002-day2",
+    "failing_node": "model.saas.stg_subscriptions",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+    "timestamp": "2026-03-02T06:00:14Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.saas.stg_subscriptions\",\n  \"fault_type\": \"schema_drift\",\n  \"causal_path\": [\"source.<saas>.raw.subscriptions\"],\n  \"blast_radius\": [\"model.saas.stg_subscriptions\", \"model.saas.account_health\", \"model.saas.int_invoices_with_plan\", \"model.saas.daily_revenue\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\", \"exposure.saas.revenue_dashboard\"],\n  \"evidence\": [{\"claim\": \"Binder Error: Referenced column 'seats' not found in FROM clause!\", \"evidence_id\": \"log-saas-day2-dbt-0014\", \"tool\": \"retrieve\"}],\n  \"alternatives_ruled_out\": [{\"component\": \"late_partition\", \"reason\": \"Error indicates missing column, not timing issue\", \"evidence_id\": \"log-saas-day2-dbt-0014\"}, {\"component\": \"duplicate_delivery\", \"reason\": \"No evidence of duplicate records\", \"evidence_id\": \"run-saas-day2\"}, {\"component\": \"null_spike\", \"reason\": \"Column missing, not null values issue\", \"evidence_id\": \"log-saas-day2-dbt-0014\"}],\n  \"recommended_next_action\": \"Check the source schema for model.saas.stg_subscriptions and either restore the seats column in the upstream source or update the dbt model to exclude the missing column from the query.\",\n  \"confidence\": 0.9,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0014",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0014",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:12Z INFO [model.saas.stg_invoices] OK OK\n2026-03-02T06:00:13Z INFO [model.saas.stg_subscriptions] START model stg_subscriptions\n2026-03-02T06:00:14Z ERROR [model.saas.stg_subscriptions] ERROR Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^\n2026-03-02T06:00:15Z INFO [model.saas.account_health] START model account_health",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-02T06:00:14Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:12Z INFO [model.saas.stg_invoices] OK OK\n2026-03-02T06:00:13Z INFO [model.saas.stg_subscriptions] START model stg_subscriptions\n2026-03-02T06:00:14Z ERROR [model.saas.stg_subscriptions] ERROR Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^\n2026-03-02T06:00:15Z INFO [model.saas.account_health] START model account_health",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0016",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0016",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:14Z ERROR [model.saas.stg_subscriptions] ERROR Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^\n2026-03-02T06:00:15Z INFO [model.saas.account_health] START model account_health\n2026-03-02T06:00:16Z WARN [model.saas.account_health] SKIP upstream failure\n2026-03-02T06:00:17Z INFO [model.saas.int_invoices_with_plan] START model int_invoices_with_plan",
+          "source": "log",
+          "nodes": [
+            "model.saas.account_health"
+          ],
+          "timestamp": "2026-03-02T06:00:16Z"
+        },
+        "scores": {
+          "dense": 0.958019544977435,
+          "bm25": 0.9327989185697515,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.23950488624435876
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:14Z ERROR [model.saas.stg_subscriptions] ERROR Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^\n2026-03-02T06:00:15Z INFO [model.saas.account_health] START model account_health\n2026-03-02T06:00:16Z WARN [model.saas.account_health] SKIP upstream failure\n2026-03-02T06:00:17Z INFO [model.saas.int_invoices_with_plan] START model int_invoices_with_plan",
+      "target_nodes": [
+        "model.saas.account_health"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-schema_drift-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 18 skipped; errored: model.saas.stg_subscriptions (Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^); skipped: model.saas.account_health, model.saas.int_invoices_with_plan, model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91, test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5, test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today; freshness on exposure.saas.revenue_dashboard: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_subscriptions",
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard",
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8261553095064771,
+          "bm25": 0.5340044500964651,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.20653882737661927
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-schema_drift-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 18 skipped; errored: model.saas.stg_subscriptions (Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^); skipped: model.saas.account_health, model.saas.int_invoices_with_plan, model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91, test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5, test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, c",
+      "target_nodes": [
+        "model.saas.stg_subscriptions",
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard",
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_subscriptions_subscription_id",
+          "text": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.2692915109356225,
+          "bm25": 0.20253400066685873,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.06732287773390562
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_subscriptions_subscription_id",
+          "text": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.25125869759847225,
+          "bm25": 0.20253400066685873,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.06281467439961806
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_stg_subscriptions_subscription_id",
+          "text": "test unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-02T06:01:12Z"
+        },
+        "scores": {
+          "dense": 0.22975001529794756,
+          "bm25": 0.19580232069935735,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.05743750382448689
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+          "text": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.22767336080107528,
+          "bm25": 0.1307331598302982,
+          "lineage": 0.3333333333333333,
+          "incident_day": 0.0,
+          "final": 0.05691834020026882
+        },
+        "on_graph": true
+      },
+      "observation": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-saas-chg-1d02e9",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions dbt_error Runtime Error in model stg_subscriptions (models/staging/stg_subscriptions.sql) Binder Error: Referenced column \"seats\" not found in FROM clause! Candidate bindings: \"sub_status\", \"account_id\", \"start_date\" LINE 9: seats, ^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-saas-chg-1d02e9",
+          "text": "change chg-1d02e9 (model_sql) by dana@example.com: perf(stg_invoices): reorder CTEs for readability; files: models/staging/stg_invoices.sql",
+          "source": "schema_diff",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-01T15:50:00Z"
+        },
+        "scores": {
+          "dense": 0.22574579363148634,
+          "bm25": 0.10737128328228435,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.056436448407871584
+        },
+        "on_graph": true
+      },
+      "observation": "change chg-1d02e9 (model_sql) by dana@example.com: perf(stg_invoices): reorder CTEs for readability; files: models/staging/stg_invoices.sql",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.stg_subscriptions",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.<saas>.raw.subscriptions"
+    ],
+    "blast_radius": [
+      "model.saas.stg_subscriptions",
+      "model.saas.account_health",
+      "model.saas.int_invoices_with_plan",
+      "model.saas.daily_revenue",
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard",
+      "exposure.saas.revenue_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Binder Error: Referenced column 'seats' not found in FROM clause!",
+        "evidence_id": "log-saas-day2-dbt-0014",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "late_partition",
+        "reason": "Error indicates missing column, not timing issue",
+        "evidence_id": "log-saas-day2-dbt-0014"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "No evidence of duplicate records",
+        "evidence_id": "run-saas-day2"
+      },
+      {
+        "component": "null_spike",
+        "reason": "Column missing, not null values issue",
+        "evidence_id": "log-saas-day2-dbt-0014"
+      }
+    ],
+    "recommended_next_action": "Check the source schema for model.saas.stg_subscriptions and either restore the seats column in the upstream source or update the dbt model to exclude the missing column from the query.",
+    "confidence": 0.9,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2412,
+    "output_tokens": 947,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 35.176,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

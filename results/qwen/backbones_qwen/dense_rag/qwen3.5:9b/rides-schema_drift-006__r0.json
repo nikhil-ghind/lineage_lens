@@ -1,0 +1,358 @@
+{
+  "run_uid": "dense_rag-rides-schema_drift-006-qwen3.5:9b-r0",
+  "incident_id": "rides-schema_drift-006",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:43:10.091234Z",
+  "alert": {
+    "run_id": "rides-schema_drift-006-day2",
+    "failing_node": "model.rides.stg_fares",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+    "timestamp": "2026-03-02T06:00:06Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.rides.stg_fares\", \"fault_type\": \"config_error\", \"causal_path\": [\"model.rides.stg_fares\"], \"blast_radius\": [\"model.rides.stg_fares\", \"model.rides.int_trip_fares\", \"model.rides.agg_daily_rides\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"Binder Error indicates tip_amount column referenced before definition in stg_fares model SQL\", \"evidence_id\": \"log-rides-day2-dbt-0008\", \"tool\": \"retrieve\"}, {\"claim\": \"stg_fares failed during day 2 run while downstream models were skipped\", \"evidence_id\": \"run-rides-day2\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"Data schema unchanged - error is in SQL syntax/CTE ordering not data structure\", \"evidence_id\": \"test-rides-day1-not_null_stg_fares_fare_id\"}, {\"component\": \"upstream_dependency_failure\", \"reason\": \"Source data upstream of stg_fares would have tip_amount available; error occurs within model code itself\", \"evidence_id\": \"log-rides-day2-dbt-0006\"}], \"recommended_next_action\": \"Review models/staging/stg_fares.sql and fix the CTE ordering or column reference for tip_amount so it's defined before use in SELECT clause\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0008",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0008",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares\n2026-03-02T06:00:08Z WARN [model.rides.int_trip_fares] SKIP upstream failure\n2026-03-02T06:00:09Z INFO [model.rides.stg_riders] START model stg_riders",
+          "source": "log",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:08Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.9572548868131736,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares\n2026-03-02T06:00:08Z WARN [model.rides.int_trip_fares] SKIP upstream failure\n2026-03-02T06:00:09Z INFO [model.rides.stg_riders] START model stg_riders",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0006",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:04Z INFO [model.rides.dim_drivers] OK OK\n2026-03-02T06:00:05Z INFO [model.rides.stg_fares] START model stg_fares\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:06Z"
+        },
+        "scores": {
+          "dense": 0.938781751852402,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.2346954379631005
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:04Z INFO [model.rides.dim_drivers] OK OK\n2026-03-02T06:00:05Z INFO [model.rides.stg_fares] START model stg_fares\n2026-03-02T06:00:06Z ERROR [model.rides.stg_fares] ERROR Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined\n2026-03-02T06:00:07Z INFO [model.rides.int_trip_fares] START model int_trip_fares",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-schema_drift-006-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 17 skipped; errored: model.rides.stg_fares (Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined); skipped: model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_fares_fare_id.3d21f9cf5d, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trip_fares_trip_id.e90d7e528b, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_fares_fare_id.c1eb7cd3ba; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_fares",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8788915601130908,
+          "bm25": 0.5313963460078371,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.2197228900282727
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-schema_drift-006-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 17 skipped; errored: model.rides.stg_fares (Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined); skipped: model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_fares_fare_id.3d21f9cf5d, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trip_fares_trip_id.e90d7e528b, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_fares_fare_id.c1eb7cd3ba; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.ri",
+      "target_nodes": [
+        "model.rides.stg_fares",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.33855386532635756,
+          "bm25": 0.18736249366525082,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.08463846633158939
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-rides-chg-02af56",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-rides-chg-02af56",
+          "text": "change chg-02af56 (model_sql) by dana@example.com: perf(stg_trips): reorder CTEs for readability; files: models/staging/stg_trips.sql",
+          "source": "schema_diff",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-01T16:56:00Z"
+        },
+        "scores": {
+          "dense": 0.31382459592546275,
+          "bm25": 0.10761336884939764,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.07845614898136569
+        },
+        "on_graph": true
+      },
+      "observation": "change chg-02af56 (model_sql) by dana@example.com: perf(stg_trips): reorder CTEs for readability; files: models/staging/stg_trips.sql",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.2875952346844523,
+          "bm25": 0.18736249366525082,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.07189880867111308
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.27604743871539844,
+          "bm25": 0.18876902713900176,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.06901185967884961
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares dbt_error Runtime Error in model stg_fares (models/staging/stg_fares.sql) Binder Error: Column \"tip_amount\" referenced that exists in the SELECT clause - but this column cannot be referenced before it is defined",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.24750515666869097,
+          "bm25": 0.18876902713900176,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.06187628916717274
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.stg_fares",
+    "fault_type": "config_error",
+    "causal_path": [
+      "model.rides.stg_fares"
+    ],
+    "blast_radius": [
+      "model.rides.stg_fares",
+      "model.rides.int_trip_fares",
+      "model.rides.agg_daily_rides",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Binder Error indicates tip_amount column referenced before definition in stg_fares model SQL",
+        "evidence_id": "log-rides-day2-dbt-0008",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "stg_fares failed during day 2 run while downstream models were skipped",
+        "evidence_id": "run-rides-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Data schema unchanged - error is in SQL syntax/CTE ordering not data structure",
+        "evidence_id": "test-rides-day1-not_null_stg_fares_fare_id"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Source data upstream of stg_fares would have tip_amount available; error occurs within model code itself",
+        "evidence_id": "log-rides-day2-dbt-0006"
+      }
+    ],
+    "recommended_next_action": "Review models/staging/stg_fares.sql and fix the CTE ordering or column reference for tip_amount so it's defined before use in SELECT clause",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2390,
+    "output_tokens": 1913,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 64.006,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

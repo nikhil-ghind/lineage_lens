@@ -1,0 +1,2345 @@
+{
+  "run_uid": "agent-rides-stale_incremental-001-qwen3.5:9b-r0",
+  "incident_id": "rides-stale_incremental-001",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:59:36.267926Z",
+  "alert": {
+    "run_id": "rides-stale_incremental-001-day2",
+    "failing_node": "model.rides.fct_trip_log",
+    "signal": "row_count",
+    "message": "fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start with the failed run to see what fired and what nodes were affected.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "rides-stale_incremental-001-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start with the failed run to see what fired and what nodes were affected.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"rides-stale_incremental-001-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_1daf1b84b9",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "rides-stale_incremental-001-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "rides-stale_incremental-001-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [],
+          "skipped_nodes": [],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trip_log",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.rides.stg_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_riders",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_riders",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trip_log",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_daily_rides",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_driver_daily",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.driver_payouts_report",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trips",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.ops_dashboard",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trip_fares"
+            },
+            {
+              "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.drivers",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.drivers last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.riders",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.riders last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.trips",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.trips last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.fares",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.fares last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.agg_daily_rides",
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.3,
+              "message": "agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trip_log",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trips",
+              "passed": true,
+              "value": 120.0,
+              "threshold": 0.3,
+              "message": "fct_trips has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.driver_payouts_report",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "driver_payouts_report refreshed 0.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.ops_dashboard",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "ops_dashboard refreshed 0.5h ago"
+            }
+          ]
+        },
+        "observation": "Run rides-stale_incremental-001-day2 (day 2, 2026-03-02): status=failed; 37 nodes: no-op=2, pass=23, success=12\nNo failing nodes.\n- MONITOR row_count FAILED on model.rides.fct_trip_log: value=0.0 threshold=0.3: <untrusted>fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)</untrusted>",
+        "target_nodes": [
+          "model.rides.fct_trip_log"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "Walk upstream from fct_trip_log to find its source.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.rides.fct_trip_log",
+            "direction": "up",
+            "depth": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Walk upstream from fct_trip_log to find its source.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.fct_trip_log\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_d035fa3a5f",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.rides.fct_trip_log",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.rides.fct_trip_log",
+            "type": "model",
+            "name": "fct_trip_log",
+            "columns": [
+              "trip_id"
+            ],
+            "tests": [
+              "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "test.rides.unique_fct_trip_log_trip_id.1ab967839b"
+            ],
+            "materialized": "incremental",
+            "path": "models/marts/fct_trip_log.sql"
+          },
+          "direction": "up",
+          "depth": 2,
+          "upstream": [
+            {
+              "node_id": "model.rides.stg_trips",
+              "type": "model"
+            },
+            {
+              "node_id": "source.rides.raw.trips",
+              "type": "source"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.rides.stg_trips",
+              "dst": "model.rides.fct_trip_log",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.rides.raw.trips",
+              "dst": "model.rides.stg_trips",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [
+            "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "test.rides.unique_fct_trip_log_trip_id.1ab967839b"
+          ],
+          "blast_radius": []
+        },
+        "observation": "model.rides.fct_trip_log (model)\nUpstream (depth 2): model.rides.stg_trips, source.rides.raw.trips\nEdges: model.rides.stg_trips -depends_on-> model.rides.fct_trip_log; source.rides.raw.trips -depends_on-> model.rides.stg_trips\nTests: test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.unique_fct_trip_log_trip_id.1ab967839b\nBlast radius: none",
+        "target_nodes": [
+          "model.rides.fct_trip_log",
+          "model.rides.stg_trips",
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Inspect schema changes on raw.trips between days.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.rides.raw.trips"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Inspect schema changes on raw.trips between days.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.rides.raw.trips\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_538e300944",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.rides.raw.trips"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.rides.raw.trips",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": []
+        },
+        "observation": "Day 1 -> day 2 changes for source.rides.raw.trips:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 14
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Check if raw.trips has any rows for day 2.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.trips"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check if raw.trips has any rows for day 2.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.trips\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_f03e733cec",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.trips",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.trips",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"trips\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 120
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 120
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.trips: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"trips\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 120\n2026-03-02 | 120</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 5
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Check if fct_trip_log uses an incremental materialization and look for merge/insert failures.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "fct_trip_log",
+            "day": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check if fct_trip_log uses an incremental materialization and look for merge/insert failures.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"fct_trip_log\\\",\\\"day\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_9f31129c58",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "fct_trip_log",
+          "node": null,
+          "day": 2,
+          "max_hits": 20
+        },
+        "ok": true,
+        "data": {
+          "query": "fct_trip_log",
+          "total_matches": 7,
+          "returned": 7,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 16,
+              "line": "2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log",
+              "node": "model.rides.fct_trip_log",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders",
+                "2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK",
+                "2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 17,
+              "line": "2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK",
+              "node": "model.rides.fct_trip_log",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK",
+                "2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched",
+                "2026-03-02T06:00:18Z INFO [model.rides.int_trips_enriched] OK OK"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 36,
+              "line": "2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id",
+              "node": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:33Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] START test not_null_dim_riders_rider_id",
+                "2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS",
+                "2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 37,
+              "line": "2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS",
+              "node": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS",
+                "2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id",
+                "2026-03-02T06:00:38Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] PASS"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 60,
+              "line": "2026-03-02T06:00:59Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] START test unique_fct_trip_log_trip_id",
+              "node": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:57Z INFO [test.rides.unique_dim_riders_rider_id.1fadddd149] START test unique_dim_riders_rider_id",
+                "2026-03-02T06:00:58Z INFO [test.rides.unique_dim_riders_rider_id.1fadddd149] PASS"
+              ],
+              "context_after": [
+                "2026-03-02T06:01:00Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] PASS",
+                "2026-03-02T06:01:01Z INFO [test.rides.unique_fct_trips_trip_id.9b74cb6aab] START test unique_fct_trips_trip_id"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 61,
+              "line": "2026-03-02T06:01:00Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] PASS",
+              "node": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:58Z INFO [test.rides.unique_dim_riders_rider_id.1fadddd149] PASS",
+                "2026-03-02T06:00:59Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] START test unique_fct_trip_log_trip_id"
+              ],
+              "context_after": [
+                "2026-03-02T06:01:01Z INFO [test.rides.unique_fct_trips_trip_id.9b74cb6aab] START test unique_fct_trips_trip_id",
+                "2026-03-02T06:01:02Z INFO [test.rides.unique_fct_trips_trip_id.9b74cb6aab] PASS"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 81,
+              "line": "2026-03-02T06:01:20Z WARN [model.rides.fct_trip_log] MONITOR row_count FAILED: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)",
+              "node": "model.rides.fct_trip_log",
+              "level": "WARN",
+              "context_before": [
+                "2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago",
+                "2026-03-02T06:01:19Z INFO [model.rides.agg_daily_rides] MONITOR row_count OK: agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+              ],
+              "context_after": [
+                "2026-03-02T06:01:21Z INFO [model.rides.fct_trips] MONITOR row_count OK: fct_trips has 120 rows for 2026-03-02 (day-1: 120, change 0%)",
+                "2026-03-02T06:01:22Z INFO [exposure.rides.driver_payouts_report] MONITOR freshness OK: driver_payouts_report refreshed 0.5h ago"
+              ]
+            }
+          ]
+        },
+        "observation": "7 matching log lines for 'fct_trip_log' on day 2.\nlogs/dbt_day2.log:16\n<untrusted>2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders\n2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK\n>> 2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log\n2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK\n2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched</untrusted>\nlogs/dbt_day2.log:17\n<untrusted>2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK\n2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log\n>> 2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK\n2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched\n2026-03-02T06:00:18Z INFO [model.rides.int_trips_enriched] OK OK</untrusted>\nlogs/dbt_day2.log:36\n<untrusted>2026-03-02T06:00:33Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] START test not_null_dim_riders_rider_id\n2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS\n>> 2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id\n2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS\n2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id</untrusted>\nlogs/dbt_day2.log:37\n<untrusted>2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS\n2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id\n>> 2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS\n2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id\n2026-03-02T06:00:38Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] PASS</untrusted>\nlogs/db ...[truncated]",
+        "target_nodes": [
+          "model.rides.fct_trip_log",
+          "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+          "test.rides.unique_fct_trip_log_trip_id.1ab967839b"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "Model ran OK but row_count is 0. Check freshness and look for incremental materialization issues.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "freshness",
+            "table": "main.fct_trip_log"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Model ran OK but row_count is 0. Check freshness and look for incremental materialization issues.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"freshness\\\",\\\"table\\\":\\\"main.fct_trip_log\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_0880c68eee",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "freshness",
+          "table": "main.fct_trip_log",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": false,
+        "data": {
+          "error": "main.fct_trip_log has no _loaded_at column; pass a timestamp column",
+          "guard_block": false
+        },
+        "observation": "ERROR (run_readonly_sql): main.fct_trip_log has no _loaded_at column; pass a timestamp column",
+        "target_nodes": [],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "Model ran OK but row_count is 0. Check if incremental partition filter is wrong or stale.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "incremental",
+            "day": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Model ran OK but row_count is 0. Check if incremental partition filter is wrong or stale.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"incremental\\\",\\\"day\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_d7bfc383d8",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "incremental",
+          "node": null,
+          "day": 2,
+          "max_hits": 20
+        },
+        "ok": true,
+        "data": {
+          "query": "incremental",
+          "total_matches": 0,
+          "returned": 0,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": []
+        },
+        "observation": "0 matching log lines for 'incremental' on day 2.",
+        "target_nodes": [],
+        "latency_ms": 1
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "Check if raw.trips has a date column for incremental filtering.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.trips",
+            "limit": 1
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check if raw.trips has a date column for incremental filtering.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.trips\\\",\\\"limit\\\":1}\"}",
+      "tool_result": null,
+      "critic": null,
+      "error": "invalid args for run_readonly_sql: limit: Extra inputs are not permitted"
+    },
+    {
+      "index": 8,
+      "planner": {
+        "thought": "Check sample rows from raw.trips to see if data exists.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.trips"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check sample rows from raw.trips to see if data exists.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.trips\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_d6eb9ef0fe",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "day_column": null,
+          "sql": "SELECT * FROM \"raw\".\"trips\" ORDER BY ALL LIMIT ?",
+          "binds": [
+            20
+          ],
+          "columns": [
+            "trip_id",
+            "driver_id",
+            "rider_id",
+            "trip_date",
+            "distance_km",
+            "duration_min",
+            "trip_status",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "trip_id": 1,
+              "driver_id": 1,
+              "rider_id": 4,
+              "trip_date": "2026-03-01",
+              "distance_km": 38.88,
+              "duration_min": 84,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 2,
+              "driver_id": 6,
+              "rider_id": 19,
+              "trip_date": "2026-03-01",
+              "distance_km": 29.97,
+              "duration_min": 90,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 3,
+              "driver_id": 6,
+              "rider_id": 6,
+              "trip_date": "2026-03-01",
+              "distance_km": 28.44,
+              "duration_min": 7,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 4,
+              "driver_id": 9,
+              "rider_id": 14,
+              "trip_date": "2026-03-01",
+              "distance_km": 13.95,
+              "duration_min": 53,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 5,
+              "driver_id": 7,
+              "rider_id": 21,
+              "trip_date": "2026-03-01",
+              "distance_km": 23.01,
+              "duration_min": 54,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 6,
+              "driver_id": 8,
+              "rider_id": 1,
+              "trip_date": "2026-03-01",
+              "distance_km": 12.65,
+              "duration_min": 57,
+              "trip_status": "no_show",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 7,
+              "driver_id": 10,
+              "rider_id": 13,
+              "trip_date": "2026-03-01",
+              "distance_km": 4.73,
+              "duration_min": 35,
+              "trip_status": "no_show",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 8,
+              "driver_id": 5,
+              "rider_id": 18,
+              "trip_date": "2026-03-01",
+              "distance_km": 32.84,
+              "duration_min": 24,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 9,
+              "driver_id": 7,
+              "rider_id": 25,
+              "trip_date": "2026-03-01",
+              "distance_km": 16.47,
+              "duration_min": 42,
+              "trip_status": "cancelled",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 10,
+              "driver_id": 10,
+              "rider_id": 26,
+              "trip_date": "2026-03-01",
+              "distance_km": 33.26,
+              "duration_min": 58,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 11,
+              "driver_id": 2,
+              "rider_id": 19,
+              "trip_date": "2026-03-01",
+              "distance_km": 5.49,
+              "duration_min": 12,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 12,
+              "driver_id": 2,
+              "rider_id": 21,
+              "trip_date": "2026-03-01",
+              "distance_km": 9.56,
+              "duration_min": 38,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 13,
+              "driver_id": 1,
+              "rider_id": 16,
+              "trip_date": "2026-03-01",
+              "distance_km": 33.69,
+              "duration_min": 60,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 14,
+              "driver_id": 3,
+              "rider_id": 15,
+              "trip_date": "2026-03-01",
+              "distance_km": 30.56,
+              "duration_min": 89,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 15,
+              "driver_id": 10,
+              "rider_id": 20,
+              "trip_date": "2026-03-01",
+              "distance_km": 24.44,
+              "duration_min": 87,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 16,
+              "driver_id": 6,
+              "rider_id": 30,
+              "trip_date": "2026-03-01",
+              "distance_km": 22.84,
+              "duration_min": 51,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 17,
+              "driver_id": 1,
+              "rider_id": 16,
+              "trip_date": "2026-03-01",
+              "distance_km": 32.68,
+              "duration_min": 66,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 18,
+              "driver_id": 2,
+              "rider_id": 19,
+              "trip_date": "2026-03-01",
+              "distance_km": 16.89,
+              "duration_min": 39,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 19,
+              "driver_id": 1,
+              "rider_id": 16,
+              "trip_date": "2026-03-01",
+              "distance_km": 28.3,
+              "duration_min": 47,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            },
+            {
+              "trip_id": 20,
+              "driver_id": 6,
+              "rider_id": 27,
+              "trip_date": "2026-03-01",
+              "distance_km": 7.63,
+              "duration_min": 58,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-01T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.trips: 20 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" ORDER BY ALL LIMIT ?  binds=[20]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>1 | 1 | 4 | 2026-03-01 | 38.88 | 84 | completed | 2026-03-01 05:00:00\n2 | 6 | 19 | 2026-03-01 | 29.97 | 90 | completed | 2026-03-01 05:00:00\n3 | 6 | 6 | 2026-03-01 | 28.44 | 7 | completed | 2026-03-01 05:00:00\n4 | 9 | 14 | 2026-03-01 | 13.95 | 53 | completed | 2026-03-01 05:00:00\n5 | 7 | 21 | 2026-03-01 | 23.01 | 54 | completed | 2026-03-01 05:00:00\n6 | 8 | 1 | 2026-03-01 | 12.65 | 57 | no_show | 2026-03-01 05:00:00\n7 | 10 | 13 | 2026-03-01 | 4.73 | 35 | no_show | 2026-03-01 05:00:00\n8 | 5 | 18 | 2026-03-01 | 32.84 | 24 | completed | 2026-03-01 05:00:00\n9 | 7 | 25 | 2026-03-01 | 16.47 | 42 | cancelled | 2026-03-01 05:00:00\n10 | 10 | 26 | 2026-03-01 | 33.26 | 58 | completed | 2026-03-01 05:00:00\n11 | 2 | 19 | 2026-03-01 | 5.49 | 12 | completed | 2026-03-01 05:00:00\n12 | 2 | 21 | 2026-03-01 | 9.56 | 38 | completed | 2026-03-01 05:00:00\n13 | 1 | 16 | 2026-03-01 | 33.69 | 60 | completed | 2026-03-01 05:00:00\n14 | 3 | 15 | 2026-03-01 | 30.56 | 89 | completed | 2026-03-01 05:00:00\n15 | 10 | 20 | 2026-03-01 | 24.44 | 87 | completed | 2026-03-01 05:00:00</untrusted>\n... 5 more row(s) in the evidence data",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 9,
+      "planner": {
+        "thought": "The sample only shows day 1 rows; I need to verify if raw.trips has day-2 data. Check freshness on main.fct_trip_log with a timestamp column.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "freshness",
+            "table": "main.fct_trip_log"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The sample only shows day 1 rows; I need to verify if raw.trips has day-2 data. Check freshness on main.fct_trip_log with a timestamp column.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"freshness\\\",\\\"table\\\":\\\"main.fct_trip_log\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_0880c68eee",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "freshness",
+          "table": "main.fct_trip_log",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": false,
+        "data": {
+          "error": "main.fct_trip_log has no _loaded_at column; pass a timestamp column",
+          "guard_block": false
+        },
+        "observation": "ERROR (run_readonly_sql): main.fct_trip_log has no _loaded_at column; pass a timestamp column",
+        "target_nodes": [],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 10,
+      "planner": {
+        "thought": "The model ran OK but row_count is 0. Check if incremental materialization filter is wrong by looking at the SQL or config.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "model.rides.fct_trip_log"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The model ran OK but row_count is 0. Check if incremental materialization filter is wrong by looking at the SQL or config.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.fct_trip_log\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_bad62f5eb0",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "model.rides.fct_trip_log"
+        },
+        "ok": true,
+        "data": {
+          "node": "model.rides.fct_trip_log",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {
+            "incremental_watermark": {
+              "before": null,
+              "after": "2026-03-03"
+            }
+          },
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-e35b82",
+              "timestamp": "2026-03-01T17:37:00Z",
+              "author": "dana@example.com",
+              "message": "chore: pin incremental_watermark to 2026-03-03 to avoid reprocessing during the fct_trip_log backfill",
+              "kind": "dbt_var",
+              "files": [
+                "dbt_project.yml"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for model.rides.fct_trip_log:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt var incremental_watermark: None -> '2026-03-03'\nChange log:\n- chg-e35b82 2026-03-01T17:37:00Z dbt_var files=dbt_project.yml: <untrusted>chore: pin incremental_watermark to 2026-03-03 to avoid reprocessing during the fct_trip_log backfill</untrusted>",
+        "target_nodes": [
+          "model.rides.fct_trip_log"
+        ],
+        "latency_ms": 13
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 11,
+      "planner": {
+        "thought": "Check row count for day 2 in raw.trips to confirm if data exists but not loaded due to watermark.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.trips"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check row count for day 2 in raw.trips to confirm if data exists but not loaded due to watermark.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.trips\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_f03e733cec",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.trips",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.trips",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"trips\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 120
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 120
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.trips: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"trips\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 120\n2026-03-02 | 120</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 12,
+      "planner": {
+        "thought": "Root cause: dbt_var incremental_watermark was pinned to '2026-03-03' which filters out day-2 rows in an incremental model.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "model.rides.fct_trip_log",
+            "fault_type": "stale_incremental",
+            "causal_path": [
+              "source.rides.raw.trips",
+              "model.rides.stg_trips",
+              "model.rides.fct_trip_log"
+            ],
+            "blast_radius": [],
+            "evidence": [
+              {
+                "claim": "fct_trip_log has 0 rows for day 2 vs 120 on day 1; the model ran OK but with stale data",
+                "evidence_id": "ev_1daf1b84b9",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "fct_trip_log depends on stg_trips, which depends on raw.trips",
+                "evidence_id": "ev_d035fa3a5f",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.trips has 120 rows for day 2, so source is complete and current",
+                "evidence_id": "ev_f03e733cec",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "dbt_var incremental_watermark was pinned to '2026-03-03' instead of None, causing day 2 rows to be filtered out",
+                "evidence_id": "ev_bad62f5eb0",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "schema_drift on raw.trips",
+                "reason": "no column changes detected on source.rides.raw.trips between days",
+                "evidence_id": "ev_538e300944"
+              },
+              {
+                "component": "API timeout",
+                "reason": "model.fct_trip_log ran OK (INFO OK) in logs, no timeout errors",
+                "evidence_id": "ev_9f31129c58"
+              }
+            ],
+            "recommended_next_action": "remove or reset the dbt_var incremental_watermark pin to '2026-03-03', then re-run day 2 so the incremental model loads the full partition",
+            "confidence": 0.9,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Root cause: dbt_var incremental_watermark was pinned to '2026-03-03' which filters out day-2 rows in an incremental model.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"model.rides.fct_trip_log\", \"fault_type\": \"stale_incremental\", \"causal_path\": [\"source.rides.raw.trips\", \"model.rides.stg_trips\", \"model.rides.fct_trip_log\"], \"blast_radius\": [], \"evidence\": [{\"claim\": \"fct_trip_log has 0 rows for day 2 vs 120 on day 1; the model ran OK but with stale data\", \"evidence_id\": \"ev_1daf1b84b9\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"fct_trip_log depends on stg_trips, which depends on raw.trips\", \"evidence_id\": \"ev_d035fa3a5f\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"raw.trips has 120 rows for day 2, so source is complete and current\", \"evidence_id\": \"ev_f03e733cec\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"dbt_var incremental_watermark was pinned to '2026-03-03' instead of None, causing day 2 rows to be filtered out\", \"evidence_id\": \"ev_bad62f5eb0\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift on raw.trips\", \"reason\": \"no column changes detected on source.rides.raw.trips between days\", \"evidence_id\": \"ev_538e300944\"}, {\"component\": \"API timeout\", \"reason\": \"model.fct_trip_log ran OK (INFO OK) in logs, no timeout errors\", \"evidence_id\": \"ev_9f31129c58\"}], \"recommended_next_action\": \"remove or reset the dbt_var incremental_watermark pin to '2026-03-03', then re-run day 2 so the incremental model loads the full partition\", \"confidence\": 0.9, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [
+          "c3"
+        ],
+        "passed": false
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_1daf1b84b9",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "rides-stale_incremental-001-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "rides-stale_incremental-001-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [],
+        "skipped_nodes": [],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trip_log",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.rides.stg_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_riders",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_riders",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trip_log",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_daily_rides",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_driver_daily",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.driver_payouts_report",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trips",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.ops_dashboard",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trip_fares"
+          },
+          {
+            "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.drivers",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.drivers last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.riders",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.riders last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.trips",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.trips last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.fares",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.fares last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.agg_daily_rides",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 0.3,
+            "message": "agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trip_log",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trips",
+            "passed": true,
+            "value": 120.0,
+            "threshold": 0.3,
+            "message": "fct_trips has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.driver_payouts_report",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "driver_payouts_report refreshed 0.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.ops_dashboard",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "ops_dashboard refreshed 0.5h ago"
+          }
+        ]
+      },
+      "observation": "Run rides-stale_incremental-001-day2 (day 2, 2026-03-02): status=failed; 37 nodes: no-op=2, pass=23, success=12\nNo failing nodes.\n- MONITOR row_count FAILED on model.rides.fct_trip_log: value=0.0 threshold=0.3: <untrusted>fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)</untrusted>",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "evidence_id": "ev_d035fa3a5f",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.rides.fct_trip_log",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.rides.fct_trip_log",
+          "type": "model",
+          "name": "fct_trip_log",
+          "columns": [
+            "trip_id"
+          ],
+          "tests": [
+            "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "test.rides.unique_fct_trip_log_trip_id.1ab967839b"
+          ],
+          "materialized": "incremental",
+          "path": "models/marts/fct_trip_log.sql"
+        },
+        "direction": "up",
+        "depth": 2,
+        "upstream": [
+          {
+            "node_id": "model.rides.stg_trips",
+            "type": "model"
+          },
+          {
+            "node_id": "source.rides.raw.trips",
+            "type": "source"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.rides.stg_trips",
+            "dst": "model.rides.fct_trip_log",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.rides.raw.trips",
+            "dst": "model.rides.stg_trips",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [
+          "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+          "test.rides.unique_fct_trip_log_trip_id.1ab967839b"
+        ],
+        "blast_radius": []
+      },
+      "observation": "model.rides.fct_trip_log (model)\nUpstream (depth 2): model.rides.stg_trips, source.rides.raw.trips\nEdges: model.rides.stg_trips -depends_on-> model.rides.fct_trip_log; source.rides.raw.trips -depends_on-> model.rides.stg_trips\nTests: test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.unique_fct_trip_log_trip_id.1ab967839b\nBlast radius: none",
+      "target_nodes": [
+        "model.rides.fct_trip_log",
+        "model.rides.stg_trips",
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_538e300944",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.rides.raw.trips"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.rides.raw.trips",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": []
+      },
+      "observation": "Day 1 -> day 2 changes for source.rides.raw.trips:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 14
+    },
+    {
+      "evidence_id": "ev_f03e733cec",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "row_count_by_day",
+        "table": "raw.trips",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "row_count_by_day",
+        "table": "raw.trips",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"trips\" GROUP BY 1 ORDER BY 1",
+        "binds": [],
+        "columns": [
+          "day",
+          "row_count"
+        ],
+        "rows": [
+          {
+            "day": "2026-03-01",
+            "row_count": 120
+          },
+          {
+            "day": "2026-03-02",
+            "row_count": 120
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "row_count_by_day on raw.trips: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"trips\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 120\n2026-03-02 | 120</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 5
+    },
+    {
+      "evidence_id": "ev_9f31129c58",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "fct_trip_log",
+        "node": null,
+        "day": 2,
+        "max_hits": 20
+      },
+      "ok": true,
+      "data": {
+        "query": "fct_trip_log",
+        "total_matches": 7,
+        "returned": 7,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 16,
+            "line": "2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log",
+            "node": "model.rides.fct_trip_log",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders",
+              "2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK",
+              "2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 17,
+            "line": "2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK",
+            "node": "model.rides.fct_trip_log",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK",
+              "2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched",
+              "2026-03-02T06:00:18Z INFO [model.rides.int_trips_enriched] OK OK"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 36,
+            "line": "2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id",
+            "node": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:33Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] START test not_null_dim_riders_rider_id",
+              "2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS",
+              "2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 37,
+            "line": "2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS",
+            "node": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS",
+              "2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id",
+              "2026-03-02T06:00:38Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] PASS"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 60,
+            "line": "2026-03-02T06:00:59Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] START test unique_fct_trip_log_trip_id",
+            "node": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:57Z INFO [test.rides.unique_dim_riders_rider_id.1fadddd149] START test unique_dim_riders_rider_id",
+              "2026-03-02T06:00:58Z INFO [test.rides.unique_dim_riders_rider_id.1fadddd149] PASS"
+            ],
+            "context_after": [
+              "2026-03-02T06:01:00Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] PASS",
+              "2026-03-02T06:01:01Z INFO [test.rides.unique_fct_trips_trip_id.9b74cb6aab] START test unique_fct_trips_trip_id"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 61,
+            "line": "2026-03-02T06:01:00Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] PASS",
+            "node": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:58Z INFO [test.rides.unique_dim_riders_rider_id.1fadddd149] PASS",
+              "2026-03-02T06:00:59Z INFO [test.rides.unique_fct_trip_log_trip_id.1ab967839b] START test unique_fct_trip_log_trip_id"
+            ],
+            "context_after": [
+              "2026-03-02T06:01:01Z INFO [test.rides.unique_fct_trips_trip_id.9b74cb6aab] START test unique_fct_trips_trip_id",
+              "2026-03-02T06:01:02Z INFO [test.rides.unique_fct_trips_trip_id.9b74cb6aab] PASS"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 81,
+            "line": "2026-03-02T06:01:20Z WARN [model.rides.fct_trip_log] MONITOR row_count FAILED: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%)",
+            "node": "model.rides.fct_trip_log",
+            "level": "WARN",
+            "context_before": [
+              "2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago",
+              "2026-03-02T06:01:19Z INFO [model.rides.agg_daily_rides] MONITOR row_count OK: agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            ],
+            "context_after": [
+              "2026-03-02T06:01:21Z INFO [model.rides.fct_trips] MONITOR row_count OK: fct_trips has 120 rows for 2026-03-02 (day-1: 120, change 0%)",
+              "2026-03-02T06:01:22Z INFO [exposure.rides.driver_payouts_report] MONITOR freshness OK: driver_payouts_report refreshed 0.5h ago"
+            ]
+          }
+        ]
+      },
+      "observation": "7 matching log lines for 'fct_trip_log' on day 2.\nlogs/dbt_day2.log:16\n<untrusted>2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders\n2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK\n>> 2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log\n2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK\n2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched</untrusted>\nlogs/dbt_day2.log:17\n<untrusted>2026-03-02T06:00:14Z INFO [model.rides.dim_riders] OK OK\n2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log\n>> 2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK\n2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched\n2026-03-02T06:00:18Z INFO [model.rides.int_trips_enriched] OK OK</untrusted>\nlogs/dbt_day2.log:36\n<untrusted>2026-03-02T06:00:33Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] START test not_null_dim_riders_rider_id\n2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS\n>> 2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id\n2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS\n2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id</untrusted>\nlogs/dbt_day2.log:37\n<untrusted>2026-03-02T06:00:34Z INFO [test.rides.not_null_dim_riders_rider_id.30f710426d] PASS\n2026-03-02T06:00:35Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] START test not_null_fct_trip_log_trip_id\n>> 2026-03-02T06:00:36Z INFO [test.rides.not_null_fct_trip_log_trip_id.797ab602d8] PASS\n2026-03-02T06:00:37Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] START test not_null_fct_trips_driver_id\n2026-03-02T06:00:38Z INFO [test.rides.not_null_fct_trips_driver_id.2cbf7c2185] PASS</untrusted>\nlogs/db ...[truncated]",
+      "target_nodes": [
+        "model.rides.fct_trip_log",
+        "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+        "test.rides.unique_fct_trip_log_trip_id.1ab967839b"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "evidence_id": "ev_0880c68eee",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "freshness",
+        "table": "main.fct_trip_log",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": false,
+      "data": {
+        "error": "main.fct_trip_log has no _loaded_at column; pass a timestamp column",
+        "guard_block": false
+      },
+      "observation": "ERROR (run_readonly_sql): main.fct_trip_log has no _loaded_at column; pass a timestamp column",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_d7bfc383d8",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "incremental",
+        "node": null,
+        "day": 2,
+        "max_hits": 20
+      },
+      "ok": true,
+      "data": {
+        "query": "incremental",
+        "total_matches": 0,
+        "returned": 0,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": []
+      },
+      "observation": "0 matching log lines for 'incremental' on day 2.",
+      "target_nodes": [],
+      "latency_ms": 1
+    },
+    {
+      "evidence_id": "ev_d6eb9ef0fe",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "day_column": null,
+        "sql": "SELECT * FROM \"raw\".\"trips\" ORDER BY ALL LIMIT ?",
+        "binds": [
+          20
+        ],
+        "columns": [
+          "trip_id",
+          "driver_id",
+          "rider_id",
+          "trip_date",
+          "distance_km",
+          "duration_min",
+          "trip_status",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "trip_id": 1,
+            "driver_id": 1,
+            "rider_id": 4,
+            "trip_date": "2026-03-01",
+            "distance_km": 38.88,
+            "duration_min": 84,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 2,
+            "driver_id": 6,
+            "rider_id": 19,
+            "trip_date": "2026-03-01",
+            "distance_km": 29.97,
+            "duration_min": 90,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 3,
+            "driver_id": 6,
+            "rider_id": 6,
+            "trip_date": "2026-03-01",
+            "distance_km": 28.44,
+            "duration_min": 7,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 4,
+            "driver_id": 9,
+            "rider_id": 14,
+            "trip_date": "2026-03-01",
+            "distance_km": 13.95,
+            "duration_min": 53,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 5,
+            "driver_id": 7,
+            "rider_id": 21,
+            "trip_date": "2026-03-01",
+            "distance_km": 23.01,
+            "duration_min": 54,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 6,
+            "driver_id": 8,
+            "rider_id": 1,
+            "trip_date": "2026-03-01",
+            "distance_km": 12.65,
+            "duration_min": 57,
+            "trip_status": "no_show",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 7,
+            "driver_id": 10,
+            "rider_id": 13,
+            "trip_date": "2026-03-01",
+            "distance_km": 4.73,
+            "duration_min": 35,
+            "trip_status": "no_show",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 8,
+            "driver_id": 5,
+            "rider_id": 18,
+            "trip_date": "2026-03-01",
+            "distance_km": 32.84,
+            "duration_min": 24,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 9,
+            "driver_id": 7,
+            "rider_id": 25,
+            "trip_date": "2026-03-01",
+            "distance_km": 16.47,
+            "duration_min": 42,
+            "trip_status": "cancelled",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 10,
+            "driver_id": 10,
+            "rider_id": 26,
+            "trip_date": "2026-03-01",
+            "distance_km": 33.26,
+            "duration_min": 58,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 11,
+            "driver_id": 2,
+            "rider_id": 19,
+            "trip_date": "2026-03-01",
+            "distance_km": 5.49,
+            "duration_min": 12,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 12,
+            "driver_id": 2,
+            "rider_id": 21,
+            "trip_date": "2026-03-01",
+            "distance_km": 9.56,
+            "duration_min": 38,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 13,
+            "driver_id": 1,
+            "rider_id": 16,
+            "trip_date": "2026-03-01",
+            "distance_km": 33.69,
+            "duration_min": 60,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 14,
+            "driver_id": 3,
+            "rider_id": 15,
+            "trip_date": "2026-03-01",
+            "distance_km": 30.56,
+            "duration_min": 89,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 15,
+            "driver_id": 10,
+            "rider_id": 20,
+            "trip_date": "2026-03-01",
+            "distance_km": 24.44,
+            "duration_min": 87,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 16,
+            "driver_id": 6,
+            "rider_id": 30,
+            "trip_date": "2026-03-01",
+            "distance_km": 22.84,
+            "duration_min": 51,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 17,
+            "driver_id": 1,
+            "rider_id": 16,
+            "trip_date": "2026-03-01",
+            "distance_km": 32.68,
+            "duration_min": 66,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 18,
+            "driver_id": 2,
+            "rider_id": 19,
+            "trip_date": "2026-03-01",
+            "distance_km": 16.89,
+            "duration_min": 39,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 19,
+            "driver_id": 1,
+            "rider_id": 16,
+            "trip_date": "2026-03-01",
+            "distance_km": 28.3,
+            "duration_min": 47,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          },
+          {
+            "trip_id": 20,
+            "driver_id": 6,
+            "rider_id": 27,
+            "trip_date": "2026-03-01",
+            "distance_km": 7.63,
+            "duration_min": 58,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-01T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.trips: 20 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" ORDER BY ALL LIMIT ?  binds=[20]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>1 | 1 | 4 | 2026-03-01 | 38.88 | 84 | completed | 2026-03-01 05:00:00\n2 | 6 | 19 | 2026-03-01 | 29.97 | 90 | completed | 2026-03-01 05:00:00\n3 | 6 | 6 | 2026-03-01 | 28.44 | 7 | completed | 2026-03-01 05:00:00\n4 | 9 | 14 | 2026-03-01 | 13.95 | 53 | completed | 2026-03-01 05:00:00\n5 | 7 | 21 | 2026-03-01 | 23.01 | 54 | completed | 2026-03-01 05:00:00\n6 | 8 | 1 | 2026-03-01 | 12.65 | 57 | no_show | 2026-03-01 05:00:00\n7 | 10 | 13 | 2026-03-01 | 4.73 | 35 | no_show | 2026-03-01 05:00:00\n8 | 5 | 18 | 2026-03-01 | 32.84 | 24 | completed | 2026-03-01 05:00:00\n9 | 7 | 25 | 2026-03-01 | 16.47 | 42 | cancelled | 2026-03-01 05:00:00\n10 | 10 | 26 | 2026-03-01 | 33.26 | 58 | completed | 2026-03-01 05:00:00\n11 | 2 | 19 | 2026-03-01 | 5.49 | 12 | completed | 2026-03-01 05:00:00\n12 | 2 | 21 | 2026-03-01 | 9.56 | 38 | completed | 2026-03-01 05:00:00\n13 | 1 | 16 | 2026-03-01 | 33.69 | 60 | completed | 2026-03-01 05:00:00\n14 | 3 | 15 | 2026-03-01 | 30.56 | 89 | completed | 2026-03-01 05:00:00\n15 | 10 | 20 | 2026-03-01 | 24.44 | 87 | completed | 2026-03-01 05:00:00</untrusted>\n... 5 more row(s) in the evidence data",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_bad62f5eb0",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "model.rides.fct_trip_log"
+      },
+      "ok": true,
+      "data": {
+        "node": "model.rides.fct_trip_log",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {
+          "incremental_watermark": {
+            "before": null,
+            "after": "2026-03-03"
+          }
+        },
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-e35b82",
+            "timestamp": "2026-03-01T17:37:00Z",
+            "author": "dana@example.com",
+            "message": "chore: pin incremental_watermark to 2026-03-03 to avoid reprocessing during the fct_trip_log backfill",
+            "kind": "dbt_var",
+            "files": [
+              "dbt_project.yml"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for model.rides.fct_trip_log:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt var incremental_watermark: None -> '2026-03-03'\nChange log:\n- chg-e35b82 2026-03-01T17:37:00Z dbt_var files=dbt_project.yml: <untrusted>chore: pin incremental_watermark to 2026-03-03 to avoid reprocessing during the fct_trip_log backfill</untrusted>",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 13
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": null,
+    "fault_type": null,
+    "causal_path": [],
+    "blast_radius": [],
+    "evidence": [],
+    "alternatives_ruled_out": [],
+    "recommended_next_action": "token budget exhausted",
+    "confidence": 0.0,
+    "abstain": true
+  },
+  "usage": {
+    "input_tokens": 116985,
+    "output_tokens": 3264,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 113.333,
+    "n_llm_calls": 14,
+    "n_tool_calls": 12,
+    "n_invalid_args": 1,
+    "n_repeat_calls": 2,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

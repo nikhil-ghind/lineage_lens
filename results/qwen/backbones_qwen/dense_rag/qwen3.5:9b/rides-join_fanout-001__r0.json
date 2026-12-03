@@ -1,0 +1,351 @@
+{
+  "run_uid": "dense_rag-rides-join_fanout-001-qwen3.5:9b-r0",
+  "incident_id": "rides-join_fanout-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:29:18.524653Z",
+  "alert": {
+    "run_id": "rides-join_fanout-001-day2",
+    "failing_node": "model.rides.stg_drivers",
+    "signal": "test_failure",
+    "message": "unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:08Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.rides.stg_drivers\",\n  \"fault_type\": \"join_fanout\",\n  \"causal_path\": [\"model.rides.stg_drivers\"],\n  \"blast_radius\": [\"model.rides.stg_drivers\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Uniqueness test failed on day 2 for stg_drivers.driver_id\",\n      \"evidence_id\": \"[test-rides-day2-unique_stg_drivers_driver_id]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Uniqueness test passed on day 1 for stg_drivers.driver_id\",\n      \"evidence_id\": \"[test-rides-day1-unique_stg_drivers_driver_id]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Dim drivers uniqueness test was skipped on day 2, suggesting join fanout or data loading issue upstream\",\n      \"evidence_id\": \"[test-rides-day2-unique_dim_drivers_driver_id]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"null_spike\",\n      \"reason\": \"not_null test passed, so data isn't just missing nulls\",\n      \"evidence_id\": \"[test-rides-day2-not_null_stg_drivers_driver_id]\"\n    },\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"Same model structure expected, duplicates indicate data quantity issue not schema change\",\n      \"evidence_id\": \"[test-rides-day1-unique_stg_drivers_driver_id]\"\n    }\n  ],\n  \"recommended_next_action\": \"Review the join logic in stg_drivers dbt model for any new upstream joins that may have introduced duplicate driver_ids from dim_drivers or another source table\",\n  \"confidence\": 0.75,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-rides-day2-unique_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_drivers_driver_id",
+          "text": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: fail (Got 3 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:01:08Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: fail (Got 3 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_drivers_driver_id",
+          "text": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.72053308634154,
+          "bm25": 0.26608359949986016,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.180133271585385
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_drivers_driver_id",
+          "text": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-01T06:00:44Z"
+        },
+        "scores": {
+          "dense": 0.712389674484971,
+          "bm25": 0.26608359949986016,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.17809741862124276
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_drivers_driver_id",
+          "text": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_drivers"
+          ],
+          "timestamp": "2026-03-01T06:01:08Z"
+        },
+        "scores": {
+          "dense": 0.6955976527893792,
+          "bm25": 0.3826520576935785,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.1738994131973448
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_drivers_driver_id on model.rides.stg_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_dim_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_dim_drivers_driver_id",
+          "text": "test unique_dim_drivers_driver_id on model.rides.dim_drivers: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:56Z"
+        },
+        "scores": {
+          "dense": 0.54769045571939,
+          "bm25": 0.18913321593340074,
+          "lineage": 0.41666666666666663,
+          "incident_day": 1.0,
+          "final": 0.1369226139298475
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_dim_drivers_driver_id on model.rides.dim_drivers: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_dim_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_dim_drivers_driver_id",
+          "text": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-02T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.5175278116784773,
+          "bm25": 0.15847152362953285,
+          "lineage": 0.41666666666666663,
+          "incident_day": 1.0,
+          "final": 0.12938195291961932
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_dim_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_dim_drivers_driver_id",
+          "text": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-01T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.5033661755577431,
+          "bm25": 0.15847152362953285,
+          "lineage": 0.41666666666666663,
+          "incident_day": 0.0,
+          "final": 0.12584154388943578
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_dim_drivers_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_drivers test_failure unique_stg_drivers_driver_id: Got 3 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_dim_drivers_driver_id",
+          "text": "test unique_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_drivers"
+          ],
+          "timestamp": "2026-03-01T06:00:56Z"
+        },
+        "scores": {
+          "dense": 0.5026162873463792,
+          "bm25": 0.18913321593340074,
+          "lineage": 0.41666666666666663,
+          "incident_day": 0.0,
+          "final": 0.1256540718365948
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_dim_drivers_driver_id on model.rides.dim_drivers: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.dim_drivers"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.stg_drivers",
+    "fault_type": "join_fanout",
+    "causal_path": [
+      "model.rides.stg_drivers"
+    ],
+    "blast_radius": [
+      "model.rides.stg_drivers"
+    ],
+    "evidence": [
+      {
+        "claim": "Uniqueness test failed on day 2 for stg_drivers.driver_id",
+        "evidence_id": "[test-rides-day2-unique_stg_drivers_driver_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Uniqueness test passed on day 1 for stg_drivers.driver_id",
+        "evidence_id": "[test-rides-day1-unique_stg_drivers_driver_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Dim drivers uniqueness test was skipped on day 2, suggesting join fanout or data loading issue upstream",
+        "evidence_id": "[test-rides-day2-unique_dim_drivers_driver_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "null_spike",
+        "reason": "not_null test passed, so data isn't just missing nulls",
+        "evidence_id": "[test-rides-day2-not_null_stg_drivers_driver_id]"
+      },
+      {
+        "component": "schema_drift",
+        "reason": "Same model structure expected, duplicates indicate data quantity issue not schema change",
+        "evidence_id": "[test-rides-day1-unique_stg_drivers_driver_id]"
+      }
+    ],
+    "recommended_next_action": "Review the join logic in stg_drivers dbt model for any new upstream joins that may have introduced duplicate driver_ids from dim_drivers or another source table",
+    "confidence": 0.75,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1523,
+    "output_tokens": 1048,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 34.855,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

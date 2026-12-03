@@ -1,0 +1,349 @@
+{
+  "run_uid": "dense_rag-saas-broken_source_import-003-qwen3.5:9b-r0",
+  "incident_id": "saas-broken_source_import-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:57:04.698579Z",
+  "alert": {
+    "run_id": "saas-broken_source_import-003-day2",
+    "failing_node": "model.saas.fct_events_daily",
+    "signal": "row_count",
+    "message": "fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": null,\n  \"fault_type\": null,\n  \"causal_path\": [],\n  \"blast_radius\": [\"model.saas.fct_events_daily\"],\n  \"evidence\": [\n    {\"claim\": \"Row count dropped from 300 to 60 (80% decrease) for day-2\", \"evidence_id\": \"[log-saas-day2-dbt-0078]\", \"tool\": \"retrieve\"},\n    {\"claim\": \"Not_null test on fct_events_daily passes for both days\", \"evidence_id\": \"[test-saas-day1-not_null_fct_events_daily_event_id]\", \"tool\": \"retrieve\"},\n    {\"claim\": \"Unique test on fct_events_daily passes for both days\", \"evidence_id\": \"[test-saas-day2-unique_fct_events_daily_event_id]\", \"tool\": \"retrieve\"}\n  ],\n  \"alternatives_ruled_out\": [\n    {\"component\": \"schema_drift\", \"reason\": \"Tests pass on event_id column, suggesting core schema intact; no schema error messages\", \"evidence_id\": \"[test-saas-day2-unique_fct_events_daily_event_id]\"},\n    {\"component\": \"upstream_dependency_failure\", \"reason\": \"freshness OK on raw.events; upstream models (daily_revenue, fct_invoices) show stable counts\", \"evidence_id\": \"[log-saas-day2-dbt-0078]\"}\n  ],\n  \"recommended_next_action\": \"Review the incremental/merge logic and filter conditions in model.saas.fct_events_daily SQL to identify rows that were excluded on day-2. Check for recent config changes, where clause additions, or join predicate modifications.\",\n  \"confidence\": 0.3,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0078",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0078",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z WARN [model.saas.fct_events_daily] MONITOR row_count FAILED: fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)\n2026-03-02T06:01:19Z INFO [model.saas.fct_invoices] MONITOR row_count OK: fct_invoices has 80 rows for 2026-03-02 (day-1: 80, change 0%)",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:01:18Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:16Z INFO [source.saas.raw.events] MONITOR freshness OK: raw.events last loaded 1.5h ago\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z WARN [model.saas.fct_events_daily] MONITOR row_count FAILED: fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)\n2026-03-02T06:01:19Z INFO [model.saas.fct_invoices] MONITOR row_count OK: fct_invoices has 80 rows for 2026-03-02 (day-1: 80, change 0%)",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_fct_events_daily_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_fct_events_daily_event_id",
+          "text": "test not_null_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-01T06:00:34Z"
+        },
+        "scores": {
+          "dense": 0.9080432259003176,
+          "bm25": 0.4760153980064692,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.2270108064750794
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-broken_source_import-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: row_count on model.saas.fct_events_daily: fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9002980690467135,
+          "bm25": 0.9818199708013353,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22507451726167838
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-broken_source_import-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: row_count on model.saas.fct_events_daily: fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_fct_events_daily_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_fct_events_daily_event_id",
+          "text": "test not_null_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:00:34Z"
+        },
+        "scores": {
+          "dense": 0.8918560709350338,
+          "bm25": 0.4760153980064692,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22296401773375846
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_fct_events_daily_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_fct_events_daily_event_id",
+          "text": "test unique_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-01T06:00:56Z"
+        },
+        "scores": {
+          "dense": 0.8717578355233584,
+          "bm25": 0.48000633191236597,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.2179394588808396
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_fct_events_daily_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_fct_events_daily_event_id",
+          "text": "test unique_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:00:56Z"
+        },
+        "scores": {
+          "dense": 0.8681100182979715,
+          "bm25": 0.48000633191236597,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.21702750457449288
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_events_daily_event_id on model.saas.fct_events_daily: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_events_event_id",
+          "text": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-01T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.480783506133417,
+          "bm25": 0.1563648438240875,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.12019587653335426
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_events_daily row_count fct_events_daily has 60 rows for 2026-03-02 (day-1: 300, change 80%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_events_event_id",
+          "text": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-02T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.46515766531725394,
+          "bm25": 0.1563648438240875,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.11628941632931349
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": null,
+    "fault_type": null,
+    "causal_path": [],
+    "blast_radius": [
+      "model.saas.fct_events_daily"
+    ],
+    "evidence": [
+      {
+        "claim": "Row count dropped from 300 to 60 (80% decrease) for day-2",
+        "evidence_id": "[log-saas-day2-dbt-0078]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Not_null test on fct_events_daily passes for both days",
+        "evidence_id": "[test-saas-day1-not_null_fct_events_daily_event_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Unique test on fct_events_daily passes for both days",
+        "evidence_id": "[test-saas-day2-unique_fct_events_daily_event_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Tests pass on event_id column, suggesting core schema intact; no schema error messages",
+        "evidence_id": "[test-saas-day2-unique_fct_events_daily_event_id]"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "freshness OK on raw.events; upstream models (daily_revenue, fct_invoices) show stable counts",
+        "evidence_id": "[log-saas-day2-dbt-0078]"
+      }
+    ],
+    "recommended_next_action": "Review the incremental/merge logic and filter conditions in model.saas.fct_events_daily SQL to identify rows that were excluded on day-2. Check for recent config changes, where clause additions, or join predicate modifications.",
+    "confidence": 0.3,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1829,
+    "output_tokens": 1272,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 42.581,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

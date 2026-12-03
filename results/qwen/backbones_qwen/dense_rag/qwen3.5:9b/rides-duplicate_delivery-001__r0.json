@@ -1,0 +1,366 @@
+{
+  "run_uid": "dense_rag-rides-duplicate_delivery-001-qwen3.5:9b-r0",
+  "incident_id": "rides-duplicate_delivery-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:27:17.682113Z",
+  "alert": {
+    "run_id": "rides-duplicate_delivery-001-day2",
+    "failing_node": "model.rides.stg_trips",
+    "signal": "test_failure",
+    "message": "unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:14Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.rides.stg_trips\", \"fault_type\": \"duplicate_delivery\", \"causal_path\": [\"model.rides.stg_trips\"], \"blast_radius\": [\"model.rides.stg_trips\", \"model.rides.agg_daily_rides\", \"model.rides.fct_trip_log\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"Test unique_stg_trips_trip_id on model.rides.stg_trips found 120 duplicate trip_ids on day 2 (day 1 passed)\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\"}, {\"claim\": \"Row count monitors show 0 rows for day 2 on downstream models while day 1 had 120 rows\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\"}, {\"claim\": \"Alert message indicates 'unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0'\", \"evidence_id\": \"[test-rides-day2-unique_stg_trips_trip_id]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"No schema changes indicated; test failure is data quality related, not structural\", \"evidence_id\": \"[run-rides-day2]\"}, {\"component\": \"upstream_dependency_failure\", \"reason\": \"raw.drivers source freshness OK per log; issue appears at incremental model processing level\", \"evidence_id\": \"[log-rides-day2-dbt-0074]\"}], \"recommended_next_action\": \"Investigate the incremental logic for stg_trips to identify why 120 duplicate trip_ids were loaded instead of being deduplicated or rejected\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-rides-day2-unique_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_trips_trip_id",
+          "text": "test unique_stg_trips_trip_id on model.rides.stg_trips: fail (Got 120 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:01:14Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_trips_trip_id on model.rides.stg_trips: fail (Got 120 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-duplicate_delivery-001-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 19 skipped; failed tests: unique_stg_trips_trip_id on model.rides.stg_trips; skipped: model.rides.dim_riders, model.rides.fct_trip_log, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_fct_trip_log_trip_id.1ab967839b, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trip_log: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_trips",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trip_log",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.5284336752514488,
+          "bm25": 0.27721416101475954,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.1321084188128622
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-duplicate_delivery-001-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 19 skipped; failed tests: unique_stg_trips_trip_id on model.rides.stg_trips; skipped: model.rides.dim_riders, model.rides.fct_trip_log, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_fct_trip_log_trip_id.1ab967839b, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trip_log: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshne",
+      "target_nodes": [
+        "model.rides.stg_trips",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trip_log",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_trips_trip_id",
+          "text": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-01T06:00:50Z"
+        },
+        "scores": {
+          "dense": 0.5100303306792504,
+          "bm25": 0.19433948436188206,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.1275075826698126
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_trips_trip_id",
+          "text": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:50Z"
+        },
+        "scores": {
+          "dense": 0.48861619394526934,
+          "bm25": 0.19433948436188206,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.12215404848631733
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_trips_trip_id",
+          "text": "test unique_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-01T06:01:14Z"
+        },
+        "scores": {
+          "dense": 0.4744975924355072,
+          "bm25": 0.32484225083087614,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.1186243981088768
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_fct_trips_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_fct_trips_driver_id",
+          "text": "test not_null_fct_trips_driver_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-01T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.3517530134652534,
+          "bm25": 0.05940707903938428,
+          "lineage": 0.16666666666666663,
+          "incident_day": 0.0,
+          "final": 0.08793825336631335
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trips_driver_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0074",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0074",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:01:12Z INFO [test.rides.unique_stg_riders_rider_id.b919c634e2] PASS\n2026-03-02T06:01:13Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] START test unique_stg_trips_trip_id\n2026-03-02T06:01:14Z ERROR [test.rides.unique_stg_trips_trip_id.748f5076fb] FAIL Got 120 results, configured to fail if != 0\n2026-03-02T06:01:15Z INFO [source.rides.raw.drivers] MONITOR freshness OK: raw.drivers last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:01:14Z"
+        },
+        "scores": {
+          "dense": 0.34686236964223344,
+          "bm25": 0.6602314459678619,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.08671559241055836
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:01:12Z INFO [test.rides.unique_stg_riders_rider_id.b919c634e2] PASS\n2026-03-02T06:01:13Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] START test unique_stg_trips_trip_id\n2026-03-02T06:01:14Z ERROR [test.rides.unique_stg_trips_trip_id.748f5076fb] FAIL Got 120 results, configured to fail if != 0\n2026-03-02T06:01:15Z INFO [source.rides.raw.drivers] MONITOR freshness OK: raw.drivers last loaded 1.5h ago",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_fct_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips test_failure unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_fct_trips_trip_id",
+          "text": "test unique_fct_trips_trip_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-01T06:01:02Z"
+        },
+        "scores": {
+          "dense": 0.3420953563052884,
+          "bm25": 0.11021889622484275,
+          "lineage": 0.16666666666666663,
+          "incident_day": 0.0,
+          "final": 0.0855238390763221
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_trips_trip_id on model.rides.fct_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.stg_trips",
+    "fault_type": "duplicate_delivery",
+    "causal_path": [
+      "model.rides.stg_trips"
+    ],
+    "blast_radius": [
+      "model.rides.stg_trips",
+      "model.rides.agg_daily_rides",
+      "model.rides.fct_trip_log",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Test unique_stg_trips_trip_id on model.rides.stg_trips found 120 duplicate trip_ids on day 2 (day 1 passed)",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Row count monitors show 0 rows for day 2 on downstream models while day 1 had 120 rows",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Alert message indicates 'unique_stg_trips_trip_id: Got 120 results, configured to fail if != 0'",
+        "evidence_id": "[test-rides-day2-unique_stg_trips_trip_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "No schema changes indicated; test failure is data quality related, not structural",
+        "evidence_id": "[run-rides-day2]"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "raw.drivers source freshness OK per log; issue appears at incremental model processing level",
+        "evidence_id": "[log-rides-day2-dbt-0074]"
+      }
+    ],
+    "recommended_next_action": "Investigate the incremental logic for stg_trips to identify why 120 duplicate trip_ids were loaded instead of being deduplicated or rejected",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2278,
+    "output_tokens": 917,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 33.327,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

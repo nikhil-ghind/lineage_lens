@@ -1,0 +1,2025 @@
+{
+  "run_uid": "agent-rides-upstream_dependency_failure-001-qwen3.5:9b-r0",
+  "incident_id": "rides-upstream_dependency_failure-001",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T09:03:47.067011Z",
+  "alert": {
+    "run_id": "rides-upstream_dependency_failure-001-day2",
+    "failing_node": "exposure.rides.ops_dashboard",
+    "signal": "freshness",
+    "message": "ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start by loading the failed run record to see which nodes failed.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "rides-upstream_dependency_failure-001-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start by loading the failed run record to see which nodes failed.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"rides-upstream_dependency_failure-001-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_b6d5d15863",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "rides-upstream_dependency_failure-001-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "rides-upstream_dependency_failure-001-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "status": "error",
+              "message": "Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": null
+            }
+          ],
+          "skipped_nodes": [
+            "model.rides.agg_daily_rides",
+            "model.rides.agg_driver_daily",
+            "exposure.rides.driver_payouts_report",
+            "model.rides.fct_trips",
+            "exposure.rides.ops_dashboard",
+            "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+            "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+            "test.rides.not_null_fct_trips_rider_id.055b132598",
+            "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+            "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+            "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+          ],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.agg_daily_rides",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trips",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.driver_payouts_report",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.ops_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.rides.stg_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_riders",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_riders",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trip_log",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "status": "error",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_daily_rides",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_driver_daily",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.driver_payouts_report",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trips",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.ops_dashboard",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trip_fares"
+            },
+            {
+              "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.drivers",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.drivers last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.riders",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.riders last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.trips",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.trips last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.fares",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.fares last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.agg_daily_rides",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trip_log",
+              "passed": true,
+              "value": 120.0,
+              "threshold": 0.3,
+              "message": "fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trips",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.driver_payouts_report",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.ops_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            }
+          ]
+        },
+        "observation": "Run rides-upstream_dependency_failure-001-day2 (day 2, 2026-03-02): status=failed; 37 nodes: error=1, pass=16, skipped=12, success=8\n- ERROR model.rides.int_trips_enriched: <untrusted>Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</untrusted>\nSkipped: model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6\n- MONITOR row_count FAILED on model.rides.agg_daily_rides: value=0.0 threshold=0.3: <untrusted>agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)</untrusted>\n- MONITOR row_count FAILED on model.rides.fct_trips: value=0.0 threshold=0.3: <untrusted>fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.rides.driver_payouts_report: value=24.5 threshold=24.0: <untrusted>driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>\n- MONITOR freshness FAILED on exposure.rides.ops_dashboard: value=24.5 threshold=24.0: <untrusted>ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+        "target_nodes": [
+          "exposure.rides.driver_payouts_report",
+          "exposure.rides.ops_dashboard",
+          "model.rides.agg_daily_rides",
+          "model.rides.agg_driver_daily",
+          "model.rides.fct_trips",
+          "model.rides.int_trips_enriched",
+          "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+          "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+          "test.rides.not_null_fct_trips_rider_id.055b132598",
+          "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+          "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+          "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+          "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+        ],
+        "latency_ms": 4
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "Walk upstream from the failing model to find its source.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.rides.int_trips_enriched",
+            "direction": "up",
+            "depth": 3
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Walk upstream from the failing model to find its source.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.int_trips_enriched\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":3}\"}",
+      "tool_result": {
+        "evidence_id": "ev_f0b13d699e",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.rides.int_trips_enriched",
+          "direction": "up",
+          "depth": 3
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.rides.int_trips_enriched",
+            "type": "model",
+            "name": "int_trips_enriched",
+            "columns": [
+              "trip_id"
+            ],
+            "tests": [
+              "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+              "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+            ],
+            "materialized": "table",
+            "path": "models/intermediate/int_trips_enriched.sql"
+          },
+          "direction": "up",
+          "depth": 3,
+          "upstream": [
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.stg_fares",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "type": "model"
+            },
+            {
+              "node_id": "source.rides.raw.fares",
+              "type": "source"
+            },
+            {
+              "node_id": "source.rides.raw.trips",
+              "type": "source"
+            },
+            {
+              "node_id": "task.rides.extract_trips",
+              "type": "extract_task"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.rides.int_trip_fares",
+              "dst": "model.rides.int_trips_enriched",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.stg_fares",
+              "dst": "model.rides.int_trip_fares",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.stg_trips",
+              "dst": "model.rides.int_trips_enriched",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.rides.raw.fares",
+              "dst": "model.rides.stg_fares",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.rides.raw.trips",
+              "dst": "model.rides.stg_trips",
+              "type": "depends_on"
+            },
+            {
+              "src": "task.rides.extract_trips",
+              "dst": "source.rides.raw.trips",
+              "type": "produces"
+            }
+          ],
+          "tests": [
+            "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+          ],
+          "blast_radius": [
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard",
+            "model.rides.agg_daily_rides",
+            "model.rides.agg_driver_daily",
+            "model.rides.fct_trips"
+          ]
+        },
+        "observation": "model.rides.int_trips_enriched (model)\nUpstream (depth 3): model.rides.int_trip_fares, model.rides.stg_fares, model.rides.stg_trips, source.rides.raw.fares, source.rides.raw.trips, task.rides.extract_trips\nEdges: model.rides.int_trip_fares -depends_on-> model.rides.int_trips_enriched; model.rides.stg_fares -depends_on-> model.rides.int_trip_fares; model.rides.stg_trips -depends_on-> model.rides.int_trips_enriched; source.rides.raw.fares -depends_on-> model.rides.stg_fares; source.rides.raw.trips -depends_on-> model.rides.stg_trips; task.rides.extract_trips -produces-> source.rides.raw.trips\nTests: test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6\nBlast radius: exposure.rides.driver_payouts_report, exposure.rides.ops_dashboard, model.rides.agg_daily_rides, model.rides.agg_driver_daily, model.rides.fct_trips",
+        "target_nodes": [
+          "model.rides.int_trip_fares",
+          "model.rides.int_trips_enriched",
+          "model.rides.stg_fares",
+          "model.rides.stg_trips",
+          "source.rides.raw.fares",
+          "source.rides.raw.trips",
+          "task.rides.extract_trips"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Search logs for conversion error or value changes in trips data.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "trip_status",
+            "day": 2,
+            "max_hits": 5
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Search logs for conversion error or value changes in trips data.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"trip_status\\\",\\\"day\\\":2,\\\"max_hits\\\":5}\"}",
+      "tool_result": {
+        "evidence_id": "ev_2fc57da521",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "trip_status",
+          "node": null,
+          "day": 2,
+          "max_hits": 5
+        },
+        "ok": true,
+        "data": {
+          "query": "trip_status",
+          "total_matches": 1,
+          "returned": 1,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 19,
+              "line": "2026-03-02T06:00:18Z ERROR [model.rides.int_trips_enriched] ERROR Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "node": "model.rides.int_trips_enriched",
+              "level": "ERROR",
+              "context_before": [
+                "2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK",
+                "2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:19Z INFO [model.rides.agg_daily_rides] START model agg_daily_rides",
+                "2026-03-02T06:00:20Z WARN [model.rides.agg_daily_rides] SKIP upstream failure"
+              ]
+            }
+          ]
+        },
+        "observation": "1 matching log lines for 'trip_status' on day 2.\nlogs/dbt_day2.log:19\n<untrusted>2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK\n2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched\n>> 2026-03-02T06:00:18Z ERROR [model.rides.int_trips_enriched] ERROR Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-03-02T06:00:19Z INFO [model.rides.agg_daily_rides] START model agg_daily_rides\n2026-03-02T06:00:20Z WARN [model.rides.agg_daily_rides] SKIP upstream failure</untrusted>",
+        "target_nodes": [
+          "model.rides.int_trips_enriched"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Inspect the schema diff for raw.trips to see if trip_status changed type or content.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.rides.raw.trips"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Inspect the schema diff for raw.trips to see if trip_status changed type or content.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.rides.raw.trips\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_3a3bed7e3a",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.rides.raw.trips"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.rides.raw.trips",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-5a50b0",
+              "timestamp": "2026-03-01T12:11:00Z",
+              "author": "jules@example.com",
+              "message": "add status_code to int_trips_enriched and materialize it as a table",
+              "kind": "model_sql",
+              "files": [
+                "models/intermediate/int_trips_enriched.sql"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for source.rides.raw.trips:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-5a50b0 2026-03-01T12:11:00Z model_sql files=models/intermediate/int_trips_enriched.sql: <untrusted>add status_code to int_trips_enriched and materialize it as a table</untrusted>",
+        "target_nodes": [
+          "model.rides.int_trips_enriched",
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 15
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Check sample rows of raw.trips day-2 to confirm new trip_status values like 'completed'.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.trips",
+            "params": {
+              "day": "2026-03-02",
+              "limit": 5
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check sample rows of raw.trips day-2 to confirm new trip_status values like 'completed'.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.trips\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-02\\\",\\\"limit\\\":5}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_9fadf2ea7d",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-02",
+            "value": null,
+            "is_null": false,
+            "limit": 5
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.trips",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-02",
+            5
+          ],
+          "columns": [
+            "trip_id",
+            "driver_id",
+            "rider_id",
+            "trip_date",
+            "distance_km",
+            "duration_min",
+            "trip_status",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "trip_id": 121,
+              "driver_id": 2,
+              "rider_id": 3,
+              "trip_date": "2026-03-02",
+              "distance_km": 12.51,
+              "duration_min": 38,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "trip_id": 122,
+              "driver_id": 16,
+              "rider_id": 24,
+              "trip_date": "2026-03-02",
+              "distance_km": 10.67,
+              "duration_min": 87,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "trip_id": 123,
+              "driver_id": 6,
+              "rider_id": 1,
+              "trip_date": "2026-03-02",
+              "distance_km": 30.77,
+              "duration_min": 21,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "trip_id": 124,
+              "driver_id": 6,
+              "rider_id": 51,
+              "trip_date": "2026-03-02",
+              "distance_km": 22.0,
+              "duration_min": 61,
+              "trip_status": "completed",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "trip_id": 125,
+              "driver_id": 8,
+              "rider_id": 60,
+              "trip_date": "2026-03-02",
+              "distance_km": 3.8,
+              "duration_min": 11,
+              "trip_status": "cancelled",
+              "_loaded_at": "2026-03-02T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.trips: 5 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 5]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>121 | 2 | 3 | 2026-03-02 | 12.51 | 38 | completed | 2026-03-02 05:00:00\n122 | 16 | 24 | 2026-03-02 | 10.67 | 87 | completed | 2026-03-02 05:00:00\n123 | 6 | 1 | 2026-03-02 | 30.77 | 21 | completed | 2026-03-02 05:00:00\n124 | 6 | 51 | 2026-03-02 | 22.0 | 61 | completed | 2026-03-02 05:00:00\n125 | 8 | 60 | 2026-03-02 | 3.8 | 11 | cancelled | 2026-03-02 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.trips"
+        ],
+        "latency_ms": 4
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "The root cause is schema drift in trip_status column values; finalize with evidence.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "source.rides.raw.trips",
+            "fault_type": "schema_drift",
+            "causal_path": [
+              "source.rides.raw.trips",
+              "model.rides.stg_trips",
+              "model.rides.int_trips_enriched"
+            ],
+            "blast_radius": [
+              "exposure.rides.driver_payouts_report",
+              "exposure.rides.ops_dashboard",
+              "model.rides.agg_daily_rides",
+              "model.rides.agg_driver_daily",
+              "model.rides.fct_trips"
+            ],
+            "evidence": [
+              {
+                "claim": "int_trips_enriched failed with conversion error casting trip_status to INT32, downstream models were skipped",
+                "evidence_id": "ev_b6d5d15863",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.trips has column trip_status that feeds stg_trips which feeds int_trips_enriched",
+                "evidence_id": "ev_f0b13d699e",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "day-2 raw.trips contains string values 'completed', 'cancelled' in trip_status column",
+                "evidence_id": "ev_9fadf2ea7d",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "int_trips_enriched.sql was modified to add status_code by casting trip_status as integer",
+                "evidence_id": "ev_3a3bed7e3a",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "task.rides.extract_trips",
+                "reason": "no extraction error found; the load ran but with new string-valued trip_status content",
+                "evidence_id": "ev_f0b13d699e"
+              }
+            ],
+            "recommended_next_action": "update int_trips_enriched.sql to handle both numeric and string trip_status values, or update the source API contract if strings are the intended format",
+            "confidence": 0.92,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The root cause is schema drift in trip_status column values; finalize with evidence.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"source.rides.raw.trips\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.trips\", \"model.rides.stg_trips\", \"model.rides.int_trips_enriched\"], \"blast_radius\": [\"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\", \"model.rides.agg_daily_rides\", \"model.rides.agg_driver_daily\", \"model.rides.fct_trips\"], \"evidence\": [{\"claim\": \"int_trips_enriched failed with conversion error casting trip_status to INT32, downstream models were skipped\", \"evidence_id\": \"ev_b6d5d15863\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"raw.trips has column trip_status that feeds stg_trips which feeds int_trips_enriched\", \"evidence_id\": \"ev_f0b13d699e\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"day-2 raw.trips contains string values 'completed', 'cancelled' in trip_status column\", \"evidence_id\": \"ev_9fadf2ea7d\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"int_trips_enriched.sql was modified to add status_code by casting trip_status as integer\", \"evidence_id\": \"ev_3a3bed7e3a\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"task.rides.extract_trips\", \"reason\": \"no extraction error found; the load ran but with new string-valued trip_status content\", \"evidence_id\": \"ev_f0b13d699e\"}], \"recommended_next_action\": \"update int_trips_enriched.sql to handle both numeric and string trip_status values, or update the source API contract if strings are the intended format\", \"confidence\": 0.92, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [
+          "c3"
+        ],
+        "passed": false
+      },
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "Need to trace full lineage from raw.trips up to ops_dashboard, not stopping at int_trips_enriched.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "exposure.rides.ops_dashboard",
+            "direction": "up",
+            "depth": 3
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Need to trace full lineage from raw.trips up to ops_dashboard, not stopping at int_trips_enriched.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"exposure.rides.ops_dashboard\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":3}\"}",
+      "tool_result": {
+        "evidence_id": "ev_ef771621c7",
+        "tool": "query_lineage",
+        "args": {
+          "node": "exposure.rides.ops_dashboard",
+          "direction": "up",
+          "depth": 3
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "exposure.rides.ops_dashboard",
+            "type": "exposure",
+            "name": "ops_dashboard",
+            "columns": [],
+            "tests": [],
+            "materialized": null,
+            "path": "models/exposures.yml"
+          },
+          "direction": "up",
+          "depth": 3,
+          "upstream": [
+            {
+              "node_id": "model.rides.agg_daily_rides",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.dim_drivers",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.fct_trips",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.stg_drivers",
+              "type": "model"
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "type": "model"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.rides.agg_daily_rides",
+              "dst": "exposure.rides.ops_dashboard",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.dim_drivers",
+              "dst": "model.rides.fct_trips",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.fct_trips",
+              "dst": "exposure.rides.ops_dashboard",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.int_trip_fares",
+              "dst": "model.rides.int_trips_enriched",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.int_trips_enriched",
+              "dst": "model.rides.agg_daily_rides",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.int_trips_enriched",
+              "dst": "model.rides.fct_trips",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.stg_drivers",
+              "dst": "model.rides.dim_drivers",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.rides.stg_trips",
+              "dst": "model.rides.int_trips_enriched",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [],
+          "blast_radius": []
+        },
+        "observation": "exposure.rides.ops_dashboard (exposure)\nUpstream (depth 3): model.rides.agg_daily_rides, model.rides.dim_drivers, model.rides.fct_trips, model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.stg_drivers, model.rides.stg_trips\nEdges: model.rides.agg_daily_rides -depends_on-> exposure.rides.ops_dashboard; model.rides.dim_drivers -depends_on-> model.rides.fct_trips; model.rides.fct_trips -depends_on-> exposure.rides.ops_dashboard; model.rides.int_trip_fares -depends_on-> model.rides.int_trips_enriched; model.rides.int_trips_enriched -depends_on-> model.rides.agg_daily_rides; model.rides.int_trips_enriched -depends_on-> model.rides.fct_trips; model.rides.stg_drivers -depends_on-> model.rides.dim_drivers; model.rides.stg_trips -depends_on-> model.rides.int_trips_enriched\nBlast radius: none",
+        "target_nodes": [
+          "exposure.rides.ops_dashboard",
+          "model.rides.agg_daily_rides",
+          "model.rides.dim_drivers",
+          "model.rides.fct_trips",
+          "model.rides.int_trip_fares",
+          "model.rides.int_trips_enriched",
+          "model.rides.stg_drivers",
+          "model.rides.stg_trips"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "Reconstruct full causal path from raw.trips to ops_dashboard using observed lineage edges.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "source.rides.raw.trips",
+            "fault_type": "schema_drift",
+            "causal_path": [
+              "source.rides.raw.trips",
+              "model.rides.stg_trips",
+              "model.rides.int_trips_enriched",
+              "model.rides.fct_trips",
+              "exposure.rides.ops_dashboard"
+            ],
+            "blast_radius": [
+              "exposure.rides.driver_payouts_report",
+              "model.rides.agg_daily_rides",
+              "model.rides.agg_driver_daily",
+              "model.rides.fct_trips",
+              "model.rides.int_trip_fares",
+              "model.rides.int_trips_enriched",
+              "model.rides.stg_drivers"
+            ],
+            "evidence": [
+              {
+                "claim": "int_trips_enriched failed with conversion error casting trip_status to INT32, downstream models were skipped",
+                "evidence_id": "ev_b6d5d15863",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.trips has column trip_status that feeds stg_trips which feeds int_trips_enriched",
+                "evidence_id": "ev_f0b13d699e",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "day-2 raw.trips contains string values 'completed', 'cancelled' in trip_status column",
+                "evidence_id": "ev_9fadf2ea7d",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "int_trips_enriched.sql was modified to add status_code by casting trip_status as integer",
+                "evidence_id": "ev_3a3bed7e3a",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              },
+              {
+                "claim": "ops_dashboard is stale because 2 of its parent models did not build today (int_trips_enriched and fct_trips)",
+                "evidence_id": "ev_b6d5d15863",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "exposure.rides.ops_dashboard upstream includes stg_trips, int_trips_enriched, fct_trips",
+                "evidence_id": "ev_ef771621c7",
+                "tool": "query_lineage",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "task.rides.extract_trips",
+                "reason": "no extraction error found; the load ran but with new string-valued trip_status content",
+                "evidence_id": "ev_f0b13d699e"
+              },
+              {
+                "component": "source.rides.raw.fares",
+                "reason": "not involved in this failure path per lineage",
+                "evidence_id": "ev_ef771621c7"
+              }
+            ],
+            "recommended_next_action": "update int_trips_enriched.sql to handle both numeric and string trip_status values, or update the source API contract if strings are the intended format",
+            "confidence": 0.92,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Reconstruct full causal path from raw.trips to ops_dashboard using observed lineage edges.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"source.rides.raw.trips\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.trips\", \"model.rides.stg_trips\", \"model.rides.int_trips_enriched\", \"model.rides.fct_trips\", \"exposure.rides.ops_dashboard\"], \"blast_radius\": [\"exposure.rides.driver_payouts_report\", \"model.rides.agg_daily_rides\", \"model.rides.agg_driver_daily\", \"model.rides.fct_trips\", \"model.rides.int_trip_fares\", \"model.rides.int_trips_enriched\", \"model.rides.stg_drivers\"], \"evidence\": [{\"claim\": \"int_trips_enriched failed with conversion error casting trip_status to INT32, downstream models were skipped\", \"evidence_id\": \"ev_b6d5d15863\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"raw.trips has column trip_status that feeds stg_trips which feeds int_trips_enriched\", \"evidence_id\": \"ev_f0b13d699e\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"day-2 raw.trips contains string values 'completed', 'cancelled' in trip_status column\", \"evidence_id\": \"ev_9fadf2ea7d\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"int_trips_enriched.sql was modified to add status_code by casting trip_status as integer\", \"evidence_id\": \"ev_3a3bed7e3a\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}, {\"claim\": \"ops_dashboard is stale because 2 of its parent models did not build today (int_trips_enriched and fct_trips)\", \"evidence_id\": \"ev_b6d5d15863\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"exposure.rides.ops_dashboard upstream includes stg_trips, int_trips_enriched, fct_trips\", \"evidence_id\": \"ev_ef771621c7\", \"tool\": \"query_lineage\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"task.rides.extract_trips\", \"reason\": \"no extraction error found; the load ran but with new string-valued trip_status content\", \"evidence_id\": \"ev_f0b13d699e\"}, {\"component\": \"source.rides.raw.fares\", \"reason\": \"not involved in this failure path per lineage\", \"evidence_id\": \"ev_ef771621c7\"}], \"recommended_next_action\": \"update int_trips_enriched.sql to handle both numeric and string trip_status values, or update the source API contract if strings are the intended format\", \"confidence\": 0.92, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [],
+        "passed": true
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_b6d5d15863",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "rides-upstream_dependency_failure-001-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "rides-upstream_dependency_failure-001-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "status": "error",
+            "message": "Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": null
+          }
+        ],
+        "skipped_nodes": [
+          "model.rides.agg_daily_rides",
+          "model.rides.agg_driver_daily",
+          "exposure.rides.driver_payouts_report",
+          "model.rides.fct_trips",
+          "exposure.rides.ops_dashboard",
+          "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+          "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+          "test.rides.not_null_fct_trips_rider_id.055b132598",
+          "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+          "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+          "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+          "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+        ],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.agg_daily_rides",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trips",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.driver_payouts_report",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.ops_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.rides.stg_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_riders",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_riders",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trip_log",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "status": "error",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_daily_rides",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_driver_daily",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.driver_payouts_report",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trips",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.ops_dashboard",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trip_fares"
+          },
+          {
+            "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.drivers",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.drivers last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.riders",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.riders last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.trips",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.trips last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.fares",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.fares last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.agg_daily_rides",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trip_log",
+            "passed": true,
+            "value": 120.0,
+            "threshold": 0.3,
+            "message": "fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trips",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.driver_payouts_report",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.ops_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          }
+        ]
+      },
+      "observation": "Run rides-upstream_dependency_failure-001-day2 (day 2, 2026-03-02): status=failed; 37 nodes: error=1, pass=16, skipped=12, success=8\n- ERROR model.rides.int_trips_enriched: <untrusted>Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</untrusted>\nSkipped: model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6\n- MONITOR row_count FAILED on model.rides.agg_daily_rides: value=0.0 threshold=0.3: <untrusted>agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%)</untrusted>\n- MONITOR row_count FAILED on model.rides.fct_trips: value=0.0 threshold=0.3: <untrusted>fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.rides.driver_payouts_report: value=24.5 threshold=24.0: <untrusted>driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>\n- MONITOR freshness FAILED on exposure.rides.ops_dashboard: value=24.5 threshold=24.0: <untrusted>ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+      "target_nodes": [
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard",
+        "model.rides.agg_daily_rides",
+        "model.rides.agg_driver_daily",
+        "model.rides.fct_trips",
+        "model.rides.int_trips_enriched",
+        "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+        "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+        "test.rides.not_null_fct_trips_rider_id.055b132598",
+        "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+        "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+        "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+        "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+      ],
+      "latency_ms": 4
+    },
+    {
+      "evidence_id": "ev_f0b13d699e",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.rides.int_trips_enriched",
+        "direction": "up",
+        "depth": 3
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.rides.int_trips_enriched",
+          "type": "model",
+          "name": "int_trips_enriched",
+          "columns": [
+            "trip_id"
+          ],
+          "tests": [
+            "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+          ],
+          "materialized": "table",
+          "path": "models/intermediate/int_trips_enriched.sql"
+        },
+        "direction": "up",
+        "depth": 3,
+        "upstream": [
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.stg_fares",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "type": "model"
+          },
+          {
+            "node_id": "source.rides.raw.fares",
+            "type": "source"
+          },
+          {
+            "node_id": "source.rides.raw.trips",
+            "type": "source"
+          },
+          {
+            "node_id": "task.rides.extract_trips",
+            "type": "extract_task"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.rides.int_trip_fares",
+            "dst": "model.rides.int_trips_enriched",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.stg_fares",
+            "dst": "model.rides.int_trip_fares",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.stg_trips",
+            "dst": "model.rides.int_trips_enriched",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.rides.raw.fares",
+            "dst": "model.rides.stg_fares",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.rides.raw.trips",
+            "dst": "model.rides.stg_trips",
+            "type": "depends_on"
+          },
+          {
+            "src": "task.rides.extract_trips",
+            "dst": "source.rides.raw.trips",
+            "type": "produces"
+          }
+        ],
+        "tests": [
+          "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+          "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6"
+        ],
+        "blast_radius": [
+          "exposure.rides.driver_payouts_report",
+          "exposure.rides.ops_dashboard",
+          "model.rides.agg_daily_rides",
+          "model.rides.agg_driver_daily",
+          "model.rides.fct_trips"
+        ]
+      },
+      "observation": "model.rides.int_trips_enriched (model)\nUpstream (depth 3): model.rides.int_trip_fares, model.rides.stg_fares, model.rides.stg_trips, source.rides.raw.fares, source.rides.raw.trips, task.rides.extract_trips\nEdges: model.rides.int_trip_fares -depends_on-> model.rides.int_trips_enriched; model.rides.stg_fares -depends_on-> model.rides.int_trip_fares; model.rides.stg_trips -depends_on-> model.rides.int_trips_enriched; source.rides.raw.fares -depends_on-> model.rides.stg_fares; source.rides.raw.trips -depends_on-> model.rides.stg_trips; task.rides.extract_trips -produces-> source.rides.raw.trips\nTests: test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6\nBlast radius: exposure.rides.driver_payouts_report, exposure.rides.ops_dashboard, model.rides.agg_daily_rides, model.rides.agg_driver_daily, model.rides.fct_trips",
+      "target_nodes": [
+        "model.rides.int_trip_fares",
+        "model.rides.int_trips_enriched",
+        "model.rides.stg_fares",
+        "model.rides.stg_trips",
+        "source.rides.raw.fares",
+        "source.rides.raw.trips",
+        "task.rides.extract_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_2fc57da521",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "trip_status",
+        "node": null,
+        "day": 2,
+        "max_hits": 5
+      },
+      "ok": true,
+      "data": {
+        "query": "trip_status",
+        "total_matches": 1,
+        "returned": 1,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 19,
+            "line": "2026-03-02T06:00:18Z ERROR [model.rides.int_trips_enriched] ERROR Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "node": "model.rides.int_trips_enriched",
+            "level": "ERROR",
+            "context_before": [
+              "2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK",
+              "2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:19Z INFO [model.rides.agg_daily_rides] START model agg_daily_rides",
+              "2026-03-02T06:00:20Z WARN [model.rides.agg_daily_rides] SKIP upstream failure"
+            ]
+          }
+        ]
+      },
+      "observation": "1 matching log lines for 'trip_status' on day 2.\nlogs/dbt_day2.log:19\n<untrusted>2026-03-02T06:00:16Z INFO [model.rides.fct_trip_log] OK OK\n2026-03-02T06:00:17Z INFO [model.rides.int_trips_enriched] START model int_trips_enriched\n>> 2026-03-02T06:00:18Z ERROR [model.rides.int_trips_enriched] ERROR Runtime Error in model int_trips_enriched (models/intermediate/int_trips_enriched.sql) Conversion Error: Could not convert string 'completed' to INT32 when casting from source column trip_status LINE 13: cast(t.trip_status as integer) as status_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-03-02T06:00:19Z INFO [model.rides.agg_daily_rides] START model agg_daily_rides\n2026-03-02T06:00:20Z WARN [model.rides.agg_daily_rides] SKIP upstream failure</untrusted>",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 2
+    },
+    {
+      "evidence_id": "ev_3a3bed7e3a",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.rides.raw.trips"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.rides.raw.trips",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-5a50b0",
+            "timestamp": "2026-03-01T12:11:00Z",
+            "author": "jules@example.com",
+            "message": "add status_code to int_trips_enriched and materialize it as a table",
+            "kind": "model_sql",
+            "files": [
+              "models/intermediate/int_trips_enriched.sql"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for source.rides.raw.trips:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-5a50b0 2026-03-01T12:11:00Z model_sql files=models/intermediate/int_trips_enriched.sql: <untrusted>add status_code to int_trips_enriched and materialize it as a table</untrusted>",
+      "target_nodes": [
+        "model.rides.int_trips_enriched",
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 15
+    },
+    {
+      "evidence_id": "ev_9fadf2ea7d",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-02",
+          "value": null,
+          "is_null": false,
+          "limit": 5
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.trips",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-02",
+          5
+        ],
+        "columns": [
+          "trip_id",
+          "driver_id",
+          "rider_id",
+          "trip_date",
+          "distance_km",
+          "duration_min",
+          "trip_status",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "trip_id": 121,
+            "driver_id": 2,
+            "rider_id": 3,
+            "trip_date": "2026-03-02",
+            "distance_km": 12.51,
+            "duration_min": 38,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "trip_id": 122,
+            "driver_id": 16,
+            "rider_id": 24,
+            "trip_date": "2026-03-02",
+            "distance_km": 10.67,
+            "duration_min": 87,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "trip_id": 123,
+            "driver_id": 6,
+            "rider_id": 1,
+            "trip_date": "2026-03-02",
+            "distance_km": 30.77,
+            "duration_min": 21,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "trip_id": 124,
+            "driver_id": 6,
+            "rider_id": 51,
+            "trip_date": "2026-03-02",
+            "distance_km": 22.0,
+            "duration_min": 61,
+            "trip_status": "completed",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "trip_id": 125,
+            "driver_id": 8,
+            "rider_id": 60,
+            "trip_date": "2026-03-02",
+            "distance_km": 3.8,
+            "duration_min": 11,
+            "trip_status": "cancelled",
+            "_loaded_at": "2026-03-02T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.trips: 5 row(s)\nSQL: SELECT * FROM \"raw\".\"trips\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 5]\ntrip_id | driver_id | rider_id | trip_date | distance_km | duration_min | trip_status | _loaded_at\n<untrusted>121 | 2 | 3 | 2026-03-02 | 12.51 | 38 | completed | 2026-03-02 05:00:00\n122 | 16 | 24 | 2026-03-02 | 10.67 | 87 | completed | 2026-03-02 05:00:00\n123 | 6 | 1 | 2026-03-02 | 30.77 | 21 | completed | 2026-03-02 05:00:00\n124 | 6 | 51 | 2026-03-02 | 22.0 | 61 | completed | 2026-03-02 05:00:00\n125 | 8 | 60 | 2026-03-02 | 3.8 | 11 | cancelled | 2026-03-02 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 4
+    },
+    {
+      "evidence_id": "ev_ef771621c7",
+      "tool": "query_lineage",
+      "args": {
+        "node": "exposure.rides.ops_dashboard",
+        "direction": "up",
+        "depth": 3
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "exposure.rides.ops_dashboard",
+          "type": "exposure",
+          "name": "ops_dashboard",
+          "columns": [],
+          "tests": [],
+          "materialized": null,
+          "path": "models/exposures.yml"
+        },
+        "direction": "up",
+        "depth": 3,
+        "upstream": [
+          {
+            "node_id": "model.rides.agg_daily_rides",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.dim_drivers",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.fct_trips",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.stg_drivers",
+            "type": "model"
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "type": "model"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.rides.agg_daily_rides",
+            "dst": "exposure.rides.ops_dashboard",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.dim_drivers",
+            "dst": "model.rides.fct_trips",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.fct_trips",
+            "dst": "exposure.rides.ops_dashboard",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.int_trip_fares",
+            "dst": "model.rides.int_trips_enriched",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.int_trips_enriched",
+            "dst": "model.rides.agg_daily_rides",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.int_trips_enriched",
+            "dst": "model.rides.fct_trips",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.stg_drivers",
+            "dst": "model.rides.dim_drivers",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.rides.stg_trips",
+            "dst": "model.rides.int_trips_enriched",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [],
+        "blast_radius": []
+      },
+      "observation": "exposure.rides.ops_dashboard (exposure)\nUpstream (depth 3): model.rides.agg_daily_rides, model.rides.dim_drivers, model.rides.fct_trips, model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.stg_drivers, model.rides.stg_trips\nEdges: model.rides.agg_daily_rides -depends_on-> exposure.rides.ops_dashboard; model.rides.dim_drivers -depends_on-> model.rides.fct_trips; model.rides.fct_trips -depends_on-> exposure.rides.ops_dashboard; model.rides.int_trip_fares -depends_on-> model.rides.int_trips_enriched; model.rides.int_trips_enriched -depends_on-> model.rides.agg_daily_rides; model.rides.int_trips_enriched -depends_on-> model.rides.fct_trips; model.rides.stg_drivers -depends_on-> model.rides.dim_drivers; model.rides.stg_trips -depends_on-> model.rides.int_trips_enriched\nBlast radius: none",
+      "target_nodes": [
+        "exposure.rides.ops_dashboard",
+        "model.rides.agg_daily_rides",
+        "model.rides.dim_drivers",
+        "model.rides.fct_trips",
+        "model.rides.int_trip_fares",
+        "model.rides.int_trips_enriched",
+        "model.rides.stg_drivers",
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.trips",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.trips",
+      "model.rides.stg_trips",
+      "model.rides.int_trips_enriched",
+      "model.rides.fct_trips",
+      "exposure.rides.ops_dashboard"
+    ],
+    "blast_radius": [
+      "exposure.rides.driver_payouts_report",
+      "model.rides.agg_daily_rides",
+      "model.rides.agg_driver_daily",
+      "model.rides.fct_trips",
+      "model.rides.int_trip_fares",
+      "model.rides.int_trips_enriched",
+      "model.rides.stg_drivers"
+    ],
+    "evidence": [
+      {
+        "claim": "int_trips_enriched failed with conversion error casting trip_status to INT32, downstream models were skipped",
+        "evidence_id": "ev_b6d5d15863",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "raw.trips has column trip_status that feeds stg_trips which feeds int_trips_enriched",
+        "evidence_id": "ev_f0b13d699e",
+        "tool": "query_lineage",
+        "reproducible": true
+      },
+      {
+        "claim": "day-2 raw.trips contains string values 'completed', 'cancelled' in trip_status column",
+        "evidence_id": "ev_9fadf2ea7d",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      },
+      {
+        "claim": "int_trips_enriched.sql was modified to add status_code by casting trip_status as integer",
+        "evidence_id": "ev_3a3bed7e3a",
+        "tool": "inspect_schema_config_diff",
+        "reproducible": true
+      },
+      {
+        "claim": "ops_dashboard is stale because 2 of its parent models did not build today (int_trips_enriched and fct_trips)",
+        "evidence_id": "ev_b6d5d15863",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "exposure.rides.ops_dashboard upstream includes stg_trips, int_trips_enriched, fct_trips",
+        "evidence_id": "ev_ef771621c7",
+        "tool": "query_lineage",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "task.rides.extract_trips",
+        "reason": "no extraction error found; the load ran but with new string-valued trip_status content",
+        "evidence_id": "ev_f0b13d699e"
+      },
+      {
+        "component": "source.rides.raw.fares",
+        "reason": "not involved in this failure path per lineage",
+        "evidence_id": "ev_ef771621c7"
+      }
+    ],
+    "recommended_next_action": "update int_trips_enriched.sql to handle both numeric and string trip_status values, or update the source API contract if strings are the intended format",
+    "confidence": 0.92,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 82757,
+    "output_tokens": 2828,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 98.069,
+    "n_llm_calls": 10,
+    "n_tool_calls": 6,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

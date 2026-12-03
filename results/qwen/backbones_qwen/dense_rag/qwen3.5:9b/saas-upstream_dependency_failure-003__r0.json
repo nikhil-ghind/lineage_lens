@@ -1,0 +1,352 @@
+{
+  "run_uid": "dense_rag-saas-upstream_dependency_failure-003-qwen3.5:9b-r0",
+  "incident_id": "saas-upstream_dependency_failure-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:23:05.021167Z",
+  "alert": {
+    "run_id": "saas-upstream_dependency_failure-003-day2",
+    "failing_node": "exposure.saas.customer_success_dashboard",
+    "signal": "freshness",
+    "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.saas.fct_invoices\",\n  \"fault_type\": \"upstream_dependency_failure\",\n  \"causal_path\": [\"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\"],\n  \"blast_radius\": [\"exposure.saas.customer_success_dashboard\"],\n  \"evidence\": [\n    {\"claim\": \"fct_invoices returned 0 rows on 2026-03-02 (100% decrease from day-1)\", \"evidence_id\": \"log-saas-day2-dbt-0080\", \"tool\": \"retrieve\"},\n    {\"claim\": \"customer_success_dashboard freshness failed because parent models did not build today\", \"evidence_id\": \"log-saas-day2-dbt-0080\", \"tool\": \"retrieve\"},\n    {\"claim\": \"fct_invoices was skipped with upstream failure on day 2\", \"evidence_id\": \"log-saas-day2-dbt-0024\", \"tool\": \"retrieve\"}\n  ],\n  \"alternatives_ruled_out\": [\n    {\"component\": \"stale_incremental\", \"reason\": \"fct_invoices is not an incremental model based on the failure pattern showing 100% row loss rather than watermark filtering, and logs show SKIP upstream failure rather than empty partition behavior\", \"evidence_id\": \"log-saas-day2-dbt-0080\"},\n    {\"component\": \"schema_drift\", \"reason\": \"while schema drift could cause zero rows, the alert message specifically states 'upstream_dependency_failure' and pattern matches skipped builds; schema_drift typically shows explicit column errors or null spikes\", \"evidence_id\": \"log-saas-day2-dbt-0079\"}\n  ],\n  \"recommended_next_action\": \"Examine model.saas.fct_invoices SQL to identify why it returned 0 rows on 2026-03-02 (check join keys, upstream source availability, or transformation logic). Re-run fct_invoices after fixing the issue and verify downstream nodes.\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0080",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0080",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today\n2026-03-02T06:01:21Z INFO [exposure.saas.revenue_dashboard] MONITOR freshness OK: revenue_dashboard refreshed 0.5h ago",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:01:20Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today\n2026-03-02T06:01:21Z INFO [exposure.saas.revenue_dashboard] MONITOR freshness OK: revenue_dashboard refreshed 0.5h ago",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0079",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0079",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:01:19Z"
+        },
+        "scores": {
+          "dense": 0.9856038922918335,
+          "bm25": 0.8551383283930417,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.24640097307295838
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0024",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0024",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:24Z"
+        },
+        "scores": {
+          "dense": 0.7092674760099082,
+          "bm25": 0.5967989407290731,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.17731686900247706
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0022",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0022",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:20Z INFO [model.saas.daily_revenue] OK OK\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:22Z"
+        },
+        "scores": {
+          "dense": 0.7007151624886787,
+          "bm25": 0.5220297371016663,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.17517879062216968
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:20Z INFO [model.saas.daily_revenue] OK OK\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-upstream_dependency_failure-002",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-upstream_dependency_failure-002",
+          "text": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.customer_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.fct_orders -> exposure.shop.customer_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "model.shop.int_orders_enriched"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.5661549249600368,
+          "bm25": 0.37073815978948477,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.1415387312400092
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.customer_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.fct_orders -> exposure.shop.customer_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "model.shop.int_orders_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-stale_incremental-001",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-stale_incremental-001",
+          "text": "Past incident (stale_incremental): Observed: the day-2 run raised a row-count monitor failure on `model.shop.fct_payments`. Cause (stale_incremental, root `model.shop.fct_payments`): The dbt var incremental_watermark was pinned to 2026-03-03, so the incremental model fct_payments filtered out every day-2 row and loaded nothing new. The alert fired on the root component itself. Fix: remove the incremental_watermark override so the model falls back to logical_date; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "model.shop.fct_payments"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.4073044201745299,
+          "bm25": 0.06593776325224496,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.10182610504363247
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (stale_incremental): Observed: the day-2 run raised a row-count monitor failure on `model.shop.fct_payments`. Cause (stale_incremental, root `model.shop.fct_payments`): The dbt var incremental_watermark was pinned to 2026-03-03, so the incremental model fct_payments filtered out every day-2 row and loaded nothing new. The alert fired on the root component itself. Fix: remove the incremental_watermark override so the model falls back to logical_date; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "model.shop.fct_payments"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-upstream_dependency_failure-001",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-upstream_dependency_failure-001",
+          "text": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.revenue_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(o.status as integer) as status_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and revenue_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.mart_daily_revenue -> exposure.shop.revenue_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "model.shop.int_orders_enriched"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.40646674385930476,
+          "bm25": 0.2654351275309353,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.10161668596482619
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.revenue_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(o.status as integer) as status_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and revenue_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.mart_daily_revenue -> exposure.shop.revenue_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "model.shop.int_orders_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-stale_incremental-002",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-stale_incremental-002",
+          "text": "Past incident (stale_incremental): Observed: the day-2 run raised a row-count monitor failure on `model.shop.fct_payments`. Cause (stale_incremental, root `model.shop.fct_payments`): The dbt var incremental_watermark was pinned to 2026-04-01, so the incremental model fct_payments filtered out every day-2 row and loaded nothing new. The alert fired on the root component itself. Fix: remove the incremental_watermark override so the model falls back to logical_date; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "model.shop.fct_payments"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.40307283522251985,
+          "bm25": 0.06593776325224496,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.10076820880562996
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (stale_incremental): Observed: the day-2 run raised a row-count monitor failure on `model.shop.fct_payments`. Cause (stale_incremental, root `model.shop.fct_payments`): The dbt var incremental_watermark was pinned to 2026-04-01, so the incremental model fct_payments filtered out every day-2 row and loaded nothing new. The alert fired on the root component itself. Fix: remove the incremental_watermark override so the model falls back to logical_date; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "model.shop.fct_payments"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.fct_invoices",
+    "fault_type": "upstream_dependency_failure",
+    "causal_path": [
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "blast_radius": [
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "fct_invoices returned 0 rows on 2026-03-02 (100% decrease from day-1)",
+        "evidence_id": "log-saas-day2-dbt-0080",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "customer_success_dashboard freshness failed because parent models did not build today",
+        "evidence_id": "log-saas-day2-dbt-0080",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "fct_invoices was skipped with upstream failure on day 2",
+        "evidence_id": "log-saas-day2-dbt-0024",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "stale_incremental",
+        "reason": "fct_invoices is not an incremental model based on the failure pattern showing 100% row loss rather than watermark filtering, and logs show SKIP upstream failure rather than empty partition behavior",
+        "evidence_id": "log-saas-day2-dbt-0080"
+      },
+      {
+        "component": "schema_drift",
+        "reason": "while schema drift could cause zero rows, the alert message specifically states 'upstream_dependency_failure' and pattern matches skipped builds; schema_drift typically shows explicit column errors or null spikes",
+        "evidence_id": "log-saas-day2-dbt-0079"
+      }
+    ],
+    "recommended_next_action": "Examine model.saas.fct_invoices SQL to identify why it returned 0 rows on 2026-03-02 (check join keys, upstream source availability, or transformation logic). Re-run fct_invoices after fixing the issue and verify downstream nodes.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2646,
+    "output_tokens": 1087,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 40.528,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

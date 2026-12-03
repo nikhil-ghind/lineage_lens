@@ -1,0 +1,1909 @@
+{
+  "run_uid": "agent-saas-upstream_dependency_failure-003-qwen3.5:9b-r0",
+  "incident_id": "saas-upstream_dependency_failure-003",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T09:51:54.186614Z",
+  "alert": {
+    "run_id": "saas-upstream_dependency_failure-003-day2",
+    "failing_node": "exposure.saas.customer_success_dashboard",
+    "signal": "freshness",
+    "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Get the failed run record to see which upstream models did not build.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "saas-upstream_dependency_failure-003-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Get the failed run record to see which upstream models did not build.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"saas-upstream_dependency_failure-003-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_18f0c8b2cc",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "saas-upstream_dependency_failure-003-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "saas-upstream_dependency_failure-003-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [
+            {
+              "node_id": "model.saas.int_account_usage",
+              "status": "error",
+              "message": "Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": null
+            }
+          ],
+          "skipped_nodes": [
+            "model.saas.dim_accounts",
+            "model.saas.account_health",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard",
+            "test.saas.not_null_dim_accounts_account_id.cc26245841",
+            "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "test.saas.unique_account_health_account_id.48efed53ba",
+            "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+            "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "test.saas.unique_int_account_usage_account_id.4906c61de0"
+          ],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.saas.stg_accounts",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_events",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_events_daily",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_account_usage",
+              "status": "error",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.dim_accounts",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_invoices",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.account_health",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.daily_revenue",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_invoices",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.plan_revenue",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.revenue_dashboard",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            },
+            {
+              "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.account_health"
+            },
+            {
+              "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_account_usage"
+            },
+            {
+              "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.plan_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.accounts",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.accounts last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.subscriptions",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.subscriptions last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.invoices",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.invoices last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.events",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.events last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.daily_revenue",
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.3,
+              "message": "daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_events_daily",
+              "passed": true,
+              "value": 300.0,
+              "threshold": 0.3,
+              "message": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.revenue_dashboard",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "revenue_dashboard refreshed 0.5h ago"
+            }
+          ]
+        },
+        "observation": "Run saas-upstream_dependency_failure-003-day2 (day 2, 2026-03-02): status=failed; 36 nodes: error=1, no-op=1, pass=16, skipped=10, success=8\n- ERROR model.saas.int_account_usage: <untrusted>Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^</untrusted>\nSkipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_account_usage_account_id.4906c61de0\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=0.0 threshold=0.3: <untrusted>fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.saas.customer_success_dashboard: value=24.5 threshold=24.0: <untrusted>customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+        "target_nodes": [
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.account_health",
+          "model.saas.dim_accounts",
+          "model.saas.fct_invoices",
+          "model.saas.int_account_usage",
+          "test.saas.not_null_dim_accounts_account_id.cc26245841",
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.unique_account_health_account_id.48efed53ba",
+          "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+          "test.saas.unique_int_account_usage_account_id.4906c61de0"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "Walk upstream from the failing exposure to map the dependency chain and locate where the error originates.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "exposure.saas.customer_success_dashboard",
+            "direction": "up",
+            "depth": 3
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Walk upstream from the failing exposure to map the dependency chain and locate where the error originates.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"exposure.saas.customer_success_dashboard\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":3}\"}",
+      "tool_result": {
+        "evidence_id": "ev_7dcec671cd",
+        "tool": "query_lineage",
+        "args": {
+          "node": "exposure.saas.customer_success_dashboard",
+          "direction": "up",
+          "depth": 3
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "type": "exposure",
+            "name": "customer_success_dashboard",
+            "columns": [],
+            "tests": [],
+            "materialized": null,
+            "path": "models/exposures.yml"
+          },
+          "direction": "up",
+          "depth": 3,
+          "upstream": [
+            {
+              "node_id": "model.saas.account_health",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.dim_accounts",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.fct_invoices",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.int_account_usage",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_accounts",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_invoices",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "type": "model"
+            },
+            {
+              "node_id": "source.saas.raw.subscriptions",
+              "type": "source"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.saas.account_health",
+              "dst": "exposure.saas.customer_success_dashboard",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.dim_accounts",
+              "dst": "model.saas.account_health",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.dim_accounts",
+              "dst": "model.saas.fct_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.fct_invoices",
+              "dst": "exposure.saas.customer_success_dashboard",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.int_account_usage",
+              "dst": "model.saas.dim_accounts",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.int_invoices_with_plan",
+              "dst": "model.saas.fct_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_accounts",
+              "dst": "model.saas.dim_accounts",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_invoices",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_subscriptions",
+              "dst": "model.saas.account_health",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_subscriptions",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.subscriptions",
+              "dst": "model.saas.stg_subscriptions",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [],
+          "blast_radius": []
+        },
+        "observation": "exposure.saas.customer_success_dashboard (exposure)\nUpstream (depth 3): model.saas.account_health, model.saas.dim_accounts, model.saas.fct_invoices, model.saas.int_account_usage, model.saas.int_invoices_with_plan, model.saas.stg_accounts, model.saas.stg_invoices, model.saas.stg_subscriptions, source.saas.raw.subscriptions\nEdges: model.saas.account_health -depends_on-> exposure.saas.customer_success_dashboard; model.saas.dim_accounts -depends_on-> model.saas.account_health; model.saas.dim_accounts -depends_on-> model.saas.fct_invoices; model.saas.fct_invoices -depends_on-> exposure.saas.customer_success_dashboard; model.saas.int_account_usage -depends_on-> model.saas.dim_accounts; model.saas.int_invoices_with_plan -depends_on-> model.saas.fct_invoices; model.saas.stg_accounts -depends_on-> model.saas.dim_accounts; model.saas.stg_invoices -depends_on-> model.saas.int_invoices_with_plan; model.saas.stg_subscriptions -depends_on-> model.saas.account_health; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan; source.saas.raw.subscriptions -depends_on-> model.saas.stg_subscriptions\nBlast radius: none",
+        "target_nodes": [
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.account_health",
+          "model.saas.dim_accounts",
+          "model.saas.fct_invoices",
+          "model.saas.int_account_usage",
+          "model.saas.int_invoices_with_plan",
+          "model.saas.stg_accounts",
+          "model.saas.stg_invoices",
+          "model.saas.stg_subscriptions",
+          "source.saas.raw.subscriptions"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Walk upstream from the erroring model int_account_usage to find where the bad event_type values come from.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.saas.int_account_usage",
+            "direction": "up",
+            "depth": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Walk upstream from the erroring model int_account_usage to find where the bad event_type values come from.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.saas.int_account_usage\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_642393fb80",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.saas.int_account_usage",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.saas.int_account_usage",
+            "type": "model",
+            "name": "int_account_usage",
+            "columns": [
+              "account_id"
+            ],
+            "tests": [
+              "test.saas.unique_int_account_usage_account_id.4906c61de0"
+            ],
+            "materialized": "table",
+            "path": "models/intermediate/int_account_usage.sql"
+          },
+          "direction": "up",
+          "depth": 2,
+          "upstream": [
+            {
+              "node_id": "model.saas.stg_events",
+              "type": "model"
+            },
+            {
+              "node_id": "source.saas.raw.events",
+              "type": "source"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.saas.stg_events",
+              "dst": "model.saas.int_account_usage",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.events",
+              "dst": "model.saas.stg_events",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [
+            "test.saas.unique_int_account_usage_account_id.4906c61de0"
+          ],
+          "blast_radius": [
+            "exposure.saas.customer_success_dashboard",
+            "model.saas.account_health",
+            "model.saas.dim_accounts",
+            "model.saas.fct_invoices"
+          ]
+        },
+        "observation": "model.saas.int_account_usage (model)\nUpstream (depth 2): model.saas.stg_events, source.saas.raw.events\nEdges: model.saas.stg_events -depends_on-> model.saas.int_account_usage; source.saas.raw.events -depends_on-> model.saas.stg_events\nTests: test.saas.unique_int_account_usage_account_id.4906c61de0\nBlast radius: exposure.saas.customer_success_dashboard, model.saas.account_health, model.saas.dim_accounts, model.saas.fct_invoices",
+        "target_nodes": [
+          "model.saas.int_account_usage",
+          "model.saas.stg_events",
+          "source.saas.raw.events"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Check for bad event_type values in the raw source to confirm upstream contamination.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "distinct_values",
+            "table": "raw.events",
+            "column": "event_type"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check for bad event_type values in the raw source to confirm upstream contamination.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"distinct_values\\\",\\\"table\\\":\\\"raw.events\\\",\\\"column\\\":\\\"event_type\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_5319133c2d",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "distinct_values",
+          "table": "raw.events",
+          "column": "event_type",
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "distinct_values",
+          "table": "raw.events",
+          "column": "event_type",
+          "day_column": null,
+          "sql": "SELECT \"event_type\" AS value, COUNT(*) AS n FROM \"raw\".\"events\" GROUP BY 1 ORDER BY n DESC, value NULLS FIRST LIMIT ?",
+          "binds": [
+            20
+          ],
+          "columns": [
+            "value",
+            "n"
+          ],
+          "rows": [
+            {
+              "value": "login",
+              "n": 163
+            },
+            {
+              "value": "api_call",
+              "n": 157
+            },
+            {
+              "value": "invite",
+              "n": 155
+            },
+            {
+              "value": "export",
+              "n": 125
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "distinct_values on raw.events.event_type: 4 row(s)\nSQL: SELECT \"event_type\" AS value, COUNT(*) AS n FROM \"raw\".\"events\" GROUP BY 1 ORDER BY n DESC, value NULLS FIRST LIMIT ?  binds=[20]\nvalue | n\n<untrusted>login | 163\napi_call | 157\ninvite | 155\nexport | 125</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.events"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Check the model SQL and config to understand the change that broke int_account_usage.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "model.saas.int_account_usage"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check the model SQL and config to understand the change that broke int_account_usage.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"model.saas.int_account_usage\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_5c54927ff5",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "model.saas.int_account_usage"
+        },
+        "ok": true,
+        "data": {
+          "node": "model.saas.int_account_usage",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {
+            "models/intermediate/int_account_usage.sql": "--- day1/models/intermediate/int_account_usage.sql\n+++ day2/models/intermediate/int_account_usage.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    max(cast(event_type as integer)) as event_type_code,\n     account_id,\n     count(event_id) as event_rows,"
+          },
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-2ef6e3",
+              "timestamp": "2026-03-01T14:55:00Z",
+              "author": "priya@example.com",
+              "message": "int_account_usage: materialize as table and add event_type_code for BI filtering",
+              "kind": "model_sql",
+              "files": [
+                "models/intermediate/int_account_usage.sql"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for model.saas.int_account_usage:\nColumns: no column changes.\nSQL diff models/intermediate/int_account_usage.sql:\n<untrusted>--- day1/models/intermediate/int_account_usage.sql\n+++ day2/models/intermediate/int_account_usage.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    max(cast(event_type as integer)) as event_type_code,\n     account_id,\n     count(event_id) as event_rows,</untrusted>\ndbt vars: unchanged.\nChange log:\n- chg-2ef6e3 2026-03-01T14:55:00Z model_sql files=models/intermediate/int_account_usage.sql: <untrusted>int_account_usage: materialize as table and add event_type_code for BI filtering</untrusted>",
+        "target_nodes": [
+          "model.saas.int_account_usage"
+        ],
+        "latency_ms": 13
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "Rule out alternatives like upstream events model having bad data.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "int_account_usage",
+            "day": 2,
+            "max_hits": 5
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Rule out alternatives like upstream events model having bad data.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"int_account_usage\\\",\\\"day\\\":2,\\\"max_hits\\\":5}\"}",
+      "tool_result": {
+        "evidence_id": "ev_457e409de4",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "int_account_usage",
+          "node": null,
+          "day": 2,
+          "max_hits": 5
+        },
+        "ok": true,
+        "data": {
+          "query": "int_account_usage",
+          "total_matches": 4,
+          "returned": 4,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 8,
+              "line": "2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage",
+              "node": "model.saas.int_account_usage",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily",
+                "2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+                "2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 9,
+              "line": "2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "node": "model.saas.int_account_usage",
+              "level": "ERROR",
+              "context_before": [
+                "2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK",
+                "2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage"
+              ],
+              "context_after": [
+                "2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts",
+                "2026-03-02T06:00:10Z WARN [model.saas.dim_accounts] SKIP upstream failure"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 60,
+              "line": "2026-03-02T06:00:59Z INFO [test.saas.unique_int_account_usage_account_id.4906c61de0] START test unique_int_account_usage_account_id",
+              "node": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T06:00:57Z INFO [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] START test unique_fct_invoices_invoice_id",
+                "2026-03-02T06:00:58Z WARN [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] SKIP upstream failure"
+              ],
+              "context_after": [
+                "2026-03-02T06:01:00Z WARN [test.saas.unique_int_account_usage_account_id.4906c61de0] SKIP upstream failure",
+                "2026-03-02T06:01:01Z INFO [test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c] START test unique_int_invoices_with_plan_invoice_id"
+              ]
+            },
+            {
+              "file": "logs/dbt_day2.log",
+              "day": 2,
+              "line_no": 61,
+              "line": "2026-03-02T06:01:00Z WARN [test.saas.unique_int_account_usage_account_id.4906c61de0] SKIP upstream failure",
+              "node": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+              "level": "WARN",
+              "context_before": [
+                "2026-03-02T06:00:58Z WARN [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] SKIP upstream failure",
+                "2026-03-02T06:00:59Z INFO [test.saas.unique_int_account_usage_account_id.4906c61de0] START test unique_int_account_usage_account_id"
+              ],
+              "context_after": [
+                "2026-03-02T06:01:01Z INFO [test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c] START test unique_int_invoices_with_plan_invoice_id",
+                "2026-03-02T06:01:02Z INFO [test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c] PASS"
+              ]
+            }
+          ]
+        },
+        "observation": "4 matching log lines for 'int_account_usage' on day 2.\nlogs/dbt_day2.log:8\n<untrusted>2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily\n2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK\n>> 2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage\n2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts</untrusted>\nlogs/dbt_day2.log:9\n<untrusted>2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK\n2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage\n>> 2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts\n2026-03-02T06:00:10Z WARN [model.saas.dim_accounts] SKIP upstream failure</untrusted>\nlogs/dbt_day2.log:60\n<untrusted>2026-03-02T06:00:57Z INFO [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] START test unique_fct_invoices_invoice_id\n2026-03-02T06:00:58Z WARN [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] SKIP upstream failure\n>> 2026-03-02T06:00:59Z INFO [test.saas.unique_int_account_usage_account_id.4906c61de0] START test unique_int_account_usage_account_id\n2026-03-02T06:01:00Z WARN [test.saas.unique_int_account_usage_account_id.4906c61de0] SKIP upstream failure\n2026-03-02T06:01:01Z INFO [</untrusted> ...[truncated]",
+        "target_nodes": [
+          "model.saas.int_account_usage",
+          "test.saas.unique_int_account_usage_account_id.4906c61de0"
+        ],
+        "latency_ms": 1
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "The root cause is the new column 'event_type_code' added to int_account_usage on day 2 that attempts to cast event_type (a string enum) as INT32. The raw.events source still has string values like 'api_call', so the cast fails and blocks all downstream builds.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "model.saas.int_account_usage",
+            "fault_type": "schema_drift",
+            "causal_path": [
+              "source.saas.raw.events",
+              "model.saas.stg_events",
+              "model.saas.int_account_usage"
+            ],
+            "blast_radius": [
+              "exposure.saas.customer_success_dashboard",
+              "model.saas.account_health",
+              "model.saas.dim_accounts",
+              "model.saas.fct_invoices"
+            ],
+            "evidence": [
+              {
+                "claim": "int_account_usage failed with Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type",
+                "evidence_id": "ev_18f0c8b2cc",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "int_account_usage reads stg_events which sources from raw.events; downstream includes customer_success_dashboard",
+                "evidence_id": "ev_7dcec671cd",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.events.event_type has string values: login, api_call, invite, export (all non-numeric)",
+                "evidence_id": "ev_5319133c2d",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "int_account_usage SQL changed on day 2 to add event_type_code using cast(event_type as integer)",
+                "evidence_id": "ev_5c54927ff5",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "model.saas.stg_events",
+                "reason": "stg_events runs upstream of int_account_usage and the error originates in int_account_usage SQL that tries to cast event_type; stg_events itself has no errors",
+                "evidence_id": "ev_457e409de4"
+              }
+            ],
+            "recommended_next_action": "fix int_account_usage to either map event_type string codes to integers manually or switch to COUNT(event_type) for usage metrics instead of casting the enum, then re-run day 2",
+            "confidence": 0.92,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The root cause is the new column 'event_type_code' added to int_account_usage on day 2 that attempts to cast event_type (a string enum) as INT32. The raw.events source still has string values like 'api_call', so the cast fails and blocks all downstream builds.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"model.saas.int_account_usage\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.saas.raw.events\", \"model.saas.stg_events\", \"model.saas.int_account_usage\"], \"blast_radius\": [\"exposure.saas.customer_success_dashboard\", \"model.saas.account_health\", \"model.saas.dim_accounts\", \"model.saas.fct_invoices\"], \"evidence\": [{\"claim\": \"int_account_usage failed with Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type\", \"evidence_id\": \"ev_18f0c8b2cc\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"int_account_usage reads stg_events which sources from raw.events; downstream includes customer_success_dashboard\", \"evidence_id\": \"ev_7dcec671cd\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"raw.events.event_type has string values: login, api_call, invite, export (all non-numeric)\", \"evidence_id\": \"ev_5319133c2d\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"int_account_usage SQL changed on day 2 to add event_type_code using cast(event_type as integer)\", \"evidence_id\": \"ev_5c54927ff5\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"model.saas.stg_events\", \"reason\": \"stg_events runs upstream of int_account_usage and the error originates in int_account_usage SQL that tries to cast event_type; stg_events itself has no errors\", \"evidence_id\": \"ev_457e409de4\"}], \"recommended_next_action\": \"fix int_account_usage to either map event_type string codes to integers manually or switch to COUNT(event_type) for usage metrics instead of casting the enum, then re-run day 2\", \"confidence\": 0.92, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [
+          "c3"
+        ],
+        "passed": false
+      },
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "Fix causal_path to start at source.saas.raw.events and end at exposure.saas.customer_success_dashboard, listing each upstream node in the chain.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "model.saas.int_account_usage",
+            "fault_type": "schema_drift",
+            "causal_path": [
+              "model.saas.int_account_usage",
+              "model.saas.dim_accounts",
+              "model.saas.account_health",
+              "exposure.saas.customer_success_dashboard"
+            ],
+            "blast_radius": [
+              "model.saas.fct_invoices",
+              "model.saas.int_invoices_with_plan",
+              "model.saas.stg_invoices",
+              "model.saas.stg_subscriptions",
+              "source.saas.raw.subscriptions"
+            ],
+            "evidence": [
+              {
+                "claim": "int_account_usage failed with Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type",
+                "evidence_id": "ev_18f0c8b2cc",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "int_account_usage reads stg_events which sources from raw.events; downstream includes customer_success_dashboard via dim_accounts and account_health",
+                "evidence_id": "ev_7dcec671cd",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.events.event_type has string values: login, api_call, invite, export (all non-numeric)",
+                "evidence_id": "ev_5319133c2d",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "int_account_usage SQL changed on day 2 to add event_type_code using cast(event_type as integer)",
+                "evidence_id": "ev_5c54927ff5",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "model.saas.stg_events",
+                "reason": "stg_events runs upstream of int_account_usage and the error originates in int_account_usage SQL that tries to cast event_type; stg_events itself has no errors",
+                "evidence_id": "ev_457e409de4"
+              }
+            ],
+            "recommended_next_action": "fix int_account_usage to either map event_type string codes to integers manually or switch to COUNT(event_type) for usage metrics instead of casting the enum, then re-run day 2",
+            "confidence": 0.92,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Fix causal_path to start at source.saas.raw.events and end at exposure.saas.customer_success_dashboard, listing each upstream node in the chain.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"model.saas.int_account_usage\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"model.saas.int_account_usage\", \"model.saas.dim_accounts\", \"model.saas.account_health\", \"exposure.saas.customer_success_dashboard\"], \"blast_radius\": [\"model.saas.fct_invoices\", \"model.saas.int_invoices_with_plan\", \"model.saas.stg_invoices\", \"model.saas.stg_subscriptions\", \"source.saas.raw.subscriptions\"], \"evidence\": [{\"claim\": \"int_account_usage failed with Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type\", \"evidence_id\": \"ev_18f0c8b2cc\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"int_account_usage reads stg_events which sources from raw.events; downstream includes customer_success_dashboard via dim_accounts and account_health\", \"evidence_id\": \"ev_7dcec671cd\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"raw.events.event_type has string values: login, api_call, invite, export (all non-numeric)\", \"evidence_id\": \"ev_5319133c2d\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"int_account_usage SQL changed on day 2 to add event_type_code using cast(event_type as integer)\", \"evidence_id\": \"ev_5c54927ff5\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"model.saas.stg_events\", \"reason\": \"stg_events runs upstream of int_account_usage and the error originates in int_account_usage SQL that tries to cast event_type; stg_events itself has no errors\", \"evidence_id\": \"ev_457e409de4\"}], \"recommended_next_action\": \"fix int_account_usage to either map event_type string codes to integers manually or switch to COUNT(event_type) for usage metrics instead of casting the enum, then re-run day 2\", \"confidence\": 0.92, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [],
+        "passed": true
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_18f0c8b2cc",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "saas-upstream_dependency_failure-003-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "saas-upstream_dependency_failure-003-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [
+          {
+            "node_id": "model.saas.int_account_usage",
+            "status": "error",
+            "message": "Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": null
+          }
+        ],
+        "skipped_nodes": [
+          "model.saas.dim_accounts",
+          "model.saas.account_health",
+          "model.saas.fct_invoices",
+          "exposure.saas.customer_success_dashboard",
+          "test.saas.not_null_dim_accounts_account_id.cc26245841",
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.unique_account_health_account_id.48efed53ba",
+          "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+          "test.saas.unique_int_account_usage_account_id.4906c61de0"
+        ],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.saas.stg_accounts",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_events",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_events_daily",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_account_usage",
+            "status": "error",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.dim_accounts",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_invoices",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.account_health",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.daily_revenue",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_invoices",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.plan_revenue",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.revenue_dashboard",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          },
+          {
+            "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.account_health"
+          },
+          {
+            "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_account_usage"
+          },
+          {
+            "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.plan_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.accounts",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.accounts last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.subscriptions",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.subscriptions last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.invoices",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.invoices last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.events",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.events last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.daily_revenue",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 0.3,
+            "message": "daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_events_daily",
+            "passed": true,
+            "value": 300.0,
+            "threshold": 0.3,
+            "message": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.revenue_dashboard",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "revenue_dashboard refreshed 0.5h ago"
+          }
+        ]
+      },
+      "observation": "Run saas-upstream_dependency_failure-003-day2 (day 2, 2026-03-02): status=failed; 36 nodes: error=1, no-op=1, pass=16, skipped=10, success=8\n- ERROR model.saas.int_account_usage: <untrusted>Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^</untrusted>\nSkipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_account_usage_account_id.4906c61de0\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=0.0 threshold=0.3: <untrusted>fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.saas.customer_success_dashboard: value=24.5 threshold=24.0: <untrusted>customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard",
+        "model.saas.account_health",
+        "model.saas.dim_accounts",
+        "model.saas.fct_invoices",
+        "model.saas.int_account_usage",
+        "test.saas.not_null_dim_accounts_account_id.cc26245841",
+        "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+        "test.saas.unique_account_health_account_id.48efed53ba",
+        "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+        "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+        "test.saas.unique_int_account_usage_account_id.4906c61de0"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_7dcec671cd",
+      "tool": "query_lineage",
+      "args": {
+        "node": "exposure.saas.customer_success_dashboard",
+        "direction": "up",
+        "depth": 3
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "exposure.saas.customer_success_dashboard",
+          "type": "exposure",
+          "name": "customer_success_dashboard",
+          "columns": [],
+          "tests": [],
+          "materialized": null,
+          "path": "models/exposures.yml"
+        },
+        "direction": "up",
+        "depth": 3,
+        "upstream": [
+          {
+            "node_id": "model.saas.account_health",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.dim_accounts",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.fct_invoices",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.int_account_usage",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_accounts",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_invoices",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "type": "model"
+          },
+          {
+            "node_id": "source.saas.raw.subscriptions",
+            "type": "source"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.saas.account_health",
+            "dst": "exposure.saas.customer_success_dashboard",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.dim_accounts",
+            "dst": "model.saas.account_health",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.dim_accounts",
+            "dst": "model.saas.fct_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.fct_invoices",
+            "dst": "exposure.saas.customer_success_dashboard",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.int_account_usage",
+            "dst": "model.saas.dim_accounts",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.int_invoices_with_plan",
+            "dst": "model.saas.fct_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_accounts",
+            "dst": "model.saas.dim_accounts",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_invoices",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_subscriptions",
+            "dst": "model.saas.account_health",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_subscriptions",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.subscriptions",
+            "dst": "model.saas.stg_subscriptions",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [],
+        "blast_radius": []
+      },
+      "observation": "exposure.saas.customer_success_dashboard (exposure)\nUpstream (depth 3): model.saas.account_health, model.saas.dim_accounts, model.saas.fct_invoices, model.saas.int_account_usage, model.saas.int_invoices_with_plan, model.saas.stg_accounts, model.saas.stg_invoices, model.saas.stg_subscriptions, source.saas.raw.subscriptions\nEdges: model.saas.account_health -depends_on-> exposure.saas.customer_success_dashboard; model.saas.dim_accounts -depends_on-> model.saas.account_health; model.saas.dim_accounts -depends_on-> model.saas.fct_invoices; model.saas.fct_invoices -depends_on-> exposure.saas.customer_success_dashboard; model.saas.int_account_usage -depends_on-> model.saas.dim_accounts; model.saas.int_invoices_with_plan -depends_on-> model.saas.fct_invoices; model.saas.stg_accounts -depends_on-> model.saas.dim_accounts; model.saas.stg_invoices -depends_on-> model.saas.int_invoices_with_plan; model.saas.stg_subscriptions -depends_on-> model.saas.account_health; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan; source.saas.raw.subscriptions -depends_on-> model.saas.stg_subscriptions\nBlast radius: none",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard",
+        "model.saas.account_health",
+        "model.saas.dim_accounts",
+        "model.saas.fct_invoices",
+        "model.saas.int_account_usage",
+        "model.saas.int_invoices_with_plan",
+        "model.saas.stg_accounts",
+        "model.saas.stg_invoices",
+        "model.saas.stg_subscriptions",
+        "source.saas.raw.subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_642393fb80",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.saas.int_account_usage",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.saas.int_account_usage",
+          "type": "model",
+          "name": "int_account_usage",
+          "columns": [
+            "account_id"
+          ],
+          "tests": [
+            "test.saas.unique_int_account_usage_account_id.4906c61de0"
+          ],
+          "materialized": "table",
+          "path": "models/intermediate/int_account_usage.sql"
+        },
+        "direction": "up",
+        "depth": 2,
+        "upstream": [
+          {
+            "node_id": "model.saas.stg_events",
+            "type": "model"
+          },
+          {
+            "node_id": "source.saas.raw.events",
+            "type": "source"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.saas.stg_events",
+            "dst": "model.saas.int_account_usage",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.events",
+            "dst": "model.saas.stg_events",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [
+          "test.saas.unique_int_account_usage_account_id.4906c61de0"
+        ],
+        "blast_radius": [
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.account_health",
+          "model.saas.dim_accounts",
+          "model.saas.fct_invoices"
+        ]
+      },
+      "observation": "model.saas.int_account_usage (model)\nUpstream (depth 2): model.saas.stg_events, source.saas.raw.events\nEdges: model.saas.stg_events -depends_on-> model.saas.int_account_usage; source.saas.raw.events -depends_on-> model.saas.stg_events\nTests: test.saas.unique_int_account_usage_account_id.4906c61de0\nBlast radius: exposure.saas.customer_success_dashboard, model.saas.account_health, model.saas.dim_accounts, model.saas.fct_invoices",
+      "target_nodes": [
+        "model.saas.int_account_usage",
+        "model.saas.stg_events",
+        "source.saas.raw.events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_5319133c2d",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "distinct_values",
+        "table": "raw.events",
+        "column": "event_type",
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "distinct_values",
+        "table": "raw.events",
+        "column": "event_type",
+        "day_column": null,
+        "sql": "SELECT \"event_type\" AS value, COUNT(*) AS n FROM \"raw\".\"events\" GROUP BY 1 ORDER BY n DESC, value NULLS FIRST LIMIT ?",
+        "binds": [
+          20
+        ],
+        "columns": [
+          "value",
+          "n"
+        ],
+        "rows": [
+          {
+            "value": "login",
+            "n": 163
+          },
+          {
+            "value": "api_call",
+            "n": 157
+          },
+          {
+            "value": "invite",
+            "n": 155
+          },
+          {
+            "value": "export",
+            "n": 125
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "distinct_values on raw.events.event_type: 4 row(s)\nSQL: SELECT \"event_type\" AS value, COUNT(*) AS n FROM \"raw\".\"events\" GROUP BY 1 ORDER BY n DESC, value NULLS FIRST LIMIT ?  binds=[20]\nvalue | n\n<untrusted>login | 163\napi_call | 157\ninvite | 155\nexport | 125</untrusted>",
+      "target_nodes": [
+        "source.saas.raw.events"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_5c54927ff5",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "model.saas.int_account_usage"
+      },
+      "ok": true,
+      "data": {
+        "node": "model.saas.int_account_usage",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {
+          "models/intermediate/int_account_usage.sql": "--- day1/models/intermediate/int_account_usage.sql\n+++ day2/models/intermediate/int_account_usage.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    max(cast(event_type as integer)) as event_type_code,\n     account_id,\n     count(event_id) as event_rows,"
+        },
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-2ef6e3",
+            "timestamp": "2026-03-01T14:55:00Z",
+            "author": "priya@example.com",
+            "message": "int_account_usage: materialize as table and add event_type_code for BI filtering",
+            "kind": "model_sql",
+            "files": [
+              "models/intermediate/int_account_usage.sql"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for model.saas.int_account_usage:\nColumns: no column changes.\nSQL diff models/intermediate/int_account_usage.sql:\n<untrusted>--- day1/models/intermediate/int_account_usage.sql\n+++ day2/models/intermediate/int_account_usage.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    max(cast(event_type as integer)) as event_type_code,\n     account_id,\n     count(event_id) as event_rows,</untrusted>\ndbt vars: unchanged.\nChange log:\n- chg-2ef6e3 2026-03-01T14:55:00Z model_sql files=models/intermediate/int_account_usage.sql: <untrusted>int_account_usage: materialize as table and add event_type_code for BI filtering</untrusted>",
+      "target_nodes": [
+        "model.saas.int_account_usage"
+      ],
+      "latency_ms": 13
+    },
+    {
+      "evidence_id": "ev_457e409de4",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "int_account_usage",
+        "node": null,
+        "day": 2,
+        "max_hits": 5
+      },
+      "ok": true,
+      "data": {
+        "query": "int_account_usage",
+        "total_matches": 4,
+        "returned": 4,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 8,
+            "line": "2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage",
+            "node": "model.saas.int_account_usage",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily",
+              "2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 9,
+            "line": "2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "node": "model.saas.int_account_usage",
+            "level": "ERROR",
+            "context_before": [
+              "2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK",
+              "2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage"
+            ],
+            "context_after": [
+              "2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts",
+              "2026-03-02T06:00:10Z WARN [model.saas.dim_accounts] SKIP upstream failure"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 60,
+            "line": "2026-03-02T06:00:59Z INFO [test.saas.unique_int_account_usage_account_id.4906c61de0] START test unique_int_account_usage_account_id",
+            "node": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T06:00:57Z INFO [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] START test unique_fct_invoices_invoice_id",
+              "2026-03-02T06:00:58Z WARN [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] SKIP upstream failure"
+            ],
+            "context_after": [
+              "2026-03-02T06:01:00Z WARN [test.saas.unique_int_account_usage_account_id.4906c61de0] SKIP upstream failure",
+              "2026-03-02T06:01:01Z INFO [test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c] START test unique_int_invoices_with_plan_invoice_id"
+            ]
+          },
+          {
+            "file": "logs/dbt_day2.log",
+            "day": 2,
+            "line_no": 61,
+            "line": "2026-03-02T06:01:00Z WARN [test.saas.unique_int_account_usage_account_id.4906c61de0] SKIP upstream failure",
+            "node": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+            "level": "WARN",
+            "context_before": [
+              "2026-03-02T06:00:58Z WARN [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] SKIP upstream failure",
+              "2026-03-02T06:00:59Z INFO [test.saas.unique_int_account_usage_account_id.4906c61de0] START test unique_int_account_usage_account_id"
+            ],
+            "context_after": [
+              "2026-03-02T06:01:01Z INFO [test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c] START test unique_int_invoices_with_plan_invoice_id",
+              "2026-03-02T06:01:02Z INFO [test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c] PASS"
+            ]
+          }
+        ]
+      },
+      "observation": "4 matching log lines for 'int_account_usage' on day 2.\nlogs/dbt_day2.log:8\n<untrusted>2026-03-02T06:00:05Z INFO [model.saas.fct_events_daily] START model fct_events_daily\n2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK\n>> 2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage\n2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts</untrusted>\nlogs/dbt_day2.log:9\n<untrusted>2026-03-02T06:00:06Z INFO [model.saas.fct_events_daily] OK OK\n2026-03-02T06:00:07Z INFO [model.saas.int_account_usage] START model int_account_usage\n>> 2026-03-02T06:00:08Z ERROR [model.saas.int_account_usage] ERROR Runtime Error in model int_account_usage (models/intermediate/int_account_usage.sql) Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type LINE 13: max(cast(event_type as integer)) as event_type_code, ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts\n2026-03-02T06:00:10Z WARN [model.saas.dim_accounts] SKIP upstream failure</untrusted>\nlogs/dbt_day2.log:60\n<untrusted>2026-03-02T06:00:57Z INFO [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] START test unique_fct_invoices_invoice_id\n2026-03-02T06:00:58Z WARN [test.saas.unique_fct_invoices_invoice_id.d277b7dc5b] SKIP upstream failure\n>> 2026-03-02T06:00:59Z INFO [test.saas.unique_int_account_usage_account_id.4906c61de0] START test unique_int_account_usage_account_id\n2026-03-02T06:01:00Z WARN [test.saas.unique_int_account_usage_account_id.4906c61de0] SKIP upstream failure\n2026-03-02T06:01:01Z INFO [</untrusted> ...[truncated]",
+      "target_nodes": [
+        "model.saas.int_account_usage",
+        "test.saas.unique_int_account_usage_account_id.4906c61de0"
+      ],
+      "latency_ms": 1
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.int_account_usage",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "model.saas.int_account_usage",
+      "model.saas.dim_accounts",
+      "model.saas.account_health",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "blast_radius": [
+      "model.saas.fct_invoices",
+      "model.saas.int_invoices_with_plan",
+      "model.saas.stg_invoices",
+      "model.saas.stg_subscriptions",
+      "source.saas.raw.subscriptions"
+    ],
+    "evidence": [
+      {
+        "claim": "int_account_usage failed with Conversion Error: Could not convert string 'api_call' to INT32 when casting from source column event_type",
+        "evidence_id": "ev_18f0c8b2cc",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "int_account_usage reads stg_events which sources from raw.events; downstream includes customer_success_dashboard via dim_accounts and account_health",
+        "evidence_id": "ev_7dcec671cd",
+        "tool": "query_lineage",
+        "reproducible": true
+      },
+      {
+        "claim": "raw.events.event_type has string values: login, api_call, invite, export (all non-numeric)",
+        "evidence_id": "ev_5319133c2d",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      },
+      {
+        "claim": "int_account_usage SQL changed on day 2 to add event_type_code using cast(event_type as integer)",
+        "evidence_id": "ev_5c54927ff5",
+        "tool": "inspect_schema_config_diff",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "model.saas.stg_events",
+        "reason": "stg_events runs upstream of int_account_usage and the error originates in int_account_usage SQL that tries to cast event_type; stg_events itself has no errors",
+        "evidence_id": "ev_457e409de4"
+      }
+    ],
+    "recommended_next_action": "fix int_account_usage to either map event_type string codes to integers manually or switch to COUNT(event_type) for usage metrics instead of casting the enum, then re-run day 2",
+    "confidence": 0.92,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 81268,
+    "output_tokens": 3724,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 125.619,
+    "n_llm_calls": 10,
+    "n_tool_calls": 6,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

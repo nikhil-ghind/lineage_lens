@@ -1,0 +1,2109 @@
+{
+  "run_uid": "agent-saas-upstream_dependency_failure-002-qwen3.5:9b-r0",
+  "incident_id": "saas-upstream_dependency_failure-002",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T09:49:30.394303Z",
+  "alert": {
+    "run_id": "saas-upstream_dependency_failure-002-day2",
+    "failing_node": "exposure.saas.customer_success_dashboard",
+    "signal": "freshness",
+    "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start with the failed run to see which node(s) did not build.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "saas-upstream_dependency_failure-002-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start with the failed run to see which node(s) did not build.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"saas-upstream_dependency_failure-002-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_13df3c16d5",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "saas-upstream_dependency_failure-002-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "saas-upstream_dependency_failure-002-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "status": "error",
+              "message": "Runtime Error in model int_invoices_with_plan (models/intermediate/int_invoices_with_plan.sql) Conversion Error: Could not convert string 'pro' to INT32 when casting from source column plan LINE 13: cast(s.plan as integer) as plan_code, ^^^^^^^^^^^^^^^^^^^^^^^",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": null
+            }
+          ],
+          "skipped_nodes": [
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard",
+            "model.saas.plan_revenue",
+            "exposure.saas.revenue_dashboard",
+            "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+            "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "test.saas.unique_daily_revenue_invoice_date.888117395a",
+            "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+            "test.saas.unique_plan_revenue_plan.07213363a5"
+          ],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.daily_revenue",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.revenue_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.saas.stg_accounts",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_events",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_events_daily",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_account_usage",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.dim_accounts",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_invoices",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.account_health",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "status": "error",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.daily_revenue",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_invoices",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.plan_revenue",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.revenue_dashboard",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            },
+            {
+              "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.account_health"
+            },
+            {
+              "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_account_usage"
+            },
+            {
+              "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.plan_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.accounts",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.accounts last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.subscriptions",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.subscriptions last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.invoices",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.invoices last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.events",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.events last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.daily_revenue",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_events_daily",
+              "passed": true,
+              "value": 300.0,
+              "threshold": 0.3,
+              "message": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 0.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.revenue_dashboard",
+              "passed": false,
+              "value": 24.5,
+              "threshold": 24.0,
+              "message": "revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+            }
+          ]
+        },
+        "observation": "Run saas-upstream_dependency_failure-002-day2 (day 2, 2026-03-02): status=failed; 36 nodes: error=1, pass=15, skipped=12, success=8\n- ERROR model.saas.int_invoices_with_plan: <untrusted>Runtime Error in model int_invoices_with_plan (models/intermediate/int_invoices_with_plan.sql) Conversion Error: Could not convert string 'pro' to INT32 when casting from source column plan LINE 13: cast(s.plan as integer) as plan_code, ^^^^^^^^^^^^^^^^^^^^^^^</untrusted>\nSkipped: model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5\n- MONITOR row_count FAILED on model.saas.daily_revenue: value=0.0 threshold=0.3: <untrusted>daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)</untrusted>\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=0.0 threshold=0.3: <untrusted>fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.saas.customer_success_dashboard: value=24.5 threshold=24.0: <untrusted>customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>\n- MONITOR freshness FAILED on exposure.saas.revenue_dashboard: value=24.5 threshold=24.0: <untrusted>revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+        "target_nodes": [
+          "exposure.saas.customer_success_dashboard",
+          "exposure.saas.revenue_dashboard",
+          "model.saas.daily_revenue",
+          "model.saas.fct_invoices",
+          "model.saas.int_invoices_with_plan",
+          "model.saas.plan_revenue",
+          "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+          "test.saas.unique_daily_revenue_invoice_date.888117395a",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+          "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+          "test.saas.unique_plan_revenue_plan.07213363a5"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "Find the upstream source of int_invoices_with_plan to confirm where the plan values come from.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.saas.int_invoices_with_plan",
+            "direction": "up",
+            "depth": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Find the upstream source of int_invoices_with_plan to confirm where the plan values come from.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.saas.int_invoices_with_plan\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_744d0f221d",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.saas.int_invoices_with_plan",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "type": "model",
+            "name": "int_invoices_with_plan",
+            "columns": [
+              "invoice_id"
+            ],
+            "tests": [
+              "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+              "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c"
+            ],
+            "materialized": "table",
+            "path": "models/intermediate/int_invoices_with_plan.sql"
+          },
+          "direction": "up",
+          "depth": 2,
+          "upstream": [
+            {
+              "node_id": "model.saas.stg_invoices",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "type": "model"
+            },
+            {
+              "node_id": "source.saas.raw.invoices",
+              "type": "source"
+            },
+            {
+              "node_id": "source.saas.raw.subscriptions",
+              "type": "source"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.saas.stg_invoices",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_subscriptions",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.invoices",
+              "dst": "model.saas.stg_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.subscriptions",
+              "dst": "model.saas.stg_subscriptions",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [
+            "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c"
+          ],
+          "blast_radius": [
+            "exposure.saas.customer_success_dashboard",
+            "exposure.saas.revenue_dashboard",
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices",
+            "model.saas.plan_revenue"
+          ]
+        },
+        "observation": "model.saas.int_invoices_with_plan (model)\nUpstream (depth 2): model.saas.stg_invoices, model.saas.stg_subscriptions, source.saas.raw.invoices, source.saas.raw.subscriptions\nEdges: model.saas.stg_invoices -depends_on-> model.saas.int_invoices_with_plan; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan; source.saas.raw.invoices -depends_on-> model.saas.stg_invoices; source.saas.raw.subscriptions -depends_on-> model.saas.stg_subscriptions\nTests: test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c\nBlast radius: exposure.saas.customer_success_dashboard, exposure.saas.revenue_dashboard, model.saas.daily_revenue, model.saas.fct_invoices, model.saas.plan_revenue",
+        "target_nodes": [
+          "model.saas.int_invoices_with_plan",
+          "model.saas.stg_invoices",
+          "model.saas.stg_subscriptions",
+          "source.saas.raw.invoices",
+          "source.saas.raw.subscriptions"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Check if the plan column type changed on day-2 source, causing non-integers like 'pro'.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.saas.raw.invoices"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check if the plan column type changed on day-2 source, causing non-integers like 'pro'.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.saas.raw.invoices\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_ccb38bed68",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.saas.raw.invoices"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.saas.raw.invoices",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-87236c",
+              "timestamp": "2026-03-01T12:06:00Z",
+              "author": "priya@example.com",
+              "message": "add plan_code to int_invoices_with_plan and materialize it as a table",
+              "kind": "model_sql",
+              "files": [
+                "models/intermediate/int_invoices_with_plan.sql"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for source.saas.raw.invoices:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-87236c 2026-03-01T12:06:00Z model_sql files=models/intermediate/int_invoices_with_plan.sql: <untrusted>add plan_code to int_invoices_with_plan and materialize it as a table</untrusted>",
+        "target_nodes": [
+          "model.saas.int_invoices_with_plan",
+          "source.saas.raw.invoices"
+        ],
+        "latency_ms": 14
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Check sample rows from raw.invoices to see if 'pro' is a new value or always existed.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.invoices",
+            "params": {
+              "day": "2026-03-02",
+              "limit": 5
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check sample rows from raw.invoices to see if 'pro' is a new value or always existed.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.invoices\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-02\\\",\\\"limit\\\":5}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_68f76287e8",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.invoices",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-02",
+            "value": null,
+            "is_null": false,
+            "limit": 5
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.invoices",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"invoices\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-02",
+            5
+          ],
+          "columns": [
+            "invoice_id",
+            "subscription_id",
+            "amount_usd",
+            "invoice_status",
+            "invoice_date",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "invoice_id": 81,
+              "subscription_id": 44,
+              "amount_usd": 415.13,
+              "invoice_status": "void",
+              "invoice_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "invoice_id": 82,
+              "subscription_id": 5,
+              "amount_usd": 1212.86,
+              "invoice_status": "void",
+              "invoice_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "invoice_id": 83,
+              "subscription_id": 43,
+              "amount_usd": 1623.34,
+              "invoice_status": "paid",
+              "invoice_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "invoice_id": 84,
+              "subscription_id": 42,
+              "amount_usd": 1070.29,
+              "invoice_status": "void",
+              "invoice_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "invoice_id": 85,
+              "subscription_id": 4,
+              "amount_usd": 1116.9,
+              "invoice_status": "void",
+              "invoice_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.invoices: 5 row(s)\nSQL: SELECT * FROM \"raw\".\"invoices\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 5]\ninvoice_id | subscription_id | amount_usd | invoice_status | invoice_date | _loaded_at\n<untrusted>81 | 44 | 415.13 | void | 2026-03-02 | 2026-03-02 05:00:00\n82 | 5 | 1212.86 | void | 2026-03-02 | 2026-03-02 05:00:00\n83 | 43 | 1623.34 | paid | 2026-03-02 | 2026-03-02 05:00:00\n84 | 42 | 1070.29 | void | 2026-03-02 | 2026-03-02 05:00:00\n85 | 4 | 1116.9 | void | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.invoices"
+        ],
+        "latency_ms": 1
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Check raw.subscriptions for the plan column and its values.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.subscriptions",
+            "params": {
+              "day": "2026-03-02",
+              "limit": 5
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check raw.subscriptions for the plan column and its values.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.subscriptions\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-02\\\",\\\"limit\\\":5}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_a22751d57d",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.subscriptions",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-02",
+            "value": null,
+            "is_null": false,
+            "limit": 5
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.subscriptions",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"subscriptions\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-02",
+            5
+          ],
+          "columns": [
+            "subscription_id",
+            "account_id",
+            "plan",
+            "seats",
+            "sub_status",
+            "start_date",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "subscription_id": 26,
+              "account_id": 10,
+              "plan": "pro",
+              "seats": 42,
+              "sub_status": "active",
+              "start_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "subscription_id": 27,
+              "account_id": 3,
+              "plan": "starter",
+              "seats": 18,
+              "sub_status": "past_due",
+              "start_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "subscription_id": 28,
+              "account_id": 7,
+              "plan": "pro",
+              "seats": 35,
+              "sub_status": "trialing",
+              "start_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "subscription_id": 29,
+              "account_id": 24,
+              "plan": "free",
+              "seats": 36,
+              "sub_status": "past_due",
+              "start_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "subscription_id": 30,
+              "account_id": 21,
+              "plan": "free",
+              "seats": 43,
+              "sub_status": "active",
+              "start_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.subscriptions: 5 row(s)\nSQL: SELECT * FROM \"raw\".\"subscriptions\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 5]\nsubscription_id | account_id | plan | seats | sub_status | start_date | _loaded_at\n<untrusted>26 | 10 | pro | 42 | active | 2026-03-02 | 2026-03-02 05:00:00\n27 | 3 | starter | 18 | past_due | 2026-03-02 | 2026-03-02 05:00:00\n28 | 7 | pro | 35 | trialing | 2026-03-02 | 2026-03-02 05:00:00\n29 | 24 | free | 36 | past_due | 2026-03-02 | 2026-03-02 05:00:00\n30 | 21 | free | 43 | active | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.subscriptions"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "The SQL cast error shows the plan column is being cast to integer, but the source contains non-int values. Check the schema of raw.subscriptions.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.saas.raw.subscriptions"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The SQL cast error shows the plan column is being cast to integer, but the source contains non-int values. Check the schema of raw.subscriptions.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.saas.raw.subscriptions\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_aa2687c4dd",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.saas.raw.subscriptions"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.saas.raw.subscriptions",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": []
+        },
+        "observation": "Day 1 -> day 2 changes for source.saas.raw.subscriptions:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+        "target_nodes": [
+          "source.saas.raw.subscriptions"
+        ],
+        "latency_ms": 14
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "The error occurs in int_invoices_with_plan.sql when casting plan to INT. The source values are text ('pro', 'starter'). Check the SQL diff for this model.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "model.saas.int_invoices_with_plan"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The error occurs in int_invoices_with_plan.sql when casting plan to INT. The source values are text ('pro', 'starter'). Check the SQL diff for this model.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"model.saas.int_invoices_with_plan\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_13d27cd818",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "model.saas.int_invoices_with_plan"
+        },
+        "ok": true,
+        "data": {
+          "node": "model.saas.int_invoices_with_plan",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {},
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {
+            "models/intermediate/int_invoices_with_plan.sql": "--- day1/models/intermediate/int_invoices_with_plan.sql\n+++ day2/models/intermediate/int_invoices_with_plan.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    cast(s.plan as integer) as plan_code,\n     i.invoice_id,\n     i.subscription_id,"
+          },
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": [
+            {
+              "change_id": "chg-87236c",
+              "timestamp": "2026-03-01T12:06:00Z",
+              "author": "priya@example.com",
+              "message": "add plan_code to int_invoices_with_plan and materialize it as a table",
+              "kind": "model_sql",
+              "files": [
+                "models/intermediate/int_invoices_with_plan.sql"
+              ]
+            }
+          ]
+        },
+        "observation": "Day 1 -> day 2 changes for model.saas.int_invoices_with_plan:\nColumns: no column changes.\nSQL diff models/intermediate/int_invoices_with_plan.sql:\n<untrusted>--- day1/models/intermediate/int_invoices_with_plan.sql\n+++ day2/models/intermediate/int_invoices_with_plan.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    cast(s.plan as integer) as plan_code,\n     i.invoice_id,\n     i.subscription_id,</untrusted>\ndbt vars: unchanged.\nChange log:\n- chg-87236c 2026-03-01T12:06:00Z model_sql files=models/intermediate/int_invoices_with_plan.sql: <untrusted>add plan_code to int_invoices_with_plan and materialize it as a table</untrusted>",
+        "target_nodes": [
+          "model.saas.int_invoices_with_plan"
+        ],
+        "latency_ms": 9
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "The error is caused by a new CAST in int_invoices_with_plan.sql that attempts to cast a text column 'plan' to integer, but plan contains text values. Rule out upstream sources as they are unchanged.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "model.saas.int_invoices_with_plan",
+            "fault_type": "config_error",
+            "causal_path": [
+              "source.saas.raw.subscriptions",
+              "model.saas.stg_subscriptions",
+              "model.saas.int_invoices_with_plan",
+              "exposure.saas.customer_success_dashboard"
+            ],
+            "blast_radius": [
+              "exposure.saas.revenue_dashboard",
+              "model.saas.daily_revenue",
+              "model.saas.fct_invoices",
+              "model.saas.plan_revenue",
+              "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+              "test.saas.not_null_fct_invoices_account_id.edb1de1fb6"
+            ],
+            "evidence": [
+              {
+                "claim": "int_invoices_with_plan errored: Could not convert string 'pro' to INT32 when casting from source column plan",
+                "evidence_id": "ev_13df3c16d5",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.subscriptions has a 'plan' column with text values (pro, starter, free) on day 2",
+                "evidence_id": "ev_a22751d57d",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "int_invoices_with_plan.sql changed between day 1 and 2 by adding 'cast(s.plan as integer) as plan_code'",
+                "evidence_id": "ev_13d27cd818",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              },
+              {
+                "claim": "upstream source schema unchanged, so this is not schema_drift",
+                "evidence_id": "ev_aa2687c4dd",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "source.saas.raw.subscriptions",
+                "reason": "no column changes in raw subscriptions between days, plan still text type",
+                "evidence_id": "ev_aa2687c4dd"
+              },
+              {
+                "component": "schema_drift",
+                "reason": "raw.invoices and raw.subscriptions schemas unchanged, cast is intentional code change",
+                "evidence_id": "ev_ccb38bed68"
+              }
+            ],
+            "recommended_next_action": "remove the incorrect CAST of s.plan to integer in int_invoices_with_plan.sql, or create a mapping table from plan text to numeric codes",
+            "confidence": 0.95,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The error is caused by a new CAST in int_invoices_with_plan.sql that attempts to cast a text column 'plan' to integer, but plan contains text values. Rule out upstream sources as they are unchanged.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"model.saas.int_invoices_with_plan\", \"fault_type\": \"config_error\", \"causal_path\": [\"source.saas.raw.subscriptions\", \"model.saas.stg_subscriptions\", \"model.saas.int_invoices_with_plan\", \"exposure.saas.customer_success_dashboard\"], \"blast_radius\": [\"exposure.saas.revenue_dashboard\", \"model.saas.daily_revenue\", \"model.saas.fct_invoices\", \"model.saas.plan_revenue\", \"test.saas.not_null_daily_revenue_invoice_date.60e371e997\", \"test.saas.not_null_fct_invoices_account_id.edb1de1fb6\"], \"evidence\": [{\"claim\": \"int_invoices_with_plan errored: Could not convert string 'pro' to INT32 when casting from source column plan\", \"evidence_id\": \"ev_13df3c16d5\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"raw.subscriptions has a 'plan' column with text values (pro, starter, free) on day 2\", \"evidence_id\": \"ev_a22751d57d\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"int_invoices_with_plan.sql changed between day 1 and 2 by adding 'cast(s.plan as integer) as plan_code'\", \"evidence_id\": \"ev_13d27cd818\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}, {\"claim\": \"upstream source schema unchanged, so this is not schema_drift\", \"evidence_id\": \"ev_aa2687c4dd\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"source.saas.raw.subscriptions\", \"reason\": \"no column changes in raw subscriptions between days, plan still text type\", \"evidence_id\": \"ev_aa2687c4dd\"}, {\"component\": \"schema_drift\", \"reason\": \"raw.invoices and raw.subscriptions schemas unchanged, cast is intentional code change\", \"evidence_id\": \"ev_ccb38bed68\"}], \"recommended_next_action\": \"remove the incorrect CAST of s.plan to integer in int_invoices_with_plan.sql, or create a mapping table from plan text to numeric codes\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [
+          "c3"
+        ],
+        "passed": false
+      },
+      "error": null
+    },
+    {
+      "index": 8,
+      "planner": {
+        "thought": "Check the direct upstream nodes of customer_success_dashboard to fix the causal_path.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "exposure.saas.customer_success_dashboard",
+            "direction": "up",
+            "depth": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check the direct upstream nodes of customer_success_dashboard to fix the causal_path.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"exposure.saas.customer_success_dashboard\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_9e3850bd38",
+        "tool": "query_lineage",
+        "args": {
+          "node": "exposure.saas.customer_success_dashboard",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "type": "exposure",
+            "name": "customer_success_dashboard",
+            "columns": [],
+            "tests": [],
+            "materialized": null,
+            "path": "models/exposures.yml"
+          },
+          "direction": "up",
+          "depth": 2,
+          "upstream": [
+            {
+              "node_id": "model.saas.account_health",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.dim_accounts",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.fct_invoices",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "type": "model"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.saas.account_health",
+              "dst": "exposure.saas.customer_success_dashboard",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.dim_accounts",
+              "dst": "model.saas.account_health",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.dim_accounts",
+              "dst": "model.saas.fct_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.fct_invoices",
+              "dst": "exposure.saas.customer_success_dashboard",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.int_invoices_with_plan",
+              "dst": "model.saas.fct_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_subscriptions",
+              "dst": "model.saas.account_health",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_subscriptions",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            }
+          ],
+          "tests": [],
+          "blast_radius": []
+        },
+        "observation": "exposure.saas.customer_success_dashboard (exposure)\nUpstream (depth 2): model.saas.account_health, model.saas.dim_accounts, model.saas.fct_invoices, model.saas.int_invoices_with_plan, model.saas.stg_subscriptions\nEdges: model.saas.account_health -depends_on-> exposure.saas.customer_success_dashboard; model.saas.dim_accounts -depends_on-> model.saas.account_health; model.saas.dim_accounts -depends_on-> model.saas.fct_invoices; model.saas.fct_invoices -depends_on-> exposure.saas.customer_success_dashboard; model.saas.int_invoices_with_plan -depends_on-> model.saas.fct_invoices; model.saas.stg_subscriptions -depends_on-> model.saas.account_health; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan\nBlast radius: none",
+        "target_nodes": [
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.account_health",
+          "model.saas.dim_accounts",
+          "model.saas.fct_invoices",
+          "model.saas.int_invoices_with_plan",
+          "model.saas.stg_subscriptions"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 9,
+      "planner": {
+        "thought": "The causal_path needs to follow lineage edges from root cause (source.saas.raw.subscriptions) to failing node (exposure.saas.customer_success_dashboard). I see: source.saas.raw.subscriptions -> model.saas.stg_subscriptions -> model.saas.int_invoices_with_plan -> model.saas.fct_invoices -> exposure.saas.customer_success_dashboard",
+        "action": {
+          "finalize": {
+            "root_cause_component": "model.saas.int_invoices_with_plan",
+            "fault_type": "config_error",
+            "causal_path": [
+              "source.saas.raw.subscriptions",
+              "model.saas.stg_subscriptions",
+              "model.saas.int_invoices_with_plan",
+              "model.saas.fct_invoices",
+              "exposure.saas.customer_success_dashboard"
+            ],
+            "blast_radius": [
+              "exposure.saas.revenue_dashboard",
+              "model.saas.daily_revenue",
+              "model.saas.plan_revenue",
+              "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+              "test.saas.not_null_fct_invoices_account_id.edb1de1fb6"
+            ],
+            "evidence": [
+              {
+                "claim": "int_invoices_with_plan errored: Could not convert string 'pro' to INT32 when casting from source column plan",
+                "evidence_id": "ev_13df3c16d5",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "raw.subscriptions has a 'plan' column with text values (pro, starter, free) on day 2",
+                "evidence_id": "ev_a22751d57d",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              },
+              {
+                "claim": "int_invoices_with_plan.sql changed between day 1 and 2 by adding 'cast(s.plan as integer) as plan_code'",
+                "evidence_id": "ev_13d27cd818",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              },
+              {
+                "claim": "exposure.saas.customer_success_dashboard depends on fct_invoices, which depends on int_invoices_with_plan",
+                "evidence_id": "ev_9e3850bd38",
+                "tool": "query_lineage",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "source.saas.raw.subscriptions",
+                "reason": "no column changes in raw subscriptions between days, plan still text type",
+                "evidence_id": "ev_aa2687c4dd"
+              },
+              {
+                "component": "schema_drift",
+                "reason": "raw.invoices and raw.subscriptions schemas unchanged, cast is intentional code change",
+                "evidence_id": "ev_ccb38bed68"
+              }
+            ],
+            "recommended_next_action": "remove the incorrect CAST of s.plan to integer in int_invoices_with_plan.sql, or create a mapping table from plan text to numeric codes",
+            "confidence": 0.95,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"The causal_path needs to follow lineage edges from root cause (source.saas.raw.subscriptions) to failing node (exposure.saas.customer_success_dashboard). I see: source.saas.raw.subscriptions -> model.saas.stg_subscriptions -> model.saas.int_invoices_with_plan -> model.saas.fct_invoices -> exposure.saas.customer_success_dashboard\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"model.saas.int_invoices_with_plan\", \"fault_type\": \"config_error\", \"causal_path\": [\"source.saas.raw.subscriptions\", \"model.saas.stg_subscriptions\", \"model.saas.int_invoices_with_plan\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\"], \"blast_radius\": [\"exposure.saas.revenue_dashboard\", \"model.saas.daily_revenue\", \"model.saas.plan_revenue\", \"test.saas.not_null_daily_revenue_invoice_date.60e371e997\", \"test.saas.not_null_fct_invoices_account_id.edb1de1fb6\"], \"evidence\": [{\"claim\": \"int_invoices_with_plan errored: Could not convert string 'pro' to INT32 when casting from source column plan\", \"evidence_id\": \"ev_13df3c16d5\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"raw.subscriptions has a 'plan' column with text values (pro, starter, free) on day 2\", \"evidence_id\": \"ev_a22751d57d\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}, {\"claim\": \"int_invoices_with_plan.sql changed between day 1 and 2 by adding 'cast(s.plan as integer) as plan_code'\", \"evidence_id\": \"ev_13d27cd818\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}, {\"claim\": \"exposure.saas.customer_success_dashboard depends on fct_invoices, which depends on int_invoices_with_plan\", \"evidence_id\": \"ev_9e3850bd38\", \"tool\": \"query_lineage\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"source.saas.raw.subscriptions\", \"reason\": \"no column changes in raw subscriptions between days, plan still text type\", \"evidence_id\": \"ev_aa2687c4dd\"}, {\"component\": \"schema_drift\", \"reason\": \"raw.invoices and raw.subscriptions schemas unchanged, cast is intentional code change\", \"evidence_id\": \"ev_ccb38bed68\"}], \"recommended_next_action\": \"remove the incorrect CAST of s.plan to integer in int_invoices_with_plan.sql, or create a mapping table from plan text to numeric codes\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [
+          "c3"
+        ],
+        "passed": false
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_13df3c16d5",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "saas-upstream_dependency_failure-002-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "saas-upstream_dependency_failure-002-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "status": "error",
+            "message": "Runtime Error in model int_invoices_with_plan (models/intermediate/int_invoices_with_plan.sql) Conversion Error: Could not convert string 'pro' to INT32 when casting from source column plan LINE 13: cast(s.plan as integer) as plan_code, ^^^^^^^^^^^^^^^^^^^^^^^",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": null
+          }
+        ],
+        "skipped_nodes": [
+          "model.saas.daily_revenue",
+          "model.saas.fct_invoices",
+          "exposure.saas.customer_success_dashboard",
+          "model.saas.plan_revenue",
+          "exposure.saas.revenue_dashboard",
+          "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+          "test.saas.unique_daily_revenue_invoice_date.888117395a",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+          "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+          "test.saas.unique_plan_revenue_plan.07213363a5"
+        ],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.daily_revenue",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.revenue_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.saas.stg_accounts",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_events",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_events_daily",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_account_usage",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.dim_accounts",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_invoices",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.account_health",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "status": "error",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.daily_revenue",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_invoices",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.plan_revenue",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.revenue_dashboard",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          },
+          {
+            "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.account_health"
+          },
+          {
+            "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_account_usage"
+          },
+          {
+            "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.plan_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.accounts",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.accounts last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.subscriptions",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.subscriptions last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.invoices",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.invoices last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.events",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.events last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.daily_revenue",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_events_daily",
+            "passed": true,
+            "value": 300.0,
+            "threshold": 0.3,
+            "message": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 0.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.revenue_dashboard",
+            "passed": false,
+            "value": 24.5,
+            "threshold": 24.0,
+            "message": "revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today"
+          }
+        ]
+      },
+      "observation": "Run saas-upstream_dependency_failure-002-day2 (day 2, 2026-03-02): status=failed; 36 nodes: error=1, pass=15, skipped=12, success=8\n- ERROR model.saas.int_invoices_with_plan: <untrusted>Runtime Error in model int_invoices_with_plan (models/intermediate/int_invoices_with_plan.sql) Conversion Error: Could not convert string 'pro' to INT32 when casting from source column plan LINE 13: cast(s.plan as integer) as plan_code, ^^^^^^^^^^^^^^^^^^^^^^^</untrusted>\nSkipped: model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5\n- MONITOR row_count FAILED on model.saas.daily_revenue: value=0.0 threshold=0.3: <untrusted>daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)</untrusted>\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=0.0 threshold=0.3: <untrusted>fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)</untrusted>\n- MONITOR freshness FAILED on exposure.saas.customer_success_dashboard: value=24.5 threshold=24.0: <untrusted>customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today</untrusted>\n- MONITOR freshness FAILED on exposure.saas.revenue_dashboard: value=24.5 threshold=24.0: <untrusted>revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today</untrusted>",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard",
+        "exposure.saas.revenue_dashboard",
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices",
+        "model.saas.int_invoices_with_plan",
+        "model.saas.plan_revenue",
+        "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+        "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+        "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+        "test.saas.unique_daily_revenue_invoice_date.888117395a",
+        "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+        "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+        "test.saas.unique_plan_revenue_plan.07213363a5"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_744d0f221d",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.saas.int_invoices_with_plan",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.saas.int_invoices_with_plan",
+          "type": "model",
+          "name": "int_invoices_with_plan",
+          "columns": [
+            "invoice_id"
+          ],
+          "tests": [
+            "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c"
+          ],
+          "materialized": "table",
+          "path": "models/intermediate/int_invoices_with_plan.sql"
+        },
+        "direction": "up",
+        "depth": 2,
+        "upstream": [
+          {
+            "node_id": "model.saas.stg_invoices",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "type": "model"
+          },
+          {
+            "node_id": "source.saas.raw.invoices",
+            "type": "source"
+          },
+          {
+            "node_id": "source.saas.raw.subscriptions",
+            "type": "source"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.saas.stg_invoices",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_subscriptions",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.invoices",
+            "dst": "model.saas.stg_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.subscriptions",
+            "dst": "model.saas.stg_subscriptions",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [
+          "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+          "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c"
+        ],
+        "blast_radius": [
+          "exposure.saas.customer_success_dashboard",
+          "exposure.saas.revenue_dashboard",
+          "model.saas.daily_revenue",
+          "model.saas.fct_invoices",
+          "model.saas.plan_revenue"
+        ]
+      },
+      "observation": "model.saas.int_invoices_with_plan (model)\nUpstream (depth 2): model.saas.stg_invoices, model.saas.stg_subscriptions, source.saas.raw.invoices, source.saas.raw.subscriptions\nEdges: model.saas.stg_invoices -depends_on-> model.saas.int_invoices_with_plan; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan; source.saas.raw.invoices -depends_on-> model.saas.stg_invoices; source.saas.raw.subscriptions -depends_on-> model.saas.stg_subscriptions\nTests: test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c\nBlast radius: exposure.saas.customer_success_dashboard, exposure.saas.revenue_dashboard, model.saas.daily_revenue, model.saas.fct_invoices, model.saas.plan_revenue",
+      "target_nodes": [
+        "model.saas.int_invoices_with_plan",
+        "model.saas.stg_invoices",
+        "model.saas.stg_subscriptions",
+        "source.saas.raw.invoices",
+        "source.saas.raw.subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_ccb38bed68",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.saas.raw.invoices"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.saas.raw.invoices",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-87236c",
+            "timestamp": "2026-03-01T12:06:00Z",
+            "author": "priya@example.com",
+            "message": "add plan_code to int_invoices_with_plan and materialize it as a table",
+            "kind": "model_sql",
+            "files": [
+              "models/intermediate/int_invoices_with_plan.sql"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for source.saas.raw.invoices:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log:\n- chg-87236c 2026-03-01T12:06:00Z model_sql files=models/intermediate/int_invoices_with_plan.sql: <untrusted>add plan_code to int_invoices_with_plan and materialize it as a table</untrusted>",
+      "target_nodes": [
+        "model.saas.int_invoices_with_plan",
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 14
+    },
+    {
+      "evidence_id": "ev_68f76287e8",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.invoices",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-02",
+          "value": null,
+          "is_null": false,
+          "limit": 5
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.invoices",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"invoices\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-02",
+          5
+        ],
+        "columns": [
+          "invoice_id",
+          "subscription_id",
+          "amount_usd",
+          "invoice_status",
+          "invoice_date",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "invoice_id": 81,
+            "subscription_id": 44,
+            "amount_usd": 415.13,
+            "invoice_status": "void",
+            "invoice_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "invoice_id": 82,
+            "subscription_id": 5,
+            "amount_usd": 1212.86,
+            "invoice_status": "void",
+            "invoice_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "invoice_id": 83,
+            "subscription_id": 43,
+            "amount_usd": 1623.34,
+            "invoice_status": "paid",
+            "invoice_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "invoice_id": 84,
+            "subscription_id": 42,
+            "amount_usd": 1070.29,
+            "invoice_status": "void",
+            "invoice_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "invoice_id": 85,
+            "subscription_id": 4,
+            "amount_usd": 1116.9,
+            "invoice_status": "void",
+            "invoice_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.invoices: 5 row(s)\nSQL: SELECT * FROM \"raw\".\"invoices\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 5]\ninvoice_id | subscription_id | amount_usd | invoice_status | invoice_date | _loaded_at\n<untrusted>81 | 44 | 415.13 | void | 2026-03-02 | 2026-03-02 05:00:00\n82 | 5 | 1212.86 | void | 2026-03-02 | 2026-03-02 05:00:00\n83 | 43 | 1623.34 | paid | 2026-03-02 | 2026-03-02 05:00:00\n84 | 42 | 1070.29 | void | 2026-03-02 | 2026-03-02 05:00:00\n85 | 4 | 1116.9 | void | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 1
+    },
+    {
+      "evidence_id": "ev_a22751d57d",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.subscriptions",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-02",
+          "value": null,
+          "is_null": false,
+          "limit": 5
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.subscriptions",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"subscriptions\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-02",
+          5
+        ],
+        "columns": [
+          "subscription_id",
+          "account_id",
+          "plan",
+          "seats",
+          "sub_status",
+          "start_date",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "subscription_id": 26,
+            "account_id": 10,
+            "plan": "pro",
+            "seats": 42,
+            "sub_status": "active",
+            "start_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "subscription_id": 27,
+            "account_id": 3,
+            "plan": "starter",
+            "seats": 18,
+            "sub_status": "past_due",
+            "start_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "subscription_id": 28,
+            "account_id": 7,
+            "plan": "pro",
+            "seats": 35,
+            "sub_status": "trialing",
+            "start_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "subscription_id": 29,
+            "account_id": 24,
+            "plan": "free",
+            "seats": 36,
+            "sub_status": "past_due",
+            "start_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "subscription_id": 30,
+            "account_id": 21,
+            "plan": "free",
+            "seats": 43,
+            "sub_status": "active",
+            "start_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.subscriptions: 5 row(s)\nSQL: SELECT * FROM \"raw\".\"subscriptions\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 5]\nsubscription_id | account_id | plan | seats | sub_status | start_date | _loaded_at\n<untrusted>26 | 10 | pro | 42 | active | 2026-03-02 | 2026-03-02 05:00:00\n27 | 3 | starter | 18 | past_due | 2026-03-02 | 2026-03-02 05:00:00\n28 | 7 | pro | 35 | trialing | 2026-03-02 | 2026-03-02 05:00:00\n29 | 24 | free | 36 | past_due | 2026-03-02 | 2026-03-02 05:00:00\n30 | 21 | free | 43 | active | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.saas.raw.subscriptions"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_aa2687c4dd",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.saas.raw.subscriptions"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.saas.raw.subscriptions",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": []
+      },
+      "observation": "Day 1 -> day 2 changes for source.saas.raw.subscriptions:\nColumns: no column changes.\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+      "target_nodes": [
+        "source.saas.raw.subscriptions"
+      ],
+      "latency_ms": 14
+    },
+    {
+      "evidence_id": "ev_13d27cd818",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "model.saas.int_invoices_with_plan"
+      },
+      "ok": true,
+      "data": {
+        "node": "model.saas.int_invoices_with_plan",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {},
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {
+          "models/intermediate/int_invoices_with_plan.sql": "--- day1/models/intermediate/int_invoices_with_plan.sql\n+++ day2/models/intermediate/int_invoices_with_plan.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    cast(s.plan as integer) as plan_code,\n     i.invoice_id,\n     i.subscription_id,"
+        },
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": [
+          {
+            "change_id": "chg-87236c",
+            "timestamp": "2026-03-01T12:06:00Z",
+            "author": "priya@example.com",
+            "message": "add plan_code to int_invoices_with_plan and materialize it as a table",
+            "kind": "model_sql",
+            "files": [
+              "models/intermediate/int_invoices_with_plan.sql"
+            ]
+          }
+        ]
+      },
+      "observation": "Day 1 -> day 2 changes for model.saas.int_invoices_with_plan:\nColumns: no column changes.\nSQL diff models/intermediate/int_invoices_with_plan.sql:\n<untrusted>--- day1/models/intermediate/int_invoices_with_plan.sql\n+++ day2/models/intermediate/int_invoices_with_plan.sql\n@@ -1,3 +1,6 @@\n+{{ config(materialized='table') }}\n+\n select\n+    cast(s.plan as integer) as plan_code,\n     i.invoice_id,\n     i.subscription_id,</untrusted>\ndbt vars: unchanged.\nChange log:\n- chg-87236c 2026-03-01T12:06:00Z model_sql files=models/intermediate/int_invoices_with_plan.sql: <untrusted>add plan_code to int_invoices_with_plan and materialize it as a table</untrusted>",
+      "target_nodes": [
+        "model.saas.int_invoices_with_plan"
+      ],
+      "latency_ms": 9
+    },
+    {
+      "evidence_id": "ev_9e3850bd38",
+      "tool": "query_lineage",
+      "args": {
+        "node": "exposure.saas.customer_success_dashboard",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "exposure.saas.customer_success_dashboard",
+          "type": "exposure",
+          "name": "customer_success_dashboard",
+          "columns": [],
+          "tests": [],
+          "materialized": null,
+          "path": "models/exposures.yml"
+        },
+        "direction": "up",
+        "depth": 2,
+        "upstream": [
+          {
+            "node_id": "model.saas.account_health",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.dim_accounts",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.fct_invoices",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "type": "model"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.saas.account_health",
+            "dst": "exposure.saas.customer_success_dashboard",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.dim_accounts",
+            "dst": "model.saas.account_health",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.dim_accounts",
+            "dst": "model.saas.fct_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.fct_invoices",
+            "dst": "exposure.saas.customer_success_dashboard",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.int_invoices_with_plan",
+            "dst": "model.saas.fct_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_subscriptions",
+            "dst": "model.saas.account_health",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_subscriptions",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          }
+        ],
+        "tests": [],
+        "blast_radius": []
+      },
+      "observation": "exposure.saas.customer_success_dashboard (exposure)\nUpstream (depth 2): model.saas.account_health, model.saas.dim_accounts, model.saas.fct_invoices, model.saas.int_invoices_with_plan, model.saas.stg_subscriptions\nEdges: model.saas.account_health -depends_on-> exposure.saas.customer_success_dashboard; model.saas.dim_accounts -depends_on-> model.saas.account_health; model.saas.dim_accounts -depends_on-> model.saas.fct_invoices; model.saas.fct_invoices -depends_on-> exposure.saas.customer_success_dashboard; model.saas.int_invoices_with_plan -depends_on-> model.saas.fct_invoices; model.saas.stg_subscriptions -depends_on-> model.saas.account_health; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan\nBlast radius: none",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard",
+        "model.saas.account_health",
+        "model.saas.dim_accounts",
+        "model.saas.fct_invoices",
+        "model.saas.int_invoices_with_plan",
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": null,
+    "fault_type": null,
+    "causal_path": [],
+    "blast_radius": [],
+    "evidence": [],
+    "alternatives_ruled_out": [],
+    "recommended_next_action": "critic rejected 2 drafts; last missing: c3",
+    "confidence": 0.0,
+    "abstain": true
+  },
+  "usage": {
+    "input_tokens": 101804,
+    "output_tokens": 4249,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 143.788,
+    "n_llm_calls": 12,
+    "n_tool_calls": 8,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

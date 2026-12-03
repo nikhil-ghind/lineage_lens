@@ -1,0 +1,358 @@
+{
+  "run_uid": "dense_rag-rides-join_fanout-002-qwen3.5:9b-r0",
+  "incident_id": "rides-join_fanout-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:29:53.382821Z",
+  "alert": {
+    "run_id": "rides-join_fanout-002-day2",
+    "failing_node": "model.rides.stg_riders",
+    "signal": "test_failure",
+    "message": "unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:12Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.rides.stg_riders\",\n  \"fault_type\": \"join_fanout\",\n  \"causal_path\": [\"model.rides.dim_riders\", \"model.rides.stg_riders\"],\n  \"blast_radius\": [\"model.rides.stg_riders\", \"model.rides.fct_trips\"],\n  \"evidence\": [\n    {\n      \"claim\": \"unique_stg_riders_rider_id test failed on day 2 with 6 duplicate results\",\n      \"evidence_id\": \"[test-rides-day2-unique_stg_riders_rider_id]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"dim_riders tests were skipped on day 2, suggesting upstream dimension may have changed or not materialized\",\n      \"evidence_id\": \"[test-rides-day2-unique_dim_riders_rider_id]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"not_null_stg_riders_rider_id passed, so data isn't missing just duplicated\",\n      \"evidence_id\": \"[test-rides-day2-not_null_stg_riders_rider_id]\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"not_null test passed, meaning column exists and isn't null, failure is about duplicates appearing in new run\",\n      \"evidence_id\": \"[test-rides-day2-not_null_stg_riders_rider_id]\"\n    },\n    {\n      \"component\": \"broken_source_import\",\n      \"reason\": \"run_id contains 'join_fanout' in name suggesting join issue rather than broken import, also dim tests skipped suggests upstream dependency pattern\",\n      \"evidence_id\": \"[test-rides-day2-unique_stg_riders_rider_id]\"\n    },\n    {\n      \"component\": \"upstream_dependency_failure\",\n      \"reason\": \"dim_riders tests were skipped rather than failed, suggesting issue in stg model processing logic\",\n      \"evidence_id\": \"[test-rides-day2-not_null_dim_riders_rider_id]\"\n    }\n  ],\n  \"recommended_next_action\": \"Check dim_riders source data for duplicate rider_ids and verify if stg_riders join logic needs to handle duplicates in dimension input. Run with model.rides.dim_riders materialized and check upstream source for duplicated records on day 2.\",\n  \"confidence\": 0.7,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-rides-day2-unique_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_riders_rider_id",
+          "text": "test unique_stg_riders_rider_id on model.rides.stg_riders: fail (Got 6 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:01:12Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_riders_rider_id on model.rides.stg_riders: fail (Got 6 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_riders_rider_id",
+          "text": "test not_null_stg_riders_rider_id on model.rides.stg_riders: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-01T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.593130120471273,
+          "bm25": 0.26502340063928237,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.14828253011781825
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_riders_rider_id on model.rides.stg_riders: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_riders_rider_id",
+          "text": "test not_null_stg_riders_rider_id on model.rides.stg_riders: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.5750470147144406,
+          "bm25": 0.26502340063928237,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.14376175367861016
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_riders_rider_id on model.rides.stg_riders: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_riders_rider_id",
+          "text": "test unique_stg_riders_rider_id on model.rides.stg_riders: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-01T06:01:12Z"
+        },
+        "scores": {
+          "dense": 0.5566316002145552,
+          "bm25": 0.37837902428316145,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.1391579000536388
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_riders_rider_id on model.rides.stg_riders: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_dim_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_dim_riders_rider_id",
+          "text": "test unique_dim_riders_rider_id on model.rides.dim_riders: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:58Z"
+        },
+        "scores": {
+          "dense": 0.45713217214613283,
+          "bm25": 0.20060103432720974,
+          "lineage": 0.41666666666666663,
+          "incident_day": 1.0,
+          "final": 0.11428304303653321
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_dim_riders_rider_id on model.rides.dim_riders: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.dim_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_dim_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_dim_riders_rider_id",
+          "text": "test not_null_dim_riders_rider_id on model.rides.dim_riders: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:34Z"
+        },
+        "scores": {
+          "dense": 0.4310814795868215,
+          "bm25": 0.1713223028229914,
+          "lineage": 0.41666666666666663,
+          "incident_day": 1.0,
+          "final": 0.10777036989670538
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_riders_rider_id on model.rides.dim_riders: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.dim_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0072",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0072",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:01:10Z INFO [test.rides.unique_stg_fares_fare_id.c1eb7cd3ba] PASS\n2026-03-02T06:01:11Z INFO [test.rides.unique_stg_riders_rider_id.b919c634e2] START test unique_stg_riders_rider_id\n2026-03-02T06:01:12Z ERROR [test.rides.unique_stg_riders_rider_id.b919c634e2] FAIL Got 6 results, configured to fail if != 0\n2026-03-02T06:01:13Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] START test unique_stg_trips_trip_id",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_riders"
+          ],
+          "timestamp": "2026-03-02T06:01:12Z"
+        },
+        "scores": {
+          "dense": 0.42904681131563993,
+          "bm25": 0.6779634468895368,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.10726170282890998
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:01:10Z INFO [test.rides.unique_stg_fares_fare_id.c1eb7cd3ba] PASS\n2026-03-02T06:01:11Z INFO [test.rides.unique_stg_riders_rider_id.b919c634e2] START test unique_stg_riders_rider_id\n2026-03-02T06:01:12Z ERROR [test.rides.unique_stg_riders_rider_id.b919c634e2] FAIL Got 6 results, configured to fail if != 0\n2026-03-02T06:01:13Z INFO [test.rides.unique_stg_trips_trip_id.748f5076fb] START test unique_stg_trips_trip_id",
+      "target_nodes": [
+        "model.rides.stg_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_dim_riders_rider_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_riders test_failure unique_stg_riders_rider_id: Got 6 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_dim_riders_rider_id",
+          "text": "test not_null_dim_riders_rider_id on model.rides.dim_riders: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.dim_riders"
+          ],
+          "timestamp": "2026-03-01T06:00:34Z"
+        },
+        "scores": {
+          "dense": 0.42282733176487236,
+          "bm25": 0.1713223028229914,
+          "lineage": 0.41666666666666663,
+          "incident_day": 0.0,
+          "final": 0.10570683294121809
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_riders_rider_id on model.rides.dim_riders: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.dim_riders"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.stg_riders",
+    "fault_type": "join_fanout",
+    "causal_path": [
+      "model.rides.dim_riders",
+      "model.rides.stg_riders"
+    ],
+    "blast_radius": [
+      "model.rides.stg_riders",
+      "model.rides.fct_trips"
+    ],
+    "evidence": [
+      {
+        "claim": "unique_stg_riders_rider_id test failed on day 2 with 6 duplicate results",
+        "evidence_id": "[test-rides-day2-unique_stg_riders_rider_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "dim_riders tests were skipped on day 2, suggesting upstream dimension may have changed or not materialized",
+        "evidence_id": "[test-rides-day2-unique_dim_riders_rider_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "not_null_stg_riders_rider_id passed, so data isn't missing just duplicated",
+        "evidence_id": "[test-rides-day2-not_null_stg_riders_rider_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "not_null test passed, meaning column exists and isn't null, failure is about duplicates appearing in new run",
+        "evidence_id": "[test-rides-day2-not_null_stg_riders_rider_id]"
+      },
+      {
+        "component": "broken_source_import",
+        "reason": "run_id contains 'join_fanout' in name suggesting join issue rather than broken import, also dim tests skipped suggests upstream dependency pattern",
+        "evidence_id": "[test-rides-day2-unique_stg_riders_rider_id]"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "dim_riders tests were skipped rather than failed, suggesting issue in stg model processing logic",
+        "evidence_id": "[test-rides-day2-not_null_dim_riders_rider_id]"
+      }
+    ],
+    "recommended_next_action": "Check dim_riders source data for duplicate rider_ids and verify if stg_riders join logic needs to handle duplicates in dimension input. Run with model.rides.dim_riders materialized and check upstream source for duplicated records on day 2.",
+    "confidence": 0.7,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1724,
+    "output_tokens": 1153,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 38.674,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

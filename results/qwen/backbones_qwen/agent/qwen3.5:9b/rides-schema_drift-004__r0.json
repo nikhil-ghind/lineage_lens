@@ -1,0 +1,1423 @@
+{
+  "run_uid": "agent-rides-schema_drift-004-qwen3.5:9b-r0",
+  "incident_id": "rides-schema_drift-004",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:56:48.929620Z",
+  "alert": {
+    "run_id": "rides-schema_drift-004-day2",
+    "failing_node": "model.rides.stg_riders",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:10Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start with the failed run to see which node errored and why.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "rides-schema_drift-004-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start with the failed run to see which node errored and why.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"rides-schema_drift-004-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_a4c8f624ef",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "rides-schema_drift-004-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "rides-schema_drift-004-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [
+            {
+              "node_id": "model.rides.stg_riders",
+              "status": "error",
+              "message": "Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+              "rows_affected": null,
+              "execution_time_s": 0.0,
+              "attached_node": null
+            }
+          ],
+          "skipped_nodes": [
+            "model.rides.dim_riders",
+            "test.rides.not_null_dim_riders_rider_id.30f710426d",
+            "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "test.rides.unique_dim_riders_rider_id.1fadddd149",
+            "test.rides.unique_stg_riders_rider_id.b919c634e2"
+          ],
+          "failed_monitors": [],
+          "nodes": [
+            {
+              "node_id": "model.rides.stg_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_drivers",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trip_fares",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_riders",
+              "status": "error",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.stg_trips",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.dim_riders",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trip_log",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.int_trips_enriched",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_daily_rides",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.agg_driver_daily",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.driver_payouts_report",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.rides.fct_trips",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.rides.ops_dashboard",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            },
+            {
+              "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.agg_daily_rides"
+            },
+            {
+              "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.dim_riders"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trip_log"
+            },
+            {
+              "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.fct_trips"
+            },
+            {
+              "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trip_fares"
+            },
+            {
+              "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.int_trips_enriched"
+            },
+            {
+              "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_drivers"
+            },
+            {
+              "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_fares"
+            },
+            {
+              "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+              "status": "skipped",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_riders"
+            },
+            {
+              "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.rides.stg_trips"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.drivers",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.drivers last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.riders",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.riders last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.trips",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.trips last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.rides.raw.fares",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.fares last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.agg_daily_rides",
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.3,
+              "message": "agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trip_log",
+              "passed": true,
+              "value": 120.0,
+              "threshold": 0.3,
+              "message": "fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.rides.fct_trips",
+              "passed": true,
+              "value": 120.0,
+              "threshold": 0.3,
+              "message": "fct_trips has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.driver_payouts_report",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "driver_payouts_report refreshed 0.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.rides.ops_dashboard",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "ops_dashboard refreshed 0.5h ago"
+            }
+          ]
+        },
+        "observation": "Run rides-schema_drift-004-day2 (day 2, 2026-03-02): status=failed; 37 nodes: error=1, no-op=2, pass=19, skipped=5, success=10\n- ERROR model.rides.stg_riders: <untrusted>Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^</untrusted>\nSkipped: model.rides.dim_riders, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_stg_riders_rider_id.8c49fc8818, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_stg_riders_rider_id.b919c634e2\nAll 9 monitors passed.",
+        "target_nodes": [
+          "model.rides.dim_riders",
+          "model.rides.stg_riders",
+          "test.rides.not_null_dim_riders_rider_id.30f710426d",
+          "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+          "test.rides.unique_dim_riders_rider_id.1fadddd149",
+          "test.rides.unique_stg_riders_rider_id.b919c634e2"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "stg_riders fails binding home_city. Walk upstream to find the source it reads.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.rides.stg_riders",
+            "direction": "up"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"stg_riders fails binding home_city. Walk upstream to find the source it reads.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.rides.stg_riders\\\",\\\"direction\\\":\\\"up\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_5408391a20",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.rides.stg_riders",
+          "direction": "up",
+          "depth": 2
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.rides.stg_riders",
+            "type": "model",
+            "name": "stg_riders",
+            "columns": [
+              "rider_id"
+            ],
+            "tests": [
+              "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+              "test.rides.unique_stg_riders_rider_id.b919c634e2"
+            ],
+            "materialized": "view",
+            "path": "models/staging/stg_riders.sql"
+          },
+          "direction": "up",
+          "depth": 2,
+          "upstream": [
+            {
+              "node_id": "source.rides.raw.riders",
+              "type": "source"
+            },
+            {
+              "node_id": "task.rides.extract_riders",
+              "type": "extract_task"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "source.rides.raw.riders",
+              "dst": "model.rides.stg_riders",
+              "type": "depends_on"
+            },
+            {
+              "src": "task.rides.extract_riders",
+              "dst": "source.rides.raw.riders",
+              "type": "produces"
+            }
+          ],
+          "tests": [
+            "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "test.rides.unique_stg_riders_rider_id.b919c634e2"
+          ],
+          "blast_radius": [
+            "model.rides.dim_riders"
+          ]
+        },
+        "observation": "model.rides.stg_riders (model)\nUpstream (depth 2): source.rides.raw.riders, task.rides.extract_riders\nEdges: source.rides.raw.riders -depends_on-> model.rides.stg_riders; task.rides.extract_riders -produces-> source.rides.raw.riders\nTests: test.rides.not_null_stg_riders_rider_id.8c49fc8818, test.rides.unique_stg_riders_rider_id.b919c634e2\nBlast radius: model.rides.dim_riders",
+        "target_nodes": [
+          "model.rides.stg_riders",
+          "source.rides.raw.riders",
+          "task.rides.extract_riders"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Check if raw.riders has home_city on day 2 vs day 1.",
+        "action": {
+          "tool": "inspect_schema_config_diff",
+          "args": {
+            "node": "source.rides.raw.riders"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check if raw.riders has home_city on day 2 vs day 1.\", \"tool\": \"inspect_schema_config_diff\", \"args_json\": \"{\\\"node\\\":\\\"source.rides.raw.riders\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_2c7259bf89",
+        "tool": "inspect_schema_config_diff",
+        "args": {
+          "node": "source.rides.raw.riders"
+        },
+        "ok": true,
+        "data": {
+          "node": "source.rides.raw.riders",
+          "compared": "day1 -> day2",
+          "column_changes": {
+            "tables": {
+              "raw.riders": {
+                "added": [],
+                "dropped": [],
+                "renamed_like": [
+                  {
+                    "from": "home_city",
+                    "to": "city",
+                    "type": "VARCHAR"
+                  }
+                ],
+                "type_changed": []
+              }
+            },
+            "tables_added": [],
+            "tables_removed": []
+          },
+          "sql_diffs": {},
+          "var_changes": {},
+          "extract_config_changes": {},
+          "change_log": []
+        },
+        "observation": "Day 1 -> day 2 changes for source.rides.raw.riders:\nColumns raw.riders: renamed-like home_city -> city\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+        "target_nodes": [
+          "source.rides.raw.riders"
+        ],
+        "latency_ms": 14
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Confirm column rename in raw.riders by sampling day-2 rows.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "sample_rows",
+            "table": "raw.riders",
+            "params": {
+              "day": "2026-03-02",
+              "limit": 3
+            }
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Confirm column rename in raw.riders by sampling day-2 rows.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"sample_rows\\\",\\\"table\\\":\\\"raw.riders\\\",\\\"params\\\":{\\\"day\\\":\\\"2026-03-02\\\",\\\"limit\\\":3}}\"}",
+      "tool_result": {
+        "evidence_id": "ev_e1cbc8955a",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "sample_rows",
+          "table": "raw.riders",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": "2026-03-02",
+            "value": null,
+            "is_null": false,
+            "limit": 3
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "sample_rows",
+          "table": "raw.riders",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT * FROM \"raw\".\"riders\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+          "binds": [
+            "2026-03-02",
+            3
+          ],
+          "columns": [
+            "rider_id",
+            "rider_name",
+            "city",
+            "signup_date",
+            "_loaded_at"
+          ],
+          "rows": [
+            {
+              "rider_id": 31,
+              "rider_name": "rider_031",
+              "city": "nyc",
+              "signup_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "rider_id": 32,
+              "rider_name": "rider_032",
+              "city": "sf",
+              "signup_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            },
+            {
+              "rider_id": 33,
+              "rider_name": "rider_033",
+              "city": "sf",
+              "signup_date": "2026-03-02",
+              "_loaded_at": "2026-03-02T05:00:00"
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "sample_rows on raw.riders: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"riders\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 3]\nrider_id | rider_name | city | signup_date | _loaded_at\n<untrusted>31 | rider_031 | nyc | 2026-03-02 | 2026-03-02 05:00:00\n32 | rider_032 | sf | 2026-03-02 | 2026-03-02 05:00:00\n33 | rider_033 | sf | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+        "target_nodes": [
+          "source.rides.raw.riders"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Rule out extract task: did it run normally today?",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "extract_riders",
+            "day": 2,
+            "max_hits": 1
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Rule out extract task: did it run normally today?\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"extract_riders\\\",\\\"day\\\":2,\\\"max_hits\\\":1}\"}",
+      "tool_result": {
+        "evidence_id": "ev_3efe837b85",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "extract_riders",
+          "node": null,
+          "day": 2,
+          "max_hits": 1
+        },
+        "ok": true,
+        "data": {
+          "query": "extract_riders",
+          "total_matches": 2,
+          "returned": 1,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/extract_day2.log",
+              "day": 2,
+              "line_no": 3,
+              "line": "2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02",
+              "node": "task.rides.extract_riders",
+              "level": "INFO",
+              "context_before": [
+                "2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02",
+                "2026-03-02T05:00:01Z INFO [task.rides.extract_drivers] loaded 10 rows into raw.drivers"
+              ],
+              "context_after": [
+                "2026-03-02T05:00:03Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders",
+                "2026-03-02T05:00:04Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02"
+              ]
+            }
+          ]
+        },
+        "observation": "2 matching log lines for 'extract_riders' on day 2 (showing first 1).\nlogs/extract_day2.log:3\n<untrusted>2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02\n2026-03-02T05:00:01Z INFO [task.rides.extract_drivers] loaded 10 rows into raw.drivers\n>> 2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02\n2026-03-02T05:00:03Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n2026-03-02T05:00:04Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02</untrusted>",
+        "target_nodes": [
+          "task.rides.extract_riders"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "Column rename from home_city to city in raw.riders caused stg_riders binding error. Extract ran normally.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "source.rides.raw.riders",
+            "fault_type": "schema_drift",
+            "causal_path": [
+              "source.rides.raw.riders",
+              "model.rides.stg_riders"
+            ],
+            "blast_radius": [
+              "model.rides.dim_riders",
+              "test.rides.not_null_dim_riders_rider_id.30f710426d",
+              "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+              "test.rides.unique_dim_riders_rider_id.1fadddd149",
+              "test.rides.unique_stg_riders_rider_id.b919c634e2"
+            ],
+            "evidence": [
+              {
+                "claim": "stg_riders failed on day 2 with a binder error: Referenced column \"home_city\" not found in FROM clause",
+                "evidence_id": "ev_a4c8f624ef",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "stg_riders reads source.raw.riders, which is produced by extract_riders",
+                "evidence_id": "ev_5408391a20",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "column home_city was renamed to city in raw.riders between day 1 and day 2",
+                "evidence_id": "ev_2c7259bf89",
+                "tool": "inspect_schema_config_diff",
+                "reproducible": true
+              },
+              {
+                "claim": "day-2 rows of raw.riders have column \"city\" instead of \"home_city\"",
+                "evidence_id": "ev_e1cbc8955a",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "task.rides.extract_riders",
+                "reason": "the extract ran normally and loaded 30 rows, so the load itself is fine",
+                "evidence_id": "ev_3efe837b85"
+              }
+            ],
+            "recommended_next_action": "rename home_city to city in stg_riders.sql or alias city as home_city in the query",
+            "confidence": 0.9,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Column rename from home_city to city in raw.riders caused stg_riders binding error. Extract ran normally.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"source.rides.raw.riders\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.riders\", \"model.rides.stg_riders\"], \"blast_radius\": [\"model.rides.dim_riders\", \"test.rides.not_null_dim_riders_rider_id.30f710426d\", \"test.rides.not_null_stg_riders_rider_id.8c49fc8818\", \"test.rides.unique_dim_riders_rider_id.1fadddd149\", \"test.rides.unique_stg_riders_rider_id.b919c634e2\"], \"evidence\": [{\"claim\": \"stg_riders failed on day 2 with a binder error: Referenced column \\\"home_city\\\" not found in FROM clause\", \"evidence_id\": \"ev_a4c8f624ef\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"stg_riders reads source.raw.riders, which is produced by extract_riders\", \"evidence_id\": \"ev_5408391a20\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"column home_city was renamed to city in raw.riders between day 1 and day 2\", \"evidence_id\": \"ev_2c7259bf89\", \"tool\": \"inspect_schema_config_diff\", \"reproducible\": true}, {\"claim\": \"day-2 rows of raw.riders have column \\\"city\\\" instead of \\\"home_city\\\"\", \"evidence_id\": \"ev_e1cbc8955a\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"task.rides.extract_riders\", \"reason\": \"the extract ran normally and loaded 30 rows, so the load itself is fine\", \"evidence_id\": \"ev_3efe837b85\"}], \"recommended_next_action\": \"rename home_city to city in stg_riders.sql or alias city as home_city in the query\", \"confidence\": 0.9, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [],
+        "passed": true
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_a4c8f624ef",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "rides-schema_drift-004-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "rides-schema_drift-004-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [
+          {
+            "node_id": "model.rides.stg_riders",
+            "status": "error",
+            "message": "Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^",
+            "rows_affected": null,
+            "execution_time_s": 0.0,
+            "attached_node": null
+          }
+        ],
+        "skipped_nodes": [
+          "model.rides.dim_riders",
+          "test.rides.not_null_dim_riders_rider_id.30f710426d",
+          "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+          "test.rides.unique_dim_riders_rider_id.1fadddd149",
+          "test.rides.unique_stg_riders_rider_id.b919c634e2"
+        ],
+        "failed_monitors": [],
+        "nodes": [
+          {
+            "node_id": "model.rides.stg_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_drivers",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trip_fares",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_riders",
+            "status": "error",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.stg_trips",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.dim_riders",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trip_log",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.int_trips_enriched",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_daily_rides",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.agg_driver_daily",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.driver_payouts_report",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.rides.fct_trips",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.rides.ops_dashboard",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.rides.not_null_agg_daily_rides_trip_date.da5518c990",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_drivers_driver_id.97f1aba254",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_dim_riders_rider_id.30f710426d",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trip_log_trip_id.797ab602d8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_driver_id.2cbf7c2185",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_fct_trips_rider_id.055b132598",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_drivers_driver_id.a38f982d3a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_fares_fare_id.3d21f9cf5d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.not_null_stg_trips_trip_id.159f524fc2",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          },
+          {
+            "node_id": "test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.agg_daily_rides"
+          },
+          {
+            "node_id": "test.rides.unique_dim_drivers_driver_id.f1c8ecd994",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_dim_riders_rider_id.1fadddd149",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.dim_riders"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trip_log_trip_id.1ab967839b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trip_log"
+          },
+          {
+            "node_id": "test.rides.unique_fct_trips_trip_id.9b74cb6aab",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.fct_trips"
+          },
+          {
+            "node_id": "test.rides.unique_int_trip_fares_trip_id.e90d7e528b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trip_fares"
+          },
+          {
+            "node_id": "test.rides.unique_int_trips_enriched_trip_id.f8e13626c6",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.int_trips_enriched"
+          },
+          {
+            "node_id": "test.rides.unique_stg_drivers_driver_id.4bdb9070a4",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_drivers"
+          },
+          {
+            "node_id": "test.rides.unique_stg_fares_fare_id.c1eb7cd3ba",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_fares"
+          },
+          {
+            "node_id": "test.rides.unique_stg_riders_rider_id.b919c634e2",
+            "status": "skipped",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_riders"
+          },
+          {
+            "node_id": "test.rides.unique_stg_trips_trip_id.748f5076fb",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.rides.stg_trips"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.drivers",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.drivers last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.riders",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.riders last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.trips",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.trips last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.rides.raw.fares",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.fares last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.agg_daily_rides",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 0.3,
+            "message": "agg_daily_rides has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trip_log",
+            "passed": true,
+            "value": 120.0,
+            "threshold": 0.3,
+            "message": "fct_trip_log has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.rides.fct_trips",
+            "passed": true,
+            "value": 120.0,
+            "threshold": 0.3,
+            "message": "fct_trips has 120 rows for 2026-03-02 (day-1: 120, change 0%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.driver_payouts_report",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "driver_payouts_report refreshed 0.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.rides.ops_dashboard",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "ops_dashboard refreshed 0.5h ago"
+          }
+        ]
+      },
+      "observation": "Run rides-schema_drift-004-day2 (day 2, 2026-03-02): status=failed; 37 nodes: error=1, no-op=2, pass=19, skipped=5, success=10\n- ERROR model.rides.stg_riders: <untrusted>Runtime Error in model stg_riders (models/staging/stg_riders.sql) Binder Error: Referenced column \"home_city\" not found in FROM clause! Candidate bindings: \"rider_id\", \"_loaded_at\" LINE 8: home_city, ^^^^^^^^^</untrusted>\nSkipped: model.rides.dim_riders, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_stg_riders_rider_id.8c49fc8818, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_stg_riders_rider_id.b919c634e2\nAll 9 monitors passed.",
+      "target_nodes": [
+        "model.rides.dim_riders",
+        "model.rides.stg_riders",
+        "test.rides.not_null_dim_riders_rider_id.30f710426d",
+        "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+        "test.rides.unique_dim_riders_rider_id.1fadddd149",
+        "test.rides.unique_stg_riders_rider_id.b919c634e2"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_5408391a20",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.rides.stg_riders",
+        "direction": "up",
+        "depth": 2
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.rides.stg_riders",
+          "type": "model",
+          "name": "stg_riders",
+          "columns": [
+            "rider_id"
+          ],
+          "tests": [
+            "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+            "test.rides.unique_stg_riders_rider_id.b919c634e2"
+          ],
+          "materialized": "view",
+          "path": "models/staging/stg_riders.sql"
+        },
+        "direction": "up",
+        "depth": 2,
+        "upstream": [
+          {
+            "node_id": "source.rides.raw.riders",
+            "type": "source"
+          },
+          {
+            "node_id": "task.rides.extract_riders",
+            "type": "extract_task"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "source.rides.raw.riders",
+            "dst": "model.rides.stg_riders",
+            "type": "depends_on"
+          },
+          {
+            "src": "task.rides.extract_riders",
+            "dst": "source.rides.raw.riders",
+            "type": "produces"
+          }
+        ],
+        "tests": [
+          "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+          "test.rides.unique_stg_riders_rider_id.b919c634e2"
+        ],
+        "blast_radius": [
+          "model.rides.dim_riders"
+        ]
+      },
+      "observation": "model.rides.stg_riders (model)\nUpstream (depth 2): source.rides.raw.riders, task.rides.extract_riders\nEdges: source.rides.raw.riders -depends_on-> model.rides.stg_riders; task.rides.extract_riders -produces-> source.rides.raw.riders\nTests: test.rides.not_null_stg_riders_rider_id.8c49fc8818, test.rides.unique_stg_riders_rider_id.b919c634e2\nBlast radius: model.rides.dim_riders",
+      "target_nodes": [
+        "model.rides.stg_riders",
+        "source.rides.raw.riders",
+        "task.rides.extract_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_2c7259bf89",
+      "tool": "inspect_schema_config_diff",
+      "args": {
+        "node": "source.rides.raw.riders"
+      },
+      "ok": true,
+      "data": {
+        "node": "source.rides.raw.riders",
+        "compared": "day1 -> day2",
+        "column_changes": {
+          "tables": {
+            "raw.riders": {
+              "added": [],
+              "dropped": [],
+              "renamed_like": [
+                {
+                  "from": "home_city",
+                  "to": "city",
+                  "type": "VARCHAR"
+                }
+              ],
+              "type_changed": []
+            }
+          },
+          "tables_added": [],
+          "tables_removed": []
+        },
+        "sql_diffs": {},
+        "var_changes": {},
+        "extract_config_changes": {},
+        "change_log": []
+      },
+      "observation": "Day 1 -> day 2 changes for source.rides.raw.riders:\nColumns raw.riders: renamed-like home_city -> city\nModel SQL: unchanged.\ndbt vars: unchanged.\nChange log: no entries.",
+      "target_nodes": [
+        "source.rides.raw.riders"
+      ],
+      "latency_ms": 14
+    },
+    {
+      "evidence_id": "ev_e1cbc8955a",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "sample_rows",
+        "table": "raw.riders",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": "2026-03-02",
+          "value": null,
+          "is_null": false,
+          "limit": 3
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "sample_rows",
+        "table": "raw.riders",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT * FROM \"raw\".\"riders\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?",
+        "binds": [
+          "2026-03-02",
+          3
+        ],
+        "columns": [
+          "rider_id",
+          "rider_name",
+          "city",
+          "signup_date",
+          "_loaded_at"
+        ],
+        "rows": [
+          {
+            "rider_id": 31,
+            "rider_name": "rider_031",
+            "city": "nyc",
+            "signup_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "rider_id": 32,
+            "rider_name": "rider_032",
+            "city": "sf",
+            "signup_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          },
+          {
+            "rider_id": 33,
+            "rider_name": "rider_033",
+            "city": "sf",
+            "signup_date": "2026-03-02",
+            "_loaded_at": "2026-03-02T05:00:00"
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "sample_rows on raw.riders: 3 row(s)\nSQL: SELECT * FROM \"raw\".\"riders\" WHERE CAST(\"_loaded_at\" AS DATE) = CAST(? AS DATE) ORDER BY ALL LIMIT ?  binds=['2026-03-02', 3]\nrider_id | rider_name | city | signup_date | _loaded_at\n<untrusted>31 | rider_031 | nyc | 2026-03-02 | 2026-03-02 05:00:00\n32 | rider_032 | sf | 2026-03-02 | 2026-03-02 05:00:00\n33 | rider_033 | sf | 2026-03-02 | 2026-03-02 05:00:00</untrusted>",
+      "target_nodes": [
+        "source.rides.raw.riders"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_3efe837b85",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "extract_riders",
+        "node": null,
+        "day": 2,
+        "max_hits": 1
+      },
+      "ok": true,
+      "data": {
+        "query": "extract_riders",
+        "total_matches": 2,
+        "returned": 1,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/extract_day2.log",
+            "day": 2,
+            "line_no": 3,
+            "line": "2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02",
+            "node": "task.rides.extract_riders",
+            "level": "INFO",
+            "context_before": [
+              "2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02",
+              "2026-03-02T05:00:01Z INFO [task.rides.extract_drivers] loaded 10 rows into raw.drivers"
+            ],
+            "context_after": [
+              "2026-03-02T05:00:03Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders",
+              "2026-03-02T05:00:04Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02"
+            ]
+          }
+        ]
+      },
+      "observation": "2 matching log lines for 'extract_riders' on day 2 (showing first 1).\nlogs/extract_day2.log:3\n<untrusted>2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02\n2026-03-02T05:00:01Z INFO [task.rides.extract_drivers] loaded 10 rows into raw.drivers\n>> 2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02\n2026-03-02T05:00:03Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n2026-03-02T05:00:04Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02</untrusted>",
+      "target_nodes": [
+        "task.rides.extract_riders"
+      ],
+      "latency_ms": 2
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.riders",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.riders",
+      "model.rides.stg_riders"
+    ],
+    "blast_radius": [
+      "model.rides.dim_riders",
+      "test.rides.not_null_dim_riders_rider_id.30f710426d",
+      "test.rides.not_null_stg_riders_rider_id.8c49fc8818",
+      "test.rides.unique_dim_riders_rider_id.1fadddd149",
+      "test.rides.unique_stg_riders_rider_id.b919c634e2"
+    ],
+    "evidence": [
+      {
+        "claim": "stg_riders failed on day 2 with a binder error: Referenced column \"home_city\" not found in FROM clause",
+        "evidence_id": "ev_a4c8f624ef",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "stg_riders reads source.raw.riders, which is produced by extract_riders",
+        "evidence_id": "ev_5408391a20",
+        "tool": "query_lineage",
+        "reproducible": true
+      },
+      {
+        "claim": "column home_city was renamed to city in raw.riders between day 1 and day 2",
+        "evidence_id": "ev_2c7259bf89",
+        "tool": "inspect_schema_config_diff",
+        "reproducible": true
+      },
+      {
+        "claim": "day-2 rows of raw.riders have column \"city\" instead of \"home_city\"",
+        "evidence_id": "ev_e1cbc8955a",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "task.rides.extract_riders",
+        "reason": "the extract ran normally and loaded 30 rows, so the load itself is fine",
+        "evidence_id": "ev_3efe837b85"
+      }
+    ],
+    "recommended_next_action": "rename home_city to city in stg_riders.sql or alias city as home_city in the query",
+    "confidence": 0.9,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 50921,
+    "output_tokens": 1559,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 52.973,
+    "n_llm_calls": 7,
+    "n_tool_calls": 5,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

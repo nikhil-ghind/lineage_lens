@@ -1,0 +1,360 @@
+{
+  "run_uid": "dense_rag-saas-permission_failure-001-qwen3.5:9b-r0",
+  "incident_id": "saas-permission_failure-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:07:34.799678Z",
+  "alert": {
+    "run_id": "saas-permission_failure-001-day2",
+    "failing_node": "source.saas.raw.events",
+    "signal": "freshness",
+    "message": "raw.events last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"source.saas.raw.events\",\n  \"fault_type\": \"permission_failure\",\n  \"causal_path\": [\"task.saas.extract_events -> source.saas.raw.events (extraction failure due to 403 Forbidden)\"],\n  \"blast_radius\": [\"source.saas.raw.events\", \"model.saas.fct_events_daily\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Extraction task for raw.events returned HTTP 403 Forbidden: service account lacks read access to events\",\n      \"evidence_id\": \"log-saas-day2-extract-0008\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Extraction log confirms same 403 error and 0 rows loaded for partition 2026-03-02\",\n      \"evidence_id\": \"log-saas-day2-extract-0009\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Freshness monitor shows raw.events last loaded 25.5h ago (day-1)\",\n      \"evidence_id\": \"run-saas-day2\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"row_count monitor shows fct_events_daily has 0 rows for 2026-03-02 (100% change from day-1)\",\n      \"evidence_id\": \"run-saas-day2\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"No schema mismatch indicated; extraction failed with permission error not data transformation issues\",\n      \"evidence_id\": \"log-saas-day2-extract-0009\"\n    },\n    {\n      \"component\": \"upstream_dependency_failure\",\n      \"reason\": \"Other sources (subscriptions, invoices) loaded successfully; failure isolated to events extraction\",\n      \"evidence_id\": \"log-saas-day2-extract-0003\"\n    }\n  ],\n  \"recommended_next_action\": \"Update the service account credentials for the events API endpoint to restore read access. The current service account lacks permission to access the /v1/events endpoint. After credential update, re-run the extraction task.\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-permission_failure-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.events: raw.events last loaded 25.5h ago; row_count on model.saas.fct_events_daily: fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)",
+          "source": "run_summary",
+          "nodes": [
+            "source.saas.raw.events",
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.9534862339095956,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-permission_failure-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.events: raw.events last loaded 25.5h ago; row_count on model.saas.fct_events_daily: fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)",
+      "target_nodes": [
+        "source.saas.raw.events",
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0009",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0009",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.saas.extract_events] GET https://api.example.com/v1/events?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to events\n2026-03-02T05:00:09Z ERROR [task.saas.extract_events] extract failed for raw.events partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_events"
+          ],
+          "timestamp": "2026-03-02T05:00:09Z"
+        },
+        "scores": {
+          "dense": 0.9088364128147176,
+          "bm25": 0.3801152921537117,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.2272091032036794
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.saas.extract_events] GET https://api.example.com/v1/events?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to events\n2026-03-02T05:00:09Z ERROR [task.saas.extract_events] extract failed for raw.events partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.saas.extract_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0076",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0076",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago\n2026-03-02T06:01:15Z INFO [source.saas.raw.invoices] MONITOR freshness OK: raw.invoices last loaded 1.5h ago\n2026-03-02T06:01:16Z WARN [source.saas.raw.events] MONITOR freshness FAILED: raw.events last loaded 25.5h ago\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)",
+          "source": "log",
+          "nodes": [
+            "source.saas.raw.events"
+          ],
+          "timestamp": "2026-03-02T06:01:16Z"
+        },
+        "scores": {
+          "dense": 0.8251814134099258,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.20629535335248145
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago\n2026-03-02T06:01:15Z INFO [source.saas.raw.invoices] MONITOR freshness OK: raw.invoices last loaded 1.5h ago\n2026-03-02T06:01:16Z WARN [source.saas.raw.events] MONITOR freshness FAILED: raw.events last loaded 25.5h ago\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)",
+      "target_nodes": [
+        "source.saas.raw.events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0003",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0003",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:01Z INFO [task.saas.extract_accounts] loaded 15 rows into raw.accounts\n2026-03-02T05:00:02Z INFO [task.saas.extract_subscriptions] START extract raw.subscriptions partition=2026-03-02\n2026-03-02T05:00:03Z WARN [task.saas.extract_subscriptions] slow response from https://api.example.com/v1/subscriptions?partition=2026-03-02 (8.4s); retry 1/3\n2026-03-02T05:00:04Z INFO [task.saas.extract_subscriptions] retry succeeded after 2.1s; loaded 25 rows into raw.subscriptions",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_subscriptions"
+          ],
+          "timestamp": "2026-03-02T05:00:03Z"
+        },
+        "scores": {
+          "dense": 0.7926417674368376,
+          "bm25": 0.16311660106639755,
+          "lineage": 0.125,
+          "incident_day": 1.0,
+          "final": 0.1981604418592094
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:01Z INFO [task.saas.extract_accounts] loaded 15 rows into raw.accounts\n2026-03-02T05:00:02Z INFO [task.saas.extract_subscriptions] START extract raw.subscriptions partition=2026-03-02\n2026-03-02T05:00:03Z WARN [task.saas.extract_subscriptions] slow response from https://api.example.com/v1/subscriptions?partition=2026-03-02 (8.4s); retry 1/3\n2026-03-02T05:00:04Z INFO [task.saas.extract_subscriptions] retry succeeded after 2.1s; loaded 25 rows into raw.subscriptions",
+      "target_nodes": [
+        "task.saas.extract_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0008",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0008",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:06Z INFO [task.saas.extract_invoices] loaded 80 rows into raw.invoices\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.saas.extract_events] GET https://api.example.com/v1/events?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to events\n2026-03-02T05:00:09Z ERROR [task.saas.extract_events] extract failed for raw.events partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_events"
+          ],
+          "timestamp": "2026-03-02T05:00:08Z"
+        },
+        "scores": {
+          "dense": 0.7905582260586106,
+          "bm25": 0.38495064695054254,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.19763955651465265
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:06Z INFO [task.saas.extract_invoices] loaded 80 rows into raw.invoices\n2026-03-02T05:00:07Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:08Z ERROR [task.saas.extract_events] GET https://api.example.com/v1/events?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to events\n2026-03-02T05:00:09Z ERROR [task.saas.extract_events] extract failed for raw.events partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.saas.extract_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0078",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0078",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:16Z WARN [source.saas.raw.events] MONITOR freshness FAILED: raw.events last loaded 25.5h ago\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z WARN [model.saas.fct_events_daily] MONITOR row_count FAILED: fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)\n2026-03-02T06:01:19Z INFO [model.saas.fct_invoices] MONITOR row_count OK: fct_invoices has 80 rows for 2026-03-02 (day-1: 80, change 0%)",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_events_daily"
+          ],
+          "timestamp": "2026-03-02T06:01:18Z"
+        },
+        "scores": {
+          "dense": 0.5211413570454825,
+          "bm25": 0.7309674844604207,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.13028533926137062
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:16Z WARN [source.saas.raw.events] MONITOR freshness FAILED: raw.events last loaded 25.5h ago\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z WARN [model.saas.fct_events_daily] MONITOR row_count FAILED: fct_events_daily has 0 rows for 2026-03-02 (day-1: 300, change 100%)\n2026-03-02T06:01:19Z INFO [model.saas.fct_invoices] MONITOR row_count OK: fct_invoices has 80 rows for 2026-03-02 (day-1: 80, change 0%)",
+      "target_nodes": [
+        "model.saas.fct_events_daily"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_events_event_id",
+          "text": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-02T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.3704878059458692,
+          "bm25": 0.1906478298102249,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.0926219514864673
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_events_event_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.events freshness raw.events last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_events_event_id",
+          "text": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_events"
+          ],
+          "timestamp": "2026-03-01T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.36392904951610927,
+          "bm25": 0.1906478298102249,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.09098226237902732
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_events_event_id on model.saas.stg_events: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_events"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.saas.raw.events",
+    "fault_type": "permission_failure",
+    "causal_path": [
+      "task.saas.extract_events -> source.saas.raw.events (extraction failure due to 403 Forbidden)"
+    ],
+    "blast_radius": [
+      "source.saas.raw.events",
+      "model.saas.fct_events_daily"
+    ],
+    "evidence": [
+      {
+        "claim": "Extraction task for raw.events returned HTTP 403 Forbidden: service account lacks read access to events",
+        "evidence_id": "log-saas-day2-extract-0008",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Extraction log confirms same 403 error and 0 rows loaded for partition 2026-03-02",
+        "evidence_id": "log-saas-day2-extract-0009",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Freshness monitor shows raw.events last loaded 25.5h ago (day-1)",
+        "evidence_id": "run-saas-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "row_count monitor shows fct_events_daily has 0 rows for 2026-03-02 (100% change from day-1)",
+        "evidence_id": "run-saas-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "No schema mismatch indicated; extraction failed with permission error not data transformation issues",
+        "evidence_id": "log-saas-day2-extract-0009"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Other sources (subscriptions, invoices) loaded successfully; failure isolated to events extraction",
+        "evidence_id": "log-saas-day2-extract-0003"
+      }
+    ],
+    "recommended_next_action": "Update the service account credentials for the events API endpoint to restore read access. The current service account lacks permission to access the /v1/events endpoint. After credential update, re-run the extraction task.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2473,
+    "output_tokens": 1366,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 49.582,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

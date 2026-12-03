@@ -1,0 +1,350 @@
+{
+  "run_uid": "dense_rag-saas-schema_drift-001-qwen3.5:9b-r0",
+  "incident_id": "saas-schema_drift-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:13:14.102424Z",
+  "alert": {
+    "run_id": "saas-schema_drift-001-day2",
+    "failing_node": "model.saas.stg_accounts",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:02Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"source.saas.raw.accounts\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.saas.raw.accounts\", \"model.saas.stg_accounts\"], \"blast_radius\": [\"model.saas.dim_accounts\", \"model.saas.account_health\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\"], \"evidence\": [{\"claim\": \"Staging model stg_accounts failed with Binder Error referencing missing column 'industry' in FROM clause.\", \"evidence_id\": \"[log-saas-day2-dbt-0002]\", \"tool\": \"retrieve\", \"reproducible\": true}, {\"claim\": \"Downstream nodes (dim_accounts, fct_invoices, account_health) were skipped due to upstream failure.\", \"evidence_id\": \"[run-saas-day2]\", \"tool\": \"retrieve\", \"reproducible\": true}, {\"claim\": \"Runbook confirms schema drift is the cause when a column referenced in a staging model is missing or renamed from the source.\", \"evidence_id\": \"[rb-schema_drift]\", \"tool\": \"retrieve\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"model_sql_edit\", \"reason\": \"Runbook states that a 'column not found' error in a staging model typically indicates upstream schema change, not a downstream model SQL edit referencing the wrong column name.\", \"evidence_id\": \"[rb-schema_drift]\"}], \"recommended_next_action\": \"Inspect source.saas.raw.accounts schema for day-1 vs day-2 to find the new column name (or restoration of 'industry'), update stg_accounts.sql to reference the correct column or map it, and re-run.\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0002",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0002",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:00Z INFO [runner] dbt build logical_date=2026-03-02\n2026-03-02T06:00:01Z INFO [model.saas.stg_accounts] START model stg_accounts\n2026-03-02T06:00:02Z ERROR [model.saas.stg_accounts] ERROR Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^\n2026-03-02T06:00:03Z INFO [model.saas.stg_events] START model stg_events",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:02Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:00Z INFO [runner] dbt build logical_date=2026-03-02\n2026-03-02T06:00:01Z INFO [model.saas.stg_accounts] START model stg_accounts\n2026-03-02T06:00:02Z ERROR [model.saas.stg_accounts] ERROR Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^\n2026-03-02T06:00:03Z INFO [model.saas.stg_events] START model stg_events",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-schema_drift-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 11 skipped; errored: model.saas.stg_accounts (Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^); skipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_stg_accounts_account_id.182dfbc108, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_stg_accounts_account_id.cdf6252c79; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_accounts",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9194659589499806,
+          "bm25": 0.6759874429388529,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22986648973749516
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-schema_drift-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 11 skipped; errored: model.saas.stg_accounts (Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^); skipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_stg_accounts_account_id.182dfbc108, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_stg_accounts_account_id.cdf6252c79; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.saas.stg_accounts",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0010",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0010",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:08Z INFO [model.saas.int_account_usage] OK OK\n2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts\n2026-03-02T06:00:10Z WARN [model.saas.dim_accounts] SKIP upstream failure\n2026-03-02T06:00:11Z INFO [model.saas.stg_invoices] START model stg_invoices",
+          "source": "log",
+          "nodes": [
+            "model.saas.dim_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:10Z"
+        },
+        "scores": {
+          "dense": 0.2869138377165167,
+          "bm25": 0.1671788531122372,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.07172845942912917
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:08Z INFO [model.saas.int_account_usage] OK OK\n2026-03-02T06:00:09Z INFO [model.saas.dim_accounts] START model dim_accounts\n2026-03-02T06:00:10Z WARN [model.saas.dim_accounts] SKIP upstream failure\n2026-03-02T06:00:11Z INFO [model.saas.stg_invoices] START model stg_invoices",
+      "target_nodes": [
+        "model.saas.dim_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-schema_drift-004",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-schema_drift-004",
+          "text": "Past incident (schema_drift): Observed: the day-2 run raised a dbt error on `model.shop.stg_customers`. Cause (schema_drift, root `source.shop.raw.customers`): From day 2 the upstream system renames column name to customer_name in raw.customers. It propagated along source.shop.raw.customers -> model.shop.stg_customers. Fix: rename customer_name back to name in raw.customers (or map it in the staging model) and reload day 2; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "source.shop.raw.customers"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.2793491599344348,
+          "bm25": 0.18694612742928213,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.0698372899836087
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (schema_drift): Observed: the day-2 run raised a dbt error on `model.shop.stg_customers`. Cause (schema_drift, root `source.shop.raw.customers`): From day 2 the upstream system renames column name to customer_name in raw.customers. It propagated along source.shop.raw.customers -> model.shop.stg_customers. Fix: rename customer_name back to name in raw.customers (or map it in the staging model) and reload day 2; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "source.shop.raw.customers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-schema_drift-005",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-schema_drift-005",
+          "text": "Past incident (schema_drift): Observed: the day-2 run raised a dbt error on `model.shop.stg_products`. Cause (schema_drift, root `source.shop.raw.products`): From day 2 the upstream system renames column category to product_category in raw.products. It propagated along source.shop.raw.products -> model.shop.stg_products. Fix: rename product_category back to category in raw.products (or map it in the staging model) and reload day 2; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "source.shop.raw.products"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.25269904765525736,
+          "bm25": 0.18694612742928213,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.06317476191381434
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (schema_drift): Observed: the day-2 run raised a dbt error on `model.shop.stg_products`. Cause (schema_drift, root `source.shop.raw.products`): From day 2 the upstream system renames column category to product_category in raw.products. It propagated along source.shop.raw.products -> model.shop.stg_products. Fix: rename product_category back to category in raw.products (or map it in the staging model) and reload day 2; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "source.shop.raw.products"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0016",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0016",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:14Z INFO [model.saas.stg_subscriptions] OK OK\n2026-03-02T06:00:15Z INFO [model.saas.account_health] START model account_health\n2026-03-02T06:00:16Z WARN [model.saas.account_health] SKIP upstream failure\n2026-03-02T06:00:17Z INFO [model.saas.int_invoices_with_plan] START model int_invoices_with_plan",
+          "source": "log",
+          "nodes": [
+            "model.saas.account_health"
+          ],
+          "timestamp": "2026-03-02T06:00:16Z"
+        },
+        "scores": {
+          "dense": 0.24016067811491484,
+          "bm25": 0.06456391008515538,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.06004016952872871
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:14Z INFO [model.saas.stg_subscriptions] OK OK\n2026-03-02T06:00:15Z INFO [model.saas.account_health] START model account_health\n2026-03-02T06:00:16Z WARN [model.saas.account_health] SKIP upstream failure\n2026-03-02T06:00:17Z INFO [model.saas.int_invoices_with_plan] START model int_invoices_with_plan",
+      "target_nodes": [
+        "model.saas.account_health"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "rb-schema_drift",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "rb-schema_drift",
+          "text": "Runbook: Source schema drift (dropped or renamed column)\n**Symptoms.** A column that downstream models select has disappeared from a raw table or\nbeen renamed. The alert is usually a `dbt_error`: a staging model fails to compile or run\nwith a \"column not found\" / binder error, and every model below it is skipped.\n\n**Confirm.** Call `get_failed_run` to find the first erroring model and its message, then\n`search_task_logs` for the missing column name. Call `inspect_schema_config_diff` to\ncompare the day-1 and day-2 column snapshots of the raw table: a removed column, or a\nremoved column plus a new one with a similar name, is the signature. Use `query_lineage`\nupstream from the failing model to find which source feeds it, and `run_readonly_sql`\nwith `sample_rows` on the source to see the new column set.\n\n**Usual root component.** The **source** node of the raw table whose schema changed.\n\n**Rule out.** A model SQL edit in the change log that references a wrong column name\n(that is a model fault, not drift); a config error pointing at the wrong schema; other\nsources feeding the same model whose schemas did not change in the diff.\n\n**Next action.** Contact the source owner to restore the column, or update the staging\nmodel to map the new column name, then re-run the affected models.",
+          "source": "runbook",
+          "nodes": [],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.23745724151091613,
+          "bm25": 0.2739554831729178,
+          "lineage": 0.5,
+          "incident_day": 0.5,
+          "final": 0.05936431037772903
+        },
+        "on_graph": false
+      },
+      "observation": "Runbook: Source schema drift (dropped or renamed column)\n**Symptoms.** A column that downstream models select has disappeared from a raw table or\nbeen renamed. The alert is usually a `dbt_error`: a staging model fails to compile or run\nwith a \"column not found\" / binder error, and every model below it is skipped.\n\n**Confirm.** Call `get_failed_run` to find the first erroring model and its message, then\n`search_task_logs` for the missing column name. Call `inspect_schema_config_diff` to\ncompare the day-1 and day-2 column snapshots of the raw table: a removed column, or a\nremoved column plus a new one with a similar name, is the signature. Use `query_lineage`\nupstream from the failing model to find which source feeds it, and `run_readonly_sql`\nwith `sample_rows` on the source to see the new column set.\n\n**Usual root component.** The **source** node of the raw table whose schema changed.\n\n**Rule out.** A model SQL edit in the change log that references a wrong column name\n(that is a model fault, not drift); a config error pointing at the wrong schema; other\nsources feeding the same model whose schemas did not change in the diff.\n\n**Next action.** Contact the source owner to restore the column, or update the staging\nmodel to map the new column name, then re-run the affected models.",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts dbt_error Runtime Error in model stg_accounts (models/staging/stg_accounts.sql) Binder Error: Referenced column \"industry\" not found in FROM clause! Candidate bindings: \"_loaded_at\" LINE 8: industry, ^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_accounts_account_id",
+          "text": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.2072967493419953,
+          "bm25": 0.21712730175046455,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.051824187335498824
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.saas.raw.accounts",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.saas.raw.accounts",
+      "model.saas.stg_accounts"
+    ],
+    "blast_radius": [
+      "model.saas.dim_accounts",
+      "model.saas.account_health",
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Staging model stg_accounts failed with Binder Error referencing missing column 'industry' in FROM clause.",
+        "evidence_id": "[log-saas-day2-dbt-0002]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Downstream nodes (dim_accounts, fct_invoices, account_health) were skipped due to upstream failure.",
+        "evidence_id": "[run-saas-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Runbook confirms schema drift is the cause when a column referenced in a staging model is missing or renamed from the source.",
+        "evidence_id": "[rb-schema_drift]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "model_sql_edit",
+        "reason": "Runbook states that a 'column not found' error in a staging model typically indicates upstream schema change, not a downstream model SQL edit referencing the wrong column name.",
+        "evidence_id": "[rb-schema_drift]"
+      }
+    ],
+    "recommended_next_action": "Inspect source.saas.raw.accounts schema for day-1 vs day-2 to find the new column name (or restoration of 'industry'), update stg_accounts.sql to reference the correct column or map it, and re-run.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2664,
+    "output_tokens": 4600,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 139.963,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

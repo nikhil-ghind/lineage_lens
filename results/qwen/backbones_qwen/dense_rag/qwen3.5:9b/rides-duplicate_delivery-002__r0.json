@@ -1,0 +1,363 @@
+{
+  "run_uid": "dense_rag-rides-duplicate_delivery-002-qwen3.5:9b-r0",
+  "incident_id": "rides-duplicate_delivery-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:27:51.011504Z",
+  "alert": {
+    "run_id": "rides-duplicate_delivery-002-day2",
+    "failing_node": "model.rides.stg_fares",
+    "signal": "test_failure",
+    "message": "unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:10Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"upstream_data_source\", \"fault_type\": \"duplicate_delivery\", \"causal_path\": [\"model.rides.stg_fares\"], \"blast_radius\": [\"model.rides.int_trip_fares\", \"model.rides.agg_daily_rides\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"Test unique_stg_fares_fare_id failed with 120 duplicate results on day 2 but passed on day 1, indicating new duplicates appeared in the source data delivery\", \"evidence_id\": \"[test-rides-day2-unique_stg_fares_fare_id]\", \"tool\": \"retrieve\"}, {\"claim\": \"Test unique_stg_fares_fare_id passed on day 1 showing historical uniqueness was maintained before this incident\", \"evidence_id\": \"[test-rides-day1-unique_stg_fares_fare_id]\", \"tool\": \"retrieve\"}, {\"claim\": \"Run summary indicates duplicate_delivery in run rides-duplicate_delivery-002-day2 and multiple downstream nodes did not build today\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"Data type changed would affect different tests, not just uniqueness on existing column - test passes on day 1 and fails only when duplicates appear in same schema\", \"evidence_id\": \"[test-rides-day2-not_null_stg_fares_fare_id]\"}, {\"component\": \"stale_incremental\", \"reason\": \"The issue appeared as new data arrival, not a stale incremental insert problem - would expect to see partial missing rows rather than duplicate fare IDs\", \"evidence_id\": \"[test-rides-day2-unique_stg_fares_fare_id]\"}], \"recommended_next_action\": \"Investigate the upstream source system for day 2 of 2026-03-02 to find why the same fare records were delivered twice. Check partitioning configuration, batch job scheduling, and source database logs around 2026-03-02T00:00Z\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-rides-day2-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: fail (Got 120 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:10Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: fail (Got 120 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.6688786872255645,
+          "bm25": 0.3058536752918364,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.16721967180639113
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.6643614712891449,
+          "bm25": 0.4196765390216596,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.16609036782228623
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.6555276590708204,
+          "bm25": 0.3058536752918364,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.1638819147677051
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0070",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0070",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:01:08Z INFO [test.rides.unique_stg_drivers_driver_id.4bdb9070a4] PASS\n2026-03-02T06:01:09Z INFO [test.rides.unique_stg_fares_fare_id.c1eb7cd3ba] START test unique_stg_fares_fare_id\n2026-03-02T06:01:10Z ERROR [test.rides.unique_stg_fares_fare_id.c1eb7cd3ba] FAIL Got 120 results, configured to fail if != 0\n2026-03-02T06:01:11Z INFO [test.rides.unique_stg_riders_rider_id.b919c634e2] START test unique_stg_riders_rider_id",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.5857165521287928,
+          "bm25": 0.7045202252310102,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.1464291380321982
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:01:08Z INFO [test.rides.unique_stg_drivers_driver_id.4bdb9070a4] PASS\n2026-03-02T06:01:09Z INFO [test.rides.unique_stg_fares_fare_id.c1eb7cd3ba] START test unique_stg_fares_fare_id\n2026-03-02T06:01:10Z ERROR [test.rides.unique_stg_fares_fare_id.c1eb7cd3ba] FAIL Got 120 results, configured to fail if != 0\n2026-03-02T06:01:11Z INFO [test.rides.unique_stg_riders_rider_id.b919c634e2] START test unique_stg_riders_rider_id",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_int_trip_fares_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_int_trip_fares_trip_id",
+          "text": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:04Z"
+        },
+        "scores": {
+          "dense": 0.530130973576125,
+          "bm25": 0.15871956626954406,
+          "lineage": 0.4,
+          "incident_day": 0.0,
+          "final": 0.13253274339403126
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-duplicate_delivery-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 15 skipped; failed tests: unique_stg_fares_fare_id on model.rides.stg_fares; skipped: model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trip_fares_trip_id.e90d7e528b, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_fares",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.5294137792965553,
+          "bm25": 0.281498797104785,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.13235344482413883
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-duplicate_delivery-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 15 skipped; failed tests: unique_stg_fares_fare_id on model.rides.stg_fares; skipped: model.rides.int_trip_fares, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trip_fares_trip_id.e90d7e528b, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.rides.stg_fares",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_int_trip_fares_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_fares test_failure unique_stg_fares_fare_id: Got 120 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_int_trip_fares_trip_id",
+          "text": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:04Z"
+        },
+        "scores": {
+          "dense": 0.5102837299139015,
+          "bm25": 0.15871956626954406,
+          "lineage": 0.4,
+          "incident_day": 1.0,
+          "final": 0.12757093247847537
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "upstream_data_source",
+    "fault_type": "duplicate_delivery",
+    "causal_path": [
+      "model.rides.stg_fares"
+    ],
+    "blast_radius": [
+      "model.rides.int_trip_fares",
+      "model.rides.agg_daily_rides",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Test unique_stg_fares_fare_id failed with 120 duplicate results on day 2 but passed on day 1, indicating new duplicates appeared in the source data delivery",
+        "evidence_id": "[test-rides-day2-unique_stg_fares_fare_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Test unique_stg_fares_fare_id passed on day 1 showing historical uniqueness was maintained before this incident",
+        "evidence_id": "[test-rides-day1-unique_stg_fares_fare_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Run summary indicates duplicate_delivery in run rides-duplicate_delivery-002-day2 and multiple downstream nodes did not build today",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Data type changed would affect different tests, not just uniqueness on existing column - test passes on day 1 and fails only when duplicates appear in same schema",
+        "evidence_id": "[test-rides-day2-not_null_stg_fares_fare_id]"
+      },
+      {
+        "component": "stale_incremental",
+        "reason": "The issue appeared as new data arrival, not a stale incremental insert problem - would expect to see partial missing rows rather than duplicate fare IDs",
+        "evidence_id": "[test-rides-day2-unique_stg_fares_fare_id]"
+      }
+    ],
+    "recommended_next_action": "Investigate the upstream source system for day 2 of 2026-03-02 to find why the same fare records were delivered twice. Check partitioning configuration, batch job scheduling, and source database logs around 2026-03-02T00:00Z",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2197,
+    "output_tokens": 1747,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 56.638,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

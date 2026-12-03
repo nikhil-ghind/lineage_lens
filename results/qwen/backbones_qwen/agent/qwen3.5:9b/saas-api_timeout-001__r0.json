@@ -1,0 +1,1850 @@
+{
+  "run_uid": "agent-saas-api_timeout-001-qwen3.5:9b-r0",
+  "incident_id": "saas-api_timeout-001",
+  "config": "agent",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T09:08:38.334642Z",
+  "alert": {
+    "run_id": "saas-api_timeout-001-day2",
+    "failing_node": "model.saas.fct_invoices",
+    "signal": "row_count",
+    "message": "fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": {
+        "thought": "Start with the failed run to see what fired.",
+        "action": {
+          "tool": "get_failed_run",
+          "args": {
+            "run_id": "saas-api_timeout-001-day2"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Start with the failed run to see what fired.\", \"tool\": \"get_failed_run\", \"args_json\": \"{\\\"run_id\\\":\\\"saas-api_timeout-001-day2\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_d6e791f519",
+        "tool": "get_failed_run",
+        "args": {
+          "run_id": "saas-api_timeout-001-day2"
+        },
+        "ok": true,
+        "data": {
+          "run_id": "saas-api_timeout-001-day2",
+          "day": 2,
+          "logical_date": "2026-03-02",
+          "status": "failed",
+          "started_at": "2026-03-02T06:00:00+00:00",
+          "finished_at": "2026-03-02T06:30:00+00:00",
+          "failing_nodes": [],
+          "skipped_nodes": [],
+          "failed_monitors": [
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 32.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "model.saas.stg_accounts",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_events",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_events_daily",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_account_usage",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.dim_accounts",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_invoices",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.account_health",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.daily_revenue",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.fct_invoices",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "model.saas.plan_revenue",
+              "status": "success",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "exposure.saas.revenue_dashboard",
+              "status": "no-op",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": null
+            },
+            {
+              "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            },
+            {
+              "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.account_health"
+            },
+            {
+              "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.daily_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.dim_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_events_daily"
+            },
+            {
+              "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.fct_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_account_usage"
+            },
+            {
+              "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.int_invoices_with_plan"
+            },
+            {
+              "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.plan_revenue"
+            },
+            {
+              "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_accounts"
+            },
+            {
+              "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_events"
+            },
+            {
+              "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_invoices"
+            },
+            {
+              "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+              "status": "pass",
+              "execution_time_s": 0.0,
+              "rows_affected": null,
+              "attached_node": "model.saas.stg_subscriptions"
+            }
+          ],
+          "monitors": [
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.accounts",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.accounts last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.subscriptions",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.subscriptions last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.invoices",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.invoices last loaded 1.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "source.saas.raw.events",
+              "passed": true,
+              "value": 1.5,
+              "threshold": 24.0,
+              "message": "raw.events last loaded 1.5h ago"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.daily_revenue",
+              "passed": true,
+              "value": 1.0,
+              "threshold": 0.3,
+              "message": "daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_events_daily",
+              "passed": true,
+              "value": 300.0,
+              "threshold": 0.3,
+              "message": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)"
+            },
+            {
+              "monitor": "row_count",
+              "node_id": "model.saas.fct_invoices",
+              "passed": false,
+              "value": 32.0,
+              "threshold": 0.3,
+              "message": "fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.customer_success_dashboard",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "customer_success_dashboard refreshed 0.5h ago"
+            },
+            {
+              "monitor": "freshness",
+              "node_id": "exposure.saas.revenue_dashboard",
+              "passed": true,
+              "value": 0.5,
+              "threshold": 24.0,
+              "message": "revenue_dashboard refreshed 0.5h ago"
+            }
+          ]
+        },
+        "observation": "Run saas-api_timeout-001-day2 (day 2, 2026-03-02): status=failed; 36 nodes: no-op=2, pass=22, success=12\nNo failing nodes.\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=32.0 threshold=0.3: <untrusted>fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)</untrusted>",
+        "target_nodes": [
+          "model.saas.fct_invoices"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 1,
+      "planner": {
+        "thought": "No model errored; fct_invoices lost rows. Walk upstream far enough to reach the extract tasks.",
+        "action": {
+          "tool": "query_lineage",
+          "args": {
+            "node": "model.saas.fct_invoices",
+            "direction": "up",
+            "depth": 4
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"No model errored; fct_invoices lost rows. Walk upstream far enough to reach the extract tasks.\", \"tool\": \"query_lineage\", \"args_json\": \"{\\\"node\\\":\\\"model.saas.fct_invoices\\\",\\\"direction\\\":\\\"up\\\",\\\"depth\\\":4}\"}",
+      "tool_result": {
+        "evidence_id": "ev_f522068451",
+        "tool": "query_lineage",
+        "args": {
+          "node": "model.saas.fct_invoices",
+          "direction": "up",
+          "depth": 4
+        },
+        "ok": true,
+        "data": {
+          "node": {
+            "node_id": "model.saas.fct_invoices",
+            "type": "model",
+            "name": "fct_invoices",
+            "columns": [
+              "account_id",
+              "invoice_id"
+            ],
+            "tests": [
+              "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+              "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b"
+            ],
+            "materialized": "table",
+            "path": "models/marts/fct_invoices.sql"
+          },
+          "direction": "up",
+          "depth": 4,
+          "upstream": [
+            {
+              "node_id": "model.saas.dim_accounts",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.int_account_usage",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.int_invoices_with_plan",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_accounts",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_events",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_invoices",
+              "type": "model"
+            },
+            {
+              "node_id": "model.saas.stg_subscriptions",
+              "type": "model"
+            },
+            {
+              "node_id": "source.saas.raw.accounts",
+              "type": "source"
+            },
+            {
+              "node_id": "source.saas.raw.events",
+              "type": "source"
+            },
+            {
+              "node_id": "source.saas.raw.invoices",
+              "type": "source"
+            },
+            {
+              "node_id": "source.saas.raw.subscriptions",
+              "type": "source"
+            },
+            {
+              "node_id": "task.saas.extract_accounts",
+              "type": "extract_task"
+            },
+            {
+              "node_id": "task.saas.extract_invoices",
+              "type": "extract_task"
+            },
+            {
+              "node_id": "task.saas.extract_subscriptions",
+              "type": "extract_task"
+            }
+          ],
+          "downstream": [],
+          "edges": [
+            {
+              "src": "model.saas.dim_accounts",
+              "dst": "model.saas.fct_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.int_account_usage",
+              "dst": "model.saas.dim_accounts",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.int_invoices_with_plan",
+              "dst": "model.saas.fct_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_accounts",
+              "dst": "model.saas.dim_accounts",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_events",
+              "dst": "model.saas.int_account_usage",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_invoices",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            },
+            {
+              "src": "model.saas.stg_subscriptions",
+              "dst": "model.saas.int_invoices_with_plan",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.accounts",
+              "dst": "model.saas.stg_accounts",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.events",
+              "dst": "model.saas.stg_events",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.invoices",
+              "dst": "model.saas.stg_invoices",
+              "type": "depends_on"
+            },
+            {
+              "src": "source.saas.raw.subscriptions",
+              "dst": "model.saas.stg_subscriptions",
+              "type": "depends_on"
+            },
+            {
+              "src": "task.saas.extract_accounts",
+              "dst": "source.saas.raw.accounts",
+              "type": "produces"
+            },
+            {
+              "src": "task.saas.extract_invoices",
+              "dst": "source.saas.raw.invoices",
+              "type": "produces"
+            },
+            {
+              "src": "task.saas.extract_subscriptions",
+              "dst": "source.saas.raw.subscriptions",
+              "type": "produces"
+            }
+          ],
+          "tests": [
+            "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b"
+          ],
+          "blast_radius": [
+            "exposure.saas.customer_success_dashboard"
+          ]
+        },
+        "observation": "model.saas.fct_invoices (model)\nUpstream (depth 4): model.saas.dim_accounts, model.saas.int_account_usage, model.saas.int_invoices_with_plan, model.saas.stg_accounts, model.saas.stg_events, model.saas.stg_invoices, model.saas.stg_subscriptions, source.saas.raw.accounts, source.saas.raw.events, source.saas.raw.invoices, source.saas.raw.subscriptions, task.saas.extract_accounts, task.saas.extract_invoices, task.saas.extract_subscriptions\nEdges: model.saas.dim_accounts -depends_on-> model.saas.fct_invoices; model.saas.int_account_usage -depends_on-> model.saas.dim_accounts; model.saas.int_invoices_with_plan -depends_on-> model.saas.fct_invoices; model.saas.stg_accounts -depends_on-> model.saas.dim_accounts; model.saas.stg_events -depends_on-> model.saas.int_account_usage; model.saas.stg_invoices -depends_on-> model.saas.int_invoices_with_plan; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan; source.saas.raw.accounts -depends_on-> model.saas.stg_accounts; source.saas.raw.events -depends_on-> model.saas.stg_events; source.saas.raw.invoices -depends_on-> model.saas.stg_invoices; source.saas.raw.subscriptions -depends_on-> model.saas.stg_subscriptions; task.saas.extract_accounts -produces-> source.saas.raw.accounts; task.saas.extract_invoices -produces-> source.saas.raw.invoices; task.saas.extract_subscriptions -produces-> source.saas.raw.subscriptions\nTests: test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b\nBlast radius: exposure.saas.customer_success_dashboard",
+        "target_nodes": [
+          "model.saas.dim_accounts",
+          "model.saas.fct_invoices",
+          "model.saas.int_account_usage",
+          "model.saas.int_invoices_with_plan",
+          "model.saas.stg_accounts",
+          "model.saas.stg_events",
+          "model.saas.stg_invoices",
+          "model.saas.stg_subscriptions",
+          "source.saas.raw.accounts",
+          "source.saas.raw.events",
+          "source.saas.raw.invoices",
+          "source.saas.raw.subscriptions",
+          "task.saas.extract_accounts",
+          "task.saas.extract_invoices",
+          "task.saas.extract_subscriptions"
+        ],
+        "latency_ms": 0
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 2,
+      "planner": {
+        "thought": "Search day-2 logs for extract_errors to confirm a partial load like before.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "extract_errors",
+            "day": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Search day-2 logs for extract_errors to confirm a partial load like before.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"extract_errors\\\",\\\"day\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_24a2fcb2af",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "extract_errors",
+          "node": null,
+          "day": 2,
+          "max_hits": 20
+        },
+        "ok": true,
+        "data": {
+          "query": "extract_errors",
+          "total_matches": 0,
+          "returned": 0,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": []
+        },
+        "observation": "0 matching log lines for 'extract_errors' on day 2.",
+        "target_nodes": [],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 3,
+      "planner": {
+        "thought": "Search for extraction errors with a broader query.",
+        "action": {
+          "tool": "search_task_logs",
+          "args": {
+            "query": "ERROR",
+            "day": 2
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Search for extraction errors with a broader query.\", \"tool\": \"search_task_logs\", \"args_json\": \"{\\\"query\\\":\\\"ERROR\\\",\\\"day\\\":2}\"}",
+      "tool_result": {
+        "evidence_id": "ev_8b9288eded",
+        "tool": "search_task_logs",
+        "args": {
+          "query": "ERROR",
+          "node": null,
+          "day": 2,
+          "max_hits": 20
+        },
+        "ok": true,
+        "data": {
+          "query": "ERROR",
+          "total_matches": 1,
+          "returned": 1,
+          "files_searched": [
+            "logs/extract_day2.log",
+            "logs/dbt_day2.log"
+          ],
+          "hits": [
+            {
+              "file": "logs/extract_day2.log",
+              "day": 2,
+              "line_no": 9,
+              "line": "2026-03-02T05:00:08Z ERROR [task.saas.extract_invoices] ReadTimeout after 3 retries; partial load of partition=2026-03-02: loaded 32 of 80 rows into raw.invoices",
+              "node": "task.saas.extract_invoices",
+              "level": "ERROR",
+              "context_before": [
+                "2026-03-02T05:00:06Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 2/3",
+                "2026-03-02T05:00:07Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 3/3"
+              ],
+              "context_after": [
+                "2026-03-02T05:00:09Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+                "2026-03-02T05:00:10Z WARN [task.saas.extract_events] slow response from https://api.example.com/v1/events?partition=2026-03-02 (8.4s); retry 1/3"
+              ]
+            }
+          ]
+        },
+        "observation": "1 matching log lines for 'ERROR' on day 2.\nlogs/extract_day2.log:9\n<untrusted>2026-03-02T05:00:06Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 2/3\n2026-03-02T05:00:07Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 3/3\n>> 2026-03-02T05:00:08Z ERROR [task.saas.extract_invoices] ReadTimeout after 3 retries; partial load of partition=2026-03-02: loaded 32 of 80 rows into raw.invoices\n2026-03-02T05:00:09Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:10Z WARN [task.saas.extract_events] slow response from https://api.example.com/v1/events?partition=2026-03-02 (8.4s); retry 1/3</untrusted>",
+        "target_nodes": [
+          "task.saas.extract_invoices"
+        ],
+        "latency_ms": 1
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 4,
+      "planner": {
+        "thought": "Confirm the drop on raw.invoices by day.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.invoices"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Confirm the drop on raw.invoices by day.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.invoices\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_52170cbb64",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.invoices",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.invoices",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"invoices\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 80
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 32
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.invoices: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"invoices\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 80\n2026-03-02 | 32</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.invoices"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 5,
+      "planner": {
+        "thought": "Check a neighbouring source that also feeds fct_invoices.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.accounts"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Check a neighbouring source that also feeds fct_invoices.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.accounts\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_11ce12d747",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.accounts",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.accounts",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 15
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 15
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.accounts: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 15\n2026-03-02 | 15</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.accounts"
+        ],
+        "latency_ms": 3
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 6,
+      "planner": {
+        "thought": "Confirm the drop on raw.invoices by day.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.accounts"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Confirm the drop on raw.invoices by day.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.accounts\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_11ce12d747",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.accounts",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.accounts",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 15
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 15
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.accounts: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 15\n2026-03-02 | 15</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.accounts"
+        ],
+        "latency_ms": 2
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 7,
+      "planner": {
+        "thought": "Confirm the drop on raw.invoices by day.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.accounts"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Confirm the drop on raw.invoices by day.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.accounts\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_11ce12d747",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.accounts",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.accounts",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 15
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 15
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.accounts: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 15\n2026-03-02 | 15</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.accounts"
+        ],
+        "latency_ms": 1
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 8,
+      "planner": {
+        "thought": "Confirm the drop on raw.invoices by day.",
+        "action": {
+          "tool": "run_readonly_sql",
+          "args": {
+            "template": "row_count_by_day",
+            "table": "raw.invoices"
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"Confirm the drop on raw.invoices by day.\", \"tool\": \"run_readonly_sql\", \"args_json\": \"{\\\"template\\\":\\\"row_count_by_day\\\",\\\"table\\\":\\\"raw.invoices\\\"}\"}",
+      "tool_result": {
+        "evidence_id": "ev_52170cbb64",
+        "tool": "run_readonly_sql",
+        "args": {
+          "template": "row_count_by_day",
+          "table": "raw.invoices",
+          "column": null,
+          "params": {
+            "day_column": null,
+            "by_day": false,
+            "day": null,
+            "value": null,
+            "is_null": false,
+            "limit": 20
+          }
+        },
+        "ok": true,
+        "data": {
+          "template": "row_count_by_day",
+          "table": "raw.invoices",
+          "column": null,
+          "day_column": "_loaded_at",
+          "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"invoices\" GROUP BY 1 ORDER BY 1",
+          "binds": [],
+          "columns": [
+            "day",
+            "row_count"
+          ],
+          "rows": [
+            {
+              "day": "2026-03-01",
+              "row_count": 80
+            },
+            {
+              "day": "2026-03-02",
+              "row_count": 32
+            }
+          ],
+          "truncated": false
+        },
+        "observation": "row_count_by_day on raw.invoices: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"invoices\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 80\n2026-03-02 | 32</untrusted>",
+        "target_nodes": [
+          "source.saas.raw.invoices"
+        ],
+        "latency_ms": 1
+      },
+      "critic": null,
+      "error": null
+    },
+    {
+      "index": 9,
+      "planner": {
+        "thought": "All evidence confirmed: partial load due to ReadTimeout on extract_invoices. Ready to finalize.",
+        "action": {
+          "finalize": {
+            "root_cause_component": "task.saas.extract_invoices",
+            "fault_type": "api_timeout",
+            "causal_path": [
+              "task.saas.extract_invoices",
+              "source.saas.raw.invoices",
+              "model.saas.stg_invoices",
+              "model.saas.int_invoices_with_plan",
+              "model.saas.fct_invoices"
+            ],
+            "blast_radius": [
+              "exposure.saas.customer_success_dashboard"
+            ],
+            "evidence": [
+              {
+                "claim": "no node failed, but the row_count monitor on fct_invoices fired: 32 rows on day 2 vs 80 on day 1",
+                "evidence_id": "ev_d6e791f519",
+                "tool": "get_failed_run",
+                "reproducible": true
+              },
+              {
+                "claim": "fct_invoices depends on int_invoices_with_plan <- stg_invoices <- raw.invoices, which extract_invoices produces",
+                "evidence_id": "ev_f522068451",
+                "tool": "query_lineage",
+                "reproducible": true
+              },
+              {
+                "claim": "extract_invoices hit ReadTimeout after 3 retries and loaded only 32 of 80 rows into raw.invoices",
+                "evidence_id": "ev_8b9288eded",
+                "tool": "search_task_logs",
+                "reproducible": true
+              },
+              {
+                "claim": "fct_invoices has 80 rows for day 1 and 32 for day 2",
+                "evidence_id": "ev_52170cbb64",
+                "tool": "run_readonly_sql",
+                "reproducible": true
+              }
+            ],
+            "alternatives_ruled_out": [
+              {
+                "component": "source.saas.raw.accounts",
+                "reason": "raw.accounts has 15 rows on both days, so accounts are complete",
+                "evidence_id": "ev_11ce12d747"
+              }
+            ],
+            "recommended_next_action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2",
+            "confidence": 0.9,
+            "abstain": false
+          }
+        }
+      },
+      "raw_llm_text": "{\"thought\": \"All evidence confirmed: partial load due to ReadTimeout on extract_invoices. Ready to finalize.\", \"tool\": \"finalize\", \"args_json\": \"{}\"}\n{\"root_cause_component\": \"task.saas.extract_invoices\", \"fault_type\": \"api_timeout\", \"causal_path\": [\"task.saas.extract_invoices\", \"source.saas.raw.invoices\", \"model.saas.stg_invoices\", \"model.saas.int_invoices_with_plan\", \"model.saas.fct_invoices\"], \"blast_radius\": [\"exposure.saas.customer_success_dashboard\"], \"evidence\": [{\"claim\": \"no node failed, but the row_count monitor on fct_invoices fired: 32 rows on day 2 vs 80 on day 1\", \"evidence_id\": \"ev_d6e791f519\", \"tool\": \"get_failed_run\", \"reproducible\": true}, {\"claim\": \"fct_invoices depends on int_invoices_with_plan <- stg_invoices <- raw.invoices, which extract_invoices produces\", \"evidence_id\": \"ev_f522068451\", \"tool\": \"query_lineage\", \"reproducible\": true}, {\"claim\": \"extract_invoices hit ReadTimeout after 3 retries and loaded only 32 of 80 rows into raw.invoices\", \"evidence_id\": \"ev_8b9288eded\", \"tool\": \"search_task_logs\", \"reproducible\": true}, {\"claim\": \"fct_invoices has 80 rows for day 1 and 32 for day 2\", \"evidence_id\": \"ev_52170cbb64\", \"tool\": \"run_readonly_sql\", \"reproducible\": true}], \"alternatives_ruled_out\": [{\"component\": \"source.saas.raw.accounts\", \"reason\": \"raw.accounts has 15 rows on both days, so accounts are complete\", \"evidence_id\": \"ev_11ce12d747\"}], \"recommended_next_action\": \"re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2\", \"confidence\": 0.9, \"abstain\": false}",
+      "tool_result": null,
+      "critic": {
+        "conditions": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true
+        },
+        "missing": [],
+        "passed": true
+      },
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "ev_d6e791f519",
+      "tool": "get_failed_run",
+      "args": {
+        "run_id": "saas-api_timeout-001-day2"
+      },
+      "ok": true,
+      "data": {
+        "run_id": "saas-api_timeout-001-day2",
+        "day": 2,
+        "logical_date": "2026-03-02",
+        "status": "failed",
+        "started_at": "2026-03-02T06:00:00+00:00",
+        "finished_at": "2026-03-02T06:30:00+00:00",
+        "failing_nodes": [],
+        "skipped_nodes": [],
+        "failed_monitors": [
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 32.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "model.saas.stg_accounts",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_events",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_events_daily",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_account_usage",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.dim_accounts",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_invoices",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.account_health",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.daily_revenue",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.fct_invoices",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "model.saas.plan_revenue",
+            "status": "success",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "exposure.saas.revenue_dashboard",
+            "status": "no-op",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": null
+          },
+          {
+            "node_id": "test.saas.not_null_daily_revenue_invoice_date.60e371e997",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.not_null_dim_accounts_account_id.cc26245841",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_events_daily_event_id.3d5e16e57b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_accounts_account_id.182dfbc108",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_events_event_id.715b3f7012",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_invoices_invoice_id.1cc96ab5fe",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.not_null_stg_subscriptions_subscription_id.68a3edda91",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          },
+          {
+            "node_id": "test.saas.relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_.657f9ddf2d",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_account_health_account_id.48efed53ba",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.account_health"
+          },
+          {
+            "node_id": "test.saas.unique_daily_revenue_invoice_date.888117395a",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.daily_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_dim_accounts_account_id.bfd6344edc",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.dim_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_fct_events_daily_event_id.e17b8b88e8",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_events_daily"
+          },
+          {
+            "node_id": "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.fct_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_int_account_usage_account_id.4906c61de0",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_account_usage"
+          },
+          {
+            "node_id": "test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.int_invoices_with_plan"
+          },
+          {
+            "node_id": "test.saas.unique_plan_revenue_plan.07213363a5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.plan_revenue"
+          },
+          {
+            "node_id": "test.saas.unique_stg_accounts_account_id.cdf6252c79",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_accounts"
+          },
+          {
+            "node_id": "test.saas.unique_stg_events_event_id.66ebb17438",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_events"
+          },
+          {
+            "node_id": "test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_invoices"
+          },
+          {
+            "node_id": "test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e",
+            "status": "pass",
+            "execution_time_s": 0.0,
+            "rows_affected": null,
+            "attached_node": "model.saas.stg_subscriptions"
+          }
+        ],
+        "monitors": [
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.accounts",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.accounts last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.subscriptions",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.subscriptions last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.invoices",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.invoices last loaded 1.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "source.saas.raw.events",
+            "passed": true,
+            "value": 1.5,
+            "threshold": 24.0,
+            "message": "raw.events last loaded 1.5h ago"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.daily_revenue",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 0.3,
+            "message": "daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_events_daily",
+            "passed": true,
+            "value": 300.0,
+            "threshold": 0.3,
+            "message": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)"
+          },
+          {
+            "monitor": "row_count",
+            "node_id": "model.saas.fct_invoices",
+            "passed": false,
+            "value": 32.0,
+            "threshold": 0.3,
+            "message": "fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.customer_success_dashboard",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "customer_success_dashboard refreshed 0.5h ago"
+          },
+          {
+            "monitor": "freshness",
+            "node_id": "exposure.saas.revenue_dashboard",
+            "passed": true,
+            "value": 0.5,
+            "threshold": 24.0,
+            "message": "revenue_dashboard refreshed 0.5h ago"
+          }
+        ]
+      },
+      "observation": "Run saas-api_timeout-001-day2 (day 2, 2026-03-02): status=failed; 36 nodes: no-op=2, pass=22, success=12\nNo failing nodes.\n- MONITOR row_count FAILED on model.saas.fct_invoices: value=32.0 threshold=0.3: <untrusted>fct_invoices has 32 rows for 2026-03-02 (day-1: 80, change 60%)</untrusted>",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_f522068451",
+      "tool": "query_lineage",
+      "args": {
+        "node": "model.saas.fct_invoices",
+        "direction": "up",
+        "depth": 4
+      },
+      "ok": true,
+      "data": {
+        "node": {
+          "node_id": "model.saas.fct_invoices",
+          "type": "model",
+          "name": "fct_invoices",
+          "columns": [
+            "account_id",
+            "invoice_id"
+          ],
+          "tests": [
+            "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+            "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b"
+          ],
+          "materialized": "table",
+          "path": "models/marts/fct_invoices.sql"
+        },
+        "direction": "up",
+        "depth": 4,
+        "upstream": [
+          {
+            "node_id": "model.saas.dim_accounts",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.int_account_usage",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.int_invoices_with_plan",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_accounts",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_events",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_invoices",
+            "type": "model"
+          },
+          {
+            "node_id": "model.saas.stg_subscriptions",
+            "type": "model"
+          },
+          {
+            "node_id": "source.saas.raw.accounts",
+            "type": "source"
+          },
+          {
+            "node_id": "source.saas.raw.events",
+            "type": "source"
+          },
+          {
+            "node_id": "source.saas.raw.invoices",
+            "type": "source"
+          },
+          {
+            "node_id": "source.saas.raw.subscriptions",
+            "type": "source"
+          },
+          {
+            "node_id": "task.saas.extract_accounts",
+            "type": "extract_task"
+          },
+          {
+            "node_id": "task.saas.extract_invoices",
+            "type": "extract_task"
+          },
+          {
+            "node_id": "task.saas.extract_subscriptions",
+            "type": "extract_task"
+          }
+        ],
+        "downstream": [],
+        "edges": [
+          {
+            "src": "model.saas.dim_accounts",
+            "dst": "model.saas.fct_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.int_account_usage",
+            "dst": "model.saas.dim_accounts",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.int_invoices_with_plan",
+            "dst": "model.saas.fct_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_accounts",
+            "dst": "model.saas.dim_accounts",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_events",
+            "dst": "model.saas.int_account_usage",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_invoices",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          },
+          {
+            "src": "model.saas.stg_subscriptions",
+            "dst": "model.saas.int_invoices_with_plan",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.accounts",
+            "dst": "model.saas.stg_accounts",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.events",
+            "dst": "model.saas.stg_events",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.invoices",
+            "dst": "model.saas.stg_invoices",
+            "type": "depends_on"
+          },
+          {
+            "src": "source.saas.raw.subscriptions",
+            "dst": "model.saas.stg_subscriptions",
+            "type": "depends_on"
+          },
+          {
+            "src": "task.saas.extract_accounts",
+            "dst": "source.saas.raw.accounts",
+            "type": "produces"
+          },
+          {
+            "src": "task.saas.extract_invoices",
+            "dst": "source.saas.raw.invoices",
+            "type": "produces"
+          },
+          {
+            "src": "task.saas.extract_subscriptions",
+            "dst": "source.saas.raw.subscriptions",
+            "type": "produces"
+          }
+        ],
+        "tests": [
+          "test.saas.not_null_fct_invoices_account_id.edb1de1fb6",
+          "test.saas.unique_fct_invoices_invoice_id.d277b7dc5b"
+        ],
+        "blast_radius": [
+          "exposure.saas.customer_success_dashboard"
+        ]
+      },
+      "observation": "model.saas.fct_invoices (model)\nUpstream (depth 4): model.saas.dim_accounts, model.saas.int_account_usage, model.saas.int_invoices_with_plan, model.saas.stg_accounts, model.saas.stg_events, model.saas.stg_invoices, model.saas.stg_subscriptions, source.saas.raw.accounts, source.saas.raw.events, source.saas.raw.invoices, source.saas.raw.subscriptions, task.saas.extract_accounts, task.saas.extract_invoices, task.saas.extract_subscriptions\nEdges: model.saas.dim_accounts -depends_on-> model.saas.fct_invoices; model.saas.int_account_usage -depends_on-> model.saas.dim_accounts; model.saas.int_invoices_with_plan -depends_on-> model.saas.fct_invoices; model.saas.stg_accounts -depends_on-> model.saas.dim_accounts; model.saas.stg_events -depends_on-> model.saas.int_account_usage; model.saas.stg_invoices -depends_on-> model.saas.int_invoices_with_plan; model.saas.stg_subscriptions -depends_on-> model.saas.int_invoices_with_plan; source.saas.raw.accounts -depends_on-> model.saas.stg_accounts; source.saas.raw.events -depends_on-> model.saas.stg_events; source.saas.raw.invoices -depends_on-> model.saas.stg_invoices; source.saas.raw.subscriptions -depends_on-> model.saas.stg_subscriptions; task.saas.extract_accounts -produces-> source.saas.raw.accounts; task.saas.extract_invoices -produces-> source.saas.raw.invoices; task.saas.extract_subscriptions -produces-> source.saas.raw.subscriptions\nTests: test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b\nBlast radius: exposure.saas.customer_success_dashboard",
+      "target_nodes": [
+        "model.saas.dim_accounts",
+        "model.saas.fct_invoices",
+        "model.saas.int_account_usage",
+        "model.saas.int_invoices_with_plan",
+        "model.saas.stg_accounts",
+        "model.saas.stg_events",
+        "model.saas.stg_invoices",
+        "model.saas.stg_subscriptions",
+        "source.saas.raw.accounts",
+        "source.saas.raw.events",
+        "source.saas.raw.invoices",
+        "source.saas.raw.subscriptions",
+        "task.saas.extract_accounts",
+        "task.saas.extract_invoices",
+        "task.saas.extract_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "ev_24a2fcb2af",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "extract_errors",
+        "node": null,
+        "day": 2,
+        "max_hits": 20
+      },
+      "ok": true,
+      "data": {
+        "query": "extract_errors",
+        "total_matches": 0,
+        "returned": 0,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": []
+      },
+      "observation": "0 matching log lines for 'extract_errors' on day 2.",
+      "target_nodes": [],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_8b9288eded",
+      "tool": "search_task_logs",
+      "args": {
+        "query": "ERROR",
+        "node": null,
+        "day": 2,
+        "max_hits": 20
+      },
+      "ok": true,
+      "data": {
+        "query": "ERROR",
+        "total_matches": 1,
+        "returned": 1,
+        "files_searched": [
+          "logs/extract_day2.log",
+          "logs/dbt_day2.log"
+        ],
+        "hits": [
+          {
+            "file": "logs/extract_day2.log",
+            "day": 2,
+            "line_no": 9,
+            "line": "2026-03-02T05:00:08Z ERROR [task.saas.extract_invoices] ReadTimeout after 3 retries; partial load of partition=2026-03-02: loaded 32 of 80 rows into raw.invoices",
+            "node": "task.saas.extract_invoices",
+            "level": "ERROR",
+            "context_before": [
+              "2026-03-02T05:00:06Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 2/3",
+              "2026-03-02T05:00:07Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 3/3"
+            ],
+            "context_after": [
+              "2026-03-02T05:00:09Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02",
+              "2026-03-02T05:00:10Z WARN [task.saas.extract_events] slow response from https://api.example.com/v1/events?partition=2026-03-02 (8.4s); retry 1/3"
+            ]
+          }
+        ]
+      },
+      "observation": "1 matching log lines for 'ERROR' on day 2.\nlogs/extract_day2.log:9\n<untrusted>2026-03-02T05:00:06Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 2/3\n2026-03-02T05:00:07Z WARN [task.saas.extract_invoices] ReadTimeout: GET https://api.example.com/v1/invoices?partition=2026-03-02 page 4 timed out (read timeout=30s), retry 3/3\n>> 2026-03-02T05:00:08Z ERROR [task.saas.extract_invoices] ReadTimeout after 3 retries; partial load of partition=2026-03-02: loaded 32 of 80 rows into raw.invoices\n2026-03-02T05:00:09Z INFO [task.saas.extract_events] START extract raw.events partition=2026-03-02\n2026-03-02T05:00:10Z WARN [task.saas.extract_events] slow response from https://api.example.com/v1/events?partition=2026-03-02 (8.4s); retry 1/3</untrusted>",
+      "target_nodes": [
+        "task.saas.extract_invoices"
+      ],
+      "latency_ms": 1
+    },
+    {
+      "evidence_id": "ev_52170cbb64",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "row_count_by_day",
+        "table": "raw.invoices",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "row_count_by_day",
+        "table": "raw.invoices",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"invoices\" GROUP BY 1 ORDER BY 1",
+        "binds": [],
+        "columns": [
+          "day",
+          "row_count"
+        ],
+        "rows": [
+          {
+            "day": "2026-03-01",
+            "row_count": 80
+          },
+          {
+            "day": "2026-03-02",
+            "row_count": 32
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "row_count_by_day on raw.invoices: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"invoices\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 80\n2026-03-02 | 32</untrusted>",
+      "target_nodes": [
+        "source.saas.raw.invoices"
+      ],
+      "latency_ms": 3
+    },
+    {
+      "evidence_id": "ev_11ce12d747",
+      "tool": "run_readonly_sql",
+      "args": {
+        "template": "row_count_by_day",
+        "table": "raw.accounts",
+        "column": null,
+        "params": {
+          "day_column": null,
+          "by_day": false,
+          "day": null,
+          "value": null,
+          "is_null": false,
+          "limit": 20
+        }
+      },
+      "ok": true,
+      "data": {
+        "template": "row_count_by_day",
+        "table": "raw.accounts",
+        "column": null,
+        "day_column": "_loaded_at",
+        "sql": "SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1",
+        "binds": [],
+        "columns": [
+          "day",
+          "row_count"
+        ],
+        "rows": [
+          {
+            "day": "2026-03-01",
+            "row_count": 15
+          },
+          {
+            "day": "2026-03-02",
+            "row_count": 15
+          }
+        ],
+        "truncated": false
+      },
+      "observation": "row_count_by_day on raw.accounts: 2 row(s)\nSQL: SELECT CAST(\"_loaded_at\" AS DATE) AS day, COUNT(*) AS row_count FROM \"raw\".\"accounts\" GROUP BY 1 ORDER BY 1\nday | row_count\n<untrusted>2026-03-01 | 15\n2026-03-02 | 15</untrusted>",
+      "target_nodes": [
+        "source.saas.raw.accounts"
+      ],
+      "latency_ms": 3
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.saas.extract_invoices",
+    "fault_type": "api_timeout",
+    "causal_path": [
+      "task.saas.extract_invoices",
+      "source.saas.raw.invoices",
+      "model.saas.stg_invoices",
+      "model.saas.int_invoices_with_plan",
+      "model.saas.fct_invoices"
+    ],
+    "blast_radius": [
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "no node failed, but the row_count monitor on fct_invoices fired: 32 rows on day 2 vs 80 on day 1",
+        "evidence_id": "ev_d6e791f519",
+        "tool": "get_failed_run",
+        "reproducible": true
+      },
+      {
+        "claim": "fct_invoices depends on int_invoices_with_plan <- stg_invoices <- raw.invoices, which extract_invoices produces",
+        "evidence_id": "ev_f522068451",
+        "tool": "query_lineage",
+        "reproducible": true
+      },
+      {
+        "claim": "extract_invoices hit ReadTimeout after 3 retries and loaded only 32 of 80 rows into raw.invoices",
+        "evidence_id": "ev_8b9288eded",
+        "tool": "search_task_logs",
+        "reproducible": true
+      },
+      {
+        "claim": "fct_invoices has 80 rows for day 1 and 32 for day 2",
+        "evidence_id": "ev_52170cbb64",
+        "tool": "run_readonly_sql",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "source.saas.raw.accounts",
+        "reason": "raw.accounts has 15 rows on both days, so accounts are complete",
+        "evidence_id": "ev_11ce12d747"
+      }
+    ],
+    "recommended_next_action": "re-run the extract (raise the read timeout or page size) to load the full day-2 partition, then re-run day 2",
+    "confidence": 0.9,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 85097,
+    "output_tokens": 2266,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 77.68,
+    "n_llm_calls": 11,
+    "n_tool_calls": 9,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 3,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

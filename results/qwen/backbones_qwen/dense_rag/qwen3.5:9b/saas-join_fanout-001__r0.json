@@ -1,0 +1,349 @@
+{
+  "run_uid": "dense_rag-saas-join_fanout-001-qwen3.5:9b-r0",
+  "incident_id": "saas-join_fanout-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:00:42.174165Z",
+  "alert": {
+    "run_id": "saas-join_fanout-001-day2",
+    "failing_node": "model.saas.stg_accounts",
+    "signal": "test_failure",
+    "message": "unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:06Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.saas.stg_accounts\", \"fault_type\": \"duplicate_delivery\", \"causal_path\": [\"source_delivered_duplicates\"], \"blast_radius\": [\"model.saas.stg_accounts\"], \"evidence\": [{\"claim\": \"unique_stg_accounts_account_id test failed on day 2 with 4 duplicate account IDs, while passing on day 1\", \"evidence_id\": \"[test-saas-day2-unique_stg_accounts_account_id]\", \"tool\": \"retrieve\"}, {\"claim\": \"Day 1 unique test passed with 0 duplicates\", \"evidence_id\": \"[test-saas-day1-unique_stg_accounts_account_id]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"not_null tests pass on both days, indicating account_id column structure unchanged\", \"evidence_id\": \"[test-saas-day2-not_null_stg_accounts_account_id]\"}, {\"component\": \"join_fanout\", \"reason\": \"stg_accounts is a staging model typically ingesting source data directly, not joining multiple dimensions; duplicates appear as raw source duplication not multiplicative expansion\", \"evidence_id\": \"[run-saas-day2]\"}], \"recommended_next_action\": \"Inspect upstream source for account_id uniqueness violation on 2026-03-02 and add deduplication logic if necessary in the staging transformation\", \"confidence\": 0.85, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-saas-day2-unique_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_stg_accounts_account_id",
+          "text": "test unique_stg_accounts_account_id on model.saas.stg_accounts: fail (Got 4 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:01:06Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_accounts_account_id on model.saas.stg_accounts: fail (Got 4 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_stg_accounts_account_id",
+          "text": "test unique_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-01T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.6038338215144501,
+          "bm25": 0.36886733505095554,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.15095845537861252
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_accounts_account_id",
+          "text": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-01T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.5779973328860322,
+          "bm25": 0.25658133848826103,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.14449933322150804
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_accounts_account_id",
+          "text": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:40Z"
+        },
+        "scores": {
+          "dense": 0.5775934694747918,
+          "bm25": 0.25658133848826103,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.14439836736869796
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_accounts_account_id on model.saas.stg_accounts: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0066",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0066",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:01:04Z INFO [test.saas.unique_plan_revenue_plan.07213363a5] PASS\n2026-03-02T06:01:05Z INFO [test.saas.unique_stg_accounts_account_id.cdf6252c79] START test unique_stg_accounts_account_id\n2026-03-02T06:01:06Z ERROR [test.saas.unique_stg_accounts_account_id.cdf6252c79] FAIL Got 4 results, configured to fail if != 0\n2026-03-02T06:01:07Z INFO [test.saas.unique_stg_events_event_id.66ebb17438] START test unique_stg_events_event_id",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_accounts"
+          ],
+          "timestamp": "2026-03-02T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.4997889140570584,
+          "bm25": 0.6782677501639199,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.1249472285142646
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:01:04Z INFO [test.saas.unique_plan_revenue_plan.07213363a5] PASS\n2026-03-02T06:01:05Z INFO [test.saas.unique_stg_accounts_account_id.cdf6252c79] START test unique_stg_accounts_account_id\n2026-03-02T06:01:06Z ERROR [test.saas.unique_stg_accounts_account_id.cdf6252c79] FAIL Got 4 results, configured to fail if != 0\n2026-03-02T06:01:07Z INFO [test.saas.unique_stg_events_event_id.66ebb17438] START test unique_stg_events_event_id",
+      "target_nodes": [
+        "model.saas.stg_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_dim_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_dim_accounts_account_id",
+          "text": "test unique_dim_accounts_account_id on model.saas.dim_accounts: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.dim_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:54Z"
+        },
+        "scores": {
+          "dense": 0.49582162914730704,
+          "bm25": 0.1856499840883011,
+          "lineage": 0.37499999999999994,
+          "incident_day": 1.0,
+          "final": 0.12395540728682676
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_dim_accounts_account_id on model.saas.dim_accounts: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.dim_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-join_fanout-001-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 9 skipped; failed tests: unique_stg_accounts_account_id on model.saas.stg_accounts; skipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_accounts",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.4694303668129819,
+          "bm25": 0.3322181607292597,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.11735759170324547
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-join_fanout-001-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 9 skipped; failed tests: unique_stg_accounts_account_id on model.saas.stg_accounts; skipped: model.saas.dim_accounts, model.saas.account_health, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, test.saas.not_null_dim_accounts_account_id.cc26245841, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_dim_accounts_account_id.bfd6344edc, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.saas.stg_accounts",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_dim_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_accounts test_failure unique_stg_accounts_account_id: Got 4 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_dim_accounts_account_id",
+          "text": "test not_null_dim_accounts_account_id on model.saas.dim_accounts: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.dim_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.42372433683608557,
+          "bm25": 0.15937211296612075,
+          "lineage": 0.37499999999999994,
+          "incident_day": 1.0,
+          "final": 0.10593108420902139
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_accounts_account_id on model.saas.dim_accounts: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.dim_accounts"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.stg_accounts",
+    "fault_type": "duplicate_delivery",
+    "causal_path": [
+      "source_delivered_duplicates"
+    ],
+    "blast_radius": [
+      "model.saas.stg_accounts"
+    ],
+    "evidence": [
+      {
+        "claim": "unique_stg_accounts_account_id test failed on day 2 with 4 duplicate account IDs, while passing on day 1",
+        "evidence_id": "[test-saas-day2-unique_stg_accounts_account_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Day 1 unique test passed with 0 duplicates",
+        "evidence_id": "[test-saas-day1-unique_stg_accounts_account_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "not_null tests pass on both days, indicating account_id column structure unchanged",
+        "evidence_id": "[test-saas-day2-not_null_stg_accounts_account_id]"
+      },
+      {
+        "component": "join_fanout",
+        "reason": "stg_accounts is a staging model typically ingesting source data directly, not joining multiple dimensions; duplicates appear as raw source duplication not multiplicative expansion",
+        "evidence_id": "[run-saas-day2]"
+      }
+    ],
+    "recommended_next_action": "Inspect upstream source for account_id uniqueness violation on 2026-03-02 and add deduplication logic if necessary in the staging transformation",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1933,
+    "output_tokens": 750,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 28.224,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

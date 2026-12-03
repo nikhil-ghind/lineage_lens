@@ -1,0 +1,354 @@
+{
+  "run_uid": "dense_rag-saas-upstream_dependency_failure-002-qwen3.5:9b-r0",
+  "incident_id": "saas-upstream_dependency_failure-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:22:25.835406Z",
+  "alert": {
+    "run_id": "saas-upstream_dependency_failure-002-day2",
+    "failing_node": "exposure.saas.customer_success_dashboard",
+    "signal": "freshness",
+    "message": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.saas.daily_revenue\", \"fault_type\": \"upstream_dependency_failure\", \"causal_path\": [\"model.saas.daily_revenue\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\"], \"blast_radius\": [\"exposure.saas.customer_success_dashboard\", \"exposure.saas.revenue_dashboard\"], \"evidence\": [{\"claim\": \"daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\", \"evidence_id\": \"log-saas-day2-dbt-0079\", \"tool\": \"retrieve\"}, {\"claim\": \"fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\", \"evidence_id\": \"log-saas-day2-dbt-0080\", \"tool\": \"retrieve\"}, {\"claim\": \"customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\", \"evidence_id\": \"ALERT\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"fct_events_daily\", \"reason\": \"fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%) - OK\", \"evidence_id\": \"log-saas-day2-dbt-0080\"}, {\"component\": \"plan_revenue\", \"reason\": \"Skipped due to upstream failure from fct_invoices daily_revenue chain\", \"evidence_id\": \"log-saas-day2-dbt-0026\"}], \"recommended_next_action\": \"Investigate upstream source for daily_revenue on 2026-03-02 to determine why no data was generated, then re-run the affected models.\", \"confidence\": 0.85, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0081",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0081",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:21Z WARN [exposure.saas.revenue_dashboard] MONITOR freshness FAILED: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:01:21Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 0.2,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:21Z WARN [exposure.saas.revenue_dashboard] MONITOR freshness FAILED: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0080",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0080",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:21Z WARN [exposure.saas.revenue_dashboard] MONITOR freshness FAILED: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:01:20Z"
+        },
+        "scores": {
+          "dense": 0.8115415118661183,
+          "bm25": 0.8962281648309969,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.20288537796652958
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today\n2026-03-02T06:01:21Z WARN [exposure.saas.revenue_dashboard] MONITOR freshness FAILED: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0079",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0079",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:17Z WARN [model.saas.daily_revenue] MONITOR row_count FAILED: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:01:19Z"
+        },
+        "scores": {
+          "dense": 0.7458213346618441,
+          "bm25": 0.6726556165112483,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.18645533366546102
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:17Z WARN [model.saas.daily_revenue] MONITOR row_count FAILED: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)\n2026-03-02T06:01:20Z WARN [exposure.saas.customer_success_dashboard] MONITOR freshness FAILED: customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0022",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0022",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:20Z WARN [model.saas.daily_revenue] SKIP upstream failure\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:22Z"
+        },
+        "scores": {
+          "dense": 0.5475142922887545,
+          "bm25": 0.38735792503762684,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.13687857307218862
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:20Z WARN [model.saas.daily_revenue] SKIP upstream failure\n2026-03-02T06:00:21Z INFO [model.saas.fct_invoices] START model fct_invoices\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0024",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0024",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.customer_success_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:24Z"
+        },
+        "scores": {
+          "dense": 0.5418964193506829,
+          "bm25": 0.44650088611956845,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.13547410483767072
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:22Z WARN [model.saas.fct_invoices] SKIP upstream failure\n2026-03-02T06:00:23Z INFO [exposure.saas.customer_success_dashboard] START exposure customer_success_dashboard\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue",
+      "target_nodes": [
+        "exposure.saas.customer_success_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0026",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0026",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue\n2026-03-02T06:00:26Z WARN [model.saas.plan_revenue] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard",
+          "source": "log",
+          "nodes": [
+            "model.saas.plan_revenue"
+          ],
+          "timestamp": "2026-03-02T06:00:26Z"
+        },
+        "scores": {
+          "dense": 0.45760129336183974,
+          "bm25": 0.31619671215477974,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.11440032334045994
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:24Z WARN [exposure.saas.customer_success_dashboard] SKIP upstream failure\n2026-03-02T06:00:25Z INFO [model.saas.plan_revenue] START model plan_revenue\n2026-03-02T06:00:26Z WARN [model.saas.plan_revenue] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard",
+      "target_nodes": [
+        "model.saas.plan_revenue"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "cc-shop-upstream_dependency_failure-002",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "cc-shop-upstream_dependency_failure-002",
+          "text": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.customer_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.fct_orders -> exposure.shop.customer_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+          "source": "case_card",
+          "nodes": [
+            "model.shop.int_orders_enriched"
+          ],
+          "timestamp": null
+        },
+        "scores": {
+          "dense": 0.4413478873774348,
+          "bm25": 0.2707426008486316,
+          "lineage": 0.0,
+          "incident_day": 0.5,
+          "final": 0.1103369718443587
+        },
+        "on_graph": false
+      },
+      "observation": "Past incident (upstream_dependency_failure): Observed: the day-2 run raised a freshness monitor failure on `exposure.shop.customer_dashboard`. Cause (upstream_dependency_failure, root `model.shop.int_orders_enriched`): A change to models/intermediate/int_orders_enriched.sql materialized int_orders_enriched as a table and added `cast(p.category as integer) as category_code`. The cast fails at runtime on day 2, so int_orders_enriched errors, dbt skips its downstream models, and customer_dashboard is not refreshed. It propagated along model.shop.int_orders_enriched -> model.shop.fct_orders -> exposure.shop.customer_dashboard. Fix: a file_patch fix; after that, day 2 re-ran cleanly.",
+      "target_nodes": [
+        "model.shop.int_orders_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0028",
+      "tool": "retrieve",
+      "args": {
+        "query": "exposure.saas.customer_success_dashboard freshness customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0028",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z WARN [model.saas.plan_revenue] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard\n2026-03-02T06:00:28Z WARN [exposure.saas.revenue_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.saas.not_null_daily_revenue_invoice_date.60e371e997] START test not_null_daily_revenue_invoice_date",
+          "source": "log",
+          "nodes": [
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:00:28Z"
+        },
+        "scores": {
+          "dense": 0.4272444497068564,
+          "bm25": 0.1546608092207707,
+          "lineage": 0.2,
+          "incident_day": 1.0,
+          "final": 0.1068111124267141
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:26Z WARN [model.saas.plan_revenue] SKIP upstream failure\n2026-03-02T06:00:27Z INFO [exposure.saas.revenue_dashboard] START exposure revenue_dashboard\n2026-03-02T06:00:28Z WARN [exposure.saas.revenue_dashboard] SKIP upstream failure\n2026-03-02T06:00:29Z INFO [test.saas.not_null_daily_revenue_invoice_date.60e371e997] START test not_null_daily_revenue_invoice_date",
+      "target_nodes": [
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.daily_revenue",
+    "fault_type": "upstream_dependency_failure",
+    "causal_path": [
+      "model.saas.daily_revenue",
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "blast_radius": [
+      "exposure.saas.customer_success_dashboard",
+      "exposure.saas.revenue_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%)",
+        "evidence_id": "log-saas-day2-dbt-0079",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%)",
+        "evidence_id": "log-saas-day2-dbt-0080",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "customer_success_dashboard is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today",
+        "evidence_id": "ALERT",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "fct_events_daily",
+        "reason": "fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%) - OK",
+        "evidence_id": "log-saas-day2-dbt-0080"
+      },
+      {
+        "component": "plan_revenue",
+        "reason": "Skipped due to upstream failure from fct_invoices daily_revenue chain",
+        "evidence_id": "log-saas-day2-dbt-0026"
+      }
+    ],
+    "recommended_next_action": "Investigate upstream source for daily_revenue on 2026-03-02 to determine why no data was generated, then re-run the affected models.",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2784,
+    "output_tokens": 1057,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 39.183,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

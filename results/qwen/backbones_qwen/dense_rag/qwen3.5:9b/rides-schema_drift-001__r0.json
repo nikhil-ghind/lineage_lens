@@ -1,0 +1,374 @@
+{
+  "run_uid": "dense_rag-rides-schema_drift-001-qwen3.5:9b-r0",
+  "incident_id": "rides-schema_drift-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:40:18.051332Z",
+  "alert": {
+    "run_id": "rides-schema_drift-001-day2",
+    "failing_node": "model.rides.stg_trips",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:12Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"model.rides.stg_trips\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.trips (schema change removed duration_min column)\", \"model.rides.stg_trips\"], \"blast_radius\": [\"model.rides.dim_riders\", \"model.rides.fct_trip_log\", \"model.rides.agg_daily_rides\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\", \"model.rides.int_trips_enriched\", \"model.rides.agg_driver_daily\"], \"evidence\": [{\"claim\": \"Query references missing column 'duration_min' in stg_trips.sql\", \"evidence_id\": \"log-rides-day2-dbt-0012\", \"tool\": \"retrieve\"}, {\"claim\": \"stg_riders upstream model succeeded but stg_trips failed with binder error\", \"evidence_id\": \"log-rides-day2-dbt-0012\", \"tool\": \"retrieve\"}, {\"claim\": \"All downstream models were skipped due to this failure\", \"evidence_id\": \"run-rides-day2\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"late_partition\", \"reason\": \"Error is about missing column reference, not partition timing\", \"evidence_id\": \"log-rides-day2-dbt-0012\"}, {\"component\": \"duplicate_delivery\", \"reason\": \"Error indicates schema change, not data duplication\", \"evidence_id\": \"run-rides-day2\"}, {\"component\": \"null_spike\", \"reason\": \"Binder error is about missing column, not null values\", \"evidence_id\": \"log-rides-day2-dbt-0014\"}], \"recommended_next_action\": \"Update stg_trips.sql to reference the correct source columns or investigate why the upstream trips source lost the duration_min column - check raw.source.rides.trips schema and recent ETL changes\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0012",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0012",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:10Z INFO [model.rides.stg_riders] OK OK\n2026-03-02T06:00:11Z INFO [model.rides.stg_trips] START model stg_trips\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:12Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:10Z INFO [model.rides.stg_riders] OK OK\n2026-03-02T06:00:11Z INFO [model.rides.stg_trips] START model stg_trips\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0014",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0014",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders\n2026-03-02T06:00:14Z WARN [model.rides.dim_riders] SKIP upstream failure\n2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log",
+          "source": "log",
+          "nodes": [
+            "model.rides.dim_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:14Z"
+        },
+        "scores": {
+          "dense": 0.9236410532311087,
+          "bm25": 0.9556389233388701,
+          "lineage": 0.37499999999999994,
+          "incident_day": 1.0,
+          "final": 0.23091026330777717
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders\n2026-03-02T06:00:14Z WARN [model.rides.dim_riders] SKIP upstream failure\n2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log",
+      "target_nodes": [
+        "model.rides.dim_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-schema_drift-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 22 skipped; errored: model.rides.stg_trips (Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^); skipped: model.rides.dim_riders, model.rides.fct_trip_log, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_trips_trip_id.159f524fc2, test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_fct_trip_log_trip_id.1ab967839b, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_trips_trip_id.748f5076fb; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trip_log: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_trips",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trip_log",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.9058576885054834,
+          "bm25": 0.4881870620965896,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.22646442212637086
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-schema_drift-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 22 skipped; errored: model.rides.stg_trips (Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^); skipped: model.rides.dim_riders, model.rides.fct_trip_log, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_trips_trip_id.159f524fc2, test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_fct_trip_log_trip_id.1ab967839b, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_trips_trip_id.748f5076fb; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows",
+      "target_nodes": [
+        "model.rides.stg_trips",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trip_log",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_trips_trip_id",
+          "text": "test not_null_stg_trips_trip_id on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:50Z"
+        },
+        "scores": {
+          "dense": 0.19993690680826973,
+          "bm25": 0.09242317791630897,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.04998422670206743
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_trips_trip_id on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_",
+          "text": "test relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_ on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:52Z"
+        },
+        "scores": {
+          "dense": 0.19396938814348627,
+          "bm25": 0.08624223308994161,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.04849234703587157
+        },
+        "on_graph": true
+      },
+      "observation": "test relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_ on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_trips_trip_id",
+          "text": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-01T06:00:50Z"
+        },
+        "scores": {
+          "dense": 0.19347136340615453,
+          "bm25": 0.09242317791630897,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.048367840851538633
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_trips_trip_id",
+          "text": "test unique_stg_trips_trip_id on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:01:14Z"
+        },
+        "scores": {
+          "dense": 0.14378835525993194,
+          "bm25": 0.08804224822642995,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.035947088814982986
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_trips_trip_id on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_fct_trips_driver_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Referenced column \"duration_min\" not found in FROM clause! Candidate bindings: \"distance_km\", \"driver_id\", \"trip_id\", \"rider_id\", \"trip_date\" LINE 11: duration_min, ^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_fct_trips_driver_id",
+          "text": "test not_null_fct_trips_driver_id on model.rides.fct_trips: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:38Z"
+        },
+        "scores": {
+          "dense": 0.14128849327628887,
+          "bm25": 0.03198411851700504,
+          "lineage": 0.16666666666666663,
+          "incident_day": 1.0,
+          "final": 0.03532212331907222
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trips_driver_id on model.rides.fct_trips: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.rides.stg_trips",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.trips (schema change removed duration_min column)",
+      "model.rides.stg_trips"
+    ],
+    "blast_radius": [
+      "model.rides.dim_riders",
+      "model.rides.fct_trip_log",
+      "model.rides.agg_daily_rides",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard",
+      "model.rides.int_trips_enriched",
+      "model.rides.agg_driver_daily"
+    ],
+    "evidence": [
+      {
+        "claim": "Query references missing column 'duration_min' in stg_trips.sql",
+        "evidence_id": "log-rides-day2-dbt-0012",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "stg_riders upstream model succeeded but stg_trips failed with binder error",
+        "evidence_id": "log-rides-day2-dbt-0012",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "All downstream models were skipped due to this failure",
+        "evidence_id": "run-rides-day2",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "late_partition",
+        "reason": "Error is about missing column reference, not partition timing",
+        "evidence_id": "log-rides-day2-dbt-0012"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "Error indicates schema change, not data duplication",
+        "evidence_id": "run-rides-day2"
+      },
+      {
+        "component": "null_spike",
+        "reason": "Binder error is about missing column, not null values",
+        "evidence_id": "log-rides-day2-dbt-0014"
+      }
+    ],
+    "recommended_next_action": "Update stg_trips.sql to reference the correct source columns or investigate why the upstream trips source lost the duration_min column - check raw.source.rides.trips schema and recent ETL changes",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2487,
+    "output_tokens": 1002,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 36.932,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

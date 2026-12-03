@@ -1,0 +1,358 @@
+{
+  "run_uid": "dense_rag-saas-api_timeout-003-qwen3.5:9b-r0",
+  "incident_id": "saas-api_timeout-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:54:21.931424Z",
+  "alert": {
+    "run_id": "saas-api_timeout-003-day2",
+    "failing_node": "model.saas.fct_invoices",
+    "signal": "row_count",
+    "message": "fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.saas.fct_invoices\",\n  \"fault_type\": \"stale_incremental\",\n  \"causal_path\": [\"model.saas.fct_invoices\"],\n  \"blast_radius\": [\"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\"],\n  \"evidence\": [\n    {\"claim\": \"fct_invoices row count dropped from 80 to 48 rows for 2026-03-02 (40% decrease)\", \"evidence_id\": \"[run-saas-day2]\", \"tool\": \"retrieve\"},\n    {\"claim\": \"row_count monitor on fct_invoices failed with same row count issue\", \"evidence_id\": \"[run-saas-day2]\", \"tool\": \"retrieve\"},\n    {\"claim\": \"uniqueness and not_null tests passed on fct_invoices for both days\", \"evidence_id\": \"[test-saas-day1-unique_fct_invoices_invoice_id]\", \"tool\": \"retrieve\"},\n    {\"claim\": \"upstream models (daily_revenue, fct_events_daily) show normal row counts\", \"evidence_id\": \"[log-saas-day2-dbt-0079]\", \"tool\": \"retrieve\"}\n  ],\n  \"alternatives_ruled_out\": [\n    {\"component\": \"schema_drift\", \"reason\": \"Tests pass and data constraints (uniqueness, not_null) are satisfied. Schema changes would typically cause test failures or more severe anomalies.\", \"evidence_id\": \"[test-saas-day2-unique_fct_invoices_invoice_id]\"},\n    {\"component\": \"upstream_dependency_failure\", \"reason\": \"Upstream models fct_events_daily and stg_invoices show healthy row counts and passing relationship tests, ruling out upstream data issues.\", \"evidence_id\": \"[log-saas-day2-dbt-0079]\"}\n  ],\n  \"recommended_next_action\": \"Inspect fct_invoices model definition for incremental strategy (on_by=partition or on). Verify the partition condition and snapshot logic are correctly capturing all new data. Check if the 'day' column filtering is correct and not missing records.\",\n  \"confidence\": 0.75,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-api_timeout-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-api_timeout-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: row_count on model.saas.fct_invoices: fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0079",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0079",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)\n2026-03-02T06:01:20Z INFO [exposure.saas.customer_success_dashboard] MONITOR freshness OK: customer_success_dashboard refreshed 0.5h ago",
+          "source": "log",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:01:19Z"
+        },
+        "scores": {
+          "dense": 0.9888200580649826,
+          "bm25": 0.9050008105547077,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.24720501451624566
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:17Z INFO [model.saas.daily_revenue] MONITOR row_count OK: daily_revenue has 1 rows for 2026-03-02 (day-1: 1, change 0%)\n2026-03-02T06:01:18Z INFO [model.saas.fct_events_daily] MONITOR row_count OK: fct_events_daily has 300 rows for 2026-03-02 (day-1: 300, change 0%)\n2026-03-02T06:01:19Z WARN [model.saas.fct_invoices] MONITOR row_count FAILED: fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)\n2026-03-02T06:01:20Z INFO [exposure.saas.customer_success_dashboard] MONITOR freshness OK: customer_success_dashboard refreshed 0.5h ago",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_fct_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_fct_invoices_invoice_id",
+          "text": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:58Z"
+        },
+        "scores": {
+          "dense": 0.8072726807494054,
+          "bm25": 0.34644196860368404,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.20181817018735135
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_fct_invoices_invoice_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_fct_invoices_invoice_id",
+          "text": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:58Z"
+        },
+        "scores": {
+          "dense": 0.8071162460796832,
+          "bm25": 0.3481138612634933,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.2017790615199208
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_fct_invoices_invoice_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.7963511370978326,
+          "bm25": 0.34285937192193294,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.19908778427445814
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_fct_invoices_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_fct_invoices_account_id",
+          "text": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.fct_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.7848230456376342,
+          "bm25": 0.34451644204448467,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.19620576140940854
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_invoices_account_id on model.saas.fct_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.fct_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+          "text": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.5705635699515944,
+          "bm25": 0.12399801561856436,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.1426408924878986
+        },
+        "on_graph": true
+      },
+      "observation": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.fct_invoices row_count fct_invoices has 48 rows for 2026-03-02 (day-1: 80, change 40%)",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+          "text": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.5687237664195826,
+          "bm25": 0.12239769740806809,
+          "lineage": 0.3333333333333333,
+          "incident_day": 0.0,
+          "final": 0.14218094160489564
+        },
+        "on_graph": true
+      },
+      "observation": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.fct_invoices",
+    "fault_type": "stale_incremental",
+    "causal_path": [
+      "model.saas.fct_invoices"
+    ],
+    "blast_radius": [
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "fct_invoices row count dropped from 80 to 48 rows for 2026-03-02 (40% decrease)",
+        "evidence_id": "[run-saas-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "row_count monitor on fct_invoices failed with same row count issue",
+        "evidence_id": "[run-saas-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "uniqueness and not_null tests passed on fct_invoices for both days",
+        "evidence_id": "[test-saas-day1-unique_fct_invoices_invoice_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "upstream models (daily_revenue, fct_events_daily) show normal row counts",
+        "evidence_id": "[log-saas-day2-dbt-0079]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Tests pass and data constraints (uniqueness, not_null) are satisfied. Schema changes would typically cause test failures or more severe anomalies.",
+        "evidence_id": "[test-saas-day2-unique_fct_invoices_invoice_id]"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Upstream models fct_events_daily and stg_invoices show healthy row counts and passing relationship tests, ruling out upstream data issues.",
+        "evidence_id": "[log-saas-day2-dbt-0079]"
+      }
+    ],
+    "recommended_next_action": "Inspect fct_invoices model definition for incremental strategy (on_by=partition or on). Verify the partition condition and snapshot logic are correctly capturing all new data. Check if the 'day' column filtering is correct and not missing records.",
+    "confidence": 0.75,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1870,
+    "output_tokens": 1007,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 35.26,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

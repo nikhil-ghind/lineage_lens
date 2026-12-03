@@ -1,0 +1,352 @@
+{
+  "run_uid": "dense_rag-saas-permission_failure-002-qwen3.5:9b-r0",
+  "incident_id": "saas-permission_failure-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:08:24.385178Z",
+  "alert": {
+    "run_id": "saas-permission_failure-002-day2",
+    "failing_node": "source.saas.raw.accounts",
+    "signal": "freshness",
+    "message": "raw.accounts last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"API service account permissions\",\n  \"fault_type\": \"permission_failure\",\n  \"causal_path\": [\"task.saas.extract_accounts\", \"source.saas.raw.accounts\"],\n  \"blast_radius\": [\"source.saas.raw.accounts\"],\n  \"evidence\": [\n    {\n      \"claim\": \"The extraction task for accounts failed with HTTP 403 Forbidden error due to service account lacking read access\",\n      \"evidence_id\": \"[log-saas-day2-extract-0001]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"The freshness monitor on raw.accounts failed because it hasn't been loaded in 25.5h\",\n      \"evidence_id\": \"[log-saas-day2-dbt-0073]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"The extraction task again failed with the same permission error\",\n      \"evidence_id\": \"[log-saas-day2-extract-0002]\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"Tests on downstream models passed (not_null_dim_accounts_account_id, unique_dim_accounts_account_id), indicating schema integrity is intact\",\n      \"evidence_id\": \"[test-saas-day2-not_null_dim_accounts_account_id]\"\n    },\n    {\n      \"component\": \"late_partition\",\n      \"reason\": \"The failure occurred during extraction with explicit permission error in logs, not timing or partition issues\",\n      \"evidence_id\": \"[log-saas-day2-extract-0001]\"\n    }\n  ],\n  \"recommended_next_action\": \"Rotate or grant read permissions to the service account used by task.saas.extract_accounts to API endpoint v1/accounts\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-saas-day2-dbt-0073",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0073",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:11Z INFO [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] START test unique_stg_subscriptions_subscription_id\n2026-03-02T06:01:12Z INFO [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] PASS\n2026-03-02T06:01:13Z WARN [source.saas.raw.accounts] MONITOR freshness FAILED: raw.accounts last loaded 25.5h ago\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "source.saas.raw.accounts"
+          ],
+          "timestamp": "2026-03-02T06:01:13Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.8921253771426975,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:11Z INFO [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] START test unique_stg_subscriptions_subscription_id\n2026-03-02T06:01:12Z INFO [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] PASS\n2026-03-02T06:01:13Z WARN [source.saas.raw.accounts] MONITOR freshness FAILED: raw.accounts last loaded 25.5h ago\n2026-03-02T06:01:14Z INFO [source.saas.raw.subscriptions] MONITOR freshness OK: raw.subscriptions last loaded 1.5h ago",
+      "target_nodes": [
+        "source.saas.raw.accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-permission_failure-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.accounts: raw.accounts last loaded 25.5h ago",
+          "source": "run_summary",
+          "nodes": [
+            "source.saas.raw.accounts"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8983277111616512,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.2245819277904128
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-permission_failure-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.saas.raw.accounts: raw.accounts last loaded 25.5h ago",
+      "target_nodes": [
+        "source.saas.raw.accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0001",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0001",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:00Z INFO [task.saas.extract_accounts] START extract raw.accounts partition=2026-03-02\n2026-03-02T05:00:01Z ERROR [task.saas.extract_accounts] GET https://api.example.com/v1/accounts?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to accounts\n2026-03-02T05:00:02Z ERROR [task.saas.extract_accounts] extract failed for raw.accounts partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_accounts"
+          ],
+          "timestamp": "2026-03-02T05:00:01Z"
+        },
+        "scores": {
+          "dense": 0.7057591940834365,
+          "bm25": 0.33585972315098095,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.17643979852085911
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:00Z INFO [task.saas.extract_accounts] START extract raw.accounts partition=2026-03-02\n2026-03-02T05:00:01Z ERROR [task.saas.extract_accounts] GET https://api.example.com/v1/accounts?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to accounts\n2026-03-02T05:00:02Z ERROR [task.saas.extract_accounts] extract failed for raw.accounts partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.saas.extract_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-extract-0002",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-extract-0002",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:00Z INFO [task.saas.extract_accounts] START extract raw.accounts partition=2026-03-02\n2026-03-02T05:00:01Z ERROR [task.saas.extract_accounts] GET https://api.example.com/v1/accounts?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to accounts\n2026-03-02T05:00:02Z ERROR [task.saas.extract_accounts] extract failed for raw.accounts partition=2026-03-02; loaded 0 rows\n2026-03-02T05:00:03Z INFO [task.saas.extract_subscriptions] START extract raw.subscriptions partition=2026-03-02",
+          "source": "log",
+          "nodes": [
+            "task.saas.extract_accounts"
+          ],
+          "timestamp": "2026-03-02T05:00:02Z"
+        },
+        "scores": {
+          "dense": 0.653437731964007,
+          "bm25": 0.32112520772113373,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.16335943299100175
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:00Z INFO [task.saas.extract_accounts] START extract raw.accounts partition=2026-03-02\n2026-03-02T05:00:01Z ERROR [task.saas.extract_accounts] GET https://api.example.com/v1/accounts?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to accounts\n2026-03-02T05:00:02Z ERROR [task.saas.extract_accounts] extract failed for raw.accounts partition=2026-03-02; loaded 0 rows\n2026-03-02T05:00:03Z INFO [task.saas.extract_subscriptions] START extract raw.subscriptions partition=2026-03-02",
+      "target_nodes": [
+        "task.saas.extract_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_dim_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_dim_accounts_account_id",
+          "text": "test not_null_dim_accounts_account_id on model.saas.dim_accounts: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.dim_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.45617986845763986,
+          "bm25": 0.16667805297876961,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.11404496711440996
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_accounts_account_id on model.saas.dim_accounts: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.dim_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_dim_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_dim_accounts_account_id",
+          "text": "test not_null_dim_accounts_account_id on model.saas.dim_accounts: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.dim_accounts"
+          ],
+          "timestamp": "2026-03-01T06:00:32Z"
+        },
+        "scores": {
+          "dense": 0.4530029834592097,
+          "bm25": 0.16667805297876961,
+          "lineage": 0.3333333333333333,
+          "incident_day": 0.0,
+          "final": 0.11325074586480242
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_dim_accounts_account_id on model.saas.dim_accounts: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.dim_accounts"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_int_account_usage_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_int_account_usage_account_id",
+          "text": "test unique_int_account_usage_account_id on model.saas.int_account_usage: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.int_account_usage"
+          ],
+          "timestamp": "2026-03-02T06:01:00Z"
+        },
+        "scores": {
+          "dense": 0.4471908056707739,
+          "bm25": 0.0,
+          "lineage": 0.25,
+          "incident_day": 1.0,
+          "final": 0.11179770141769348
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_account_usage_account_id on model.saas.int_account_usage: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.int_account_usage"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-unique_dim_accounts_account_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.saas.raw.accounts freshness raw.accounts last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_dim_accounts_account_id",
+          "text": "test unique_dim_accounts_account_id on model.saas.dim_accounts: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.dim_accounts"
+          ],
+          "timestamp": "2026-03-02T06:00:54Z"
+        },
+        "scores": {
+          "dense": 0.44662014616150264,
+          "bm25": 0.16761439977593887,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.11165503654037566
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_dim_accounts_account_id on model.saas.dim_accounts: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.dim_accounts"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "API service account permissions",
+    "fault_type": "permission_failure",
+    "causal_path": [
+      "task.saas.extract_accounts",
+      "source.saas.raw.accounts"
+    ],
+    "blast_radius": [
+      "source.saas.raw.accounts"
+    ],
+    "evidence": [
+      {
+        "claim": "The extraction task for accounts failed with HTTP 403 Forbidden error due to service account lacking read access",
+        "evidence_id": "[log-saas-day2-extract-0001]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "The freshness monitor on raw.accounts failed because it hasn't been loaded in 25.5h",
+        "evidence_id": "[log-saas-day2-dbt-0073]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "The extraction task again failed with the same permission error",
+        "evidence_id": "[log-saas-day2-extract-0002]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Tests on downstream models passed (not_null_dim_accounts_account_id, unique_dim_accounts_account_id), indicating schema integrity is intact",
+        "evidence_id": "[test-saas-day2-not_null_dim_accounts_account_id]"
+      },
+      {
+        "component": "late_partition",
+        "reason": "The failure occurred during extraction with explicit permission error in logs, not timing or partition issues",
+        "evidence_id": "[log-saas-day2-extract-0001]"
+      }
+    ],
+    "recommended_next_action": "Rotate or grant read permissions to the service account used by task.saas.extract_accounts to API endpoint v1/accounts",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1992,
+    "output_tokens": 2211,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 71.41,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

@@ -1,0 +1,359 @@
+{
+  "run_uid": "dense_rag-rides-numeric_type_change-003-qwen3.5:9b-r0",
+  "incident_id": "rides-numeric_type_change-003",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:37:58.975541Z",
+  "alert": {
+    "run_id": "rides-numeric_type_change-003-day2",
+    "failing_node": "model.rides.stg_trips",
+    "signal": "dbt_error",
+    "message": "Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+    "timestamp": "2026-03-02T06:00:12Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"source.rides.raw.trips\", \"fault_type\": \"schema_drift\", \"causal_path\": [\"source.rides.raw.trips\"], \"blast_radius\": [\"model.rides.stg_trips\", \"model.rides.dim_riders\", \"model.rides.fct_trip_log\", \"model.rides.int_trips_enriched\", \"model.rides.agg_daily_rides\", \"model.rides.agg_driver_daily\", \"model.rides.fct_trips\", \"exposure.rides.driver_payouts_report\", \"exposure.rides.ops_dashboard\"], \"evidence\": [{\"claim\": \"The source column distance_km changed type from DOUBLE to VARCHAR between day 1 and day 2.\", \"evidence_id\": \"[diff-rides-schema-raw.trips]\", \"tool\": \"retrieve\"}, {\"claim\": \"The model stg_trips failed with a Binder Error comparing VARCHAR to INTEGER_LITERAL on line 15 involving distance_km.\", \"evidence_id\": \"[log-rides-day2-dbt-0012]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"late_partition\", \"reason\": \"The error is a type comparison mismatch, not a timing issue with partition delivery.\", \"evidence_id\": \"[log-rides-day2-dbt-0014]\"}, {\"component\": \"duplicate_delivery\", \"reason\": \"No indication of duplicate records; the error is purely about data types.\", \"evidence_id\": \"[run-rides-day2]\"}], \"recommended_next_action\": \"Update model.rides.stg_trips to cast distance_km as DOUBLE before comparing, and investigate the upstream change that altered source.rides.raw.trips.distance_km from DOUBLE to VARCHAR.\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-dbt-0012",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0012",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:00:10Z INFO [model.rides.stg_riders] OK OK\n2026-03-02T06:00:11Z INFO [model.rides.stg_trips] START model stg_trips\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders",
+          "source": "log",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:12Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:00:10Z INFO [model.rides.stg_riders] OK OK\n2026-03-02T06:00:11Z INFO [model.rides.stg_trips] START model stg_trips\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0014",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0014",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders\n2026-03-02T06:00:14Z WARN [model.rides.dim_riders] SKIP upstream failure\n2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log",
+          "source": "log",
+          "nodes": [
+            "model.rides.dim_riders"
+          ],
+          "timestamp": "2026-03-02T06:00:14Z"
+        },
+        "scores": {
+          "dense": 0.9302447393192239,
+          "bm25": 0.9467768186347486,
+          "lineage": 0.37499999999999994,
+          "incident_day": 1.0,
+          "final": 0.23256118482980598
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:00:12Z ERROR [model.rides.stg_trips] ERROR Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^\n2026-03-02T06:00:13Z INFO [model.rides.dim_riders] START model dim_riders\n2026-03-02T06:00:14Z WARN [model.rides.dim_riders] SKIP upstream failure\n2026-03-02T06:00:15Z INFO [model.rides.fct_trip_log] START model fct_trip_log",
+      "target_nodes": [
+        "model.rides.dim_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-numeric_type_change-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 22 skipped; errored: model.rides.stg_trips (Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^); skipped: model.rides.dim_riders, model.rides.fct_trip_log, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_trips_trip_id.159f524fc2, test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_fct_trip_log_trip_id.1ab967839b, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_trips_trip_id.748f5076fb; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trip_log: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%); freshness on exposure.rides.driver_payouts_report: driver_payouts_report is stale: last refreshed 24.5h ago; 1 of 2 parent models did not build today; freshness on exposure.rides.ops_dashboard: ops_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.rides.stg_trips",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trip_log",
+            "model.rides.fct_trips",
+            "exposure.rides.driver_payouts_report",
+            "exposure.rides.ops_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.8245828521229623,
+          "bm25": 0.4953130611523288,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.20614571303074058
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-numeric_type_change-003-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 1 node(s) errored, 22 skipped; errored: model.rides.stg_trips (Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^); skipped: model.rides.dim_riders, model.rides.fct_trip_log, model.rides.int_trips_enriched, model.rides.agg_daily_rides, model.rides.agg_driver_daily, exposure.rides.driver_payouts_report, model.rides.fct_trips, exposure.rides.ops_dashboard, test.rides.not_null_agg_daily_rides_trip_date.da5518c990, test.rides.not_null_dim_riders_rider_id.30f710426d, test.rides.not_null_fct_trip_log_trip_id.797ab602d8, test.rides.not_null_fct_trips_driver_id.2cbf7c2185, test.rides.not_null_fct_trips_rider_id.055b132598, test.rides.not_null_int_trips_enriched_trip_id.815fb7ac57, test.rides.not_null_stg_trips_trip_id.159f524fc2, test.rides.relationships_stg_trips_driver_id__driver_id__ref_stg_drivers_.b9ff7c9e03, test.rides.unique_agg_daily_rides_trip_date.e7a118a4a5, test.rides.unique_dim_riders_rider_id.1fadddd149, test.rides.unique_fct_trip_log_trip_id.1ab967839b, test.rides.unique_fct_trips_trip_id.9b74cb6aab, test.rides.unique_int_trips_enriched_trip_id.f8e13626c6, test.rides.unique_stg_trips_trip_id.748f5076fb; failing monitors: row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, cha",
+      "target_nodes": [
+        "model.rides.stg_trips",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trip_log",
+        "model.rides.fct_trips",
+        "exposure.rides.driver_payouts_report",
+        "exposure.rides.ops_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "diff-rides-schema-raw.trips",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "diff-rides-schema-raw.trips",
+          "text": "schema diff day1 -> day2 for raw.trips: column distance_km type changed DOUBLE -> VARCHAR",
+          "source": "schema_diff",
+          "nodes": [
+            "source.rides.raw.trips"
+          ],
+          "timestamp": "2026-03-02T06:00:00Z"
+        },
+        "scores": {
+          "dense": 0.3089093111720033,
+          "bm25": 0.29203379244818145,
+          "lineage": 0.37499999999999994,
+          "incident_day": 1.0,
+          "final": 0.07722732779300083
+        },
+        "on_graph": true
+      },
+      "observation": "schema diff day1 -> day2 for raw.trips: column distance_km type changed DOUBLE -> VARCHAR",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "change-rides-chg-04d9e2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "change-rides-chg-04d9e2",
+          "text": "change chg-04d9e2 (docs) by sam@example.com: docs: clarify stg_trips description; files: models/schema.yml",
+          "source": "schema_diff",
+          "nodes": [],
+          "timestamp": "2026-03-01T17:37:00Z"
+        },
+        "scores": {
+          "dense": 0.22183531977672538,
+          "bm25": 0.11086893822100653,
+          "lineage": 0.37499999999999994,
+          "incident_day": 1.0,
+          "final": 0.055458829944181345
+        },
+        "on_graph": false
+      },
+      "observation": "change chg-04d9e2 (docs) by sam@example.com: docs: clarify stg_trips description; files: models/schema.yml",
+      "target_nodes": [],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_trips_trip_id",
+          "text": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-01T06:00:50Z"
+        },
+        "scores": {
+          "dense": 0.21052513096076989,
+          "bm25": 0.12696302282548505,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.05263128274019247
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_trips_trip_id on model.rides.stg_trips: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_trips_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_trips_trip_id",
+          "text": "test not_null_stg_trips_trip_id on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_trips"
+          ],
+          "timestamp": "2026-03-02T06:00:50Z"
+        },
+        "scores": {
+          "dense": 0.16338095527282664,
+          "bm25": 0.12696302282548505,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.04084523881820666
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_trips_trip_id on model.rides.stg_trips: skipped [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_fct_trip_log_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.rides.stg_trips dbt_error Runtime Error in model stg_trips (models/staging/stg_trips.sql) Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required LINE 15: and distance_km >= 0 ^^^^^^^^^^^^^^^^",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_fct_trip_log_trip_id",
+          "text": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.fct_trip_log"
+          ],
+          "timestamp": "2026-03-01T06:00:36Z"
+        },
+        "scores": {
+          "dense": 0.15947582186194123,
+          "bm25": 0.022125125777561074,
+          "lineage": 0.37499999999999994,
+          "incident_day": 0.0,
+          "final": 0.03986895546548531
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_fct_trip_log_trip_id on model.rides.fct_trip_log: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.fct_trip_log"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.trips",
+    "fault_type": "schema_drift",
+    "causal_path": [
+      "source.rides.raw.trips"
+    ],
+    "blast_radius": [
+      "model.rides.stg_trips",
+      "model.rides.dim_riders",
+      "model.rides.fct_trip_log",
+      "model.rides.int_trips_enriched",
+      "model.rides.agg_daily_rides",
+      "model.rides.agg_driver_daily",
+      "model.rides.fct_trips",
+      "exposure.rides.driver_payouts_report",
+      "exposure.rides.ops_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "The source column distance_km changed type from DOUBLE to VARCHAR between day 1 and day 2.",
+        "evidence_id": "[diff-rides-schema-raw.trips]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "The model stg_trips failed with a Binder Error comparing VARCHAR to INTEGER_LITERAL on line 15 involving distance_km.",
+        "evidence_id": "[log-rides-day2-dbt-0012]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "late_partition",
+        "reason": "The error is a type comparison mismatch, not a timing issue with partition delivery.",
+        "evidence_id": "[log-rides-day2-dbt-0014]"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "No indication of duplicate records; the error is purely about data types.",
+        "evidence_id": "[run-rides-day2]"
+      }
+    ],
+    "recommended_next_action": "Update model.rides.stg_trips to cast distance_km as DOUBLE before comparing, and investigate the upstream change that altered source.rides.raw.trips.distance_km from DOUBLE to VARCHAR.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2400,
+    "output_tokens": 998,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 35.838,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

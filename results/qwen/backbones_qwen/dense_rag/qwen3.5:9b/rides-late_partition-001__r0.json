@@ -1,0 +1,369 @@
+{
+  "run_uid": "dense_rag-rides-late_partition-001-qwen3.5:9b-r0",
+  "incident_id": "rides-late_partition-001",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:30:32.060082Z",
+  "alert": {
+    "run_id": "rides-late_partition-001-day2",
+    "failing_node": "source.rides.raw.trips",
+    "signal": "freshness",
+    "message": "raw.trips last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"source.rides.raw.trips\", \"fault_type\": \"late_partition\", \"causal_path\": [\"task.rides.extract_trips\", \"source.rides.raw.trips\", \"model.rides.agg_daily_rides\", \"model.rides.fct_trip_log\", \"model.rides.fct_trips\"], \"blast_radius\": [\"source.rides.raw.trips\", \"model.rides.agg_daily_rides\", \"model.rides.fct_trip_log\", \"model.rides.fct_trips\"], \"evidence\": [{\"claim\": \"The extract task for trips found no files in the source for partition 2026-03-02, loading 0 rows into raw.trips.\", \"evidence_id\": \"[log-rides-day2-extract-0006]\", \"tool\": \"retrieve\"}, {\"claim\": \"Freshness monitor shows raw.trips last loaded 25.5h ago while other tables loaded 1.5h ago, indicating a freshness failure for trips.\", \"evidence_id\": \"[log-rides-day2-dbt-0077]\", \"tool\": \"retrieve\"}, {\"claim\": \"Agg daily rides, fct_trip_log, and fct_trips all have 0 rows for 2026-03-02 with 100% change from day-1.\", \"evidence_id\": \"[run-rides-day2]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"No schema changes indicated; tests on model.rides.int_trips_enriched passed, suggesting downstream schema compatibility is intact.\", \"evidence_id\": \"[test-rides-day2-unique_int_trips_enriched_trip_id]\"}, {\"component\": \"upstream_dependency_failure\", \"reason\": \"Other tables like raw.drivers and raw.riders loaded successfully on the same day, indicating upstream availability wasn't broken globally but specific to trips source.\", \"evidence_id\": \"[log-rides-day2-dbt-0077]\"}, {\"component\": \"permission_failure\", \"reason\": \"The extract task started and executed (START message at 05:00:05Z), so permissions weren't the issue.\", \"evidence_id\": \"[log-rides-day2-extract-0006]\"}], \"recommended_next_action\": \"Investigate why no files were present at the source for trips partition 2026-03-02. Check with upstream data producers whether trip activity occurred on that date, or if there was an issue in their data generation pipeline.\", \"confidence\": 0.85, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-extract-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0006",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z WARN [task.rides.extract_trips] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_trips"
+          ],
+          "timestamp": "2026-03-02T05:00:06Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.3360188838475583,
+          "lineage": 0.42857142857142855,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] loaded 30 rows into raw.riders\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z WARN [task.rides.extract_trips] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02",
+      "target_nodes": [
+        "task.rides.extract_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0077",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0077",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z INFO [source.rides.raw.drivers] MONITOR freshness OK: raw.drivers last loaded 1.5h ago\n2026-03-02T06:01:16Z INFO [source.rides.raw.riders] MONITOR freshness OK: raw.riders last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [source.rides.raw.trips] MONITOR freshness FAILED: raw.trips last loaded 25.5h ago\n2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "source.rides.raw.trips"
+          ],
+          "timestamp": "2026-03-02T06:01:17Z"
+        },
+        "scores": {
+          "dense": 0.9302874888807237,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.23257187222018091
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z INFO [source.rides.raw.drivers] MONITOR freshness OK: raw.drivers last loaded 1.5h ago\n2026-03-02T06:01:16Z INFO [source.rides.raw.riders] MONITOR freshness OK: raw.riders last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [source.rides.raw.trips] MONITOR freshness FAILED: raw.trips last loaded 25.5h ago\n2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_int_trips_enriched_trip_id",
+          "text": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-02T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.6630601603482174,
+          "bm25": 0.12726047366675694,
+          "lineage": 0.23809523809523808,
+          "incident_day": 1.0,
+          "final": 0.16576504008705434
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_int_trips_enriched_trip_id",
+          "text": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-01T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.6480893007443699,
+          "bm25": 0.12726047366675694,
+          "lineage": 0.23809523809523808,
+          "incident_day": 0.0,
+          "final": 0.16202232518609247
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0001",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0001",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02\n2026-03-02T05:00:01Z WARN [task.rides.extract_drivers] slow response from https://api.example.com/v1/drivers?partition=2026-03-02 (8.4s); retry 1/3\n2026-03-02T05:00:02Z INFO [task.rides.extract_drivers] retry succeeded after 2.1s; loaded 10 rows into raw.drivers",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_drivers"
+          ],
+          "timestamp": "2026-03-02T05:00:01Z"
+        },
+        "scores": {
+          "dense": 0.6071098213319145,
+          "bm25": 0.07344738133140492,
+          "lineage": 0.0,
+          "incident_day": 1.0,
+          "final": 0.15177745533297862
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:00Z INFO [task.rides.extract_drivers] START extract raw.drivers partition=2026-03-02\n2026-03-02T05:00:01Z WARN [task.rides.extract_drivers] slow response from https://api.example.com/v1/drivers?partition=2026-03-02 (8.4s); retry 1/3\n2026-03-02T05:00:02Z INFO [task.rides.extract_drivers] retry succeeded after 2.1s; loaded 10 rows into raw.drivers",
+      "target_nodes": [
+        "task.rides.extract_drivers"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_int_trips_enriched_trip_id",
+          "text": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-02T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.5861942661364106,
+          "bm25": 0.12628251283420913,
+          "lineage": 0.23809523809523808,
+          "incident_day": 1.0,
+          "final": 0.14654856653410264
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-late_partition-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.rides.raw.trips: raw.trips last loaded 25.5h ago; row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trip_log: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)",
+          "source": "run_summary",
+          "nodes": [
+            "source.rides.raw.trips",
+            "model.rides.agg_daily_rides",
+            "model.rides.fct_trip_log",
+            "model.rides.fct_trips"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.5783809699396464,
+          "bm25": 0.6844078104197316,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.1445952424849116
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-late_partition-001-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.rides.raw.trips: raw.trips last loaded 25.5h ago; row_count on model.rides.agg_daily_rides: agg_daily_rides has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.rides.fct_trip_log: fct_trip_log has 0 rows for 2026-03-02 (day-1: 120, change 100%); row_count on model.rides.fct_trips: fct_trips has 0 rows for 2026-03-02 (day-1: 120, change 100%)",
+      "target_nodes": [
+        "source.rides.raw.trips",
+        "model.rides.agg_daily_rides",
+        "model.rides.fct_trip_log",
+        "model.rides.fct_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_int_trips_enriched_trip_id",
+          "text": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-01T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.5669496835718106,
+          "bm25": 0.12628251283420913,
+          "lineage": 0.23809523809523808,
+          "incident_day": 0.0,
+          "final": 0.14173742089295266
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "source.rides.raw.trips",
+    "fault_type": "late_partition",
+    "causal_path": [
+      "task.rides.extract_trips",
+      "source.rides.raw.trips",
+      "model.rides.agg_daily_rides",
+      "model.rides.fct_trip_log",
+      "model.rides.fct_trips"
+    ],
+    "blast_radius": [
+      "source.rides.raw.trips",
+      "model.rides.agg_daily_rides",
+      "model.rides.fct_trip_log",
+      "model.rides.fct_trips"
+    ],
+    "evidence": [
+      {
+        "claim": "The extract task for trips found no files in the source for partition 2026-03-02, loading 0 rows into raw.trips.",
+        "evidence_id": "[log-rides-day2-extract-0006]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Freshness monitor shows raw.trips last loaded 25.5h ago while other tables loaded 1.5h ago, indicating a freshness failure for trips.",
+        "evidence_id": "[log-rides-day2-dbt-0077]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Agg daily rides, fct_trip_log, and fct_trips all have 0 rows for 2026-03-02 with 100% change from day-1.",
+        "evidence_id": "[run-rides-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "No schema changes indicated; tests on model.rides.int_trips_enriched passed, suggesting downstream schema compatibility is intact.",
+        "evidence_id": "[test-rides-day2-unique_int_trips_enriched_trip_id]"
+      },
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Other tables like raw.drivers and raw.riders loaded successfully on the same day, indicating upstream availability wasn't broken globally but specific to trips source.",
+        "evidence_id": "[log-rides-day2-dbt-0077]"
+      },
+      {
+        "component": "permission_failure",
+        "reason": "The extract task started and executed (START message at 05:00:05Z), so permissions weren't the issue.",
+        "evidence_id": "[log-rides-day2-extract-0006]"
+      }
+    ],
+    "recommended_next_action": "Investigate why no files were present at the source for trips partition 2026-03-02. Check with upstream data producers whether trip activity occurred on that date, or if there was an issue in their data generation pipeline.",
+    "confidence": 0.85,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2196,
+    "output_tokens": 1119,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 39.108,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

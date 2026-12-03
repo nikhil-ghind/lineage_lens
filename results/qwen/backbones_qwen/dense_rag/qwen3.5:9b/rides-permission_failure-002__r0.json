@@ -1,0 +1,356 @@
+{
+  "run_uid": "dense_rag-rides-permission_failure-002-qwen3.5:9b-r0",
+  "incident_id": "rides-permission_failure-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:39:02.369807Z",
+  "alert": {
+    "run_id": "rides-permission_failure-002-day2",
+    "failing_node": "source.rides.raw.trips",
+    "signal": "freshness",
+    "message": "raw.trips last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"task.rides.extract_trips\",\n  \"fault_type\": \"permission_failure\",\n  \"causal_path\": [\"task.rides.extract_trips\"],\n  \"blast_radius\": [\"source.rides.raw.trips\"],\n  \"evidence\": [\n    {\n      \"claim\": \"HTTP 403 Forbidden error when extracting trips data indicates service account lacks read access\",\n      \"evidence_id\": \"log-rides-day2-extract-0006\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Same permission failure confirmed in subsequent extract log\",\n      \"evidence_id\": \"log-rides-day2-extract-0007\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    },\n    {\n      \"claim\": \"Freshness monitoring confirmed raw.trips failed to load on day 2\",\n      \"evidence_id\": \"log-rides-day2-dbt-0077\",\n      \"tool\": \"retrieve\",\n      \"reproducible\": true\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"upstream_dependency_failure\",\n      \"reason\": \"Other upstream sources (drivers, riders, fares) loaded successfully in same time window\",\n      \"evidence_id\": \"log-rides-day2-dbt-0077\"\n    },\n    {\n      \"component\": \"api_timeout\",\n      \"reason\": \"HTTP 403 error received, not timeout; extract task completed but without loading data\",\n      \"evidence_id\": \"log-rides-day2-extract-0006\"\n    },\n    {\n      \"component\": \"broken_source_import\",\n      \"reason\": \"Error is specifically permission-related (403), not import configuration error\",\n      \"evidence_id\": \"log-rides-day2-extract-0006\"\n    }\n  ],\n  \"recommended_next_action\": \"Update the service account credentials or permissions for the trips API endpoint in task.rides.extract_trips to grant read access\",\n  \"confidence\": 0.95,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "log-rides-day2-extract-0003",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0003",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:01Z INFO [task.rides.extract_drivers] loaded 10 rows into raw.drivers\n2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02\n2026-03-02T05:00:03Z WARN [task.rides.extract_riders] slow response from https://api.example.com/v1/riders?partition=2026-03-02 (8.4s); retry 1/3\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] retry succeeded after 2.1s; loaded 30 rows into raw.riders",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_riders"
+          ],
+          "timestamp": "2026-03-02T05:00:03Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 0.089184874380721,
+          "lineage": 0.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:01Z INFO [task.rides.extract_drivers] loaded 10 rows into raw.drivers\n2026-03-02T05:00:02Z INFO [task.rides.extract_riders] START extract raw.riders partition=2026-03-02\n2026-03-02T05:00:03Z WARN [task.rides.extract_riders] slow response from https://api.example.com/v1/riders?partition=2026-03-02 (8.4s); retry 1/3\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] retry succeeded after 2.1s; loaded 30 rows into raw.riders",
+      "target_nodes": [
+        "task.rides.extract_riders"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-dbt-0077",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-dbt-0077",
+          "text": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z INFO [source.rides.raw.drivers] MONITOR freshness OK: raw.drivers last loaded 1.5h ago\n2026-03-02T06:01:16Z INFO [source.rides.raw.riders] MONITOR freshness OK: raw.riders last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [source.rides.raw.trips] MONITOR freshness FAILED: raw.trips last loaded 25.5h ago\n2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "source.rides.raw.trips"
+          ],
+          "timestamp": "2026-03-02T06:01:17Z"
+        },
+        "scores": {
+          "dense": 0.9663961034008293,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.24159902585020732
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 WARN:\n2026-03-02T06:01:15Z INFO [source.rides.raw.drivers] MONITOR freshness OK: raw.drivers last loaded 1.5h ago\n2026-03-02T06:01:16Z INFO [source.rides.raw.riders] MONITOR freshness OK: raw.riders last loaded 1.5h ago\n2026-03-02T06:01:17Z WARN [source.rides.raw.trips] MONITOR freshness FAILED: raw.trips last loaded 25.5h ago\n2026-03-02T06:01:18Z INFO [source.rides.raw.fares] MONITOR freshness OK: raw.fares last loaded 1.5h ago",
+      "target_nodes": [
+        "source.rides.raw.trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0006",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0006",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] retry succeeded after 2.1s; loaded 30 rows into raw.riders\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z ERROR [task.rides.extract_trips] GET https://api.example.com/v1/trips?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to trips\n2026-03-02T05:00:07Z ERROR [task.rides.extract_trips] extract failed for raw.trips partition=2026-03-02; loaded 0 rows",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_trips"
+          ],
+          "timestamp": "2026-03-02T05:00:06Z"
+        },
+        "scores": {
+          "dense": 0.9158362647319944,
+          "bm25": 0.30764022214139636,
+          "lineage": 0.4,
+          "incident_day": 1.0,
+          "final": 0.2289590661829986
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:04Z INFO [task.rides.extract_riders] retry succeeded after 2.1s; loaded 30 rows into raw.riders\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z ERROR [task.rides.extract_trips] GET https://api.example.com/v1/trips?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to trips\n2026-03-02T05:00:07Z ERROR [task.rides.extract_trips] extract failed for raw.trips partition=2026-03-02; loaded 0 rows",
+      "target_nodes": [
+        "task.rides.extract_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0007",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0007",
+          "text": "extract log day 2 ERROR:\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z ERROR [task.rides.extract_trips] GET https://api.example.com/v1/trips?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to trips\n2026-03-02T05:00:07Z ERROR [task.rides.extract_trips] extract failed for raw.trips partition=2026-03-02; loaded 0 rows\n2026-03-02T05:00:08Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_trips"
+          ],
+          "timestamp": "2026-03-02T05:00:07Z"
+        },
+        "scores": {
+          "dense": 0.7488249489738324,
+          "bm25": 0.29414729726577393,
+          "lineage": 0.4,
+          "incident_day": 1.0,
+          "final": 0.1872062372434581
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 ERROR:\n2026-03-02T05:00:05Z INFO [task.rides.extract_trips] START extract raw.trips partition=2026-03-02\n2026-03-02T05:00:06Z ERROR [task.rides.extract_trips] GET https://api.example.com/v1/trips?partition=2026-03-02 returned HTTP 403 Forbidden: service account lacks read access to trips\n2026-03-02T05:00:07Z ERROR [task.rides.extract_trips] extract failed for raw.trips partition=2026-03-02; loaded 0 rows\n2026-03-02T05:00:08Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02",
+      "target_nodes": [
+        "task.rides.extract_trips"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_int_trips_enriched_trip_id",
+          "text": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-02T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.68360435423296,
+          "bm25": 0.1188978769959065,
+          "lineage": 0.19999999999999998,
+          "incident_day": 1.0,
+          "final": 0.17090108855824
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_int_trips_enriched_trip_id",
+          "text": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-01T06:01:06Z"
+        },
+        "scores": {
+          "dense": 0.6677615300833198,
+          "bm25": 0.1188978769959065,
+          "lineage": 0.19999999999999998,
+          "incident_day": 0.0,
+          "final": 0.16694038252082996
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_int_trips_enriched_trip_id",
+          "text": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-02T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.6022614736418191,
+          "bm25": 0.11796948886622852,
+          "lineage": 0.19999999999999998,
+          "incident_day": 1.0,
+          "final": 0.1505653684104548
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_int_trips_enriched_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.trips freshness raw.trips last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_int_trips_enriched_trip_id",
+          "text": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trips_enriched"
+          ],
+          "timestamp": "2026-03-01T06:00:42Z"
+        },
+        "scores": {
+          "dense": 0.5818960072977335,
+          "bm25": 0.11796948886622852,
+          "lineage": 0.19999999999999998,
+          "incident_day": 0.0,
+          "final": 0.14547400182443337
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_int_trips_enriched_trip_id on model.rides.int_trips_enriched: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.int_trips_enriched"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.rides.extract_trips",
+    "fault_type": "permission_failure",
+    "causal_path": [
+      "task.rides.extract_trips"
+    ],
+    "blast_radius": [
+      "source.rides.raw.trips"
+    ],
+    "evidence": [
+      {
+        "claim": "HTTP 403 Forbidden error when extracting trips data indicates service account lacks read access",
+        "evidence_id": "log-rides-day2-extract-0006",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Same permission failure confirmed in subsequent extract log",
+        "evidence_id": "log-rides-day2-extract-0007",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Freshness monitoring confirmed raw.trips failed to load on day 2",
+        "evidence_id": "log-rides-day2-dbt-0077",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "upstream_dependency_failure",
+        "reason": "Other upstream sources (drivers, riders, fares) loaded successfully in same time window",
+        "evidence_id": "log-rides-day2-dbt-0077"
+      },
+      {
+        "component": "api_timeout",
+        "reason": "HTTP 403 error received, not timeout; extract task completed but without loading data",
+        "evidence_id": "log-rides-day2-extract-0006"
+      },
+      {
+        "component": "broken_source_import",
+        "reason": "Error is specifically permission-related (403), not import configuration error",
+        "evidence_id": "log-rides-day2-extract-0006"
+      }
+    ],
+    "recommended_next_action": "Update the service account credentials or permissions for the trips API endpoint in task.rides.extract_trips to grant read access",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2250,
+    "output_tokens": 1069,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 37.578,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

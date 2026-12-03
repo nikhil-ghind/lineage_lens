@@ -1,0 +1,362 @@
+{
+  "run_uid": "dense_rag-saas-join_fanout-002-qwen3.5:9b-r0",
+  "incident_id": "saas-join_fanout-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T08:01:10.399652Z",
+  "alert": {
+    "run_id": "saas-join_fanout-002-day2",
+    "failing_node": "model.saas.stg_subscriptions",
+    "signal": "test_failure",
+    "message": "unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+    "timestamp": "2026-03-02T06:01:12Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\n  \"root_cause_component\": \"model.saas.stg_subscriptions\",\n  \"fault_type\": \"join_fanout\",\n  \"causal_path\": [\"model.saas.stg_subscriptions\"],\n  \"blast_radius\": [\"model.saas.daily_revenue\", \"model.saas.fct_invoices\", \"exposure.saas.customer_success_dashboard\", \"exposure.saas.revenue_dashboard\"],\n  \"evidence\": [\n    {\n      \"claim\": \"Test unique_stg_subscriptions_subscription_id failed on day 2 with 10 duplicate subscription_id values\",\n      \"evidence_id\": \"[test-saas-day2-unique_stg_subscriptions_subscription_id]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"Test passed on day 1, indicating this is a data change issue, not a logic error\",\n      \"evidence_id\": \"[test-saas-day1-unique_stg_subscriptions_subscription_id]\",\n      \"tool\": \"retrieve\"\n    },\n    {\n      \"claim\": \"The run ID 'saas-join_fanout-002-day2' suggests a join fanout operation may be involved\",\n      \"evidence_id\": \"[run-saas-day2]\",\n      \"tool\": \"retrieve\"\n    }\n  ],\n  \"alternatives_ruled_out\": [\n    {\n      \"component\": \"schema_drift\",\n      \"reason\": \"The not_null test passes on day 2, so column existence and type haven't changed. The issue is duplication, not missing columns.\",\n      \"evidence_id\": \"[test-saas-day2-not_null_stg_subscriptions_subscription_id]\"\n    },\n    {\n      \"component\": \"null_spike\",\n      \"reason\": \"The not_null test passed and the failure is about duplicates (10 results when expecting unique), not null values.\",\n      \"evidence_id\": \"[test-saas-day2-not_null_stg_subscriptions_subscription_id]\"\n    }\n  ],\n  \"recommended_next_action\": \"Inspect the model definition of stg_subscriptions to check for join operations that may have changed, particularly any outer joins or cross joins that could introduce duplicate rows based on subscription_id.\",\n  \"confidence\": 0.75,\n  \"abstain\": false\n}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "test-saas-day2-unique_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-unique_stg_subscriptions_subscription_id",
+          "text": "test unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: fail (Got 10 results, configured to fail if != 0) [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-02T06:01:12Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: fail (Got 10 results, configured to fail if != 0) [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-unique_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-unique_stg_subscriptions_subscription_id",
+          "text": "test unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-01T06:01:12Z"
+        },
+        "scores": {
+          "dense": 0.6055449154216821,
+          "bm25": 0.4171152540957674,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.15138622885542052
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-not_null_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-not_null_stg_subscriptions_subscription_id",
+          "text": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.5970352787510029,
+          "bm25": 0.30893996919255545,
+          "lineage": 1.0,
+          "incident_day": 0.0,
+          "final": 0.14925881968775073
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-not_null_stg_subscriptions_subscription_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-not_null_stg_subscriptions_subscription_id",
+          "text": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.5759054106674173,
+          "bm25": 0.30893996919255545,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.14397635266685432
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_subscriptions_subscription_id on model.saas.stg_subscriptions: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-saas-day2-dbt-0072",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-saas-day2-dbt-0072",
+          "text": "dbt log day 2 ERROR:\n2026-03-02T06:01:10Z INFO [test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5] PASS\n2026-03-02T06:01:11Z INFO [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] START test unique_stg_subscriptions_subscription_id\n2026-03-02T06:01:12Z ERROR [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] FAIL Got 10 results, configured to fail if != 0\n2026-03-02T06:01:13Z INFO [source.saas.raw.accounts] MONITOR freshness OK: raw.accounts last loaded 1.5h ago",
+          "source": "log",
+          "nodes": [
+            "model.saas.stg_subscriptions"
+          ],
+          "timestamp": "2026-03-02T06:01:12Z"
+        },
+        "scores": {
+          "dense": 0.4704460955797766,
+          "bm25": 0.6935374041654058,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.11761152389494416
+        },
+        "on_graph": true
+      },
+      "observation": "dbt log day 2 ERROR:\n2026-03-02T06:01:10Z INFO [test.saas.unique_stg_invoices_invoice_id.ecfaf1d4b5] PASS\n2026-03-02T06:01:11Z INFO [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] START test unique_stg_subscriptions_subscription_id\n2026-03-02T06:01:12Z ERROR [test.saas.unique_stg_subscriptions_subscription_id.d45e893a6e] FAIL Got 10 results, configured to fail if != 0\n2026-03-02T06:01:13Z INFO [source.saas.raw.accounts] MONITOR freshness OK: raw.accounts last loaded 1.5h ago",
+      "target_nodes": [
+        "model.saas.stg_subscriptions"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "run-saas-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-saas-day2",
+          "text": "run saas-join_fanout-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 15 skipped; failed tests: unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions; skipped: model.saas.account_health, model.saas.int_invoices_with_plan, model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today; freshness on exposure.saas.revenue_dashboard: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+          "source": "run_summary",
+          "nodes": [
+            "model.saas.stg_subscriptions",
+            "model.saas.daily_revenue",
+            "model.saas.fct_invoices",
+            "exposure.saas.customer_success_dashboard",
+            "exposure.saas.revenue_dashboard"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 0.37156770452810206,
+          "bm25": 0.2340259900630849,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.09289192613202552
+        },
+        "on_graph": true
+      },
+      "observation": "run saas-join_fanout-002-day2 (2026-03-02) failed: 1 test(s) failed, 0 warned, 0 node(s) errored, 15 skipped; failed tests: unique_stg_subscriptions_subscription_id on model.saas.stg_subscriptions; skipped: model.saas.account_health, model.saas.int_invoices_with_plan, model.saas.daily_revenue, model.saas.fct_invoices, exposure.saas.customer_success_dashboard, model.saas.plan_revenue, exposure.saas.revenue_dashboard, test.saas.not_null_daily_revenue_invoice_date.60e371e997, test.saas.not_null_fct_invoices_account_id.edb1de1fb6, test.saas.not_null_int_invoices_with_plan_invoice_id.033464770f, test.saas.unique_account_health_account_id.48efed53ba, test.saas.unique_daily_revenue_invoice_date.888117395a, test.saas.unique_fct_invoices_invoice_id.d277b7dc5b, test.saas.unique_int_invoices_with_plan_invoice_id.84d3a5484c, test.saas.unique_plan_revenue_plan.07213363a5; failing monitors: row_count on model.saas.daily_revenue: daily_revenue has 0 rows for 2026-03-02 (day-1: 1, change 100%); row_count on model.saas.fct_invoices: fct_invoices has 0 rows for 2026-03-02 (day-1: 80, change 100%); freshness on exposure.saas.customer_success_dashboard: customer_success_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today; freshness on exposure.saas.revenue_dashboard: revenue_dashboard is stale: last refreshed 24.5h ago; 2 of 2 parent models did not build today",
+      "target_nodes": [
+        "model.saas.stg_subscriptions",
+        "model.saas.daily_revenue",
+        "model.saas.fct_invoices",
+        "exposure.saas.customer_success_dashboard",
+        "exposure.saas.revenue_dashboard"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day1-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day1-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+          "text": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-01T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.31138792752178956,
+          "bm25": 0.21950631439713644,
+          "lineage": 0.19999999999999998,
+          "incident_day": 0.0,
+          "final": 0.07784698188044739
+        },
+        "on_graph": true
+      },
+      "observation": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-saas-day2-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+      "tool": "retrieve",
+      "args": {
+        "query": "model.saas.stg_subscriptions test_failure unique_stg_subscriptions_subscription_id: Got 10 results, configured to fail if != 0",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-saas-day2-relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_",
+          "text": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.saas.stg_invoices"
+          ],
+          "timestamp": "2026-03-02T06:00:48Z"
+        },
+        "scores": {
+          "dense": 0.28512826487455883,
+          "bm25": 0.21950631439713644,
+          "lineage": 0.19999999999999998,
+          "incident_day": 1.0,
+          "final": 0.07128206621863971
+        },
+        "on_graph": true
+      },
+      "observation": "test relationships_stg_invoices_subscription_id__subscription_id__ref_stg_subscriptions_ on model.saas.stg_invoices: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.saas.stg_invoices"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "model.saas.stg_subscriptions",
+    "fault_type": "join_fanout",
+    "causal_path": [
+      "model.saas.stg_subscriptions"
+    ],
+    "blast_radius": [
+      "model.saas.daily_revenue",
+      "model.saas.fct_invoices",
+      "exposure.saas.customer_success_dashboard",
+      "exposure.saas.revenue_dashboard"
+    ],
+    "evidence": [
+      {
+        "claim": "Test unique_stg_subscriptions_subscription_id failed on day 2 with 10 duplicate subscription_id values",
+        "evidence_id": "[test-saas-day2-unique_stg_subscriptions_subscription_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "Test passed on day 1, indicating this is a data change issue, not a logic error",
+        "evidence_id": "[test-saas-day1-unique_stg_subscriptions_subscription_id]",
+        "tool": "retrieve",
+        "reproducible": true
+      },
+      {
+        "claim": "The run ID 'saas-join_fanout-002-day2' suggests a join fanout operation may be involved",
+        "evidence_id": "[run-saas-day2]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "The not_null test passes on day 2, so column existence and type haven't changed. The issue is duplication, not missing columns.",
+        "evidence_id": "[test-saas-day2-not_null_stg_subscriptions_subscription_id]"
+      },
+      {
+        "component": "null_spike",
+        "reason": "The not_null test passed and the failure is about duplicates (10 results when expecting unique), not null values.",
+        "evidence_id": "[test-saas-day2-not_null_stg_subscriptions_subscription_id]"
+      }
+    ],
+    "recommended_next_action": "Inspect the model definition of stg_subscriptions to check for join operations that may have changed, particularly any outer joins or cross joins that could introduce duplicate rows based on subscription_id.",
+    "confidence": 0.75,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 2201,
+    "output_tokens": 954,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 35.948,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}

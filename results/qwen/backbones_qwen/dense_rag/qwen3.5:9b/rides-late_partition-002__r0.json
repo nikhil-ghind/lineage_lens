@@ -1,0 +1,341 @@
+{
+  "run_uid": "dense_rag-rides-late_partition-002-qwen3.5:9b-r0",
+  "incident_id": "rides-late_partition-002",
+  "config": "dense_rag",
+  "model": "qwen3.5:9b",
+  "repeat": 0,
+  "git_commit": "6e7aa50",
+  "contract_version": "1.5",
+  "started_at": "2026-12-02T07:31:11.170100Z",
+  "alert": {
+    "run_id": "rides-late_partition-002-day2",
+    "failing_node": "source.rides.raw.fares",
+    "signal": "freshness",
+    "message": "raw.fares last loaded 25.5h ago",
+    "timestamp": "2026-03-02T06:30:00Z"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "planner": null,
+      "raw_llm_text": "{\"root_cause_component\": \"task.rides.extract_fares\", \"fault_type\": \"late_partition\", \"causal_path\": [\"source.rides.raw.fares\", \"task.rides.extract_fares\"], \"blast_radius\": [\"model.rides.stg_fares\", \"model.rides.int_trip_fares\"], \"evidence\": [{\"claim\": \"The extract task found no files for partition 2026-03-02 at the source\", \"evidence_id\": \"[log-rides-day2-extract-0008]\", \"tool\": \"retrieve\"}], \"alternatives_ruled_out\": [{\"component\": \"schema_drift\", \"reason\": \"Tests on stg_fares pass indicating schema unchanged\", \"evidence_id\": \"[test-rides-day2-unique_stg_fares_fare_id][test-rides-day2-not_null_stg_fares_fare_id]\"}, {\"component\": \"duplicate_delivery\", \"reason\": \"No data was delivered, not duplicated\", \"evidence_id\": \"[log-rides-day2-extract-0008]\"}], \"recommended_next_action\": \"Wait for upstream source to deliver partition 2026-03-02 files for raw.fares; monitor when freshness recovers. If files don't arrive within SLA, investigate the upstream data producer.\", \"confidence\": 0.95, \"abstain\": false}",
+      "tool_result": null,
+      "critic": null,
+      "error": null
+    }
+  ],
+  "ledger": [
+    {
+      "evidence_id": "run-rides-day2",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "run-rides-day2",
+          "text": "run rides-late_partition-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.rides.raw.fares: raw.fares last loaded 25.5h ago",
+          "source": "run_summary",
+          "nodes": [
+            "source.rides.raw.fares"
+          ],
+          "timestamp": "2026-03-02T06:30:00Z"
+        },
+        "scores": {
+          "dense": 1.0,
+          "bm25": 1.0,
+          "lineage": 1.0,
+          "incident_day": 1.0,
+          "final": 0.25
+        },
+        "on_graph": true
+      },
+      "observation": "run rides-late_partition-002-day2 (2026-03-02) failed: 0 test(s) failed, 0 warned, 0 node(s) errored, 0 skipped; failing monitors: freshness on source.rides.raw.fares: raw.fares last loaded 25.5h ago",
+      "target_nodes": [
+        "source.rides.raw.fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "log-rides-day2-extract-0008",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "log-rides-day2-extract-0008",
+          "text": "extract log day 2 WARN:\n2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z WARN [task.rides.extract_fares] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.fares",
+          "source": "log",
+          "nodes": [
+            "task.rides.extract_fares"
+          ],
+          "timestamp": "2026-03-02T05:00:08Z"
+        },
+        "scores": {
+          "dense": 0.6472327058542102,
+          "bm25": 0.38197967112523723,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.16180817646355256
+        },
+        "on_graph": true
+      },
+      "observation": "extract log day 2 WARN:\n2026-03-02T05:00:06Z INFO [task.rides.extract_trips] loaded 120 rows into raw.trips\n2026-03-02T05:00:07Z INFO [task.rides.extract_fares] START extract raw.fares partition=2026-03-02\n2026-03-02T05:00:08Z WARN [task.rides.extract_fares] no files found for partition=2026-03-02 at source; loaded 0 rows into raw.fares",
+      "target_nodes": [
+        "task.rides.extract_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.6038096117407352,
+          "bm25": 0.18078753807057296,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.1509524029351838
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_stg_fares_fare_id",
+          "text": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:10Z"
+        },
+        "scores": {
+          "dense": 0.6002094161737273,
+          "bm25": 0.18078753807057296,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.1500523540434318
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-02T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.5703107459034797,
+          "bm25": 0.17951882164046762,
+          "lineage": 0.5,
+          "incident_day": 1.0,
+          "final": 0.14257768647586994
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-not_null_stg_fares_fare_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-not_null_stg_fares_fare_id",
+          "text": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.stg_fares"
+          ],
+          "timestamp": "2026-03-01T06:00:46Z"
+        },
+        "scores": {
+          "dense": 0.5682350497206036,
+          "bm25": 0.17951882164046762,
+          "lineage": 0.5,
+          "incident_day": 0.0,
+          "final": 0.1420587624301509
+        },
+        "on_graph": true
+      },
+      "observation": "test not_null_stg_fares_fare_id on model.rides.stg_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.stg_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day2-unique_int_trip_fares_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day2-unique_int_trip_fares_trip_id",
+          "text": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 2, 2026-03-02]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-02T06:01:04Z"
+        },
+        "scores": {
+          "dense": 0.5468418656085344,
+          "bm25": 0.17826610517189295,
+          "lineage": 0.3333333333333333,
+          "incident_day": 1.0,
+          "final": 0.1367104664021336
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 2, 2026-03-02]",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    },
+    {
+      "evidence_id": "test-rides-day1-unique_int_trip_fares_trip_id",
+      "tool": "retrieve",
+      "args": {
+        "query": "source.rides.raw.fares freshness raw.fares last loaded 25.5h ago",
+        "k": 8
+      },
+      "ok": true,
+      "data": {
+        "chunk": {
+          "chunk_id": "test-rides-day1-unique_int_trip_fares_trip_id",
+          "text": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 1, 2026-03-01]",
+          "source": "test_result",
+          "nodes": [
+            "model.rides.int_trip_fares"
+          ],
+          "timestamp": "2026-03-01T06:01:04Z"
+        },
+        "scores": {
+          "dense": 0.5443272767713817,
+          "bm25": 0.17826610517189295,
+          "lineage": 0.3333333333333333,
+          "incident_day": 0.0,
+          "final": 0.13608181919284543
+        },
+        "on_graph": true
+      },
+      "observation": "test unique_int_trip_fares_trip_id on model.rides.int_trip_fares: pass [day 1, 2026-03-01]",
+      "target_nodes": [
+        "model.rides.int_trip_fares"
+      ],
+      "latency_ms": 0
+    }
+  ],
+  "diagnosis": {
+    "root_cause_component": "task.rides.extract_fares",
+    "fault_type": "late_partition",
+    "causal_path": [
+      "source.rides.raw.fares",
+      "task.rides.extract_fares"
+    ],
+    "blast_radius": [
+      "model.rides.stg_fares",
+      "model.rides.int_trip_fares"
+    ],
+    "evidence": [
+      {
+        "claim": "The extract task found no files for partition 2026-03-02 at the source",
+        "evidence_id": "[log-rides-day2-extract-0008]",
+        "tool": "retrieve",
+        "reproducible": true
+      }
+    ],
+    "alternatives_ruled_out": [
+      {
+        "component": "schema_drift",
+        "reason": "Tests on stg_fares pass indicating schema unchanged",
+        "evidence_id": "[test-rides-day2-unique_stg_fares_fare_id][test-rides-day2-not_null_stg_fares_fare_id]"
+      },
+      {
+        "component": "duplicate_delivery",
+        "reason": "No data was delivered, not duplicated",
+        "evidence_id": "[log-rides-day2-extract-0008]"
+      }
+    ],
+    "recommended_next_action": "Wait for upstream source to deliver partition 2026-03-02 files for raw.fares; monitor when freshness recovers. If files don't arrive within SLA, investigate the upstream data producer.",
+    "confidence": 0.95,
+    "abstain": false
+  },
+  "usage": {
+    "input_tokens": 1668,
+    "output_tokens": 736,
+    "cache_read_tokens": 0,
+    "cost_usd": 0.0,
+    "wall_s": 26.506,
+    "n_llm_calls": 1,
+    "n_tool_calls": 0,
+    "n_invalid_args": 0,
+    "n_repeat_calls": 0,
+    "n_guard_blocks": 0
+  },
+  "error": null
+}
